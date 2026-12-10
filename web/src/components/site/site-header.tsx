@@ -9,9 +9,11 @@ import { useAuth } from "@/lib/client/auth";
 import { cn } from "@/lib/utils/cn";
 import { Logo } from "./logo";
 import { ThemeMenu } from "./theme-menu";
+import { TOOL_COLORS, TOOL_ICONS } from "./tool-icon";
+import { ToolsMegaMenu } from "./tools-mega-menu";
+import { TOOLS } from "@/lib/tools";
 
 const NAV = [
-  { href: "/tools", label: "Tools" },
   { href: "/pricing", label: "Pricing" },
   { href: "/library", label: "My files" },
   { href: "/download", label: "Get the app" },
@@ -82,7 +84,7 @@ export function SiteHeader() {
     <header className="wrap pointer-events-none sticky top-0 z-40 h-0 !px-3 pt-3 sm:!px-5 lg:!px-[5vw] [&>*]:pointer-events-auto">
       <div
         className={cn(
-          "flex h-14 items-center gap-2 rounded-[14px] bg-surface ps-4 pe-2 transition-shadow duration-150",
+          "relative flex h-14 items-center gap-2 rounded-[14px] bg-surface ps-4 pe-2 transition-shadow duration-150",
           scrolled || menu ? "shadow-[0_0_0_1px_var(--line),0_8px_24px_rgb(0_0_0/0.06)]" : "shadow-[0_0_0_1px_var(--line)]",
         )}
       >
@@ -90,6 +92,7 @@ export function SiteHeader() {
           <Logo />
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-0.5 md:flex">
+          <ToolsMegaMenu />
           {NAV.map((n) => (
             <Link
               key={n.href}
@@ -125,14 +128,34 @@ export function SiteHeader() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="glass mt-2 rounded-[14px] p-1 md:hidden"
+            className="glass mt-2 max-h-[calc(100dvh-88px)] overflow-y-auto rounded-[14px] p-1 md:hidden"
           >
+            <p className="px-4 pb-1 pt-3 text-[13px] text-ink-3">Tools</p>
+            <ul className="grid grid-cols-2 gap-1 px-1 pb-2">
+              {TOOLS.map((t, i) => {
+                const Icon = TOOL_ICONS[t.id];
+                return (
+                  <motion.li key={t.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.02 * i, duration: 0.24, ease: [0.22, 1, 0.36, 1] }}>
+                    <Link href={`/tools/${t.slug}`} className="flex items-center gap-2.5 rounded-[10px] p-2 text-sm text-ink hover:bg-surface-2">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] text-white" style={{ background: TOOL_COLORS[t.id] }}>
+                        <Icon className="h-4 w-4" strokeWidth={1.75} />
+                      </span>
+                      <span className="truncate">{t.name}</span>
+                    </Link>
+                  </motion.li>
+                );
+              })}
+            </ul>
+            <div className="mx-3 border-t border-line" />
+            <Link href="/tools" className="block rounded-[10px] px-4 py-3 text-[15px] text-ink hover:bg-surface-2">
+              All tools
+            </Link>
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} className="block rounded-[10px] px-4 py-3 text-[15px] text-ink hover:bg-surface-2">
                 {n.label}
               </Link>
             ))}
-            <button type="button" onClick={openCommandPalette} className="block w-full rounded-xl px-4 py-3 text-start text-base font-medium text-ink hover:bg-surface-2">
+            <button type="button" onClick={openCommandPalette} className="block w-full rounded-[10px] px-4 py-3 text-start text-[15px] text-ink hover:bg-surface-2">
               Search tools
             </button>
           </motion.nav>
