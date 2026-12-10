@@ -41,7 +41,8 @@ interface AuthContextValue {
   signUpWithEmail: (name: string, email: string, password: string) => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   resendVerification: () => Promise<void>;
-  devSignIn: (email: string) => Promise<void>;
+  /** Local development only (no Firebase): email + password against the dev server. */
+  devAuth: (action: "sign-in" | "sign-up", email: string, password: string, name?: string) => Promise<void>;
   updateName: (name: string) => Promise<void>;
   changePassword: (current: string, next: string) => Promise<void>;
   reload: () => Promise<void>;
@@ -49,7 +50,27 @@ interface AuthContextValue {
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
-const DEV_KEY = "deftly.devUser";
+const DEV_KEY = "deftly.devSession";
+type DevSession = { token: string; email: string; name: string };
+const readDev = (): DevSession | null => {
+  try {
+    const v = JSON.parse(localStorage.getItem(DEV_KEY) ?? "null") as DevSession | null;
+    return v?.token?.startsWith("devs_") ? v : null;
+  } catch {
+    return null;
+  }
+};
+const devUser = (d: DevSession): SessionUser => ({ uid: `dev:${d.email}`, email: d.email, displayName: d.name, photoURL: null, emailVerified: true, providers: ["dev"] });
+async function devCall(body: Record<string, unknown>, token?: string) {
+  const r = await fetch("/api/v1/dev-auth", {
+    method: "POST",
+    headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) },
+    body: JSON.stringify(body),
+  });
+  const j = (await r.json().catch(() => ({}))) as { error?: { message?: string } } & Partial<DevSession>;
+  if (!r.ok) throw new Error(j.error?.message ?? "Sign-in failed. Try again.");
+  return j;
+}
 
 const toSession = (u: User): SessionUser => ({
   uid: u.uid,
@@ -94,9 +115,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
     }
     if (devAuthEnabled) {
-      const email = localStorage.getItem(DEV_KEY);
+      localStorage.removeItem("deftly.devUser"); // old password-less format
+      const d = readDev();
       // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration from localStorage
-      setUser(email ? { uid: `dev:${email}`, email, displayName: email.split("@")[0], photoURL: null, emailVerified: true, providers: ["dev"] } : null);
+      setUser(d ? devUser(d) : null);
     }
     setLoading(false);
   }, []);
@@ -105,8 +127,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const auth = firebaseAuth();
     if (auth?.currentUser) return auth.currentUser.getIdToken(force);
     if (devAuthEnabled) {
-      const email = localStorage.getItem(DEV_KEY);
-      return email ? `dev:${email}` : null;
+      return readDev()?.token ?? null;
     }
     return null;
   }, []);
@@ -153,11 +174,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const u = requireAuth().currentUser;
         if (u) await sendEmailVerification(u);
       },
-      devSignIn: async (email) => {
+      devAuth: async (action, email, password, name) => {
         if (!devAuthEnabled) throw new Error("Development sign-in is disabled.");
-        const e = email.trim().toLowerCase();
-        localStorage.setItem(DEV_KEY, e);
-        setUser({ uid: `dev:${e}`, email: e, displayName: e.split("@")[0], photoURL: null, emailVerified: true, providers: ["dev"] });
+        const j = await devCall({ action, email: email.trim().toLowerCase(), password, ...(action === "sign-up" ? { name: name?.trim() ?? "" } : {}) });
+        const d: DevSession = { token: j.token!, email: j.email!, name: j.name ?? j.email!.split("@")[0] };
+        localStorage.setItem(DEV_KEY, JSON.stringify(d));
+        if (action === "sign-up") track("signup", { method: "password" });
+        setUser(devUser(d));
       },
       updateName: async (name) => {
         const u = firebaseAuth()?.currentUser;
@@ -169,6 +192,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       },
       changePassword: async (current, next) => {
+        const dev = !firebaseConfigured ? readDev() : null;
+        if (dev) {
+          await devCall({ action: "change-password", current, next }, dev.token);
+          return;
+        }
         const u = requireAuth().currentUser;
         if (!u?.email) throw new Error("Sign in again to change your password.");
         await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, current));
@@ -184,6 +212,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signOut: async () => {
         const auth = firebaseAuth();
         if (auth) await fbSignOut(auth);
+        const dev = readDev();
+        if (dev) await devCall({ action: "sign-out" }, dev.token).catch(() => undefined);
         localStorage.removeItem(DEV_KEY);
         setUser(null);
       },

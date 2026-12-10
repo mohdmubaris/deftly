@@ -31,3 +31,6 @@ xcuserdata/
 DerivedData/
 ios/build/
 *.xcodeproj/
+
+# Local dev sign-in accounts (hashed)
+.dev-data/

@@ -4,6 +4,7 @@ import { getAuth } from "firebase-admin/auth";
 import { env } from "./env";
 import { adminApp } from "./firebase-admin";
 import { ApiError } from "./http";
+import { devSessionEmail } from "./dev-accounts";
 import { devDirectory } from "./users";
 
 export interface AuthedUser {
@@ -27,9 +28,10 @@ export async function requireUser(req: Request, opts: { checkRevoked?: boolean }
   const token = bearer(req);
   if (!token) throw new ApiError("unauthorized", "Sign in to use this feature.");
 
-  if (env.devAuth && token.startsWith("dev:")) {
-    const email = token.slice(4).trim().toLowerCase();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new ApiError("unauthorized", "Invalid development token.");
+  if (env.devAuth && token.startsWith("devs_")) {
+    // Local development only: a session token issued after an email + password sign-in.
+    const email = devSessionEmail(token);
+    if (!email) throw new ApiError("unauthorized", "Your session has ended. Sign in again.");
     const uid = devUid(email);
     const record = devDirectory().touch(uid, email);
     if (record.disabled) throw new ApiError("unauthorized", "This account is disabled.");

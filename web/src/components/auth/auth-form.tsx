@@ -72,7 +72,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (auth.devMode) return run("email", () => auth.devSignIn(email), done);
+    if (!email.trim() || (mode !== "forgot" && !password)) return setError("Enter your email and password.");
+    if (auth.devMode) {
+      if (mode === "forgot") return setError("Password reset by email needs Firebase. Locally, create a new account instead.");
+      if (mode === "sign-up" && password.length < 8) return setError("Use at least 8 characters for your password.");
+      return run("email", () => auth.devAuth(mode, email, password, name), done);
+    }
     if (mode === "forgot") return run("email", () => auth.resetPassword(email), () => setSent(true));
     if (mode === "sign-up") {
       if (password.length < 8) return setError("Use at least 8 characters for your password.");
@@ -88,10 +93,10 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const t = TITLES[mode];
   return (
     <div className="mx-auto w-full max-w-md animate-rise">
-      <div className="ring-grad rounded-[30px] p-[1.5px]">
-        <div className="rounded-[29px] bg-surface p-6 sm:p-8">
-          <LogoMark size={44} />
-          <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-ink">{t.title}</h1>
+      <div>
+        <div className="rounded-[20px] border border-line bg-surface p-6 sm:p-8">
+          <LogoMark size={44} animated />
+          <h1 className="mt-5 text-2xl font-medium tracking-[-0.02em] text-ink">{t.title}</h1>
           <p className="mt-1 text-ink-2">{t.sub}</p>
 
           {!auth.configured && !auth.devMode && (
@@ -100,8 +105,8 @@ export function AuthForm({ mode }: { mode: Mode }) {
             </p>
           )}
           {auth.devMode && (
-            <p className="mt-6 rounded-2xl bg-accent/10 p-4 text-sm text-ink-2" data-testid="dev-auth-note">
-              <strong className="text-ink">Local development sign-in.</strong> Enter any email — no password. This only works on a developer machine.
+            <p className="mt-6 rounded-[10px] border border-line bg-surface-2 p-4 text-sm text-ink-2" data-testid="dev-auth-note">
+              <strong className="font-medium text-ink">Local test accounts.</strong> Firebase isn&apos;t connected yet, so accounts are kept on this computer only. A password is still required.
             </p>
           )}
 
@@ -126,7 +131,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
           ) : (
             (auth.configured || auth.devMode) && (
               <form onSubmit={submit} className="mt-4 space-y-4" noValidate>
-                {mode === "sign-up" && !auth.devMode && (
+                {mode === "sign-up" && (
                   <Field label="Your name" htmlFor="name">
                     <Input id="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Sara Ahmed" />
                   </Field>
@@ -134,7 +139,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                 <Field label="Email" htmlFor="email">
                   <Input id="email" type="email" required autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" data-testid="auth-email" />
                 </Field>
-                {mode !== "forgot" && !auth.devMode && (
+                {mode !== "forgot" && (
                   <Field
                     label="Password"
                     htmlFor="password"
@@ -156,9 +161,9 @@ export function AuthForm({ mode }: { mode: Mode }) {
                     {error}
                   </p>
                 )}
-                <Button type="submit" size="lg" className="w-full" disabled={!!busy || !email} data-testid="auth-submit">
+                <Button type="submit" size="lg" className="w-full" disabled={!!busy || !email || (mode !== "forgot" && !password)} data-testid="auth-submit">
                   {busy === "email" ? <LensLoader size={22} /> : null}
-                  {auth.devMode ? "Continue" : mode === "sign-in" ? "Sign in" : mode === "sign-up" ? "Create account" : "Send reset link"}
+                  {mode === "sign-in" ? "Sign in" : mode === "sign-up" ? "Create account" : "Send reset link"}
                   {!busy && <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />}
                 </Button>
               </form>

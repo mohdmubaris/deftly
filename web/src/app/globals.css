@@ -115,7 +115,7 @@
   --animate-ripple: none;
   --animate-glow: none;
   --animate-rise: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-twinkle: none;
+  --animate-twinkle: twinkle 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
   --animate-bob: none;
   --animate-wiggle: none;
   --animate-splash-out: splash-out 0.45s ease-in both;

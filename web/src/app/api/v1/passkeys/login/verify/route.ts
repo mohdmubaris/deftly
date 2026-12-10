@@ -1,4 +1,5 @@
 import { verifyAuthenticationResponse, type AuthenticationResponseJSON } from "@simplewebauthn/server";
+import { devIssueSession } from "@/lib/server/dev-accounts";
 import { getAuth } from "firebase-admin/auth";
 import { z } from "zod";
 import { env } from "@/lib/server/env";
@@ -55,7 +56,9 @@ export const POST = route(async (req) => {
   if (env.devAuth && rec.email) {
     const u = devDirectory().users.get(rec.uid);
     if (u?.disabled) throw new ApiError("unauthorized", "This account is unavailable.");
-    return Response.json({ devToken: `dev:${rec.email}`, email: rec.email });
+    const devToken = devIssueSession(rec.email);
+    if (!devToken) throw new ApiError("unauthorized", "This account is unavailable.");
+    return Response.json({ devToken, email: rec.email });
   }
   throw new ApiError("backend_not_configured", "Sign-in isn't configured on the server yet.");
 });

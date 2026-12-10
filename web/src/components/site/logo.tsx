@@ -10,24 +10,29 @@ export const sparklePath = (cx: number, cy: number, r: number, k = 0.14) => {
 
 /**
  * The Deftly mark, flat: one solid tile in the accent colour with the white D and AI sparkle.
+ * `animated` makes the sparkles twinkle (off under Reduce Motion).
  * `themed` follows the user's chosen colour; otherwise the brand red.
  */
-export function LogoMark({ size = 32, className, themed = true }: { size?: number; className?: string; themed?: boolean; animated?: boolean }) {
+export function LogoMark({ size = 32, className, themed = true, animated = false }: { size?: number; className?: string; themed?: boolean; animated?: boolean }) {
   return (
     <span aria-hidden className={cn("inline-block shrink-0 overflow-hidden rounded-[22.5%]", className)} style={{ width: size, height: size, background: themed ? "var(--accent)" : "#C8283A" }}>
       <svg viewBox="0 0 1024 1024" width={size} height={size} className="block">
         <path fill="#FFFFFF" fillRule="evenodd" d={D_PATH} transform="translate(-28 40)" />
-        <path fill="#FFFFFF" d={sparklePath(772, 246, 142)} />
-        <path fill="#FFFFFF" fillOpacity="0.85" d={sparklePath(884, 420, 56)} />
+        <g className={animated ? "logo-sparkle origin-[772px_246px] animate-twinkle" : undefined}>
+          <path fill="#FFFFFF" d={sparklePath(772, 246, 142)} />
+        </g>
+        <g className={animated ? "logo-sparkle origin-[884px_420px] animate-twinkle [animation-delay:-1.6s]" : undefined}>
+          <path fill="#FFFFFF" fillOpacity="0.85" d={sparklePath(884, 420, 56)} />
+        </g>
       </svg>
     </span>
   );
 }
 
-export function Logo({ className }: { className?: string; animated?: boolean }) {
+export function Logo({ className, animated = true }: { className?: string; animated?: boolean }) {
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
-      <LogoMark size={26} />
+      <LogoMark size={26} animated={animated} />
       <span className="text-[17px] font-semibold tracking-[-0.02em] text-ink">deftly</span>
     </span>
   );
