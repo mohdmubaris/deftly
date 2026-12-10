@@ -16,7 +16,7 @@ const FAQ = [
 
 export default function PricingPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
+    <div className="wrap py-16 sm:py-24">
       <SectionTitle eyebrow="Pricing" title="Free tools. Fair AI." subtitle="All tools are free and unlimited on your device. Only AI features use credits — and you get some free every day." center />
       <div className="mt-14">
         <Plans />

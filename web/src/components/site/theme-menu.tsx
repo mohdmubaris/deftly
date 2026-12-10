@@ -19,7 +19,7 @@ export function AppearancePicker({ compact, modesOnly }: { compact?: boolean; mo
   return (
     <div className="space-y-4">
       <div>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-3">Appearance</p>
+        <p className="mb-2 text-xs text-ink-3">Appearance</p>
         <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-surface-2 p-1">
           {THEME_MODES.map((m) => {
             const Icon = MODE_ICON[m];
@@ -48,12 +48,12 @@ export function AppearancePicker({ compact, modesOnly }: { compact?: boolean; mo
           data-testid="accent-link"
           className="flex items-center gap-3 rounded-2xl bg-surface-2 p-3 text-sm text-ink-2 transition hover:text-ink"
         >
-          <span className="bg-grad grid h-8 w-8 shrink-0 place-items-center rounded-full text-white">{user ? <Palette className="h-4 w-4" /> : <Lock className="h-4 w-4" />}</span>
-          <span>{user ? "🎨 Choose your colour theme in Account settings" : "🎨 Sign in to choose your own colour theme"}</span>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] border border-line bg-surface text-ink-2">{user ? <Palette className="h-4 w-4" strokeWidth={1.5} /> : <Lock className="h-4 w-4" strokeWidth={1.5} />}</span>
+          <span>{user ? "Choose your accent colour in Account settings" : "Sign in to choose your accent colour"}</span>
         </Link>
       ) : !user ? (
         <div data-testid="accent-locked" className="rounded-2xl bg-surface-2 p-3">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-3">Colour</p>
+          <p className="mb-2 text-xs text-ink-3">Colour</p>
           <div className="flex items-center gap-2" aria-hidden>
             {ACCENTS.slice(0, 6).map((a) => (
               <span key={a.id} className="h-6 w-6 rounded-full opacity-60" style={{ background: a.hex }} />
@@ -63,7 +63,7 @@ export function AppearancePicker({ compact, modesOnly }: { compact?: boolean; mo
             </span>
           </div>
           <p className="mt-2 text-sm text-ink-2">
-            🎨 {loading ? "Checking your account…" : "Sign in to pick your own colour theme."}{" "}
+            {loading ? "Checking your account" : "Sign in to choose your accent colour."}{" "}
             {!loading && (
               <Link href="/sign-in" className="font-semibold text-accent underline-offset-4 hover:underline">
                 Sign in
@@ -73,7 +73,7 @@ export function AppearancePicker({ compact, modesOnly }: { compact?: boolean; mo
         </div>
       ) : (
       <div>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-3">Colour</p>
+        <p className="mb-2 text-xs text-ink-3">Colour</p>
         <div className={cn("grid gap-2.5", compact ? "grid-cols-5" : "grid-cols-5 sm:grid-cols-10")}>
           {ACCENTS.map((a) => (
             <button
@@ -87,7 +87,7 @@ export function AppearancePicker({ compact, modesOnly }: { compact?: boolean; mo
                 haptic("tick");
                 setAccent(a.id);
               }}
-              className="group relative grid aspect-square place-items-center rounded-full transition-transform hover:scale-110"
+              className="group relative grid aspect-square place-items-center rounded-full transition-opacity hover:opacity-85"
               style={{ background: a.hex }}
             >
               {accent === a.id && <Check className="h-4 w-4 text-white" strokeWidth={3} />}
@@ -97,7 +97,7 @@ export function AppearancePicker({ compact, modesOnly }: { compact?: boolean; mo
           <label
             title="Your own colour"
             data-testid="accent-custom"
-            className="relative grid aspect-square cursor-pointer place-items-center rounded-full transition-transform hover:scale-110"
+            className="relative grid aspect-square cursor-pointer place-items-center rounded-full transition-opacity hover:opacity-85"
             style={{ background: accent === "custom" ? customColor : "conic-gradient(#e5243b, #f2601e, #d98e00, #0fa57a, #0a84ff, #5b4dff, #e5243b)" }}
           >
             {accent === "custom" ? <Check className="h-4 w-4" style={{ color: "var(--accent-ink)" }} strokeWidth={3} /> : <Pipette className="h-4 w-4 text-white drop-shadow" />}
@@ -141,9 +141,9 @@ export function ThemeMenu() {
         aria-expanded={open}
         data-testid="theme-menu"
         onClick={() => setOpen((v) => !v)}
-        className="grid h-10 w-10 place-items-center rounded-full text-ink-2 transition hover:bg-surface-2 hover:text-ink"
+        className="grid h-8 w-8 place-items-center rounded-[8px] text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
       >
-        <Palette className="h-5 w-5" />
+        <Sun className="h-[18px] w-[18px] dark:hidden" strokeWidth={1.5} /><Moon className="hidden h-[18px] w-[18px] dark:block" strokeWidth={1.5} />
       </button>
       <AnimatePresence>
         {open && (

@@ -26,7 +26,7 @@ export default function DownloadPage() {
   return (
     <section className="relative">
       <Aurora />
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 lg:grid-cols-2">
+      <div className="wrap grid items-center gap-12 py-14 lg:grid-cols-2">
         <div className="animate-rise">
           <h1 className="text-balance text-4xl font-extrabold tracking-[-0.04em] text-ink sm:text-6xl">
             Deftly in your <span className="text-grad">pocket.</span>

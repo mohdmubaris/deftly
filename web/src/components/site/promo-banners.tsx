@@ -5,17 +5,22 @@ import { useEffect, useRef, useState } from "react";
 import type { Promo } from "@/lib/config-schema";
 import { useConfig } from "@/lib/client/config";
 import { cn } from "@/lib/utils/cn";
-import { Emoji3D } from "./emoji3d";
+import { BannerArt } from "./banner-art";
 
+/**
+ * v3 tones are quiet: "red" is the accent fill, "dark" is ink; the former pastel tones render as a
+ * plain surface card. The art inside each banner carries the detail.
+ */
 const TONE: Record<Promo["tone"], string> = {
-  red: "bg-grad text-white",
-  dark: "bg-[#0b0b0c] text-white",
-  lavender: "bg-[#7b5cff] text-white",
-  mint: "bg-[#12a875] text-white",
-  peach: "bg-[#ff7a45] text-white",
-  sky: "bg-[#2f80ff] text-white",
-  butter: "bg-[#ffc531] text-[#2a2100]",
+  red: "bg-accent text-accent-ink",
+  dark: "bg-ink text-paper",
+  lavender: "bg-surface text-ink border border-line",
+  mint: "bg-surface text-ink border border-line",
+  peach: "bg-surface text-ink border border-line",
+  sky: "bg-surface text-ink border border-line",
+  butter: "bg-surface text-ink border border-line",
 };
+const inverted = (t: Promo["tone"]) => t === "red" || t === "dark";
 
 /**
  * Promo slider (managed in the dashboard → Site & apps → Promo banners).
@@ -32,11 +37,11 @@ export function PromoBanners({ className }: { className?: string }) {
     const el = track.current;
     const n = promos.length;
     const child = el?.children[((i % n) + n) % n] as HTMLElement | undefined;
-    if (el && child) el.scrollTo({ left: child.offsetLeft - el.offsetLeft - 20, behavior: "smooth" });
+    if (el && child) el.scrollTo({ left: child.offsetLeft - el.offsetLeft - parseFloat(getComputedStyle(el).paddingInlineStart), behavior: "smooth" });
   };
   useEffect(() => {
     if (paused || promos.length < 2) return;
-    const t = setInterval(() => go(active + 1), 5000);
+    const t = setInterval(() => go(active + 1), 6000);
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- go() only reads refs
   }, [active, paused, promos.length]);
@@ -51,45 +56,44 @@ export function PromoBanners({ className }: { className?: string }) {
 
   return (
     <section aria-label="Highlights" aria-roledescription="carousel" className={cn("relative", className)} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={() => setPaused(true)}>
-      <div ref={track} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-2 pt-8 [scroll-padding-inline:20px]" data-testid="promo-banners">
-        {promos.map((p, i) => (
+      <div ref={track} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-5 [scroll-padding-inline:20px] sm:mx-8 sm:gap-4 sm:rounded-[20px] sm:px-0 sm:[scroll-padding-inline:0px] lg:mx-[5vw]" data-testid="promo-banners">
+        {promos.map((p) => (
           <Link
             key={p.id}
             href={p.href}
             data-testid={`promo-${p.id}`}
             className={cn(
-              "group relative flex min-h-[168px] w-[86%] shrink-0 snap-start flex-col justify-between overflow-visible rounded-[28px] p-5 shadow-[0_22px_40px_-26px_rgb(0_0_0/0.45)] transition sm:min-h-[300px] sm:w-full sm:p-12",
+              "group grid w-[86%] shrink-0 snap-start gap-6 overflow-hidden rounded-[20px] p-6 sm:w-full sm:grid-cols-[1fr_auto] sm:items-center sm:gap-10 sm:p-12",
               TONE[p.tone],
             )}
           >
-            <span aria-hidden className="absolute inset-0 overflow-hidden rounded-[28px]">
-              <span className="absolute -bottom-10 -end-6 h-40 w-40 rounded-full bg-white/15 blur-xl" />
-            </span>
-            <div className="relative max-w-[62%] sm:max-w-[55%]">
-              <h3 className="text-xl font-extrabold leading-tight tracking-tight sm:text-5xl sm:tracking-[-0.03em]">{p.title}</h3>
-              {p.subtitle && <p className="mt-1 text-sm leading-snug opacity-85 sm:mt-3 sm:text-xl">{p.subtitle}</p>}
+            <div className="max-w-xl">
+              <h3 className="text-[22px] font-medium leading-tight tracking-[-0.02em] sm:text-[36px] sm:leading-[1.1]">{p.title}</h3>
+              {p.subtitle && <p className="mt-2 text-[15px] leading-6 opacity-75 sm:mt-3 sm:text-lg sm:leading-7">{p.subtitle}</p>}
+              {p.cta && (
+                <span className={cn("mt-6 inline-flex h-10 items-center gap-1.5 rounded-[10px] px-4 text-sm font-medium transition-opacity group-hover:opacity-90", inverted(p.tone) ? "bg-white text-[#1c1a17]" : "bg-ink text-paper")}>
+                  {p.cta} <ArrowRight className="h-4 w-4 rtl:-scale-x-100" strokeWidth={1.75} />
+                </span>
+              )}
             </div>
-            {p.cta && (
-              <span className="relative mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-sm font-bold text-[#0b0b0c] transition group-hover:gap-2.5 sm:mt-8 sm:px-5 sm:py-2.5 sm:text-base">
-                {p.cta} <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
-              </span>
-            )}
-            <Emoji3D name={p.emoji} size={128} motion={i % 2 ? "wiggle" : "bob"} className="absolute -top-7 end-2 h-[118px] w-[118px] sm:end-[8%] sm:top-1/2 sm:h-[240px] sm:w-[240px] sm:-translate-y-1/2" />
+            <div className="hidden w-[300px] sm:block">
+              <BannerArt emoji={p.emoji} inverted={inverted(p.tone)} />
+            </div>
           </Link>
         ))}
       </div>
       {promos.length > 1 && (
         <>
-          <div className="mt-3 flex justify-center gap-1.5">
+          <div className="mt-4 flex items-center justify-center gap-1.5 sm:justify-end sm:pe-8 lg:pe-[5vw]">
             {promos.map((p, i) => (
-              <button key={p.id} type="button" aria-label={`Show ${p.title}`} aria-current={i === active} onClick={() => go(i)} className={cn("h-2 rounded-full transition-all duration-300", i === active ? "w-7 bg-accent" : "w-2 bg-line hover:bg-ink-3")} />
+              <button key={p.id} type="button" aria-label={`Show ${p.title}`} aria-current={i === active} onClick={() => go(i)} className={cn("h-1.5 w-6 rounded-full transition-colors duration-150", i === active ? "bg-ink" : "bg-line-strong hover:bg-ink-3")} />
             ))}
           </div>
-          <button type="button" aria-label="Previous" onClick={() => go(active - 1)} className="glass absolute start-8 top-[calc(50%+4px)] hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-line text-ink sm:grid">
-            <ChevronLeft className="h-5 w-5 rtl:-scale-x-100" />
+          <button type="button" aria-label="Previous" onClick={() => go(active - 1)} className="absolute bottom-0 start-8 lg:start-[5vw] hidden h-7 w-7 place-items-center rounded-[8px] text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink sm:grid">
+            <ChevronLeft className="h-4 w-4 rtl:-scale-x-100" strokeWidth={1.5} />
           </button>
-          <button type="button" aria-label="Next" onClick={() => go(active + 1)} className="glass absolute end-8 top-[calc(50%+4px)] hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-line text-ink sm:grid">
-            <ChevronRight className="h-5 w-5 rtl:-scale-x-100" />
+          <button type="button" aria-label="Next" onClick={() => go(active + 1)} className="absolute bottom-0 start-16 lg:start-[calc(5vw+32px)] hidden h-7 w-7 place-items-center rounded-[8px] text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink sm:grid">
+            <ChevronRight className="h-4 w-4 rtl:-scale-x-100" strokeWidth={1.5} />
           </button>
         </>
       )}

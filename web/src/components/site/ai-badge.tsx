@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils/cn";
 
-/** The 4-point AI sparkle (also used inside the logo). */
+/** The 4-point AI mark (also used inside the logo). Static, single colour. */
 export function Sparkle({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={cn("h-4 w-4", className)} aria-hidden fill="currentColor">
@@ -10,20 +10,23 @@ export function Sparkle({ className }: { className?: string }) {
 }
 
 /**
- * Marks a feature that uses AI (and AI credits). Put it next to the label of every AI action.
- * Inside a primary (gradient) button pass `onAccent`.
- * `credits` shows the cost, e.g. <AiBadge credits={1} />.
+ * Marks a feature that uses AI credits. A quiet tag: the AI mark + "AI" (+ cost).
+ * Inside a filled accent button pass `onAccent`.
  */
-export function AiBadge({ className, credits, label = "AI", onAccent }: { className?: string; credits?: number; label?: string; /** Inside a red/gradient button */ onAccent?: boolean }) {
+export function AiBadge({ className, credits, label = "AI", onAccent }: { className?: string; credits?: number; label?: string; onAccent?: boolean }) {
   return (
     <span
       data-ai-badge
       title={credits ? `Uses ${credits} AI credit${credits === 1 ? "" : "s"}` : "Uses AI credits"}
-      className={cn(onAccent ? "bg-white/20 ring-1 ring-white/40" : "bg-grad", "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white align-middle", className)}
+      className={cn(
+        onAccent ? "bg-white/15 text-white" : "bg-accent-tint text-accent",
+        "inline-flex items-center gap-1 rounded-[6px] px-1.5 py-0.5 align-middle text-xs font-medium",
+        className,
+      )}
     >
-      <Sparkle className="h-3 w-3 animate-twinkle" />
+      <Sparkle className="h-3 w-3" />
       {label}
-      {credits ? <span className="font-semibold normal-case opacity-85">· {credits} cr</span> : null}
+      {credits ? <span className="tabular opacity-80">· {credits} cr</span> : null}
     </span>
   );
 }

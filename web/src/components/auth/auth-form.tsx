@@ -113,7 +113,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
               <Button variant="secondary" size="lg" disabled={!!busy} onClick={() => run("google", auth.signInWithGoogle, done)} data-testid="auth-google">
                 {busy === "google" ? <LensLoader size={22} /> : <GoogleGlyph />} Continue with Google
               </Button>
-              <div className="my-2 flex items-center gap-3 text-xs font-medium uppercase tracking-wider text-ink-3">
+              <div className="my-2 flex items-center gap-3 text-xs text-ink-3">
                 <span className="h-px flex-1 bg-line" /> or with email <span className="h-px flex-1 bg-line" />
               </div>
             </div>

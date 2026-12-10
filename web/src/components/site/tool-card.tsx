@@ -1,48 +1,50 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import type { ToolMeta } from "@/lib/tools";
-import { cn } from "@/lib/utils/cn";
+import type { ToolId, ToolMeta } from "@/lib/tools";
 import { Sparkle } from "./ai-badge";
-import { Emoji3D } from "./emoji3d";
+import { ToolIcon } from "./tool-icon";
 
-/** Pastel tool card: big 3D emoji spilling over the corner, title bottom-left. Two per row on phones. */
-export function ToolCard({ tool, index = 0 }: { tool: ToolMeta; index?: number }) {
-  const hasAi = tool.ai.length > 0;
+/** The signature: what each tool does to a file, as a mono before → after readout. */
+export const TOOL_READOUTS: Partial<Record<ToolId, [string, string]>> = {
+  scanner: ["3 photos", "1 PDF · 412 KB"],
+  qr: ["camera", "Wi-Fi joined"],
+  background: ["photo.jpg", "cutout.png"],
+  compressor: ["48.2 MB", "15.6 MB"],
+  recorder: ["32 min", "notes + actions"],
+  converter: ["IMG_2041.HEIC", "IMG_2041.jpg"],
+  "pdf-editor": ["contract.pdf", "signed.pdf"],
+  notes: ["voice memo", "5 to-dos"],
+};
+
+/** Quiet tool card: icon, name, one line, and the before → after readout. Two per row on phones. */
+export function ToolCard({ tool }: { tool: ToolMeta; index?: number }) {
+  const readout = TOOL_READOUTS[tool.id];
   return (
     <Link
       href={`/tools/${tool.slug}`}
       data-testid={`tool-card-${tool.id}`}
-      className="group relative flex min-h-[184px] animate-rise flex-col overflow-hidden rounded-[28px] p-4 text-p-ink ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-[0_26px_50px_-26px_rgb(0_0_0/0.35)] sm:min-h-[260px] sm:p-6 dark:ring-white/5"
-      style={{ animationDelay: `${index * 70}ms`, background: `var(--p-${tool.id})` }}
+      className="group flex flex-col rounded-[16px] border border-line bg-surface p-4 transition-colors duration-150 hover:border-line-strong sm:p-5"
     >
-      <span aria-hidden className="absolute -end-10 -top-10 h-40 w-40 rounded-full bg-white/40 blur-2xl dark:bg-white/5" />
-      <Emoji3D
-        name={tool.emoji}
-        size={120}
-        motion="bob"
-        className="absolute -end-3 -top-2 h-[84px] w-[84px] transition-transform duration-500 group-hover:scale-110 sm:-end-2 sm:top-0 sm:h-[124px] sm:w-[124px]"
-      />
-      {hasAi && (
-        <span className="bg-grad relative inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white sm:text-[11px]">
-          <Sparkle className="h-3 w-3 animate-twinkle" /> AI inside
-        </span>
-      )}
-      <div className="relative mt-auto">
-        <h3 className="text-[17px] font-extrabold leading-tight tracking-tight sm:text-2xl">{tool.name}</h3>
-        <p className="mt-1 line-clamp-2 text-[13px] leading-snug opacity-75 sm:text-[15px]">{tool.short}</p>
-        <ul className="mt-3 hidden flex-wrap gap-1.5 sm:flex">
-          {tool.highlights.slice(0, 4).map((h) => {
-            const ai = tool.ai.includes(h);
-            return (
-              <li key={h} className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold", ai ? "bg-grad text-white" : "bg-white/60 dark:bg-white/10")}>
-                {ai && <Sparkle className="h-3 w-3" />}
-                {h}
-              </li>
-            );
-          })}
-        </ul>
+      <div className="flex items-start justify-between gap-3">
+        <ToolIcon id={tool.id} />
+        {tool.ai.length > 0 && (
+          <span className="inline-flex items-center gap-1 text-xs text-ink-3" title="Free on your device, with optional AI extras">
+            <Sparkle className="h-3 w-3 text-accent" /> AI extras
+          </span>
+        )}
       </div>
-      <ArrowUpRight className="absolute bottom-4 end-4 h-5 w-5 opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-70 sm:bottom-6 sm:end-6 rtl:-scale-x-100" />
+      <h3 className="mt-4 text-[15px] font-medium text-ink sm:text-base">{tool.name}</h3>
+      <p className="mt-1 line-clamp-2 text-[13px] leading-5 text-ink-2 sm:text-sm">{tool.short}</p>
+      <div className="mt-auto flex items-center justify-between gap-2 pt-4">
+        {readout ? (
+          <span className="readout hidden truncate sm:inline">
+            {readout[0]} <span className="text-ink-2">→</span> {readout[1]}
+          </span>
+        ) : (
+          <span />
+        )}
+        <ArrowRight className="h-4 w-4 shrink-0 text-ink-3 transition-transform duration-150 group-hover:translate-x-0.5 rtl:-scale-x-100" strokeWidth={1.5} />
+      </div>
     </Link>
   );
 }

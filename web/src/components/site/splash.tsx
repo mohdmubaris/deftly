@@ -2,20 +2,19 @@
 import { useEffect } from "react";
 import { LogoMark } from "./logo";
 
-
-/** Animated launch splash (red → dark-red, logo pops in, sparkle twinkles), ~1s. */
+/** Launch splash: the flat mark on the page colour, then a short fade (~0.9s total). */
 export function Splash() {
   useEffect(() => {
     const html = document.documentElement;
     if (!html.hasAttribute("data-splash")) return;
-    const t = setTimeout(() => html.removeAttribute("data-splash"), 1250);
+    const t = setTimeout(() => html.removeAttribute("data-splash"), 950);
     return () => clearTimeout(t);
   }, []);
   return (
-    <div aria-hidden data-testid="splash" className="splash bg-grad fixed inset-0 z-[100] hidden place-items-center">
-      <div className="flex flex-col items-center gap-4 [animation:splash-in_0.6s_cubic-bezier(0.2,0.9,0.3,1.3)_both]">
-        <LogoMark size={112} animated themed className="rounded-[26px] shadow-[0_30px_60px_-20px_rgb(0_0_0/0.5)] ring-4 ring-white/20" />
-        <span className="text-3xl font-extrabold tracking-[-0.04em] text-white">deftly</span>
+    <div aria-hidden data-testid="splash" className="splash fixed inset-0 z-[100] hidden place-items-center bg-paper">
+      <div className="flex items-center gap-3 [animation:splash-in_0.35s_cubic-bezier(0.22,1,0.36,1)_both]">
+        <LogoMark size={44} />
+        <span className="text-[26px] font-semibold tracking-[-0.02em] text-ink">deftly</span>
       </div>
     </div>
   );

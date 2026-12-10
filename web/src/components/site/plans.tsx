@@ -8,7 +8,6 @@ import { useAuth } from "@/lib/client/auth";
 import { useConfig } from "@/lib/client/config";
 import { cn } from "@/lib/utils/cn";
 import { Sparkle } from "./ai-badge";
-import { Emoji3D } from "./emoji3d";
 
 const money = (n: number, currency: string) => new Intl.NumberFormat("en", { style: "currency", currency, minimumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 
@@ -22,7 +21,7 @@ export function Plans({ compact }: { compact?: boolean }) {
 
   const upgrade = (id: Exclude<PlanId, "free">) => {
     if (!p.purchasesEnabled) {
-      toast(`${p[id].name} is coming soon 🎁`, { description: "Plans launch with the iPhone and Android apps. Everything on your device stays free meanwhile." });
+      toast(`${p[id].name} is coming soon`, { description: "Plans launch with the iPhone and Android apps. Everything on your device stays free meanwhile." });
       return;
     }
     toast(`Get ${p[id].name} in the Deftly app`, { description: "Subscriptions are handled by the App Store and Google Play, so you can manage or cancel them there." });
@@ -36,8 +35,7 @@ export function Plans({ compact }: { compact?: boolean }) {
       price: money(0, cur),
       sub: "no card needed",
       perks: p.freePerks,
-      emoji: "cool" as const,
-      tone: "bg-surface",
+      tone: "bg-surface border border-line",
     },
     ...(["plus", "pro"] as const).map((id) => {
       const plan = p[id];
@@ -50,25 +48,24 @@ export function Plans({ compact }: { compact?: boolean }) {
         price: money(Math.floor(perMonth * 100) / 100, cur),
         sub: yearly ? `per month · ${money(plan.yearly, cur)} a year${save > 0 ? ` (save ${save}%)` : ""}` : "per month",
         perks: plan.perks,
-        emoji: id === "plus" ? ("gem" as const) : ("crown" as const),
-        tone: id === "plus" ? "bg-[var(--p-scanner)]" : "bg-[#0b0b0c] text-white",
+        tone: id === "plus" ? "bg-surface border border-accent" : "bg-surface border border-line",
       };
     }),
   ];
 
   return (
     <div>
-      <div className="mx-auto mb-8 flex w-fit items-center gap-1 rounded-full bg-surface-2 p-1" role="group" aria-label="Billing period">
+      <div className="mb-6 flex w-fit items-center gap-0.5 rounded-[10px] border border-line bg-surface-2 p-0.5" role="group" aria-label="Billing period">
         {[
           { v: false, l: "Monthly" },
-          { v: true, l: "Yearly · 2 months free+" },
+          { v: true, l: "Yearly" },
         ].map((o) => (
           <button
             key={o.l}
             type="button"
             aria-pressed={yearly === o.v}
             onClick={() => setYearly(o.v)}
-            className={cn("rounded-full px-4 py-2 text-sm font-semibold transition", yearly === o.v ? "bg-surface text-ink shadow-sm" : "text-ink-2")}
+            className={cn("rounded-[8px] px-3 py-1.5 text-sm transition-colors", yearly === o.v ? "bg-surface text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06)]" : "text-ink-2 hover:text-ink")}
           >
             {o.l}
           </button>
@@ -79,22 +76,21 @@ export function Plans({ compact }: { compact?: boolean }) {
           <div
             key={c.id}
             data-testid={`plan-${c.id}`}
-            className={cn("relative flex flex-col rounded-[28px] p-6 ring-1 ring-line", c.tone, c.id === "plus" && "ring-2 ring-accent text-p-ink")}
+            className={cn("relative flex flex-col rounded-[16px] p-6", c.tone)}
           >
-            {c.id === "plus" && <span className="bg-grad absolute -top-3 start-6 rounded-full px-3 py-1 text-xs font-bold text-white">Most popular</span>}
-            <Emoji3D name={c.emoji} size={72} motion="bob" className="absolute -top-6 end-5" />
-            <h3 className="text-2xl font-extrabold tracking-tight">{c.name}</h3>
-            <p className="mt-1 text-sm opacity-75">{c.tagline}</p>
-            <p className="mt-5 flex items-baseline gap-1.5">
-              <span className="text-4xl font-extrabold tracking-tight">{c.price}</span>
-            </p>
-            <p className="text-sm opacity-70">{c.sub}</p>
-            <ul className="mt-5 space-y-2.5 text-[15px]">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-medium text-ink">{c.name}</h3>
+              {c.id === "plus" && <span className="text-xs text-accent">Most chosen</span>}
+            </div>
+            <p className="mt-1 text-sm text-ink-2">{c.tagline}</p>
+            <p className="tabular mt-6 text-[32px] font-medium leading-none tracking-[-0.02em] text-ink">{c.price}</p>
+            <p className="mt-2 text-[13px] text-ink-3">{c.sub}</p>
+            <ul className="mt-6 space-y-2.5 border-t border-line pt-6 text-sm text-ink-2">
               {c.perks.map((perk) => {
                 const ai = /ai|credit/i.test(perk);
                 return (
                   <li key={perk} className="flex gap-2">
-                    {ai ? <Sparkle className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> : <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" />}
+                    {ai ? <Sparkle className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> : <Check className="mt-0.5 h-4 w-4 shrink-0 text-ink-3" strokeWidth={1.75} />}
                     <span>{perk}</span>
                   </li>
                 );
@@ -106,7 +102,7 @@ export function Plans({ compact }: { compact?: boolean }) {
                   {user ? "Open the tools" : "Start free"}
                 </ButtonLink>
               ) : (
-                <Button className="w-full justify-center" variant={c.id === "pro" ? "spark" : "primary"} onClick={() => upgrade(c.id)} data-testid={`upgrade-${c.id}`}>
+                <Button className="w-full justify-center" variant={c.id === "plus" ? "primary" : "secondary"} onClick={() => upgrade(c.id)} data-testid={`upgrade-${c.id}`}>
                   {p.purchasesEnabled ? `Get ${c.name}` : "Coming soon"}
                 </Button>
               )}
@@ -114,8 +110,8 @@ export function Plans({ compact }: { compact?: boolean }) {
           </div>
         ))}
       </div>
-      <p className="mt-6 text-center text-sm text-ink-2">
-        <Sparkle className="me-1 inline h-3.5 w-3.5 text-accent" />1 AI credit = one AI action (a PDF chat message, an AI text scan, a summary, an HD cutout or an AI background). Transcription uses 1 credit per 10 minutes. Everything else is free and unlimited.
+      <p className="mt-6 max-w-3xl text-[13px] leading-5 text-ink-3">
+        1 AI credit = one AI action (a PDF chat message, an AI text scan, a summary, an HD cutout or an AI background). Transcription uses 1 credit per 10 minutes. Everything else is free and unlimited.
       </p>
     </div>
   );

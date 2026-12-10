@@ -3,75 +3,74 @@
 /* ───────────── Deftly design tokens (see docs/BRAND.md) ───────────── */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Design v3 ("unslop"): quiet warm-paper neutrals, one accent used rarely, flat everywhere.
+ * World: a work desk — paper, a scanner bed, a phone. Signature: mono "before → after" size readouts.
+ */
 :root {
-  --accent: #e5243b;
+  --accent: #c8283a;
   --accent-ink: #ffffff;
-  /* Gradient stops derived from any accent (presets or a user's custom colour) */
-  --accent-deep: color-mix(in oklab, var(--accent) 50%, #000000);
-  /* No light/pink tints: "soft" is the plain accent so the gradient is red → dark red */
+  /* Kept for older call sites; v3 has no gradients, so these equal the accent */
+  --accent-deep: color-mix(in oklab, var(--accent) 82%, #000000);
   --accent-soft: var(--accent);
-  /* Bright red for text/icons on black */
-  --spark: #ff4d61;
-  /* Pastel tool surfaces */
-  --p-scanner: #ece6ff; --p-qr: #ddf5e6; --p-background: #ffe6d8; --p-compressor: #fff2c7; --p-recorder: #ddebff; --p-converter: #ffe1e6;
-  --p-pdf-editor: #e3f1ff;
-  --p-notes: #eaf7d9;
-  --p-ink: #1d1b22;
-  --ink: #0b0b0c;
-  --ink-2: #57545a;
-  --ink-3: #8c888f;
-  --paper: #f8f5f4;
+  --accent-tint: color-mix(in oklab, var(--accent) 9%, var(--surface));
+  --spark: var(--accent);
+  /* Tool surfaces are neutral in v3 (formerly pastels) */
+  --p-scanner: var(--surface-2); --p-qr: var(--surface-2); --p-background: var(--surface-2); --p-compressor: var(--surface-2);
+  --p-recorder: var(--surface-2); --p-converter: var(--surface-2); --p-pdf-editor: var(--surface-2); --p-notes: var(--surface-2);
+  --p-ink: var(--ink);
+  --ink: #1c1a17;
+  --ink-2: #57524b;
+  --ink-3: #78726a;
+  --paper: #f7f5f1;
   --surface: #ffffff;
-  --surface-2: #f1efef;
-  --line: #e8e5e5;
-  --success: #0f9f74;
-  --warning: #b87800;
-  --danger: #d81d36;
-  --glass: rgb(255 255 255 / 0.68);
-  --glass-line: rgb(255 255 255 / 0.7);
-  --shadow-tint: color-mix(in oklab, var(--accent) 16%, transparent);
-  --grad-accent: linear-gradient(135deg, var(--accent) 0%, color-mix(in oklab, var(--accent) 75%, var(--accent-deep)) 45%, var(--accent-deep) 100%);
+  --surface-2: #f0ede8;
+  --line: rgb(28 26 23 / 0.09);
+  --line-strong: rgb(28 26 23 / 0.16);
+  --success: #16843f;
+  --warning: #9a6700;
+  --danger: #c8283a;
+  --glass: var(--surface);
+  --glass-line: var(--line);
+  --shadow-tint: rgb(0 0 0 / 0.06);
+  --grad-accent: none;
   color-scheme: light;
 }
 
 .dark {
   --accent-ink: #ffffff;
-  --accent-deep: color-mix(in oklab, var(--accent) 45%, #000000);
-  --spark: #ff4d61;
-  --p-scanner: #2a2440; --p-qr: #1d3328; --p-background: #3a271d; --p-compressor: #3a321a; --p-recorder: #1b2a40; --p-converter: #3d1f25;
-  --p-pdf-editor: #1c2b36;
-  --p-notes: #26331c;
-  --p-ink: #f5f3f3;
-  --ink: #f5f3f3;
-  --ink-2: #aaa5a7;
-  --ink-3: #7a7577;
-  --paper: #070708;
-  --surface: #121213;
-  --surface-2: #1b1a1c;
-  --line: #29272a;
-  --success: #3dd9a4;
-  --warning: #ffc24d;
-  --danger: #ff5468;
-  --glass: rgb(18 18 19 / 0.62);
-  --glass-line: rgb(255 255 255 / 0.08);
-  --shadow-tint: color-mix(in oklab, var(--accent) 30%, transparent);
+  --accent-deep: color-mix(in oklab, var(--accent) 82%, #000000);
+  --ink: #eeeae4;
+  --ink-2: #a9a39a;
+  --ink-3: #8a847b;
+  --paper: #141312;
+  --surface: #1b1a18;
+  --surface-2: #252321;
+  --line: rgb(238 234 228 / 0.08);
+  --line-strong: rgb(238 234 228 / 0.16);
+  --success: #4cc38a;
+  --warning: #e0a43a;
+  --danger: #e5484d;
+  --glass: var(--surface);
+  --glass-line: var(--line);
+  --shadow-tint: rgb(0 0 0 / 0.4);
   color-scheme: dark;
 }
 
-/* Accent themes — same ids & order on every platform. "custom" is set inline (any colour). */
-[data-accent="crimson"] { --accent: #e5243b; }
-[data-accent="ruby"] { --accent: #a3122a; }
-[data-accent="coral"] { --accent: #f2525a; }
-[data-accent="sunset"] { --accent: #f2601e; }
-[data-accent="amber"] { --accent: #d98e00; }
-[data-accent="mint"] { --accent: #0fa57a; }
-[data-accent="ocean"] { --accent: #0a84ff; }
-[data-accent="iris"] { --accent: #5b4dff; }
-[data-accent="graphite"] { --accent: #4a4f57; }
-.dark[data-accent="crimson"] { --accent: #ff3b52; }
-.dark[data-accent="ruby"] { --accent: #d4213f; }
-.dark[data-accent="iris"] { --accent: #7a6fff; }
-.dark[data-accent="graphite"] { --accent: #8a93a3; }
+/* Accent themes — same ids & order on every platform. "custom" is set inline (any colour).
+   Each value keeps white text at ≥ 4.5:1. */
+[data-accent="crimson"] { --accent: #c8283a; }
+[data-accent="ruby"] { --accent: #9e1830; }
+[data-accent="coral"] { --accent: #c43c3c; }
+[data-accent="sunset"] { --accent: #b9480f; }
+[data-accent="amber"] { --accent: #8f5d00; }
+[data-accent="mint"] { --accent: #0b7a5a; }
+[data-accent="ocean"] { --accent: #0b62c4; }
+[data-accent="iris"] { --accent: #4c3fd6; }
+[data-accent="graphite"] { --accent: #3f444c; }
+.dark[data-accent="crimson"] { --accent: #d63a4b; }
+.dark[data-accent="iris"] { --accent: #5d51e0; }
+.dark[data-accent="graphite"] { --accent: #5a616c; }
 
 @theme inline {
   --color-accent: var(--accent);
@@ -91,26 +90,34 @@
   --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --radius-chip: 10px;
-  --radius-control: 14px;
-  --radius-card: 24px;
-  --radius-sheet: 32px;
-  --animate-aurora: aurora 20s ease-in-out infinite alternate;
-  --animate-lens: lens 1.4s ease-in-out infinite;
+  --radius-chip: 6px;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-sheet: 20px;
+  /* v3 caps weights at 600 so every older "font-bold/extrabold" call site reads calm */
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  --font-weight-black: 600;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-line-strong: var(--line-strong);
+  --color-accent-tint: var(--accent-tint);
+  --animate-aurora: none;
+  --animate-lens: none;
   --animate-orbit: orbit 1.1s linear infinite;
   --animate-shimmer: shimmer 1.6s linear infinite;
-  --animate-beam: beam 2.2s ease-in-out infinite;
+  --animate-beam: none;
   --animate-breathe: breathe 2.4s ease-in-out infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-gradient: gradient-pan 8s ease-in-out infinite;
-  --animate-spin-slow: orbit 14s linear infinite;
-  --animate-ripple: ripple 2.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
-  --animate-glow: glow 3.2s ease-in-out infinite;
-  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  --animate-twinkle: twinkle 2.6s ease-in-out infinite;
-  --animate-bob: bob 5s ease-in-out infinite;
-  --animate-wiggle: wiggle 3.4s ease-in-out infinite;
+  --animate-float: float 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-gradient: none;
+  --animate-spin-slow: none;
+  --animate-ripple: none;
+  --animate-glow: none;
+  --animate-rise: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-twinkle: none;
+  --animate-bob: none;
+  --animate-wiggle: none;
   --animate-splash-out: splash-out 0.45s ease-in both;
   --color-p-scanner: var(--p-scanner);
   --color-p-qr: var(--p-qr);
@@ -136,19 +143,19 @@
   0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--danger) 45%, transparent); }
   50% { box-shadow: 0 0 0 18px color-mix(in oklab, var(--danger) 0%, transparent); }
 }
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(5deg); } 50% { transform: translateY(-6px) rotate(4deg); } }
 @keyframes gradient-pan { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 @keyframes ripple { 0% { transform: scale(0.6); opacity: 0.55; } 100% { transform: scale(2.2); opacity: 0; } }
 @keyframes glow {
   0%, 100% { box-shadow: 0 12px 36px -14px color-mix(in oklab, var(--accent) 70%, transparent); }
   50% { box-shadow: 0 16px 56px -10px color-mix(in oklab, var(--accent) 95%, transparent); }
 }
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 45% { transform: scale(0.55) rotate(25deg); opacity: 0.7; } 60% { transform: scale(1.15) rotate(0); opacity: 1; } }
 @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-12px) rotate(4deg); } }
 @keyframes wiggle { 0%, 82%, 100% { transform: rotate(0); } 86% { transform: rotate(-9deg); } 90% { transform: rotate(8deg); } 94% { transform: rotate(-4deg); } }
-@keyframes splash-out { to { opacity: 0; transform: scale(1.06); visibility: hidden; } }
-@keyframes splash-in { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+@keyframes splash-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
@@ -161,46 +168,35 @@ body {
 }
 ::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
 @layer components {
-  /* Glass is for floating chrome only (nav, dock, sheets, floating buttons). */
+  /* v3: no glass, no glow — solid surface + hairline + small neutral shadow */
   .glass {
-    background: var(--glass);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    backdrop-filter: blur(20px) saturate(160%);
-    box-shadow: inset 0 1px 0 var(--glass-line), 0 8px 32px -12px var(--shadow-tint);
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgb(0 0 0 / 0.06);
   }
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius-card);
   }
-  .tinted-shadow { box-shadow: 0 18px 48px -20px var(--shadow-tint), 0 2px 6px -2px rgb(0 0 0 / 0.06); }
+  .tinted-shadow { box-shadow: 0 1px 2px rgb(0 0 0 / 0.05); }
   .skeleton {
     background: linear-gradient(90deg, var(--surface-2) 25%, color-mix(in oklab, var(--surface-2) 60%, var(--surface)) 50%, var(--surface-2) 75%);
     background-size: 200% 100%;
     animation: var(--animate-shimmer);
-    border-radius: 12px;
+    border-radius: 8px;
   }
-  /* Red → dark-red brand gradient, follows the chosen accent */
-  .bg-grad { background-image: var(--grad-accent); }
-  .bg-grad-animated { background-image: linear-gradient(120deg, var(--accent-deep), var(--accent), var(--accent-deep), var(--accent), var(--accent-deep)); background-size: 300% 300%; animation: var(--animate-gradient); }
-  .text-grad {
-    background-image: linear-gradient(100deg, var(--accent) 0%, var(--accent-deep) 45%, var(--accent) 75%, var(--accent-deep));
-    background-size: 250% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: var(--animate-gradient);
-  }
-  /* Rotating gradient ring (looping) — wrap content in .ring-grad > .ring-grad-inner */
-  .ring-grad { position: relative; isolation: isolate; overflow: hidden; }
-  .ring-grad::before {
-    content: ""; position: absolute; inset: -60%; z-index: -1;
-    background: conic-gradient(from 0deg, transparent 0 55%, var(--accent) 72%, var(--accent-deep) 90%, transparent 100%);
-    animation: var(--animate-spin-slow);
-  }
+  /* Legacy names kept so older screens stay flat: solid accent, no gradients */
+  .bg-grad, .bg-grad-animated { background-color: var(--accent); background-image: none; }
+  .text-grad { color: inherit; }
+  .ring-grad { position: relative; }
+  /* Signature: mono before → after readout */
+  .readout { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+  .tabular { font-variant-numeric: tabular-nums; }
   .text-balance { text-wrap: balance; }
-  .legal h2 { font-size: 1.35rem; font-weight: 700; margin-top: 2.25rem; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+  .legal h2 { font-size: 1.35rem; font-weight: 600; margin-top: 2.25rem; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
   .legal h3 { font-size: 1.05rem; font-weight: 650; margin-top: 1.4rem; margin-bottom: 0.4rem; }
   .legal p, .legal li { color: var(--ink-2); line-height: 1.7; }
   .legal ul { list-style: disc; padding-inline-start: 1.25rem; margin: 0.5rem 0 1rem; }
@@ -228,7 +224,7 @@ body {
 /* Launch splash (components/site/splash.tsx) */
 html[data-splash] .splash { display: grid; }
 html[data-splash] body { overflow: hidden; }
-.splash { animation: splash-out 0.45s ease-in 0.85s both; }
+.splash { animation: splash-out 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both; }
 
 /* Scroll reveal — pure CSS (scroll-driven animations); no JS, no layout shift, off for reduced motion. */
 @supports (animation-timeline: view()) {
@@ -238,5 +234,42 @@ html[data-splash] body { overflow: hidden; }
       animation-timeline: view();
       animation-range: entry 0% entry 55%;
     }
+  }
+}
+
+/* Page container: 20px phones, 32px tablets, 5% of the viewport on desktop (no max width). */
+@utility wrap {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (min-width: 640px) { padding-inline: 32px; }
+  @media (min-width: 1024px) { padding-inline: 5vw; }
+}
+
+/* ───── v3 motion: one easing curve, short distances, all off for reduced motion ───── */
+@keyframes fill-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes shrink-x { 0%, 15% { transform: scaleX(1); } 55%, 85% { transform: scaleX(0.32); } 100% { transform: scaleX(1); } }
+@keyframes scan-line { 0% { transform: translateY(0); opacity: 0; } 10%, 90% { opacity: 1; } 100% { transform: translateY(var(--scan-h, 120px)); opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes route-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+
+@layer components {
+  .anim-fill { transform-origin: left; animation: fill-x 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-shrink { transform-origin: left; animation: shrink-x 5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .anim-scan { animation: scan-line 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+  /* Below-the-fold sections render lazily (skips layout/paint until near the viewport). */
+  .lazy-section { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+}
+
+/* Staggered scroll reveal for grids: children rise in as they enter the viewport. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-children > * {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .reveal-children > *:nth-child(3n + 2) { animation-range: entry 6% entry 51%; }
+    .reveal-children > *:nth-child(3n + 3) { animation-range: entry 12% entry 57%; }
   }
 }
