@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 import { LensLoader } from "@/components/ui/lens-loader";
 import { LogoMark } from "@/components/site/logo";
+import { track } from "@/lib/client/analytics";
 import { authErrorMessage, useAuth } from "@/lib/client/auth";
 import { haptic } from "@/lib/client/haptics";
 
@@ -76,6 +77,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
     if (mode === "sign-up") {
       if (password.length < 8) return setError("Use at least 8 characters for your password.");
       return run("email", () => auth.signUpWithEmail(name, email, password), () => {
+        track("signup", { method: "email" });
         toast.success("Account created", { description: "Check your inbox to verify your email." });
         done();
       });

@@ -14,6 +14,8 @@
   --spark: #ff4d61;
   /* Pastel tool surfaces */
   --p-scanner: #ece6ff; --p-qr: #ddf5e6; --p-background: #ffe6d8; --p-compressor: #fff2c7; --p-recorder: #ddebff; --p-converter: #ffe1e6;
+  --p-pdf-editor: #e3f1ff;
+  --p-notes: #eaf7d9;
   --p-ink: #1d1b22;
   --ink: #0b0b0c;
   --ink-2: #57545a;
@@ -37,6 +39,8 @@
   --accent-deep: color-mix(in oklab, var(--accent) 45%, #000000);
   --spark: #ff4d61;
   --p-scanner: #2a2440; --p-qr: #1d3328; --p-background: #3a271d; --p-compressor: #3a321a; --p-recorder: #1b2a40; --p-converter: #3d1f25;
+  --p-pdf-editor: #1c2b36;
+  --p-notes: #26331c;
   --p-ink: #f5f3f3;
   --ink: #f5f3f3;
   --ink-2: #aaa5a7;
@@ -114,6 +118,8 @@
   --color-p-compressor: var(--p-compressor);
   --color-p-recorder: var(--p-recorder);
   --color-p-converter: var(--p-converter);
+  --color-p-pdf-editor: var(--p-pdf-editor);
+  --color-p-notes: var(--p-notes);
   --color-p-ink: var(--p-ink);
 }
 
@@ -223,3 +229,14 @@ body {
 html[data-splash] .splash { display: grid; }
 html[data-splash] body { overflow: hidden; }
 .splash { animation: splash-out 0.45s ease-in 0.85s both; }
+
+/* Scroll reveal — pure CSS (scroll-driven animations); no JS, no layout shift, off for reduced motion. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 import {
   createUserWithEmailAndPassword,
+  getAdditionalUserInfo,
   GoogleAuthProvider,
   OAuthProvider,
   onIdTokenChanged,
@@ -16,6 +17,7 @@ import {
   type User,
 } from "firebase/auth";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { track } from "./analytics";
 import { devAuthEnabled, firebaseAuth, firebaseConfigured } from "./firebase";
 
 export interface SessionUser {
@@ -125,13 +127,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signInWithGoogle: async () => {
         const p = new GoogleAuthProvider();
         p.setCustomParameters({ prompt: "select_account" });
-        await signInWithPopup(requireAuth(), p);
+        const r = await signInWithPopup(requireAuth(), p);
+        if (getAdditionalUserInfo(r)?.isNewUser) track("signup", { method: "google" });
       },
       signInWithApple: async () => {
         const p = new OAuthProvider("apple.com");
         p.addScope("email");
         p.addScope("name");
-        await signInWithPopup(requireAuth(), p);
+        const r = await signInWithPopup(requireAuth(), p);
+        if (getAdditionalUserInfo(r)?.isNewUser) track("signup", { method: "apple" });
       },
       signInWithEmail: async (email, password) => {
         await signInWithEmailAndPassword(requireAuth(), email.trim(), password);

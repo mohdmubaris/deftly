@@ -55,11 +55,20 @@ export interface PlanRecord {
   uid: string;
   plan: "plus" | "pro";
   /** Who granted it: an admin (gift/test) or a store purchase. */
-  source: "admin" | "appstore" | "play" | "stripe";
+  source: "admin" | "appstore" | "play" | "stripe" | "paddle";
   /** ISO date; null = no expiry. */
   expiresAt: string | null;
   updatedAt: string;
   updatedBy?: string;
+  /** Purchases: product id (e.g. deftly.plus.monthly), billing interval and renewal state. */
+  productId?: string;
+  interval?: "month" | "year";
+  autoRenew?: boolean;
+  /** Gateway customer (Stripe cus_…, Paddle ctm_…) for the billing portal. */
+  customerId?: string;
+  /** Stripe/Paddle sub_…, App Store originalTransactionId or Play purchase token. */
+  subscriptionId?: string;
+  environment?: string;
 }
 
 export interface PasskeyRecord {
@@ -125,4 +134,42 @@ export interface Store {
 
   /** Removes everything keyed to a user (usage counters, devices). */
   deleteUserData(uid: string): Promise<void>;
+
+  // ───────── Analytics (aggregated counters only, never raw events) ─────────
+  /** Applies counter increments to minute/hour/day buckets and records hashed session ids per minute. */
+  addAnalytics(delta: AnalyticsDelta): Promise<void>;
+  /** Buckets with fromKey <= key <= toKey, sorted by key. */
+  readAnalytics(grain: AnalyticsGrain, fromKey: string, toKey: string): Promise<AnalyticsBucket[]>;
+  /** Distinct hashed session ids across the given minute keys. */
+  countActiveSessions(minuteKeys: string[]): Promise<number>;
+
+  // ───────── Billing ─────────
+  /** Small server-only config docs (config/{id}), e.g. "billing". */
+  getConfigDoc(id: string): Promise<unknown | null>;
+  putConfigDoc(id: string, data: unknown): Promise<void>;
+  /** Idempotency: true the first time a key is claimed, false if already processed. */
+  claimEvent(key: string): Promise<boolean>;
+  /** Un-claims after a processing failure so the provider's retry is handled. */
+  releaseEvent(key: string): Promise<void>;
+  /** Maps a gateway/store id (e.g. "stripe:cus_…", "appstore:<originalTransactionId>") to a uid. */
+  getBillingLink(key: string): Promise<string | null>;
+  putBillingLink(key: string, uid: string): Promise<void>;
+  /** Purchased credit packs: spent only after plan/free credits run out. Never expire. */
+  getBonusCredits(uid: string): Promise<number>;
+  addBonusCredits(uid: string, amount: number): Promise<number>;
+  consumeBonusCredits(uid: string, amount: number): Promise<{ allowed: boolean; balance: number }>;
+}
+
+export type AnalyticsGrain = "minute" | "hour" | "day";
+/** Flat counters: "dimension:value" → count (e.g. "t:pv", "country:AE", "page:/tools/qr"). */
+export type AnalyticsCounters = Record<string, number>;
+export interface AnalyticsBucket {
+  key: string;
+  counters: AnalyticsCounters;
+}
+export interface AnalyticsDelta {
+  /** expireAt: epoch ms after which the bucket can be deleted (Firestore TTL on `expireAt`). */
+  buckets: { grain: AnalyticsGrain; key: string; counters: AnalyticsCounters; expireAt: number }[];
+  /** Minute key → hashed (never raw) anonymous session ids seen in that minute. */
+  sessions: { key: string; ids: string[]; expireAt: number }[];
 }

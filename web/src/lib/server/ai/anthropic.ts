@@ -32,7 +32,8 @@ const textOf = (content: Anthropic.Beta.BetaContentBlock[]) =>
     .map((b) => b.text)
     .join("");
 
-async function structured<T>(
+/** Structured (JSON-schema) completion. Exported for feature modules like ./tasks.ts. */
+export async function structured<T>(
   settings: Settings,
   opts: {
     system: string;

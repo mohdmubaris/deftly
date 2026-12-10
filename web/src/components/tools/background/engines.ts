@@ -5,7 +5,9 @@ import { canvasToBlob } from "@/lib/client/files";
 import { replaceExtension } from "@/lib/utils/format";
 import { bitmapSize, closeBitmap, ctx2d, decodeImage, makeCanvas, measureBounds, releaseCanvas, type Bitmap } from "./canvas";
 import { fitWithin, remoteAcceptsType, remoteMaxBytes, type Size } from "./geometry";
-import { alphaToRgba, boundsOf, coverage, excludedClassIndices, foregroundFromExcluded, orientToPoint, refineAlpha, scaleBounds, type Bounds } from "./mask";
+import { boundsOf, coverage, excludedClassIndices, foregroundFromExcluded, orientToPoint, scaleBounds, type Bounds } from "./mask";
+import { refineMatte } from "./matte";
+import { MATTE_MAX, type QualityId, type SegmentRequest, type WorkerReply } from "./models";
 
 export type EngineId = "ai" | "device";
 export type Stage = "model" | "working" | "upload";
@@ -14,24 +16,121 @@ export interface Point {
   y: number;
 }
 
+/** The subject's alpha at matte resolution (long edge ≤ MATTE_MAX), 0..255. */
+export interface Matte {
+  w: number;
+  h: number;
+  alpha: Uint8Array;
+}
+
 export interface CutoutResult {
-  /** Transparent PNG of the subject (any size with the photo's aspect ratio). */
-  blob: Blob;
+  /** Editable matte (on-device and plain AI cut-outs). */
+  matte: Matte | null;
+  /** A finished image that can't be re-matted (e.g. AI shadows baked in). */
+  flat: Blob | null;
   /** Subject bounds in work-frame coordinates, or null when nothing was found. */
   bounds: Bounds | null;
   engine: EngineId;
+  quality?: QualityId;
   /** True when the photo was shrunk to fit the AI upload limit. */
   resized?: boolean;
 }
 
-// ───────────────────────────── On this device (MediaPipe) ─────────────────────────────
+export interface Progress {
+  loaded: number;
+  total: number;
+}
+
+const toBytes = (a: Float32Array) => {
+  const out = new Uint8Array(a.length);
+  for (let i = 0; i < a.length; i++) out[i] = Math.round(Math.min(1, Math.max(0, a[i])) * 255);
+  return out;
+};
+
+/** The photo's pixels at a given size. */
+export function pixelsOf(src: Bitmap | HTMLCanvasElement, size: Size): Uint8ClampedArray<ArrayBuffer> {
+  const c = makeCanvas(size.w, size.h);
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  if (!ctx) throw new Error("Your browser couldn't create an image canvas.");
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(src, 0, 0, size.w, size.h);
+  const data = ctx.getImageData(0, 0, size.w, size.h).data;
+  releaseCanvas(c);
+  return data;
+}
+
+function finishMatte(alpha: Float32Array, size: Size, work: Size): { matte: Matte; bounds: Bounds | null } {
+  const b = boundsOf(alpha, size.w, size.h, 0.1);
+  return { matte: { w: size.w, h: size.h, alpha: toBytes(alpha) }, bounds: b ? scaleBounds(b, work.w / size.w, work.h / size.h) : null };
+}
+
+// ───────────────────────────── transformers.js models (in a worker) ─────────────────────────────
+
+let worker: Worker | null = null;
+let jobSeq = 0;
+const jobs = new Map<number, { resolve: (a: Float32Array) => void; reject: (e: Error) => void; onStage?: (s: Stage) => void; onProgress?: (p: Progress) => void }>();
+const readyModels = new Set<QualityId>();
+
+function getWorker(): Worker {
+  if (worker) return worker;
+  const w = new Worker(new URL("./matte.worker.ts", import.meta.url), { type: "module", name: "deftly-matte" });
+  w.onmessage = (e: MessageEvent<WorkerReply>) => {
+    const msg = e.data;
+    const job = jobs.get(msg.job);
+    if (!job) return;
+    if (msg.type === "progress") job.onProgress?.({ loaded: msg.loaded, total: msg.total });
+    else if (msg.type === "stage") job.onStage?.(msg.stage);
+    else if (msg.type === "result") {
+      jobs.delete(msg.job);
+      job.resolve(msg.alpha);
+    } else if (msg.type === "error") {
+      jobs.delete(msg.job);
+      job.reject(new Error(msg.message));
+    }
+  };
+  w.onerror = () => {
+    for (const j of jobs.values()) j.reject(new Error("The on-device model stopped unexpectedly."));
+    jobs.clear();
+    w.terminate();
+    if (worker === w) worker = null;
+  };
+  worker = w;
+  return w;
+}
+
+function runModel(quality: Exclude<QualityId, "fast">, rgba: Uint8ClampedArray<ArrayBuffer>, size: Size, opts: { onStage?: (s: Stage) => void; onProgress?: (p: Progress) => void }): Promise<Float32Array> {
+  return new Promise((resolve, reject) => {
+    const job = ++jobSeq;
+    jobs.set(job, { resolve, reject, onStage: opts.onStage, onProgress: opts.onProgress });
+    const msg: SegmentRequest = { type: "segment", job, quality, rgba: rgba.buffer, w: size.w, h: size.h };
+    try {
+      getWorker().postMessage(msg, [rgba.buffer]);
+    } catch (e) {
+      jobs.delete(job);
+      reject(e instanceof Error ? e : new Error(String(e)));
+    }
+  });
+}
+
+export const isModelReady = (q: QualityId) => readyModels.has(q);
+
+/** True when the browser exposes WebGPU with a usable adapter. */
+export async function detectWebGpu(): Promise<boolean> {
+  const gpu = (navigator as Navigator & { gpu?: { requestAdapter: () => Promise<unknown> } }).gpu;
+  if (!gpu) return false;
+  try {
+    return !!(await gpu.requestAdapter());
+  } catch {
+    return false;
+  }
+}
+
+// ───────────────────────────── MediaPipe ("Fast", and tap-to-pick) ─────────────────────────────
 
 const WASM_BASE = "/vendor/mediapipe-wasm";
 const DEEPLAB_MODEL = "https://storage.googleapis.com/mediapipe-models/image_segmenter/deeplab_v3/float32/1/deeplab_v3.tflite";
 const MAGIC_TOUCH_MODEL = "https://storage.googleapis.com/mediapipe-models/interactive_segmenter/magic_touch/float32/1/magic_touch.tflite";
-/** Segmentation runs on a downscaled copy; the mask is upscaled (smoothly) to full size. */
 const SEG_MAX = 768;
-/** DeepLab knows 20 everyday classes. If it finds (almost) nothing, ask Magic Touch about the centre. */
 const MIN_COVERAGE = 0.03;
 const MAX_COVERAGE = 0.97;
 
@@ -40,8 +139,6 @@ type WasmFileset = Awaited<ReturnType<typeof FilesetResolver.forVisionTasks>>;
 let fileset: Promise<WasmFileset> | null = null;
 let deeplab: Promise<ImageSegmenter> | null = null;
 let magic: Promise<InteractiveSegmenterLegacy> | null = null;
-let deeplabReady = false;
-let magicReady = false;
 let cpuOnly = false;
 
 const vision = () => import("@mediapipe/tasks-vision");
@@ -54,7 +151,6 @@ function loadFileset(): Promise<WasmFileset> {
   return p;
 }
 
-/** GPU when the browser allows it, CPU otherwise (or after a GPU failure). */
 async function withDelegate<T>(make: (o: { delegate: "GPU" | "CPU"; canvas?: HTMLCanvasElement }) => Promise<T>): Promise<T> {
   if (!cpuOnly) {
     try {
@@ -68,9 +164,9 @@ async function withDelegate<T>(make: (o: { delegate: "GPU" | "CPU"; canvas?: HTM
 
 function loadDeeplab(): Promise<ImageSegmenter> {
   if (deeplab) return deeplab;
-  const p = (async (): Promise<ImageSegmenter> => {
+  const p = (async () => {
     const [{ ImageSegmenter }, fs] = await Promise.all([vision(), loadFileset()]);
-    const seg = await withDelegate((o) =>
+    return withDelegate((o) =>
       ImageSegmenter.createFromOptions(fs, {
         baseOptions: { modelAssetPath: DEEPLAB_MODEL, delegate: o.delegate },
         canvas: o.canvas,
@@ -79,8 +175,6 @@ function loadDeeplab(): Promise<ImageSegmenter> {
         outputCategoryMask: false,
       }),
     );
-    deeplabReady = true;
-    return seg;
   })();
   deeplab = p;
   p.catch(() => (deeplab = null));
@@ -89,9 +183,9 @@ function loadDeeplab(): Promise<ImageSegmenter> {
 
 function loadMagic(): Promise<InteractiveSegmenterLegacy> {
   if (magic) return magic;
-  const p = (async (): Promise<InteractiveSegmenterLegacy> => {
+  const p = (async () => {
     const [{ InteractiveSegmenterLegacy }, fs] = await Promise.all([vision(), loadFileset()]);
-    const seg = await withDelegate((o) =>
+    return withDelegate((o) =>
       InteractiveSegmenterLegacy.createFromOptions(fs, {
         baseOptions: { modelAssetPath: MAGIC_TOUCH_MODEL, delegate: o.delegate },
         canvas: o.canvas,
@@ -99,8 +193,6 @@ function loadMagic(): Promise<InteractiveSegmenterLegacy> {
         outputCategoryMask: false,
       }),
     );
-    magicReady = true;
-    return seg;
   })();
   magic = p;
   p.catch(() => (magic = null));
@@ -132,82 +224,90 @@ function segmentAtPoint(seg: InteractiveSegmenterLegacy, input: HTMLCanvasElemen
     const masks = res.confidenceMasks ?? [];
     if (!masks.length) throw new Error("The model returned no mask.");
     const m = masks[masks.length - 1];
-    const fg = orientToPoint(Float32Array.from(m.getAsFloat32Array()), m.width, m.height, p.x, p.y);
-    return { fg, w: m.width, h: m.height };
+    return { fg: orientToPoint(Float32Array.from(m.getAsFloat32Array()), m.width, m.height, p.x, p.y), w: m.width, h: m.height };
   } finally {
     res.close();
   }
 }
 
-/**
- * Removes the background in the browser. Nothing leaves the device.
- * `point` (normalised 0..1) picks the subject explicitly (tap to choose).
- */
-export async function removeOnDevice(original: Bitmap, work: Size, opts: { point?: Point; onStage?: (s: Stage) => void } = {}): Promise<CutoutResult> {
+async function mediapipeMask(original: Bitmap, work: Size, point: Point | undefined, onStage?: (s: Stage) => void): Promise<RawMask> {
   const segSize = fitWithin(work.w, work.h, SEG_MAX);
   const input = makeCanvas(segSize.w, segSize.h);
   ctx2d(input).drawImage(original, 0, 0, input.width, input.height);
-
   const atPoint = async (p: Point) => {
-    opts.onStage?.(magicReady ? "working" : "model");
+    onStage?.("model");
     const seg = await loadMagic();
-    opts.onStage?.("working");
+    onStage?.("working");
     return segmentAtPoint(seg, input, p);
   };
   const run = async (): Promise<RawMask> => {
-    if (opts.point) return atPoint(opts.point);
-    opts.onStage?.(deeplabReady ? "working" : "model");
+    if (point) return atPoint(point);
+    onStage?.("model");
     const seg = await loadDeeplab();
-    opts.onStage?.("working");
+    onStage?.("working");
     const r = segmentClasses(seg, input);
     const c = coverage(r.fg, 0.5);
     return c >= MIN_COVERAGE && c <= MAX_COVERAGE ? r : atPoint({ x: 0.5, y: 0.5 });
   };
-
-  let mask: RawMask;
   try {
-    mask = await run();
+    return await run();
   } catch (e) {
-    if (cpuOnly) throw friendlyModelError(e);
+    if (cpuOnly) throw e;
     // A GPU hiccup (lost context, unsupported op): retry once on the CPU.
     cpuOnly = true;
     deeplab = null;
     magic = null;
-    deeplabReady = magicReady = false;
-    try {
-      mask = await run();
-    } catch (e2) {
-      throw friendlyModelError(e2);
-    }
+    return await run();
   } finally {
     releaseCanvas(input);
   }
+}
 
-  const alpha = refineAlpha(mask.fg, mask.w, mask.h);
-  const maskCanvas = makeCanvas(mask.w, mask.h);
-  ctx2d(maskCanvas).putImageData(new ImageData(alphaToRgba(alpha), mask.w, mask.h), 0, 0);
-
-  const out = makeCanvas(work.w, work.h);
-  const ctx = ctx2d(out);
-  ctx.drawImage(original, 0, 0, work.w, work.h);
-  ctx.globalCompositeOperation = "destination-in";
-  ctx.drawImage(maskCanvas, 0, 0, work.w, work.h);
-  releaseCanvas(maskCanvas);
-
-  const b = boundsOf(alpha, mask.w, mask.h, 0.1);
-  const bounds = b ? scaleBounds(b, work.w / mask.w, work.h / mask.h) : null;
-  const blob = await canvasToBlob(out, "image/png");
-  releaseCanvas(out);
-  return { blob, bounds, engine: "device" };
+/**
+ * Removes the background in the browser. Nothing leaves the device.
+ * `point` (normalised 0..1) picks the subject explicitly (tap to choose, MediaPipe Magic Touch).
+ */
+export async function removeOnDevice(
+  original: Bitmap,
+  work: Size,
+  opts: { quality: QualityId; point?: Point; onStage?: (s: Stage) => void; onProgress?: (p: Progress) => void },
+): Promise<CutoutResult> {
+  const size = fitWithin(work.w, work.h, MATTE_MAX);
+  const rgba = pixelsOf(original, size);
+  let alpha: Float32Array;
+  let quality = opts.quality;
+  try {
+    if (quality === "fast" || opts.point) {
+      quality = "fast";
+      const m = await mediapipeMask(original, work, opts.point, opts.onStage);
+      opts.onStage?.("working");
+      alpha = refineMatte(m.fg, m.w, m.h, rgba, size.w, size.h);
+    } else {
+      alpha = await runModel(quality, new Uint8ClampedArray(rgba), size, { onStage: opts.onStage, onProgress: opts.onProgress });
+      readyModels.add(quality);
+    }
+  } catch (e) {
+    throw friendlyModelError(e);
+  }
+  return { ...finishMatte(alpha, size, work), flat: null, engine: "device", quality };
 }
 
 function friendlyModelError(e: unknown): Error {
   const msg = e instanceof Error ? e.message : "";
-  if (/fetch|network|load/i.test(msg)) return new Error("Couldn't download the on-device model. Check your connection and try again.");
-  return new Error("On-device removal isn't supported in this browser. Try the latest Chrome, Edge, Safari or Firefox.");
+  if (/fetch|network|download/i.test(msg)) return new Error("Couldn't download the on-device model. Check your connection and try again 😅");
+  if (/memory|allocate|oom/i.test(msg)) return new Error("This device ran out of memory 😅 Try the Fast model, or a smaller photo.");
+  return new Error("On-device removal hit a snag in this browser 😅 Try the Fast model, or the latest Chrome, Edge, Safari or Firefox.");
 }
 
-// ───────────────────────────── Best quality (Deftly AI) ─────────────────────────────
+// ───────────────────────────── ✦ AI (Plus) ─────────────────────────────
+
+export type AiShadow = "none" | "soft" | "hard" | "floating";
+
+export interface AiCapabilities {
+  provider: "removebg" | "photoroom";
+  shadows: boolean;
+  relight: boolean;
+}
 
 /**
  * Sends one photo to POST /api/v1/ai/remove-background (only when the user pressed the button).
@@ -217,7 +317,7 @@ export async function removeWithAi(
   file: File,
   original: Bitmap,
   work: Size,
-  opts: { maxUploadMb: number; token: (force?: boolean) => Promise<string | null>; signal?: AbortSignal },
+  opts: { maxUploadMb: number; token: (force?: boolean) => Promise<string | null>; signal?: AbortSignal; shadow: AiShadow; relight: boolean; batch: number },
 ): Promise<CutoutResult> {
   const limit = remoteMaxBytes(opts.maxUploadMb);
   let upload: Blob = file;
@@ -234,32 +334,34 @@ export async function removeWithAi(
     releaseCanvas(c);
     name = replaceExtension(name, "jpg");
     resized = file.size > limit;
-    if (upload.size > limit) {
-      throw new Error(`This photo is too big for AI removal (limit ${Math.round(limit / 1024 / 1024)} MB).`);
-    }
+    if (upload.size > limit) throw new Error(`This photo is too big for AI removal (limit ${Math.round(limit / 1024 / 1024)} MB).`);
   }
   const form = new FormData();
   form.append("image", upload, name);
+  if (opts.shadow !== "none") form.append("shadow", opts.shadow);
+  if (opts.relight) form.append("relight", "1");
+  form.append("batch", String(Math.max(1, Math.round(opts.batch))));
   const res = await api<Blob>("/api/v1/ai/remove-background", { form, token: opts.token, signal: opts.signal });
   if (!(res instanceof Blob) || !res.type.startsWith("image/")) throw new Error("The AI didn't send back an image. Please try again.");
 
   const cut = await decodeImage(res);
   try {
-    const size = bitmapSize(cut);
-    const sameAspect = Math.abs(size.w / size.h - work.w / work.h) < 0.02;
-    let blob: Blob = res;
-    if (sameAspect && Math.max(size.w, size.h) < 0.7 * Math.max(work.w, work.h)) {
-      // A small result (e.g. a preview-size cut-out): keep its edges, restore full-size detail from the original.
-      const c = makeCanvas(work.w, work.h);
-      const ctx = ctx2d(c);
-      ctx.drawImage(original, 0, 0, work.w, work.h);
-      ctx.globalCompositeOperation = "destination-in";
-      ctx.drawImage(cut, 0, 0, work.w, work.h);
-      blob = await canvasToBlob(c, "image/png");
-      releaseCanvas(c);
-    }
-    return { blob, bounds: measureBounds(cut, work), engine: "ai", resized };
+    if (opts.shadow !== "none" || opts.relight) return { matte: null, flat: res, bounds: measureBounds(cut, work), engine: "ai", resized };
+    const size = fitWithin(work.w, work.h, MATTE_MAX);
+    const data = pixelsOf(cut, size);
+    const alpha = new Float32Array(size.w * size.h);
+    for (let i = 0; i < alpha.length; i++) alpha[i] = data[i * 4 + 3] / 255;
+    return { ...finishMatte(alpha, size, work), flat: null, engine: "ai", resized };
   } finally {
     closeBitmap(cut);
+  }
+}
+
+/** What the configured AI provider can do (shadows / relighting need Photoroom). */
+export async function aiCapabilities(): Promise<AiCapabilities | null> {
+  try {
+    return await api<AiCapabilities>("/api/v1/ai/remove-background");
+  } catch {
+    return null;
   }
 }

@@ -1,4 +1,4 @@
-import { AudioLines, ImageUp, QrCode, ScanText, Scissors, Shrink, type LucideIcon } from "lucide-react";
+import { AudioLines, FilePenLine, ImageUp, NotebookPen, QrCode, ScanText, Scissors, Shrink, type LucideIcon } from "lucide-react";
 import { toolById, type ToolId } from "@/lib/tools";
 import { cn } from "@/lib/utils/cn";
 import { Emoji3D } from "./emoji3d";
@@ -10,6 +10,8 @@ export const TOOL_ICONS: Record<ToolId, LucideIcon> = {
   compressor: Shrink,
   recorder: AudioLines,
   converter: ImageUp,
+  "pdf-editor": FilePenLine,
+  notes: NotebookPen,
 };
 
 /** Pastel tile with the tool's 3D emoji (colours from --p-<id>, light + dark). */

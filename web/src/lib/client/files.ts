@@ -1,6 +1,7 @@
 "use client";
 import { toast } from "sonner";
 import type { ToolId } from "@/lib/tools";
+import { track } from "./analytics";
 import { haptic } from "./haptics";
 import { keepInBrowser, saveLocalFile } from "./local-store";
 
@@ -22,6 +23,7 @@ export function downloadBlob(blob: Blob, name: string) {
  */
 export async function deliverResult(blob: Blob, name: string, tool: ToolId, meta?: Record<string, unknown>, opts: { download?: boolean } = {}) {
   if (opts.download !== false) downloadBlob(blob, name);
+  track("tool_use", { tool, action: typeof meta?.format === "string" ? `save-${meta.format}` : name.split(".").pop() ? `save-${name.split(".").pop()}` : "save" }); // anonymous count only — no file data
   const kept = keepInBrowser() ? await saveLocalFile(blob, name, tool, meta) : false;
   haptic("success");
   toast.success(opts.download === false ? "Saved" : "Downloaded", {

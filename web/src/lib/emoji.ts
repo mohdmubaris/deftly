@@ -24,6 +24,9 @@ const PATHS = {
   laptop: "Laptop/3D/laptop_3d.png",
   sweat: "Grinning face with sweat/3D/grinning_face_with_sweat_3d.png",
   crown: "Crown/3D/crown_3d.png",
+  memo: "Memo/3D/memo_3d.png",
+  notepad: "Spiral notepad/3D/spiral_notepad_3d.png",
+  alarm: "Alarm clock/3D/alarm_clock_3d.png",
 } as const;
 
 export type EmojiName = keyof typeof PATHS;

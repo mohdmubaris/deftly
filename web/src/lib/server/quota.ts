@@ -56,9 +56,19 @@ export async function creditStatus(user: AuthedUser, settings: Settings): Promis
 }
 
 /** Spends `credits` AI credits, or throws `rate_limited` with a friendly message. */
-export async function consumeAiQuota(user: AuthedUser, settings: Settings, credits = 1): Promise<void> {
+const PLAN_RANK = { free: 0, plus: 1, pro: 2 } as const;
+
+/**
+ * Charges AI credits. `feature` (e.g. "background.ai") is checked against
+ * settings.plans.featureMinPlan first, so some AI features can be subscribers-only.
+ */
+export async function consumeAiQuota(user: AuthedUser, settings: Settings, credits = 1, feature?: string): Promise<void> {
   if (await adminRoleFor(user).catch(() => null)) return;
   const plan = await planFor(user.uid);
+  const need = feature ? settings.plans.featureMinPlan[feature] : undefined;
+  if (need && PLAN_RANK[plan] < PLAN_RANK[need]) {
+    throw new ApiError("forbidden", `This AI feature is part of Deftly ${settings.plans[need as "plus" | "pro"].name}. The free on-device version is still available.`);
+  }
   const paid = plan !== "free";
   const limit = paid ? settings.plans[plan].creditsPerMonth : settings.limits.aiRequestsPerDay;
   const { allowed } = await getStore().consumeUsage(user.uid, paid ? utcMonth() : utcDay(), limit, credits);

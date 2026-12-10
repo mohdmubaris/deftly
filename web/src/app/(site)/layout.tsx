@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { AnalyticsTracker } from "@/components/site/analytics-tracker";
 import { Banner, MaintenanceNotice } from "@/components/site/banner";
 import { CommandPalette } from "@/components/site/command-palette";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -23,6 +24,9 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       </main>
       <SiteFooter />
       <CommandPalette />
+      <Suspense fallback={null}>
+        <AnalyticsTracker />
+      </Suspense>
     </>
   );
 }

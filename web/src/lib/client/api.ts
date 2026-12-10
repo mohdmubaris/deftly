@@ -1,4 +1,5 @@
 "use client";
+import { track } from "./analytics";
 
 export class ApiClientError extends Error {
   constructor(
@@ -45,6 +46,7 @@ export async function api<T = unknown>(
     }
     throw new ApiClientError(res.status, code, message);
   }
+  if (path.startsWith("/api/v1/ai/")) track("ai_use", { feature: path.slice(11).split(/[/?]/)[0] }); // anonymous count
   if (opts.raw) return res as unknown as T;
   const type = res.headers.get("content-type") ?? "";
   return (type.includes("application/json") ? res.json() : res.blob()) as Promise<T>;

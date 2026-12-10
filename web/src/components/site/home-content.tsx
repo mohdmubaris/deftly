@@ -32,6 +32,11 @@ export function HeroCopy() {
           </ButtonLink>
         )}
       </div>
+      <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-ink-2" aria-label="Why Deftly">
+        {["🔒 Files never leave your device", "🎁 Free, no sign-up", "🚫 No ads or watermarks"].map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
     </>
   );
 }

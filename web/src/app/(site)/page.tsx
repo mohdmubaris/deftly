@@ -4,6 +4,7 @@ import { Sparkle } from "@/components/site/ai-badge";
 import { Aurora } from "@/components/site/aurora";
 import { Emoji3D } from "@/components/site/emoji3d";
 import { HeroCopy, HomeFaq } from "@/components/site/home-content";
+import { FreeVsAi } from "@/components/site/free-vs-ai";
 import { Plans } from "@/components/site/plans";
 import { PromoBanners } from "@/components/site/promo-banners";
 import { IslandDemo as IslandDemoClient } from "@/components/site/island-demo";
@@ -53,13 +54,15 @@ export default function HomePage() {
 
       {/* Tools */}
       <section className="mx-auto max-w-6xl px-5 py-24" id="tools">
-        <SectionTitle eyebrow="The toolkit" title="Everything you reach for, in one place." subtitle="No ads, no clutter, no watermark. Open a tool, drop your file, done. ✦ marks AI features, which use credits." />
+        <SectionTitle className="reveal" eyebrow="The toolkit" title="Everything you reach for, in one place." subtitle="No ads, no clutter, no watermark. Open a tool, drop your file, done. ✦ marks AI features, which use credits." />
         <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           {TOOLS.map((t, i) => (
             <ToolCard key={t.id} tool={t} index={i} />
           ))}
         </div>
       </section>
+
+      <FreeVsAi />
 
       {/* Privacy */}
       <section className="relative overflow-hidden bg-[#0b0b0c] py-24 text-white">
@@ -93,7 +96,7 @@ export default function HomePage() {
 
       {/* App features bento */}
       <section className="mx-auto max-w-6xl px-5 py-24">
-        <SectionTitle eyebrow="Made for your phone" title="Feels at home on iPhone and Android." subtitle="Widgets, Live Activities, haptics and your own colours — the little things that make it a joy to use." />
+        <SectionTitle className="reveal" eyebrow="Made for your phone" title="Feels at home on iPhone and Android." subtitle="Widgets, Live Activities, haptics and your own colours — the little things that make it a joy to use." />
         <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
           <div className="card relative col-span-2 overflow-hidden p-6">
             <MonitorSmartphone className="h-6 w-6 text-accent" />
@@ -135,7 +138,7 @@ export default function HomePage() {
 
       {/* Plans */}
       <section className="mx-auto max-w-6xl px-5 pb-24" id="pricing">
-        <SectionTitle eyebrow="Pricing" title="Free tools. Fair AI." subtitle="Everything on your device is free and unlimited. AI features use credits — 5 free every day, or plenty more for less than a coffee a month." center />
+        <SectionTitle className="reveal" eyebrow="Pricing" title="Free tools. Fair AI." subtitle="Everything on your device is free and unlimited. AI features use credits — 3 free every day, or plenty more for less than a coffee a month." center />
         <div className="mt-14">
           <Plans compact />
         </div>
@@ -158,7 +161,7 @@ export default function HomePage() {
 
       {/* FAQ */}
       <section className="mx-auto max-w-3xl px-5 py-24">
-        <SectionTitle eyebrow="Questions" title="Good to know" center />
+        <SectionTitle className="reveal" eyebrow="Questions" title="Good to know" center />
         <HomeFaq />
       </section>
     </>

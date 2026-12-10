@@ -1,6 +1,6 @@
 import type { EmojiName } from "./emoji";
 
-export const TOOL_IDS = ["scanner", "qr", "background", "compressor", "recorder", "converter"] as const;
+export const TOOL_IDS = ["scanner", "qr", "background", "compressor", "recorder", "converter", "pdf-editor", "notes"] as const;
 export type ToolId = (typeof TOOL_IDS)[number];
 export type ToolBadge = null | "new" | "beta" | "soon";
 
@@ -91,6 +91,30 @@ export const TOOLS: ToolMeta[] = [
     hue: "#C81E34",
     emoji: "camera",
     ai: [],
+  },
+  {
+    id: "pdf-editor",
+    slug: "pdf-editor",
+    name: "PDF Studio",
+    short: "View, sign, edit & send back PDFs",
+    description:
+      "Open any PDF or document, draw and write on it, sign it, fill forms, reorder pages, then share it straight back — all in your browser. Your file never touches our servers.",
+    highlights: ["PDF & Word viewer", "Sign & draw", "Fill forms", "Page tools", "Share back", "Summarise", "Ask this PDF", "Translate page"],
+    hue: "#A3122A",
+    emoji: "memo",
+    ai: ["Summarise", "Ask this PDF", "Translate page"],
+  },
+  {
+    id: "notes",
+    slug: "notes",
+    name: "Notes & To-do",
+    short: "Pastel notes, to-dos and reminders",
+    description:
+      "Jot pastel notes anywhere, plan your day with to-do lists and gentle reminders — or just talk, and AI turns your voice into a tidy to-do list. Everything stays on your device.",
+    highlights: ["Pastel notes", "To-do lists", "Reminders & tones", "Voice → to-do", "Backup to your drive"],
+    hue: "#D63447",
+    emoji: "notepad",
+    ai: ["Voice → to-do"],
   },
 ];
 

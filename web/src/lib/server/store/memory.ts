@@ -1,5 +1,6 @@
 import "server-only";
 import type { AdminRecord, AuditEntry, DeviceRecord, IntegrationRecord, NotificationRecord, PasskeyRecord, PlanRecord, Store } from "./types";
+import type { AnalyticsBucket, AnalyticsCounters, AnalyticsDelta, AnalyticsGrain } from "./types";
 
 /** In-process store for local development and tests. Shared across route bundles via globalThis. */
 class MemoryStore implements Store {
@@ -127,6 +128,82 @@ class MemoryStore implements Store {
     this.plans.delete(uid);
     for (const k of [...this.usage.keys()]) if (k.startsWith(`${uid}_`)) this.usage.delete(k);
     for (const [t, d] of [...this.devices]) if (d.uid === uid) this.devices.delete(t);
+    this.bonusCredits.delete(uid);
+  }
+
+  // ───────── Analytics ─────────
+  analytics = new Map<string, { counters: AnalyticsCounters; expireAt: number }>(); // `${grain}|${key}`
+  activeSessions = new Map<string, { ids: Set<string>; expireAt: number }>();
+  async addAnalytics(delta: AnalyticsDelta) {
+    const now = Date.now();
+    for (const b of delta.buckets) {
+      const id = `${b.grain}|${b.key}`;
+      const cur = this.analytics.get(id) ?? { counters: {}, expireAt: b.expireAt };
+      for (const [k, v] of Object.entries(b.counters)) cur.counters[k] = (cur.counters[k] ?? 0) + v;
+      cur.expireAt = Math.max(cur.expireAt, b.expireAt);
+      this.analytics.set(id, cur);
+    }
+    for (const s of delta.sessions) {
+      const cur = this.activeSessions.get(s.key) ?? { ids: new Set<string>(), expireAt: s.expireAt };
+      s.ids.forEach((i) => cur.ids.add(i));
+      this.activeSessions.set(s.key, cur);
+    }
+    for (const [k, v] of this.analytics) if (v.expireAt < now) this.analytics.delete(k);
+    for (const [k, v] of this.activeSessions) if (v.expireAt < now) this.activeSessions.delete(k);
+  }
+  async readAnalytics(grain: AnalyticsGrain, fromKey: string, toKey: string) {
+    const out: AnalyticsBucket[] = [];
+    for (const [id, v] of this.analytics) {
+      const [g, key] = [id.slice(0, id.indexOf("|")), id.slice(id.indexOf("|") + 1)];
+      if (g === grain && key >= fromKey && key <= toKey) out.push({ key, counters: { ...v.counters } });
+    }
+    return out.sort((a, b) => a.key.localeCompare(b.key));
+  }
+  async countActiveSessions(minuteKeys: string[]) {
+    const all = new Set<string>();
+    for (const k of minuteKeys) this.activeSessions.get(k)?.ids.forEach((i) => all.add(i));
+    return all.size;
+  }
+
+  // ───────── Billing ─────────
+  configDocs = new Map<string, unknown>();
+  processedEvents = new Set<string>();
+  billingLinks = new Map<string, string>();
+  bonusCredits = new Map<string, number>();
+  async getConfigDoc(id: string) {
+    const v = this.configDocs.get(id);
+    return v === undefined ? null : structuredClone(v);
+  }
+  async putConfigDoc(id: string, data: unknown) {
+    this.configDocs.set(id, structuredClone(data));
+  }
+  async claimEvent(key: string) {
+    if (this.processedEvents.has(key)) return false;
+    this.processedEvents.add(key);
+    return true;
+  }
+  async releaseEvent(key: string) {
+    this.processedEvents.delete(key);
+  }
+  async getBillingLink(key: string) {
+    return this.billingLinks.get(key) ?? null;
+  }
+  async putBillingLink(key: string, uid: string) {
+    this.billingLinks.set(key, uid);
+  }
+  async getBonusCredits(uid: string) {
+    return this.bonusCredits.get(uid) ?? 0;
+  }
+  async addBonusCredits(uid: string, amount: number) {
+    const n = (this.bonusCredits.get(uid) ?? 0) + amount;
+    this.bonusCredits.set(uid, n);
+    return n;
+  }
+  async consumeBonusCredits(uid: string, amount: number) {
+    const balance = this.bonusCredits.get(uid) ?? 0;
+    if (balance < amount) return { allowed: false, balance };
+    this.bonusCredits.set(uid, balance - amount);
+    return { allowed: true, balance: balance - amount };
   }
 }
 
