@@ -1,0 +1,55 @@
+import "server-only";
+import { createHash } from "node:crypto";
+import { getAuth } from "firebase-admin/auth";
+import { env } from "./env";
+import { adminApp } from "./firebase-admin";
+import { ApiError } from "./http";
+import { devDirectory } from "./users";
+
+export interface AuthedUser {
+  uid: string;
+  email: string | null;
+  emailVerified: boolean;
+  name?: string;
+  provider?: string;
+}
+
+const bearer = (req: Request) => {
+  const h = req.headers.get("authorization") ?? "";
+  const m = /^Bearer\s+(.+)$/i.exec(h);
+  return m?.[1]?.trim() || null;
+};
+
+export const devUid = (email: string) => `dev_${createHash("sha256").update(email.toLowerCase()).digest("hex").slice(0, 20)}`;
+
+/** Verifies the Firebase ID token from the Authorization header. */
+export async function requireUser(req: Request, opts: { checkRevoked?: boolean } = {}): Promise<AuthedUser> {
+  const token = bearer(req);
+  if (!token) throw new ApiError("unauthorized", "Sign in to use this feature.");
+
+  if (env.devAuth && token.startsWith("dev:")) {
+    const email = token.slice(4).trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new ApiError("unauthorized", "Invalid development token.");
+    const uid = devUid(email);
+    const record = devDirectory().touch(uid, email);
+    if (record.disabled) throw new ApiError("unauthorized", "This account is disabled.");
+    return { uid, email, emailVerified: true, provider: "dev" };
+  }
+
+  const app = adminApp();
+  if (!app) {
+    throw new ApiError("backend_not_configured", "Sign-in isn't configured on the server yet.");
+  }
+  try {
+    const decoded = await getAuth(app).verifyIdToken(token, opts.checkRevoked ?? false);
+    return {
+      uid: decoded.uid,
+      email: decoded.email?.toLowerCase() ?? null,
+      emailVerified: decoded.email_verified === true,
+      name: decoded.name as string | undefined,
+      provider: decoded.firebase?.sign_in_provider,
+    };
+  } catch {
+    throw new ApiError("unauthorized", "Your session has expired. Please sign in again.");
+  }
+}

@@ -1,0 +1,33 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+
+# Local tooling
+.claude/
+
+# Android local SDK path / build outputs
+local.properties
+.gradle/
+build/
+# iOS
+*.xcuserstate
+xcuserdata/
+DerivedData/
+ios/build/
+*.xcodeproj/

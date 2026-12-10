@@ -1,0 +1,17 @@
+import { generateBackground } from "@/lib/server/ai/images";
+import { requireUser } from "@/lib/server/auth";
+import { parseWith, readJson, route } from "@/lib/server/http";
+import { consumeAiQuota } from "@/lib/server/quota";
+import { requireFeature } from "@/lib/server/settings";
+import { generateBackgroundSchema } from "@/lib/validation";
+
+export const maxDuration = 180;
+
+export const POST = route(async (req) => {
+  const user = await requireUser(req);
+  const settings = await requireFeature("aiBackgrounds", "background");
+  const body = parseWith(generateBackgroundSchema, await readJson(req, 20_000));
+  await consumeAiQuota(user, settings);
+  const image = await generateBackground(settings, body.prompt, body.style, body.size);
+  return Response.json({ image, mediaType: "image/png" });
+});

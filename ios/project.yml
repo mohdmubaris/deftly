@@ -1,0 +1,185 @@
+# XcodeGen spec for Deftly (iOS).
+#   brew install xcodegen && cd ios && xcodegen generate
+# The generated Deftly.xcodeproj, Info.plist files and .entitlements files are not committed
+# (see .gitignore) — this file is the single source of truth.
+name: Deftly
+
+options:
+  bundleIdPrefix: app.deftly
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    TARGETED_DEVICE_FAMILY: "1,2"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ENABLE_PREVIEWS: YES
+    DEAD_CODE_STRIPPING: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+    ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS: NO
+    STRING_CATALOG_GENERATE_SYMBOLS: NO
+
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 12.0.0
+  GoogleSignIn:
+    url: https://github.com/google/GoogleSignIn-iOS
+    from: 8.0.0
+
+targets:
+  Deftly:
+    type: application
+    platform: iOS
+    sources:
+      - path: Deftly
+        excludes:
+          - "**/.DS_Store"
+      - path: Shared
+    info:
+      path: Deftly/Info.plist
+      properties:
+        CFBundleDisplayName: Deftly
+        CFBundleName: Deftly
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, ar]
+        CFBundleAllowMixedLocalizations: true
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchMark
+          UIImageRespectsSafeAreaInsets: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIBackgroundModes:
+          - audio
+          - remote-notification
+        NSSupportsLiveActivities: true
+        NSSupportsLiveActivitiesFrequentUpdates: true
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        # We forward the APNs token to Firebase Messaging ourselves (no swizzling).
+        FirebaseAppDelegateProxyEnabled: false
+        # Base URL of the Deftly API (docs/API.md). Change per environment.
+        DeftlyAPIBaseURL: https://deftly.app
+        # Replace REPLACE_ME with the REVERSED_CLIENT_ID from your GoogleService-Info.plist
+        # (here AND in CFBundleURLTypes below). See README.md.
+        DeftlyGoogleReversedClientID: com.googleusercontent.apps.REPLACE_ME
+        CFBundleURLTypes:
+          - CFBundleURLName: app.deftly
+            CFBundleURLSchemes: [deftly]
+          - CFBundleURLName: app.deftly.google
+            CFBundleURLSchemes: [com.googleusercontent.apps.REPLACE_ME]
+        NSUbiquitousContainers:
+          iCloud.app.deftly:
+            NSUbiquitousContainerIsDocumentScopePublic: true
+            NSUbiquitousContainerName: Deftly
+            NSUbiquitousContainerSupportedFolderLevels: Any
+        NSCameraUsageDescription: Deftly uses the camera to scan documents and codes. Images stay on your device.
+        NSMicrophoneUsageDescription: Deftly uses the microphone to record voice notes. Recordings stay on your device.
+        NSPhotoLibraryAddUsageDescription: Deftly saves the images and videos you create to your photo library.
+        NSPhotoLibraryUsageDescription: Deftly opens the photos and videos you pick so you can convert, compress or edit them.
+        NSSpeechRecognitionUsageDescription: Deftly transcribes your recordings on this iPhone when you ask it to.
+        NSFaceIDUsageDescription: Deftly uses Face ID to unlock the app when App Lock is on.
+        NSRemindersFullAccessUsageDescription: Deftly adds the action items you choose to Reminders.
+        NSRemindersUsageDescription: Deftly adds the action items you choose to Reminders.
+        NSContactsUsageDescription: Deftly adds contacts you scan from QR codes when you ask it to.
+    entitlements:
+      path: Deftly/Deftly.entitlements
+      properties:
+        com.apple.developer.applesignin: [Default]
+        aps-environment: development
+        com.apple.security.application-groups: [group.app.deftly]
+        com.apple.developer.icloud-container-identifiers: [iCloud.app.deftly]
+        com.apple.developer.ubiquity-container-identifiers: [iCloud.app.deftly]
+        com.apple.developer.icloud-services: [CloudKit, CloudDocuments]
+        com.apple.developer.networking.HotspotConfiguration: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.deftly
+        PRODUCT_NAME: Deftly
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: NO
+    dependencies:
+      - target: DeftlyWidgets
+        embed: true
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseMessaging
+      - package: GoogleSignIn
+        product: GoogleSignIn
+      - package: GoogleSignIn
+        product: GoogleSignInSwift
+    scheme:
+      testTargets:
+        - DeftlyTests
+      gatherCoverageData: false
+
+  DeftlyWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: DeftlyWidgets
+      - path: Shared
+    info:
+      path: DeftlyWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Deftly
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, ar]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: DeftlyWidgets/DeftlyWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.app.deftly]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.deftly.widgets
+        PRODUCT_NAME: DeftlyWidgets
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: ""
+        ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: ""
+
+  DeftlyTests:
+    type: bundle.unit-test
+    platform: iOS
+    # Pure-logic tests (Swift Testing). The logic sources are compiled straight into the
+    # test bundle, so no host app (and no Firebase) has to launch.
+    sources:
+      - path: DeftlyTests
+      - path: Deftly/Logic
+      - path: Shared/DeepLink.swift
+      - path: Shared/DeftlyTool.swift
+      - path: Shared/AccentTheme.swift
+      - path: Shared/SharedConstants.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.deftly.tests
+        GENERATE_INFOPLIST_FILE: YES

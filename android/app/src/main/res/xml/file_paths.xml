@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Files kept in Deftly's private app storage (filesDir/Deftly/...) -->
+    <files-path name="deftly" path="Deftly/" />
+    <!-- Temporary work files (cacheDir/...) used while a tool is running -->
+    <cache-path name="work" path="." />
+    <!-- Android 9 and below: copies saved to public folders under ".../Deftly" -->
+    <external-path name="pictures" path="Pictures/Deftly/" />
+    <external-path name="movies" path="Movies/Deftly/" />
+    <external-path name="music" path="Music/Deftly/" />
+    <external-path name="downloads" path="Download/Deftly/" />
+</paths>

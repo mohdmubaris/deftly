@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+/* ───────────── Deftly design tokens (see docs/BRAND.md) ───────────── */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --accent: #e5243b;
+  --accent-ink: #ffffff;
+  /* Gradient stops derived from any accent (presets or a user's custom colour) */
+  --accent-deep: color-mix(in oklab, var(--accent) 50%, #000000);
+  /* No light/pink tints: "soft" is the plain accent so the gradient is red → dark red */
+  --accent-soft: var(--accent);
+  /* Bright red for text/icons on black */
+  --spark: #ff4d61;
+  /* Pastel tool surfaces */
+  --p-scanner: #ece6ff; --p-qr: #ddf5e6; --p-background: #ffe6d8; --p-compressor: #fff2c7; --p-recorder: #ddebff; --p-converter: #ffe1e6;
+  --p-ink: #1d1b22;
+  --ink: #0b0b0c;
+  --ink-2: #57545a;
+  --ink-3: #8c888f;
+  --paper: #f8f5f4;
+  --surface: #ffffff;
+  --surface-2: #f1efef;
+  --line: #e8e5e5;
+  --success: #0f9f74;
+  --warning: #b87800;
+  --danger: #d81d36;
+  --glass: rgb(255 255 255 / 0.68);
+  --glass-line: rgb(255 255 255 / 0.7);
+  --shadow-tint: color-mix(in oklab, var(--accent) 16%, transparent);
+  --grad-accent: linear-gradient(135deg, var(--accent) 0%, color-mix(in oklab, var(--accent) 75%, var(--accent-deep)) 45%, var(--accent-deep) 100%);
+  color-scheme: light;
+}
+
+.dark {
+  --accent-ink: #ffffff;
+  --accent-deep: color-mix(in oklab, var(--accent) 45%, #000000);
+  --spark: #ff4d61;
+  --p-scanner: #2a2440; --p-qr: #1d3328; --p-background: #3a271d; --p-compressor: #3a321a; --p-recorder: #1b2a40; --p-converter: #3d1f25;
+  --p-ink: #f5f3f3;
+  --ink: #f5f3f3;
+  --ink-2: #aaa5a7;
+  --ink-3: #7a7577;
+  --paper: #070708;
+  --surface: #121213;
+  --surface-2: #1b1a1c;
+  --line: #29272a;
+  --success: #3dd9a4;
+  --warning: #ffc24d;
+  --danger: #ff5468;
+  --glass: rgb(18 18 19 / 0.62);
+  --glass-line: rgb(255 255 255 / 0.08);
+  --shadow-tint: color-mix(in oklab, var(--accent) 30%, transparent);
+  color-scheme: dark;
+}
+
+/* Accent themes — same ids & order on every platform. "custom" is set inline (any colour). */
+[data-accent="crimson"] { --accent: #e5243b; }
+[data-accent="ruby"] { --accent: #a3122a; }
+[data-accent="coral"] { --accent: #f2525a; }
+[data-accent="sunset"] { --accent: #f2601e; }
+[data-accent="amber"] { --accent: #d98e00; }
+[data-accent="mint"] { --accent: #0fa57a; }
+[data-accent="ocean"] { --accent: #0a84ff; }
+[data-accent="iris"] { --accent: #5b4dff; }
+[data-accent="graphite"] { --accent: #4a4f57; }
+.dark[data-accent="crimson"] { --accent: #ff3b52; }
+.dark[data-accent="ruby"] { --accent: #d4213f; }
+.dark[data-accent="iris"] { --accent: #7a6fff; }
+.dark[data-accent="graphite"] { --accent: #8a93a3; }
+
+@theme inline {
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-spark: var(--spark);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-soft: var(--accent-soft);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --radius-chip: 10px;
+  --radius-control: 14px;
+  --radius-card: 24px;
+  --radius-sheet: 32px;
+  --animate-aurora: aurora 20s ease-in-out infinite alternate;
+  --animate-lens: lens 1.4s ease-in-out infinite;
+  --animate-orbit: orbit 1.1s linear infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-beam: beam 2.2s ease-in-out infinite;
+  --animate-breathe: breathe 2.4s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-gradient: gradient-pan 8s ease-in-out infinite;
+  --animate-spin-slow: orbit 14s linear infinite;
+  --animate-ripple: ripple 2.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  --animate-glow: glow 3.2s ease-in-out infinite;
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-twinkle: twinkle 2.6s ease-in-out infinite;
+  --animate-bob: bob 5s ease-in-out infinite;
+  --animate-wiggle: wiggle 3.4s ease-in-out infinite;
+  --animate-splash-out: splash-out 0.45s ease-in both;
+  --color-p-scanner: var(--p-scanner);
+  --color-p-qr: var(--p-qr);
+  --color-p-background: var(--p-background);
+  --color-p-compressor: var(--p-compressor);
+  --color-p-recorder: var(--p-recorder);
+  --color-p-converter: var(--p-converter);
+  --color-p-ink: var(--p-ink);
+}
+
+@keyframes aurora {
+  0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate3d(6%, -4%, 0) scale(1.12) rotate(18deg); }
+  100% { transform: translate3d(-5%, 5%, 0) scale(0.96) rotate(-12deg); }
+}
+@keyframes lens { 0%, 100% { transform: scale(0.82); } 50% { transform: scale(1); } }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+@keyframes beam { 0%, 100% { top: 6%; } 50% { top: 90%; } }
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--danger) 45%, transparent); }
+  50% { box-shadow: 0 0 0 18px color-mix(in oklab, var(--danger) 0%, transparent); }
+}
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes gradient-pan { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes ripple { 0% { transform: scale(0.6); opacity: 0.55; } 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes glow {
+  0%, 100% { box-shadow: 0 12px 36px -14px color-mix(in oklab, var(--accent) 70%, transparent); }
+  50% { box-shadow: 0 16px 56px -10px color-mix(in oklab, var(--accent) 95%, transparent); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 45% { transform: scale(0.55) rotate(25deg); opacity: 0.7; } 60% { transform: scale(1.15) rotate(0); opacity: 1; } }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-12px) rotate(4deg); } }
+@keyframes wiggle { 0%, 82%, 100% { transform: rotate(0); } 86% { transform: rotate(-9deg); } 90% { transform: rotate(8deg); } 94% { transform: rotate(-4deg); } }
+@keyframes splash-out { to { opacity: 0; transform: scale(1.06); visibility: hidden; } }
+@keyframes splash-in { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+
+@layer components {
+  /* Glass is for floating chrome only (nav, dock, sheets, floating buttons). */
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    box-shadow: inset 0 1px 0 var(--glass-line), 0 8px 32px -12px var(--shadow-tint);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+  }
+  .tinted-shadow { box-shadow: 0 18px 48px -20px var(--shadow-tint), 0 2px 6px -2px rgb(0 0 0 / 0.06); }
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface-2) 25%, color-mix(in oklab, var(--surface-2) 60%, var(--surface)) 50%, var(--surface-2) 75%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+    border-radius: 12px;
+  }
+  /* Red → dark-red brand gradient, follows the chosen accent */
+  .bg-grad { background-image: var(--grad-accent); }
+  .bg-grad-animated { background-image: linear-gradient(120deg, var(--accent-deep), var(--accent), var(--accent-deep), var(--accent), var(--accent-deep)); background-size: 300% 300%; animation: var(--animate-gradient); }
+  .text-grad {
+    background-image: linear-gradient(100deg, var(--accent) 0%, var(--accent-deep) 45%, var(--accent) 75%, var(--accent-deep));
+    background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: var(--animate-gradient);
+  }
+  /* Rotating gradient ring (looping) — wrap content in .ring-grad > .ring-grad-inner */
+  .ring-grad { position: relative; isolation: isolate; overflow: hidden; }
+  .ring-grad::before {
+    content: ""; position: absolute; inset: -60%; z-index: -1;
+    background: conic-gradient(from 0deg, transparent 0 55%, var(--accent) 72%, var(--accent-deep) 90%, transparent 100%);
+    animation: var(--animate-spin-slow);
+  }
+  .text-balance { text-wrap: balance; }
+  .legal h2 { font-size: 1.35rem; font-weight: 700; margin-top: 2.25rem; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+  .legal h3 { font-size: 1.05rem; font-weight: 650; margin-top: 1.4rem; margin-bottom: 0.4rem; }
+  .legal p, .legal li { color: var(--ink-2); line-height: 1.7; }
+  .legal ul { list-style: disc; padding-inline-start: 1.25rem; margin: 0.5rem 0 1rem; }
+  .legal li { margin: 0.25rem 0; }
+  .legal a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .legal table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+  .legal th, .legal td { border: 1px solid var(--line); padding: 0.55rem 0.7rem; text-align: start; vertical-align: top; color: var(--ink-2); }
+  .legal th { color: var(--ink); background: var(--surface-2); font-weight: 600; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Launch splash (components/site/splash.tsx) */
+html[data-splash] .splash { display: grid; }
+html[data-splash] body { overflow: hidden; }
+.splash { animation: splash-out 0.45s ease-in 0.85s both; }

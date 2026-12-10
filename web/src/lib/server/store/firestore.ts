@@ -1,0 +1,150 @@
+import "server-only";
+import { FieldValue, type Firestore } from "firebase-admin/firestore";
+import type { AdminRecord, AuditEntry, DeviceRecord, IntegrationRecord, NotificationRecord, Store, PlanRecord, PasskeyRecord } from "./types";
+
+/**
+ * Collections (all server-only; firestore.rules denies every client read/write):
+ *   config/settings, admins/{email}, integrations/{id}, usage/{uid}_{day},
+ *   audit/{auto}, devices/{token}, notifications/{auto}
+ */
+export class FirestoreStore implements Store {
+  readonly kind = "firestore" as const;
+  constructor(private db: Firestore) {}
+
+  async getSettings() {
+    const s = await this.db.doc("config/settings").get();
+    return s.exists ? s.data() ?? null : null;
+  }
+  async saveSettings(settings: unknown) {
+    await this.db.doc("config/settings").set(settings as Record<string, unknown>);
+  }
+  async listAdmins() {
+    const q = await this.db.collection("admins").orderBy("addedAt").get();
+    return q.docs.map((d) => d.data() as AdminRecord);
+  }
+  async getAdmin(email: string) {
+    const d = await this.db.doc(`admins/${email.toLowerCase()}`).get();
+    return d.exists ? (d.data() as AdminRecord) : null;
+  }
+  async putAdmin(rec: AdminRecord) {
+    await this.db.doc(`admins/${rec.email.toLowerCase()}`).set(rec);
+  }
+  async removeAdmin(email: string) {
+    await this.db.doc(`admins/${email.toLowerCase()}`).delete();
+  }
+  async listIntegrations() {
+    const q = await this.db.collection("integrations").get();
+    return q.docs.map((d) => d.data() as IntegrationRecord);
+  }
+  async getIntegration(id: string) {
+    const d = await this.db.doc(`integrations/${id}`).get();
+    return d.exists ? (d.data() as IntegrationRecord) : null;
+  }
+  async putIntegration(rec: IntegrationRecord) {
+    await this.db.doc(`integrations/${rec.id}`).set(JSON.parse(JSON.stringify(rec)));
+  }
+  async removeIntegration(id: string) {
+    await this.db.doc(`integrations/${id}`).delete();
+  }
+  async consumeUsage(uid: string, day: string, limit: number, amount = 1) {
+    const ref = this.db.doc(`usage/${uid}_${day}`);
+    return this.db.runTransaction(async (tx) => {
+      const snap = await tx.get(ref);
+      const count = (snap.exists ? (snap.get("count") as number) : 0) ?? 0;
+      if (count + amount > limit) return { allowed: false, count };
+      tx.set(ref, { uid, day, count: FieldValue.increment(amount), updatedAt: new Date().toISOString() }, { merge: true });
+      return { allowed: true, count: count + amount };
+    });
+  }
+  async getUsage(uid: string, day: string) {
+    const d = await this.db.doc(`usage/${uid}_${day}`).get();
+    return d.exists ? ((d.get("count") as number) ?? 0) : 0;
+  }
+  async totalUsage(day: string) {
+    const agg = await this.db.collection("usage").where("day", "==", day).aggregate({ total: AggregateSum("count") }).get();
+    return (agg.data().total as number | null) ?? 0;
+  }
+  async addAudit(entry: AuditEntry) {
+    await this.db.collection("audit").add(JSON.parse(JSON.stringify(entry)));
+  }
+  async listAudit(limit: number) {
+    const q = await this.db.collection("audit").orderBy("at", "desc").limit(limit).get();
+    return q.docs.map((d) => ({ id: d.id, ...(d.data() as AuditEntry) }));
+  }
+  async putDevice(d: DeviceRecord) {
+    await this.db.doc(`devices/${encodeURIComponent(d.token)}`).set(JSON.parse(JSON.stringify(d)));
+  }
+  async removeDevice(token: string) {
+    await this.db.doc(`devices/${encodeURIComponent(token)}`).delete();
+  }
+  async listDevicesForUser(uid: string) {
+    const q = await this.db.collection("devices").where("uid", "==", uid).get();
+    return q.docs.map((d) => d.data() as DeviceRecord);
+  }
+  async countDevices() {
+    const agg = await this.db.collection("devices").count().get();
+    return agg.data().count;
+  }
+  async addNotification(n: NotificationRecord) {
+    await this.db.collection("notifications").add(JSON.parse(JSON.stringify(n)));
+  }
+  async listNotifications(limit: number) {
+    const q = await this.db.collection("notifications").orderBy("at", "desc").limit(limit).get();
+    return q.docs.map((d) => ({ id: d.id, ...(d.data() as NotificationRecord) }));
+  }
+  async listPasskeys(uid: string) {
+    const q = await this.db.collection("passkeys").where("uid", "==", uid).get();
+    return q.docs.map((d) => d.data() as PasskeyRecord);
+  }
+  async getPasskey(id: string) {
+    const d = await this.db.doc(`passkeys/${id}`).get();
+    return d.exists ? (d.data() as PasskeyRecord) : null;
+  }
+  async putPasskey(rec: PasskeyRecord) {
+    await this.db.doc(`passkeys/${rec.id}`).set(JSON.parse(JSON.stringify(rec)));
+  }
+  async removePasskey(id: string) {
+    await this.db.doc(`passkeys/${id}`).delete();
+  }
+  async putChallenge(key: string, challenge: string, expiresAt: number) {
+    await this.db.doc(`webauthnChallenges/${encodeURIComponent(key)}`).set({ challenge, expiresAt });
+  }
+  async takeChallenge(key: string) {
+    const ref = this.db.doc(`webauthnChallenges/${encodeURIComponent(key)}`);
+    return this.db.runTransaction(async (tx) => {
+      const snap = await tx.get(ref);
+      if (!snap.exists) return null;
+      tx.delete(ref);
+      const { challenge, expiresAt } = snap.data() as { challenge: string; expiresAt: number };
+      return expiresAt > Date.now() ? challenge : null;
+    });
+  }
+  async getPlan(uid: string) {
+    const d = await this.db.doc(`plans/${uid}`).get();
+    return d.exists ? (d.data() as PlanRecord) : null;
+  }
+  async putPlan(rec: PlanRecord) {
+    await this.db.doc(`plans/${rec.uid}`).set(JSON.parse(JSON.stringify(rec)));
+  }
+  async removePlan(uid: string) {
+    await this.db.doc(`plans/${uid}`).delete();
+  }
+  async countPlans() {
+    const [plus, pro] = await Promise.all(["plus", "pro"].map((p) => this.db.collection("plans").where("plan", "==", p).count().get()));
+    return { plus: plus.data().count, pro: pro.data().count };
+  }
+  async deleteUserData(uid: string) {
+    const batch = this.db.batch();
+    batch.delete(this.db.doc(`plans/${uid}`));
+    const passkeys = await this.db.collection("passkeys").where("uid", "==", uid).get();
+    passkeys.docs.forEach((d) => batch.delete(d.ref));
+    const usage = await this.db.collection("usage").where("uid", "==", uid).get();
+    usage.docs.forEach((d) => batch.delete(d.ref));
+    const devices = await this.db.collection("devices").where("uid", "==", uid).get();
+    devices.docs.forEach((d) => batch.delete(d.ref));
+    await batch.commit();
+  }
+}
+
+import { AggregateField } from "firebase-admin/firestore";
+const AggregateSum = (field: string) => AggregateField.sum(field);

@@ -1,0 +1,76 @@
+import "server-only";
+import type { PlanId, Settings } from "@/lib/config-schema";
+import { adminRoleFor } from "./admins";
+import type { AuthedUser } from "./auth";
+import { ApiError } from "./http";
+import { getStore } from "./store";
+
+/**
+ * AI credits. Everything that runs on the device is free and unlimited; only AI features spend credits.
+ * Free: `limits.aiRequestsPerDay` credits per UTC day. Plus/Pro: `plans.<id>.creditsPerMonth` per UTC month.
+ * Admins are unlimited.
+ */
+export const utcDay = (d = new Date()) => d.toISOString().slice(0, 10);
+export const utcMonth = (d = new Date()) => `m${d.toISOString().slice(0, 7)}`;
+
+export function secondsUntilUtcMidnight(now = new Date()): number {
+  const next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+  return Math.max(1, Math.ceil((next - now.getTime()) / 1000));
+}
+export function nextUtcMonth(now = new Date()): Date {
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
+}
+
+/** Transcription: 1 credit per started 10 minutes of audio (min 1, max 48). */
+export const transcriptionCredits = (durationSec: number) => Math.min(48, Math.max(1, Math.ceil((Number.isFinite(durationSec) ? durationSec : 0) / 600)));
+
+export interface CreditStatus {
+  plan: PlanId;
+  unlimited: boolean;
+  period: "day" | "month";
+  used: number;
+  limit: number | null;
+  resetsAt: string;
+}
+
+export async function planFor(uid: string): Promise<PlanId> {
+  const rec = await getStore().getPlan(uid).catch(() => null);
+  if (!rec) return "free";
+  if (rec.expiresAt && new Date(rec.expiresAt).getTime() < Date.now()) return "free";
+  return rec.plan;
+}
+
+export async function creditStatus(user: AuthedUser, settings: Settings): Promise<CreditStatus> {
+  const [role, plan] = await Promise.all([adminRoleFor(user).catch(() => null), planFor(user.uid)]);
+  const paid = plan !== "free";
+  const key = paid ? utcMonth() : utcDay();
+  const used = await getStore().getUsage(user.uid, key);
+  return {
+    plan,
+    unlimited: Boolean(role),
+    period: paid ? "month" : "day",
+    used,
+    limit: role ? null : paid ? settings.plans[plan].creditsPerMonth : settings.limits.aiRequestsPerDay,
+    resetsAt: (paid ? nextUtcMonth() : new Date(Date.now() + secondsUntilUtcMidnight() * 1000)).toISOString(),
+  };
+}
+
+/** Spends `credits` AI credits, or throws `rate_limited` with a friendly message. */
+export async function consumeAiQuota(user: AuthedUser, settings: Settings, credits = 1): Promise<void> {
+  if (await adminRoleFor(user).catch(() => null)) return;
+  const plan = await planFor(user.uid);
+  const paid = plan !== "free";
+  const limit = paid ? settings.plans[plan].creditsPerMonth : settings.limits.aiRequestsPerDay;
+  const { allowed } = await getStore().consumeUsage(user.uid, paid ? utcMonth() : utcDay(), limit, credits);
+  if (allowed) return;
+  if (paid) {
+    throw new ApiError("rate_limited", `You've used this month's ${limit} AI credits. They refill on the 1st (UTC).`, {
+      "Retry-After": String(Math.ceil((nextUtcMonth().getTime() - Date.now()) / 1000)),
+    });
+  }
+  throw new ApiError(
+    "rate_limited",
+    `You've used today's ${limit} free AI credits. They reset at midnight UTC — or get more with Plus. Everything on your device stays free.`,
+    { "Retry-After": String(secondsUntilUtcMidnight()) },
+  );
+}

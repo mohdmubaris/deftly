@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon layer: the v2 mark in one colour (tinted by the launcher). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <group
+        android:pivotX="512"
+        android:pivotY="512"
+        android:scaleX="0.78"
+        android:scaleY="0.78">
+        <path
+            android:fillColor="#FF000000"
+            android:fillType="evenOdd"
+            android:pathData="M322,272H502A240,240 0,0 1,502 752H322Q282,752 282,712V312Q282,272 322,272ZM418,392H502A120,120 0,0 1,502 632H418Q402,632 402,616V408Q402,392 418,392Z" />
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M742,150Q762.2,241.8 854,262Q762.2,282.2 742,374Q721.8,282.2 630,262Q721.8,241.8 742,150Z" />
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M858,340Q867.4,382.6 910,392Q867.4,401.4 858,444Q848.6,401.4 806,392Q848.6,382.6 858,340Z" />
+    </group>
+</vector>

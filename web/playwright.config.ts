@@ -1,0 +1,32 @@
+import { defineConfig, devices } from "@playwright/test";
+
+const PORT = Number(process.env.E2E_PORT ?? 3000);
+
+export default defineConfig({
+  testDir: "test/e2e",
+  timeout: 60_000,
+  expect: { timeout: 15_000 },
+  fullyParallel: false,
+  workers: 1,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? "github" : "list",
+  use: {
+    baseURL: `http://localhost:${PORT}`,
+    // Locally, drive the Microsoft Edge that ships with Windows (no browser download needed).
+    ...(process.env.CI ? {} : { channel: process.env.E2E_CHANNEL ?? "msedge" }),
+    trace: "off",
+    reducedMotion: "reduce", // also skips the launch splash
+  },
+  projects: [
+    { name: "desktop", use: { ...devices["Desktop Chrome"], ...(process.env.CI ? {} : { channel: process.env.E2E_CHANNEL ?? "msedge" }) } },
+    { name: "mobile", use: { ...devices["Pixel 7"], ...(process.env.CI ? {} : { channel: process.env.E2E_CHANNEL ?? "msedge" }) }, testMatch: /smoke\.spec\.ts/ },
+  ],
+  webServer: {
+    // Dev server: development sign-in only works outside production builds.
+    command: `npm run dev -- --port ${PORT}`,
+    url: `http://localhost:${PORT}`,
+    reuseExistingServer: !process.env.CI,
+    timeout: 180_000,
+    env: { DEFTLY_DEV_AUTH: "1", NEXT_PUBLIC_DEFTLY_DEV_AUTH: "1", SUPER_ADMIN_EMAILS: process.env.SUPER_ADMIN_EMAILS ?? "mohdmubaris1@gmail.com" },
+  },
+});

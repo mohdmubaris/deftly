@@ -1,0 +1,13 @@
+// Copies browser workers/wasm that must be served from our own origin into public/vendor.
+import { cpSync, existsSync, mkdirSync } from "node:fs";
+const out = "public/vendor";
+mkdirSync(out, { recursive: true });
+const copies = [
+  ["node_modules/pdfjs-dist/build/pdf.worker.min.mjs", `${out}/pdf.worker.min.mjs`],
+  ["node_modules/@mediapipe/tasks-vision/wasm", `${out}/mediapipe-wasm`],
+];
+for (const [from, to] of copies) {
+  if (existsSync(from)) cpSync(from, to, { recursive: true });
+  else console.warn(`[copy-vendor] missing ${from}`);
+}
+console.log("[copy-vendor] done");

@@ -1,0 +1,21 @@
+import { requireAdmin } from "@/lib/server/admins";
+import { audit } from "@/lib/server/audit";
+import { parseWith, readJson, route } from "@/lib/server/http";
+import { computeFeatures, getSettings, saveSettings } from "@/lib/server/settings";
+import { settingsUpdateSchema } from "@/lib/validation";
+
+export const GET = route(async (req) => {
+  await requireAdmin(req);
+  const settings = await getSettings();
+  return Response.json({ settings, effectiveFeatures: await computeFeatures(settings) });
+});
+
+export const PUT = route(async (req) => {
+  const { user } = await requireAdmin(req);
+  const before = await getSettings();
+  const next = parseWith(settingsUpdateSchema, await readJson(req, 50_000));
+  await saveSettings(next);
+  const changed = Object.keys(next).filter((k) => JSON.stringify(next[k as keyof typeof next]) !== JSON.stringify(before[k as keyof typeof before]));
+  await audit(user.email, "config.update", "settings", { changed });
+  return Response.json({ ok: true, settings: next, effectiveFeatures: await computeFeatures(next) });
+});

@@ -1,0 +1,24 @@
+# Gradle / Android Studio
+.gradle/
+build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.iml
+.idea/
+.kotlin/
+local.properties
+
+# Firebase config (per developer / per environment — never commit)
+app/google-services.json
+google-services.json
+
+# Signing
+*.jks
+*.keystore
+keystore.properties
+
+# OS
+.DS_Store
+Thumbs.db

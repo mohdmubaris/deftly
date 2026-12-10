@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Deftly" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="colorPrimary">@color/deftly_red</item>
+        <item name="colorAccent">@color/deftly_red</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- SplashScreen API (DESIGN.md): brand red background + animated white mark (~900 ms). -->
+    <style name="Theme.Deftly.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/deftly_red</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon_animated</item>
+        <item name="windowSplashScreenAnimationDuration">900</item>
+        <item name="postSplashScreenTheme">@style/Theme.Deftly</item>
+    </style>
+</resources>
