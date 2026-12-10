@@ -1,8 +1,8 @@
 "use client";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, Fingerprint, Mail } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
@@ -11,6 +11,7 @@ import { LogoMark } from "@/components/site/logo";
 import { track } from "@/lib/client/analytics";
 import { authErrorMessage, useAuth } from "@/lib/client/auth";
 import { haptic } from "@/lib/client/haptics";
+import { passkeysSupported } from "@/lib/client/passkeys";
 
 type Mode = "sign-in" | "sign-up" | "forgot";
 
@@ -50,11 +51,14 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState<null | "google" | "apple" | "email">(null);
+  const [busy, setBusy] = useState<null | "google" | "apple" | "email" | "passkey">(null);
+  const [pkOk, setPkOk] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- feature detection after hydration
+  useEffect(() => setPkOk(passkeysSupported()), []);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
-  const run = async (kind: "google" | "apple" | "email", fn: () => Promise<void>, after: () => void) => {
+  const run = async (kind: "google" | "apple" | "email" | "passkey", fn: () => Promise<void>, after: () => void) => {
     setError(null);
     setBusy(kind);
     try {
@@ -110,8 +114,23 @@ export function AuthForm({ mode }: { mode: Mode }) {
             </p>
           )}
 
+          {mode === "sign-in" && (auth.configured || auth.devMode) && pkOk && (
+            <div className="mt-6">
+              <Button variant="secondary" size="lg" className="w-full" disabled={!!busy} onClick={() => {
+                  let ok = false;
+                  void run("passkey", async () => { ok = await auth.signInWithPasskey(); }, () => ok && done());
+                }} data-testid="auth-passkey">
+                {busy === "passkey" ? <LensLoader size={22} /> : <Fingerprint className="h-[18px] w-[18px]" strokeWidth={1.75} />} Sign in with a passkey
+              </Button>
+              {!auth.configured && (
+                <div className="mt-4 flex items-center gap-3 text-xs text-ink-3">
+                  <span className="h-px flex-1 bg-line" /> or with email <span className="h-px flex-1 bg-line" />
+                </div>
+              )}
+            </div>
+          )}
           {auth.configured && mode !== "forgot" && (
-            <div className="mt-6 grid gap-2.5">
+            <div className={mode === "sign-in" && pkOk ? "mt-2.5 grid gap-2.5" : "mt-6 grid gap-2.5"}>
               <Button variant="dark" size="lg" disabled={!!busy} onClick={() => run("apple", auth.signInWithApple, done)} data-testid="auth-apple">
                 {busy === "apple" ? <LensLoader size={22} /> : <AppleGlyph />} Continue with Apple
               </Button>

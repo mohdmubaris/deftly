@@ -1,5 +1,5 @@
 "use client";
-import { BadgeCheck, HardDrive, KeyRound, LogOut, Palette, Pencil, Sparkles, Trash, UserRound, Vibrate } from "lucide-react";
+import { BadgeCheck, Fingerprint, HardDrive, KeyRound, LogOut, Palette, Pencil, Sparkles, Trash, UserRound, Vibrate } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
@@ -10,6 +10,7 @@ import { Field, Input } from "@/components/ui/field";
 import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
 import { AppearancePicker } from "@/components/site/theme-menu";
+import { PasskeysSection } from "./passkeys-section";
 import { api } from "@/lib/client/api";
 import { authErrorMessage, useAuth } from "@/lib/client/auth";
 import { haptic } from "@/lib/client/haptics";
@@ -24,7 +25,7 @@ interface Me {
 function Section({ icon, title, children, id }: { icon: ReactNode; title: string; children: ReactNode; id?: string }) {
   return (
     <section id={id} className="card p-5 sm:p-6">
-      <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-ink">
+      <h2 className="mb-4 flex items-center gap-2 text-lg font-medium text-ink">
         <span className="text-accent">{icon}</span> {title}
       </h2>
       {children}
@@ -32,7 +33,7 @@ function Section({ icon, title, children, id }: { icon: ReactNode; title: string
   );
 }
 
-const PROVIDER_LABEL: Record<string, string> = { "google.com": "Google", "apple.com": "Apple", password: "Email & password", dev: "Developer sign-in" };
+const PROVIDER_LABEL: Record<string, string> = { "google.com": "Google", "apple.com": "Apple", password: "Email & password", dev: "Email & password (local test account)" };
 
 export function AccountView() {
   const auth = useAuth();
@@ -217,7 +218,13 @@ export function AccountView() {
         </div>
       </Section>
 
-      {user?.providers.includes("password") && (
+      {user && (
+        <Section icon={<Fingerprint className="h-5 w-5" />} title="Passkeys" id="passkeys">
+          <PasskeysSection />
+        </Section>
+      )}
+
+      {(user?.providers.includes("password") || user?.providers.includes("dev")) && (
         <Section icon={<KeyRound className="h-5 w-5" />} title="Password">
           <form
             className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end"

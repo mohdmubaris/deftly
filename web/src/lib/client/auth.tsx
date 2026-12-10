@@ -1,5 +1,6 @@
 "use client";
 import {
+  signInWithCustomToken,
   createUserWithEmailAndPassword,
   getAdditionalUserInfo,
   GoogleAuthProvider,
@@ -43,6 +44,8 @@ interface AuthContextValue {
   resendVerification: () => Promise<void>;
   /** Local development only (no Firebase): email + password against the dev server. */
   devAuth: (action: "sign-in" | "sign-up", email: string, password: string, name?: string) => Promise<void>;
+  /** Sign in with a passkey (Face ID, fingerprint, device PIN). Resolves false if the user cancelled. */
+  signInWithPasskey: () => Promise<boolean>;
   updateName: (name: string) => Promise<void>;
   changePassword: (current: string, next: string) => Promise<void>;
   reload: () => Promise<void>;
@@ -181,6 +184,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         localStorage.setItem(DEV_KEY, JSON.stringify(d));
         if (action === "sign-up") track("signup", { method: "password" });
         setUser(devUser(d));
+      },
+      signInWithPasskey: async () => {
+        const { passkeyLogin } = await import("./passkeys");
+        const r = await passkeyLogin();
+        if (!r) return false;
+        if (r.customToken) {
+          await signInWithCustomToken(requireAuth(), r.customToken);
+          return true;
+        }
+        if (r.devToken && r.email && devAuthEnabled) {
+          const d: DevSession = { token: r.devToken, email: r.email, name: r.email.split("@")[0] };
+          localStorage.setItem(DEV_KEY, JSON.stringify(d));
+          setUser(devUser(d));
+          return true;
+        }
+        throw new Error("Passkey sign-in isn't available yet.");
       },
       updateName: async (name) => {
         const u = firebaseAuth()?.currentUser;
