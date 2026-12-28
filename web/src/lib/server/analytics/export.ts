@@ -22,6 +22,8 @@ export function reportToCsv(r: Report): string {
   ];
   for (const [section, list] of simple) for (const row of list) rows.push([section, row.key, section === "pages" ? "pageviews" : "count", row.count]);
   for (const t of r.tools) rows.push(["tools", t.tool, "opens", t.opens], ["tools", t.tool, "uses", t.uses]);
+  for (const p of r.purchases) rows.push(["purchases", p.key, "count", p.count]);
+  for (const v of r.revenue) rows.push(["revenue_estimate", v.key, "amount", (v.count / 100).toFixed(2)]);
   for (const u of r.utm) rows.push(["utm", `${u.source} / ${u.medium} / ${u.campaign}`, "visits", u.count]);
   return rows.map((row) => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
 }
@@ -31,12 +33,12 @@ export async function reportToXlsx(r: Report): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
   wb.creator = "Deftly";
   wb.created = new Date();
-  const sheet = (name: string, columns: { header: string; key: string; width?: number }[], rows: Record<string, string | number>[]) => {
+  const sheet = (name: string, columns: { header: string; key: string; width?: number }[], rows: object[]) => {
     const ws = wb.addWorksheet(name);
     ws.columns = columns.map((c) => ({ ...c, width: c.width ?? 18 }));
     ws.getRow(1).font = { bold: true };
     ws.views = [{ state: "frozen", ySplit: 1 }];
-    for (const row of rows) ws.addRow(Object.fromEntries(Object.entries(row).map(([k, v]) => [k, safe(v)])));
+    for (const row of rows) ws.addRow(Object.fromEntries(Object.entries(row as Record<string, string | number>).map(([k, v]) => [k, safe(v)])));
     return ws;
   };
   const kv = (list: { key: string; count: number }[]) => list.map((x) => ({ key: x.key, count: x.count }));
@@ -49,6 +51,8 @@ export async function reportToXlsx(r: Report): Promise<Buffer> {
     { k: "Tool uses", v: r.totals.toolUses },
     { k: "AI uses", v: r.totals.aiUses },
     { k: "Sign-ups", v: r.totals.signups },
+    { k: "Purchases", v: r.totals.purchases },
+    { k: "Revenue, estimated at list price (before tax and fees)", v: r.totals.revenueCents / 100 },
     ...r.referrers.slice(0, 10).map((x) => ({ k: `Referrer: ${x.key}`, v: x.count })),
     ...r.utm.slice(0, 10).map((u) => ({ k: `Campaign: ${u.source} / ${u.medium} / ${u.campaign}`, v: u.count })),
     ...r.ai.map((x) => ({ k: `AI: ${x.key}`, v: x.count })),
@@ -64,6 +68,10 @@ export async function reportToXlsx(r: Report): Promise<Buffer> {
     ...r.browsers.map((x) => ({ type: "Browser", name: x.key, visits: x.count })),
   ];
   sheet("Devices", [{ header: "Type", key: "type" }, { header: "Name", key: "name", width: 24 }, { header: "Visits", key: "visits" }], dev);
+  sheet("Revenue", [{ header: "Type", key: "type" }, { header: "Name", key: "name", width: 28 }, { header: "Value", key: "value" }], [
+    ...r.purchases.map((x) => ({ type: "Purchases", name: x.key, value: x.count })),
+    ...r.revenue.map((x) => ({ type: "Estimated revenue", name: x.key, value: x.count / 100 })),
+  ]);
   sheet("Timeseries", [{ header: `Time (UTC, per ${r.range.grain})`, key: "t", width: 24 }, { header: "Visits", key: "visits" }, { header: "Pageviews", key: "pageviews" }], r.series);
   return Buffer.from(await wb.xlsx.writeBuffer());
 }

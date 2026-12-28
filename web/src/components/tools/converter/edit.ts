@@ -253,7 +253,6 @@ export function renameOutput(pattern: string, v: { name: string; n: number; w?: 
         return v.ext;
     }
   });
-  // eslint-disable-next-line no-control-regex -- strip control chars from file names
   out = out.replace(/[\u0000-\u001f<>:"/\\|?*]+/g, "-").replace(/\s+/g, " ").replace(/^[.\s-]+|[.\s]+$/g, "");
   if (!out) out = base;
   return `${out.slice(0, 180)}.${v.ext}`;

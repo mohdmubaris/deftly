@@ -177,7 +177,7 @@ export interface SeriesPoint {
   visits: number;
 }
 export interface AnalyticsReport {
-  totals: { pageviews: number; visits: number; toolOpens: number; toolUses: number; aiUses: number; signups: number };
+  totals: { pageviews: number; visits: number; toolOpens: number; toolUses: number; aiUses: number; signups: number; purchases: number; revenueCents: number };
   series: SeriesPoint[];
   countries: Row[];
   devices: Row[];
@@ -191,6 +191,9 @@ export interface AnalyticsReport {
   referrers: Row[];
   utm: { source: string; medium: string; campaign: string; count: number }[];
   signups: Row[];
+  /** Purchases by product id and estimated list-price revenue (cents) by source. */
+  purchases: Row[];
+  revenue: Row[];
 }
 
 export function sumCounters(buckets: AnalyticsBucket[]): AnalyticsCounters {
@@ -223,7 +226,7 @@ export function buildReport(dimBuckets: AnalyticsBucket[], seriesBuckets: Analyt
   const uses = byPrefix(c, "tool_use", 1000);
   const toolIds = [...new Set([...opens, ...uses].map((r) => r.key))];
   return {
-    totals: { pageviews: n("t:pv"), visits: n("t:visit"), toolOpens: n("t:tool_open"), toolUses: n("t:tool_use"), aiUses: n("t:ai_use"), signups: n("t:signup") },
+    totals: { pageviews: n("t:pv"), visits: n("t:visit"), toolOpens: n("t:tool_open"), toolUses: n("t:tool_use"), aiUses: n("t:ai_use"), signups: n("t:signup"), purchases: n("t:purchase"), revenueCents: n("t:revenue_cents") },
     series: seriesKeys.map((t) => ({ t, pageviews: byKey.get(t)?.["t:pv"] ?? 0, visits: byKey.get(t)?.["t:visit"] ?? 0 })),
     countries: byPrefix(c, "country", limit),
     devices: byPrefix(c, "device", limit),
@@ -243,5 +246,7 @@ export function buildReport(dimBuckets: AnalyticsBucket[], seriesBuckets: Analyt
       return { source, medium, campaign, count: r.count };
     }),
     signups: byPrefix(c, "signup", limit),
+    purchases: byPrefix(c, "purchase", limit),
+    revenue: byPrefix(c, "rev", limit),
   };
 }

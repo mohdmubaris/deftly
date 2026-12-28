@@ -3,10 +3,13 @@ import { ArrowRight, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { NotesGlobal, openQuickNote } from "@/components/tools/notes/notes-global";
 import { TOOLS } from "@/lib/tools";
 import { ToolIcon } from "./tool-icon";
 
+const QUICK_NOTE_HREF = "#quick-note";
 const PAGES = [
+  { label: "Quick note", href: QUICK_NOTE_HREF, keywords: "note jot write memo quick add sticky remember todo" },
   { label: "My files in this browser", href: "/library", keywords: "library history saved local" },
   { label: "Account & appearance", href: "/account", keywords: "theme dark light colour profile settings" },
   { label: "Get the iPhone & Android app", href: "/download", keywords: "ios android app store play pc" },
@@ -22,6 +25,7 @@ const KEYWORDS: Record<string, string> = {
   compressor: "compress shrink reduce size video mp4 whatsapp 16mb email file zip batch",
   recorder: "voice record audio meeting lecture transcribe transcript speaker summary notes action items",
   converter: "convert image heic jpg jpeg png webp resize passport instagram story whatsapp dp",
+  notes: "notes note todo to-do task list reminder alarm checklist voice plan",
 };
 /** Lower-case and drop punctuation so "wi-fi" matches "wifi". */
 const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}\s]+/gu, "");
@@ -70,10 +74,12 @@ export function CommandPalette() {
 
   const go = (href: string) => {
     setOpen(false);
+    if (href === QUICK_NOTE_HREF) return openQuickNote();
     router.push(href);
   };
 
   return (
+    <>
     <AnimatePresence>
       {open && (
         <motion.div className="fixed inset-0 z-[60] flex items-start justify-center bg-black/30 px-4 pt-[12vh] backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={() => setOpen(false)}>
@@ -127,5 +133,7 @@ export function CommandPalette() {
         </motion.div>
       )}
     </AnimatePresence>
+    <NotesGlobal />
+    </>
   );
 }

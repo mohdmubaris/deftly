@@ -7,7 +7,7 @@ import type { PDFDocumentProxy, PDFPageProxy, RenderTask } from "pdfjs-dist";
 import { canvasToBlob } from "@/lib/client/files";
 import { closePdf, decodeImage, friendlyError, loadPdfjs, loadPdfLib, openPdfjs } from "@/components/tools/scanner/pdf";
 import { baseToPdf, findAll, hexToRgb01, isMostlyRtl, normRot, paginate, rotatedBoxOrigin, shapePath, strokeToPath, wrapText, type Pt, type Rot } from "./logic";
-import type { Annot, DocState, ImageAnnot, PageRef, TextAnnot } from "./model";
+import type { Annot, BoxAnnot, DocState, ImageAnnot, PageRef, TextAnnot } from "./model";
 import { isIdentityLayout } from "./model";
 
 export interface PageInfo {
@@ -495,7 +495,7 @@ export async function exportPdf(state: DocState, sources: Map<string, Source>, o
     if (!src) throw new Error("A page's source file is missing.");
     const info = src.pages[ref.index];
     const annots = state.annots[ref.id] ?? [];
-    const redactions = annots.filter((a) => a.kind === "redact").map((a) => boxOf(a.a, a.b));
+    const redactions = annots.filter((a): a is BoxAnnot => a.kind === "redact").map((a) => boxOf(a.a, a.b));
     let page: ReturnType<LibDoc["getPage"]>;
     if (inPlace) page = out.getPage(i);
     else if (redactions.length) {

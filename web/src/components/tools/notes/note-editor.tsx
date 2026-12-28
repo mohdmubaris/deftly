@@ -73,9 +73,9 @@ export function NoteEditor({ note, onSave, onClose }: { note: Note; onSave: (n: 
   };
 
   return (
-    <div className="space-y-4 rounded-[22px] p-1">
+    <div className="space-y-4 rounded-[16px] p-1">
       <div className="flex items-center gap-2 pe-10">
-        <Input data-autofocus value={draft.title} onChange={(e) => set({ title: e.target.value })} placeholder="Title" aria-label="Title" className="border-transparent bg-white/50 text-lg font-bold dark:bg-black/20" maxLength={300} />
+        <Input data-autofocus value={draft.title} onChange={(e) => set({ title: e.target.value })} placeholder="Title" aria-label="Title" className="border-transparent bg-white/50 text-lg font-semibold dark:bg-black/20" maxLength={300} />
         <button type="button" onClick={() => set({ pinned: !draft.pinned })} aria-label={draft.pinned ? "Unpin" : "Pin"} aria-pressed={draft.pinned} className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-full hover:bg-black/5 dark:hover:bg-white/10", draft.pinned ? "text-accent" : "text-ink-2")}>
           {draft.pinned ? <Pin className="h-5 w-5 fill-current" /> : <PinOff className="h-5 w-5" />}
         </button>
@@ -89,7 +89,7 @@ export function NoteEditor({ note, onSave, onClose }: { note: Note; onSave: (n: 
           </button>
         </div>
         {preview ? (
-          <div className="min-h-32 rounded-[14px] bg-white/50 p-3.5 dark:bg-black/20" onDoubleClick={() => setPreview(false)}>
+          <div className="min-h-32 rounded-[10px] bg-white/50 p-3.5 dark:bg-black/20" onDoubleClick={() => setPreview(false)}>
             {draft.body.trim() ? <MarkdownView source={draft.body} onToggleTask={(line) => set({ body: toggleTaskLine(draft.body, line) })} /> : <p className="text-ink-3">Nothing here yet.</p>}
           </div>
         ) : (

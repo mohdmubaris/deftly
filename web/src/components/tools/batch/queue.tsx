@@ -61,7 +61,7 @@ export function QueueRow({
       exit={{ opacity: 0, scale: 0.96 }}
       data-testid={testId}
       data-status={status}
-      className="relative flex gap-3 rounded-3xl border border-line bg-surface p-3 shadow-[0_8px_24px_-18px_var(--shadow-tint)]"
+      className="relative flex gap-3 rounded-2xl border border-line bg-surface p-3"
     >
       <div className="relative grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-2xl bg-surface-2">
         {thumb ? (
@@ -96,7 +96,7 @@ export function QueueRow({
             {status === "working" && typeof progress === "number" ? `${Math.round(progress * 100)}%` : s.label}
           </span>
         </div>
-        <p className="mt-0.5 flex flex-wrap items-center gap-1 text-xs text-ink-2">
+        <p className="mt-0.5 flex flex-wrap items-center gap-1 font-mono text-xs tabular-nums text-ink-2">
           <span>{formatBytes(before)}</span>
           {after !== undefined && (
             <>
@@ -110,7 +110,7 @@ export function QueueRow({
         {status === "working" && (
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-label={`Processing ${name}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={typeof progress === "number" ? Math.round(progress * 100) : undefined}>
             <div
-              className={cn("h-full rounded-full bg-grad transition-[width] duration-300", typeof progress !== "number" && "w-1/3 animate-pulse")}
+              className={cn("h-full rounded-full bg-accent transition-[width] duration-300", typeof progress !== "number" && "w-1/3 animate-pulse")}
               style={typeof progress === "number" ? { width: `${Math.max(4, progress * 100)}%` } : undefined}
             />
           </div>
@@ -138,7 +138,7 @@ export function BatchCounter({ count, max }: { count: number; max: number }) {
   return (
     <div className="flex items-center gap-2 text-xs font-medium text-ink-2">
       <div className="h-1.5 w-20 overflow-hidden rounded-full bg-surface-2">
-        <div className={cn("h-full rounded-full", count >= max ? "bg-warning" : "bg-grad")} style={{ width: `${Math.min(100, (count / max) * 100)}%` }} />
+        <div className={cn("h-full rounded-full", count >= max ? "bg-warning" : "bg-accent")} style={{ width: `${Math.min(100, (count / max) * 100)}%` }} />
       </div>
       {count} / {max} files
     </div>

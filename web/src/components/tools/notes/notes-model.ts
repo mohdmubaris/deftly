@@ -7,16 +7,20 @@ import { z } from "zod";
 export const NOTE_COLORS = ["plain", "butter", "mint", "sky", "lavender", "peach", "rose", "pistachio"] as const;
 export type NoteColor = (typeof NOTE_COLORS)[number];
 
-/** CSS colour for each note colour (pastel tokens from globals.css, light + dark aware). */
+/**
+ * Muted note colours: a light tint of a hue over the card surface, so they work in light and dark
+ * themes without depending on any palette token.
+ */
+const tint = (hue: number) => `color-mix(in oklab, var(--surface) 86%, oklch(0.72 0.09 ${hue}))`;
 export const NOTE_COLOR_VAR: Record<NoteColor, string> = {
   plain: "var(--surface)",
-  butter: "var(--p-compressor)",
-  mint: "var(--p-qr)",
-  sky: "var(--p-recorder)",
-  lavender: "var(--p-scanner)",
-  peach: "var(--p-background)",
-  rose: "var(--p-converter)",
-  pistachio: "var(--p-notes)",
+  butter: tint(90),
+  mint: tint(160),
+  sky: tint(235),
+  lavender: tint(295),
+  peach: tint(55),
+  rose: tint(10),
+  pistachio: tint(125),
 };
 
 export const PRIORITIES = ["none", "low", "medium", "high"] as const;
@@ -112,7 +116,7 @@ export const DEFAULT_NOTES_SETTINGS: NotesSettings = {
 };
 
 export const DEFAULT_LIST_ID = "inbox";
-export const defaultList = (now: number): TodoList => ({ id: DEFAULT_LIST_ID, name: "My to-dos", emoji: "📝", order: 0, createdAt: now, updatedAt: now });
+export const defaultList = (now: number): TodoList => ({ id: DEFAULT_LIST_ID, name: "My to-dos", emoji: "", order: 0, createdAt: now, updatedAt: now });
 
 // ───────────── Factories ─────────────
 
@@ -148,6 +152,42 @@ export function parseTags(input: string): string[] {
     if (t && !out.includes(t)) out.push(t);
   }
   return out.slice(0, 20);
+}
+
+/** "First line\nrest" → title + body (a single line becomes the body). */
+export function splitQuickNote(text: string): { title: string; body: string } {
+  const t = text.trim();
+  const nl = t.indexOf("\n");
+  if (nl === -1) return { title: "", body: t };
+  return { title: t.slice(0, nl).trim().slice(0, 300), body: t.slice(nl + 1).trim() };
+}
+
+/**
+ * Free (no AI) "transcript → checklist": one item per line, bullet, ";" or sentence, with filler like
+ * "I need to" / "remember to" removed. Used when someone doesn't want to spend AI credits.
+ */
+export function splitIntoTasks(text: string, max = 25): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  const pieces = text
+    .replace(/\r\n?/g, "\n")
+    .split(/\n|;|(?<=[.!?])\s+|\s+(?:and then|then|also|after that)\s+/i);
+  for (const raw of pieces) {
+    let t = raw
+      .replace(/^\s*(?:[-*•]|\d{1,3}[.)])\s*(?:\[[ xX]\]\s*)?/, "")
+      .replace(/^(?:and|so|ok(?:ay)?|um+|uh+)[,\s]+/i, "")
+      .replace(/^(?:i\s+(?:need|have|want|should|must)\s+to|i've\s+got\s+to|i\s+gotta|remember\s+to|don't\s+forget\s+to|remind\s+me\s+to|need\s+to|have\s+to)\s+/i, "")
+      .replace(/[\s.,!?;:]+$/, "")
+      .trim();
+    if (t.length < 2) continue;
+    t = (t[0].toUpperCase() + t.slice(1)).slice(0, 300);
+    const key = t.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(t);
+    if (out.length >= max) break;
+  }
+  return out;
 }
 
 // ───────────── Notes: search, sorting, trash ─────────────

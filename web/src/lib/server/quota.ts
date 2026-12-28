@@ -31,6 +31,8 @@ export interface CreditStatus {
   used: number;
   limit: number | null;
   resetsAt: string;
+  /** Purchased credit-pack credits, used after the plan/free credits. Never expire. */
+  bonus: number;
 }
 
 export async function planFor(uid: string): Promise<PlanId> {
@@ -44,8 +46,9 @@ export async function creditStatus(user: AuthedUser, settings: Settings): Promis
   const [role, plan] = await Promise.all([adminRoleFor(user).catch(() => null), planFor(user.uid)]);
   const paid = plan !== "free";
   const key = paid ? utcMonth() : utcDay();
-  const used = await getStore().getUsage(user.uid, key);
+  const [used, bonus] = await Promise.all([getStore().getUsage(user.uid, key), getStore().getBonusCredits(user.uid).catch(() => 0)]);
   return {
+    bonus,
     plan,
     unlimited: Boolean(role),
     period: paid ? "month" : "day",
@@ -73,6 +76,9 @@ export async function consumeAiQuota(user: AuthedUser, settings: Settings, credi
   const limit = paid ? settings.plans[plan].creditsPerMonth : settings.limits.aiRequestsPerDay;
   const { allowed } = await getStore().consumeUsage(user.uid, paid ? utcMonth() : utcDay(), limit, credits);
   if (allowed) return;
+  // Plan/free credits can't cover it: spend purchased credit-pack credits (the whole charge, never split).
+  const bonus = await getStore().consumeBonusCredits(user.uid, credits).catch(() => ({ allowed: false, balance: 0 }));
+  if (bonus.allowed) return;
   if (paid) {
     throw new ApiError("rate_limited", `You've used this month's ${limit} AI credits. They refill on the 1st (UTC).`, {
       "Retry-After": String(Math.ceil((nextUtcMonth().getTime() - Date.now()) / 1000)),

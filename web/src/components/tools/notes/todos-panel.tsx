@@ -1,16 +1,15 @@
 "use client";
-import { Bell, BellOff, CalendarDays, Check, ChevronDown, GripVertical, ListPlus, Pencil, Plus, Trash2, X } from "lucide-react";
+import { Bell, BellOff, CalendarCheck, CalendarClock, CalendarDays, Check, CircleCheck, ChevronDown, GripVertical, ListPlus, ListTodo, Pencil, Plus, Trash2, X } from "lucide-react";
 import { AnimatePresence, motion, Reorder, useDragControls, useReducedMotion } from "motion/react";
 import { useMemo, useState, type ReactNode } from "react";
 import { toast } from "sonner";
-import { Emoji3D } from "@/components/site/emoji3d";
 import { Button } from "@/components/ui/button";
 import { Input, Select, Textarea } from "@/components/ui/field";
 import { Segmented } from "@/components/ui/segmented";
 import { haptic } from "@/lib/client/haptics";
 import { clearDone, deleteList, deleteTodo, newNotesId, putList, putTodo, putTodos, setRemindersWanted } from "@/lib/client/notes-db";
 import { cn } from "@/lib/utils/cn";
-import { ConfettiBurst } from "./confetti";
+import { EmptyState } from "./empty-state";
 import { DEFAULT_LIST_ID, makeTodo, PRIORITIES, reorder, todayStats, todoView, type Priority, type Todo, type TodoList, type TodoView } from "./notes-model";
 import { notifyState, requestNotify } from "./notify";
 import { fromLocalInput, toLocalInput } from "./reminder-math";
@@ -18,18 +17,21 @@ import { dueLabel, isLate, whenLabel } from "./todo-format";
 import { unlockAudio } from "./tones";
 
 const PRIORITY_STYLE: Record<Priority, { ring: string; label: string; dot: string }> = {
-  high: { ring: "border-[#E5243B]", label: "High", dot: "bg-[#E5243B]" },
-  medium: { ring: "border-[#F59E0B]", label: "Medium", dot: "bg-[#F59E0B]" },
-  low: { ring: "border-[#3B82F6]", label: "Low", dot: "bg-[#3B82F6]" },
+  high: { ring: "border-accent", label: "High", dot: "bg-accent" },
+  medium: { ring: "border-ink-2", label: "Medium", dot: "bg-ink-2" },
+  low: { ring: "border-ink-3", label: "Low", dot: "bg-ink-3" },
   none: { ring: "border-ink-3", label: "None", dot: "bg-ink-3" },
 };
 
-const VIEW_EMPTY: Record<TodoView, { emoji: "party" | "alarm" | "notepad" | "sparkles"; title: string; text: string }> = {
-  today: { emoji: "party", title: "Nothing due today", text: "Enjoy it — or add something below. Overdue to-dos show up here too." },
-  upcoming: { emoji: "alarm", title: "Nothing coming up", text: "To-dos with a future due date appear here." },
-  all: { emoji: "notepad", title: "A fresh, empty list", text: "Add your first to-do above, or talk it out with Voice → to-do ✦." },
-  done: { emoji: "sparkles", title: "Nothing done yet", text: "Completed to-dos land here. You've got this." },
+const VIEW_EMPTY: Record<TodoView, { icon: typeof ListTodo; title: string; text: string }> = {
+  today: { icon: CalendarCheck, title: "Nothing due today", text: "Add something below. Overdue to-dos show up here too" },
+  upcoming: { icon: CalendarClock, title: "Nothing coming up", text: "To-dos with a future due date appear here" },
+  all: { icon: ListTodo, title: "No to-dos yet", text: "Add your first one above, or use Voice to to-do" },
+  done: { icon: CircleCheck, title: "Nothing done yet", text: "Completed to-dos land here" },
 };
+
+/** Current time (kept out of render paths; used in event handlers). */
+const stamp = () => Date.now();
 
 const todayIso = (offsetDays = 0) => {
   const d = new Date();
@@ -40,7 +42,6 @@ export function TodosPanel({ todos, lists, now, initialView = "today" }: { todos
   const [view, setView] = useState<TodoView>(initialView);
   const [listId, setListId] = useState<string | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
-  const [burst, setBurst] = useState(0);
 
   const visible = useMemo(() => todoView(todos, view, now, listId), [todos, view, now, listId]);
   const counts = useMemo(
@@ -59,18 +60,17 @@ export function TodosPanel({ todos, lists, now, initialView = "today" }: { todos
     const done = !t.done;
     haptic(done ? "success" : "tick");
     const before = todayStats(todos, now).open;
-    await putTodo({ ...t, done, doneAt: done ? Date.now() : null, updatedAt: Date.now() });
+    await putTodo({ ...t, done, doneAt: done ? stamp() : null, updatedAt: stamp() });
     if (done) {
       const after = todayStats(
-        todos.map((x) => (x.id === t.id ? { ...x, done: true, doneAt: Date.now() } : x)),
+        todos.map((x) => (x.id === t.id ? { ...x, done: true, doneAt: stamp() } : x)),
         now,
       ).open;
       if (before > 0 && after === 0) {
-        setBurst((b) => b + 1);
         haptic("heavy");
-        toast.success("All done for today 🎉", { description: "That's everything on today's list. Brilliant work." });
+        toast.success("All done for today", { description: "That's everything on today's list" });
       } else {
-        toast("Done ✓", { description: t.title, action: { label: "Undo", onClick: () => void putTodo({ ...t, updatedAt: Date.now() }) } });
+        toast("Done", { description: t.title, action: { label: "Undo", onClick: () => void putTodo({ ...t, updatedAt: stamp() }) } });
       }
     }
   };
@@ -78,7 +78,7 @@ export function TodosPanel({ todos, lists, now, initialView = "today" }: { todos
   const addList = async () => {
     const name = prompt("Name your new list", "")?.trim();
     if (!name) return;
-    const l: TodoList = { id: newNotesId(), name: name.slice(0, 60), emoji: "🗂️", order: Date.now(), createdAt: Date.now(), updatedAt: Date.now() };
+    const l: TodoList = { id: newNotesId(), name: name.slice(0, 60), emoji: "", order: stamp(), createdAt: stamp(), updatedAt: stamp() };
     await putList(l);
     setListId(l.id);
     haptic("success");
@@ -89,15 +89,13 @@ export function TodosPanel({ todos, lists, now, initialView = "today" }: { todos
 
   return (
     <div className="space-y-5">
-      <ConfettiBurst burstKey={burst} />
-
       <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto" role="toolbar" aria-label="Lists">
         <ListChip active={listId === null} onClick={() => setListId(null)}>
-          ✨ All lists
+          All lists
         </ListChip>
         {lists.map((l) => (
           <ListChip key={l.id} active={listId === l.id} onClick={() => setListId(l.id)}>
-            {l.emoji} {l.name}
+            {l.name}
           </ListChip>
         ))}
         <button type="button" onClick={() => void addList()} className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full border border-dashed border-line px-3 text-sm font-semibold text-ink-2 hover:text-ink">
@@ -112,7 +110,7 @@ export function TodosPanel({ todos, lists, now, initialView = "today" }: { todos
               onClick={() => {
                 const l = listName(listId);
                 const name = l && prompt("Rename list", l.name)?.trim();
-                if (l && name) void putList({ ...l, name: name.slice(0, 60), updatedAt: Date.now() });
+                if (l && name) void putList({ ...l, name: name.slice(0, 60), updatedAt: stamp() });
               }}
             >
               <Pencil className="h-4 w-4" />
@@ -163,11 +161,9 @@ export function TodosPanel({ todos, lists, now, initialView = "today" }: { todos
       </div>
 
       {visible.length === 0 ? (
-        <div className="grid place-items-center rounded-[28px] border border-dashed border-line px-6 py-12 text-center">
-          <Emoji3D name={VIEW_EMPTY[view].emoji} size={72} motion={view === "today" ? "wiggle" : "bob"} />
-          <p className="mt-3 text-lg font-bold text-ink">{VIEW_EMPTY[view].title}</p>
-          <p className="mt-1 max-w-sm text-sm text-ink-2">{VIEW_EMPTY[view].text}</p>
-        </div>
+        <EmptyState icon={VIEW_EMPTY[view].icon} title={VIEW_EMPTY[view].title}>
+          {VIEW_EMPTY[view].text}
+        </EmptyState>
       ) : canDrag ? (
         <Reorder.Group
           axis="y"
@@ -248,7 +244,7 @@ function AddTodo({ listId, view }: { listId: string; view: TodoView }) {
     const text = title.trim();
     if (!text) return;
     unlockAudio();
-    const now = Date.now();
+    const now = stamp();
     // Sensible default: adding from "Today" makes it due today; from "Upcoming", tomorrow.
     const dueIso = due ? fromLocalInput(due) : view === "today" ? todayIso(0) : view === "upcoming" ? todayIso(1) : null;
     const allDay = due ? !due.includes("T") : Boolean(dueIso);
@@ -260,7 +256,7 @@ function AddTodo({ listId, view }: { listId: string; view: TodoView }) {
   };
   return (
     <form
-      className="flex flex-col gap-2 rounded-[24px] border border-line bg-surface p-2 shadow-sm sm:flex-row sm:items-center"
+      className="flex flex-col gap-2 rounded-[16px] border border-line bg-surface p-2 shadow-sm sm:flex-row sm:items-center"
       onSubmit={(e) => {
         e.preventDefault();
         void add();
@@ -296,7 +292,7 @@ function TodoRow({ todo: t, now, open, onOpen, onToggle, lists, showList, handle
   const list = lists.find((l) => l.id === t.listId);
   const subDone = t.subtasks.filter((s) => s.done).length;
   return (
-    <div className={cn("rounded-[22px] border border-line bg-surface transition-shadow", open && "shadow-[0_16px_40px_-24px_rgb(0_0_0/0.45)]")}>
+    <div className={cn("rounded-[16px] border border-line bg-surface transition-shadow", open && "shadow-[0_16px_40px_-24px_rgb(0_0_0/0.45)]")}>
       <div className="flex items-center gap-2 p-2.5 ps-3">
         {handle}
         <button
@@ -332,7 +328,7 @@ function TodoRow({ todo: t, now, open, onOpen, onToggle, lists, showList, handle
               )}
               {showList && list && (
                 <span>
-                  {list.emoji} {list.name}
+                  {list.name}
                 </span>
               )}
               {t.notes && <span className="max-w-[16rem] truncate">{t.notes}</span>}
@@ -358,7 +354,7 @@ function TodoRow({ todo: t, now, open, onOpen, onToggle, lists, showList, handle
 function TodoDetails({ todo, lists }: { todo: Todo; lists: TodoList[] }) {
   const [sub, setSub] = useState("");
   const [perm, setPerm] = useState(notifyState);
-  const save = (p: Partial<Todo>) => void putTodo({ ...todo, ...p, updatedAt: Date.now() });
+  const save = (p: Partial<Todo>) => void putTodo({ ...todo, ...p, updatedAt: stamp() });
 
   const setReminder = (iso: string | null) => {
     save({ remindAt: iso, remindedAt: null });
@@ -382,7 +378,7 @@ function TodoDetails({ todo, lists }: { todo: Todo; lists: TodoList[] }) {
               type={todo.allDay ? "date" : "datetime-local"}
               value={todo.allDay ? toLocalInput(todo.due).slice(0, 10) : toLocalInput(todo.due)}
               onChange={(e) => save({ due: e.target.value ? fromLocalInput(e.target.value) : null })}
-              className="h-11 min-w-0 flex-1 rounded-[14px] border border-line bg-surface px-3 text-sm text-ink outline-none focus:border-accent"
+              className="h-11 min-w-0 flex-1 rounded-[10px] border border-line bg-surface px-3 text-sm text-ink outline-none focus:border-accent"
               aria-label="Due"
             />
             <label className="flex items-center gap-1.5 text-sm text-ink-2">
@@ -395,7 +391,7 @@ function TodoDetails({ todo, lists }: { todo: Todo; lists: TodoList[] }) {
             <Bell className="h-4 w-4" /> Reminder
           </p>
           <div className="flex items-center gap-2">
-            <input type="datetime-local" value={toLocalInput(todo.remindAt)} onChange={(e) => setReminder(e.target.value ? fromLocalInput(e.target.value) : null)} className="h-11 min-w-0 flex-1 rounded-[14px] border border-line bg-surface px-3 text-sm text-ink outline-none focus:border-accent" aria-label="Reminder time" />
+            <input type="datetime-local" value={toLocalInput(todo.remindAt)} onChange={(e) => setReminder(e.target.value ? fromLocalInput(e.target.value) : null)} className="h-11 min-w-0 flex-1 rounded-[10px] border border-line bg-surface px-3 text-sm text-ink outline-none focus:border-accent" aria-label="Reminder time" />
             {todo.remindAt ? (
               <button type="button" aria-label="Remove reminder" onClick={() => setReminder(null)} className="grid h-10 w-10 place-items-center rounded-full text-ink-2 hover:bg-surface-2">
                 <BellOff className="h-4 w-4" />
@@ -441,7 +437,7 @@ function TodoDetails({ todo, lists }: { todo: Todo; lists: TodoList[] }) {
           <Select value={todo.listId} onChange={(e) => save({ listId: e.target.value })} aria-label="List">
             {lists.map((l) => (
               <option key={l.id} value={l.id}>
-                {l.emoji} {l.name}
+                {l.name}
               </option>
             ))}
           </Select>

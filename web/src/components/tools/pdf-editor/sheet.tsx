@@ -47,13 +47,13 @@ export function Sheet({ open, onClose, title, children, wide, testId }: { open: 
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 40 }}
             transition={{ type: "spring", stiffness: 420, damping: 36 }}
             className={cn(
-              "relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[28px] border border-line bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-[28px] sm:p-6",
+              "relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[28px] border border-line bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-lg sm:rounded-[20px] sm:p-6",
               wide ? "sm:max-w-2xl" : "sm:max-w-lg",
             )}
           >
             <div aria-hidden className="mx-auto -mt-2 mb-3 h-1.5 w-10 rounded-full bg-line sm:hidden" />
             <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 id={titleId} className="text-lg font-bold tracking-tight text-ink">
+              <h2 id={titleId} className="text-lg font-semibold tracking-tight text-ink">
                 {title}
               </h2>
               <button type="button" data-close onClick={onClose} aria-label="Close" className="grid h-10 w-10 place-items-center rounded-full text-ink-2 transition hover:bg-surface-2 hover:text-ink">

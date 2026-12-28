@@ -19,12 +19,11 @@ interface Note {
   to?: number;
 }
 
-export const TONES: { id: ToneId; name: string; emoji: string; notes: Note[] }[] = [
-  { id: "chime", name: "Chime", emoji: "🎐", notes: [{ f: 1046.5, at: 0, len: 1.2 }, { f: 1318.5, at: 0.18, len: 1.2 }, { f: 1568, at: 0.36, len: 1.6 }] },
+export const TONES: { id: ToneId; name: string; notes: Note[] }[] = [
+  { id: "chime", name: "Chime", notes: [{ f: 1046.5, at: 0, len: 1.2 }, { f: 1318.5, at: 0.18, len: 1.2 }, { f: 1568, at: 0.36, len: 1.6 }] },
   {
     id: "marimba",
     name: "Marimba",
-    emoji: "🪵",
     notes: [
       { f: 523.25, at: 0, len: 0.35, wave: "triangle" },
       { f: 659.25, at: 0.14, len: 0.35, wave: "triangle" },
@@ -32,11 +31,10 @@ export const TONES: { id: ToneId; name: string; emoji: string; notes: Note[] }[]
       { f: 1046.5, at: 0.42, len: 0.6, wave: "triangle" },
     ],
   },
-  { id: "bell", name: "Bell", emoji: "🔔", notes: [{ f: 880, at: 0, len: 2.2 }, { f: 1760, at: 0, len: 1.2, vol: 0.25 }, { f: 2637, at: 0, len: 0.8, vol: 0.12 }] },
+  { id: "bell", name: "Bell", notes: [{ f: 880, at: 0, len: 2.2 }, { f: 1760, at: 0, len: 1.2, vol: 0.25 }, { f: 2637, at: 0, len: 0.8, vol: 0.12 }] },
   {
     id: "bubble",
     name: "Bubbles",
-    emoji: "🫧",
     notes: [
       { f: 400, to: 900, at: 0, len: 0.16 },
       { f: 500, to: 1100, at: 0.18, len: 0.16 },
@@ -46,13 +44,11 @@ export const TONES: { id: ToneId; name: string; emoji: string; notes: Note[] }[]
   {
     id: "harp",
     name: "Harp",
-    emoji: "🪕",
     notes: [392, 493.88, 587.33, 739.99, 880].map((f, i) => ({ f, at: i * 0.09, len: 1.1, wave: "triangle" as const, vol: 0.8 })),
   },
   {
     id: "sunrise",
     name: "Sunrise",
-    emoji: "🌅",
     notes: [
       { f: 261.63, at: 0, len: 1.6, vol: 0.6 },
       { f: 329.63, at: 0.3, len: 1.4, vol: 0.6 },
@@ -63,7 +59,6 @@ export const TONES: { id: ToneId; name: string; emoji: string; notes: Note[] }[]
   {
     id: "digital",
     name: "Digital",
-    emoji: "📟",
     notes: [
       { f: 1200, at: 0, len: 0.09, wave: "square", vol: 0.35 },
       { f: 1200, at: 0.16, len: 0.09, wave: "square", vol: 0.35 },
@@ -73,7 +68,6 @@ export const TONES: { id: ToneId; name: string; emoji: string; notes: Note[] }[]
   {
     id: "softpulse",
     name: "Soft pulse",
-    emoji: "💗",
     notes: [
       { f: 440, at: 0, len: 0.5, vol: 0.7 },
       { f: 440, at: 0.6, len: 0.5, vol: 0.7 },

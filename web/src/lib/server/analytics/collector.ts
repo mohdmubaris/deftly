@@ -110,3 +110,11 @@ export async function readLive(now = new Date()) {
   const rep = buildReport(buckets, buckets, keys, 8);
   return { activeNow, at: now.toISOString(), pageviews: rep.totals.pageviews, pages: rep.pages, countries: rep.countries, series: rep.series };
 }
+
+/** Server-side counters (no session, no person): e.g. purchases and estimated revenue. */
+export function recordServerCounters(counters: Record<string, number>, now = new Date()) {
+  const d = deltaFor(counters, "", now);
+  d.sessions = [];
+  enqueue(d);
+  void flushSoon();
+}

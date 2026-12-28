@@ -1,6 +1,18 @@
 "use client";
-import { ctx2d, makeCanvas, releaseCanvas, bitmapSize, type Bitmap } from "./canvas";
-import { coverRect, outputDims, placeSubject, type Ellipse, type Layout, type OutputSizeId, type Size } from "./geometry";
+import { bitmapSize, ctx2d, makeCanvas, releaseCanvas, type Bitmap } from "./canvas";
+import { coverRect, type Ellipse, type Size } from "./geometry";
+import {
+  canvasSize,
+  contactEllipse,
+  dropShadowOffset,
+  outlineOffsets,
+  placeCutout,
+  shadowBlurPx,
+  type CanvasPresetId,
+  type OutlineSettings,
+  type ResolutionId,
+  type ShadowSettings,
+} from "./layout";
 import type { Bounds } from "./mask";
 
 export type BackdropSpec =
@@ -8,29 +20,43 @@ export type BackdropSpec =
   | { kind: "color"; color: string }
   | { kind: "gradient"; id: string }
   | { kind: "studio" }
-  | { kind: "blur" }
+  | { kind: "blur"; amount: number }
+  | { kind: "image" }
   | { kind: "ai" };
 
+/** Everything about the finished look — applied to every photo in the batch. */
 export interface Look {
-  layout: Layout;
   backdrop: BackdropSpec;
-  shadow: boolean;
+  shadow: ShadowSettings;
+  outline: OutlineSettings;
+  canvas: CanvasPresetId;
+  resolution: ResolutionId;
+  padding: number;
+  centre: boolean;
+  custom: Size;
 }
 
-export const BRAND_RED = "#E5243B";
+/* Backdrop presets are image content (drawn into the exported picture), so they carry literal colours. */
 export const SOLID_COLORS = [
   { id: "white", label: "White", color: "#FFFFFF" },
   { id: "black", label: "Black", color: "#0B0B0C" },
-  { id: "red", label: "Brand red", color: BRAND_RED },
+  { id: "red", label: "Red", color: "#E5243B" },
+  { id: "peach", label: "Peach", color: "#FFE6D8" },
+  { id: "lavender", label: "Lavender", color: "#ECE6FF" },
+  { id: "mint", label: "Mint", color: "#DDF5E6" },
+  { id: "butter", label: "Butter", color: "#FFF2C7" },
+  { id: "sky", label: "Sky", color: "#DDEBFF" },
+  { id: "passport", label: "Passport blue", color: "#D9E6F2" },
 ] as const;
 
 export const GRADIENTS = [
-  { id: "crimson", label: "Crimson", stops: ["#7A0A16", "#E5243B", "#FF8A92"] },
-  { id: "blush", label: "Blush", stops: ["#FFF3F4", "#FFC2C8"] },
-  { id: "midnight", label: "Midnight", stops: ["#0B0B0C", "#40101A"] },
-  { id: "sky", label: "Sky", stops: ["#EEF6FF", "#A9CCFF"] },
+  { id: "peach", label: "Peach", stops: ["#FFF4EC", "#FFD2BC"] },
+  { id: "lavender", label: "Lavender", stops: ["#F6F2FF", "#D8CCFF"] },
   { id: "mint", label: "Mint", stops: ["#EFFFF7", "#A6EACD"] },
-  { id: "sand", label: "Sand", stops: ["#FFF9EF", "#E9D0A8"] },
+  { id: "sky", label: "Sky", stops: ["#EEF6FF", "#A9CCFF"] },
+  { id: "butter", label: "Butter", stops: ["#FFFBEA", "#FFE39A"] },
+  { id: "dusk", label: "Dusk", stops: ["#FFE1E6", "#D8CCFF"] },
+  { id: "midnight", label: "Midnight", stops: ["#0B0B0C", "#40101A"] },
 ] as const;
 
 export const gradientCss = (id: string) => {
@@ -41,36 +67,40 @@ export const STUDIO_CSS = "radial-gradient(circle at 50% 42%, #FCFCFD 0%, #EEEEF
 
 export interface RenderInput {
   original: Bitmap;
-  cutout: Bitmap;
-  /** The coordinate frame the photo/cut-out are drawn in (photo size, capped). */
+  /** The subject on transparency, aligned to the photo (any size with the photo's aspect ratio). */
+  cutout: Bitmap | HTMLCanvasElement;
+  /** The coordinate frame for bounds (photo size, capped). */
   work: Size;
   bounds: Bounds | null;
   look: Look;
-  size: OutputSizeId;
-  aiImage?: Bitmap | null;
-  /** Preview: cap the long edge (output geometry is scaled down uniformly). */
+  /** User's own backdrop photo or the AI-generated one. */
+  backdropImage?: Bitmap | null;
+  /** Preview: cap the long edge (geometry is scaled down uniformly). */
   maxSide?: number;
-  /** JPG: no transparency — transparent areas become white. */
+  /** JPEG: no transparency — transparent areas become white. */
   opaque?: boolean;
 }
 
+export const outputSizeFor = (look: Look, work: Size, bounds: Bounds | null): Size =>
+  canvasSize(look.canvas, work, bounds, { resolution: look.resolution, padding: look.padding, custom: look.custom });
+
 function frame(input: RenderInput) {
-  const out = outputDims(input.size, input.look.layout, input.work.w, input.work.h);
+  const out = outputSizeFor(input.look, input.work, input.bounds);
   const k = input.maxSide ? Math.min(1, input.maxSide / Math.max(out.w, out.h)) : 1;
   const canvas = makeCanvas(out.w * k, out.h * k);
   const ctx = ctx2d(canvas);
-  ctx.scale(canvas.width / out.w, canvas.height / out.h);
-  const place = placeSubject(input.look.layout, input.work.w, input.work.h, out.w, out.h, input.bounds);
-  return { out, canvas, ctx, place };
+  const sx = canvas.width / out.w;
+  ctx.scale(sx, canvas.height / out.h);
+  const place = placeCutout(input.look.canvas, out, input.work, input.bounds, input.look.padding, input.look.centre);
+  return { out, canvas, ctx, place, k: sx };
 }
 
 const supportsFilter = (ctx: CanvasRenderingContext2D) => typeof (ctx as { filter?: unknown }).filter === "string";
 
-function drawBlurred(ctx: CanvasRenderingContext2D, src: Bitmap, srcSize: Size, out: Size, canvasPx: number) {
+function drawBlurred(ctx: CanvasRenderingContext2D, src: Bitmap, srcSize: Size, out: Size, canvasPx: number, amount: number) {
   const r = coverRect(srcSize.w, srcSize.h, out.w, out.h);
   if (supportsFilter(ctx)) {
-    const blurPx = Math.max(4, Math.round(canvasPx * 0.03));
-    // Draw oversized so the blur's soft edge falls outside the canvas.
+    const blurPx = Math.max(2, Math.round(canvasPx * 0.006 * amount));
     const pad = (Math.max(out.w, out.h) / canvasPx) * blurPx * 2;
     ctx.save();
     ctx.filter = `blur(${blurPx}px)`;
@@ -78,8 +108,8 @@ function drawBlurred(ctx: CanvasRenderingContext2D, src: Bitmap, srcSize: Size, 
     ctx.restore();
     return;
   }
-  // Fallback: downscale hard, then upscale smoothly.
-  const tiny = makeCanvas(Math.max(2, out.w / 28), Math.max(2, out.h / 28));
+  const div = Math.max(4, amount * 5);
+  const tiny = makeCanvas(Math.max(2, out.w / div), Math.max(2, out.h / div));
   const t = ctx2d(tiny);
   t.drawImage(src, (r.x / out.w) * tiny.width, (r.y / out.h) * tiny.height, (r.w / out.w) * tiny.width, (r.h / out.h) * tiny.height);
   ctx.drawImage(tiny, 0, 0, out.w, out.h);
@@ -113,19 +143,20 @@ function drawBackdrop(ctx: CanvasRenderingContext2D, input: RenderInput, out: Si
     }
     case "blur":
       fill("#FFFFFF");
-      return drawBlurred(ctx, input.original, input.work, out, canvasPx);
+      return drawBlurred(ctx, input.original, input.work, out, canvasPx, b.amount);
+    case "image":
     case "ai": {
-      if (!input.aiImage) return;
-      const s = bitmapSize(input.aiImage);
+      if (!input.backdropImage) return;
+      const s = bitmapSize(input.backdropImage);
       const r = coverRect(s.w, s.h, out.w, out.h);
-      ctx.drawImage(input.aiImage, r.x, r.y, r.w, r.h);
+      ctx.drawImage(input.backdropImage, r.x, r.y, r.w, r.h);
       return;
     }
   }
 }
 
-/** Soft contact shadow: a wide faint ellipse plus a tighter, darker core. */
-function drawShadow(ctx: CanvasRenderingContext2D, e: Ellipse) {
+/** Soft ground shadow: a wide faint ellipse plus a tighter, darker core. */
+function drawContact(ctx: CanvasRenderingContext2D, e: Ellipse, opacity: number) {
   const blob = (rx: number, ry: number, alpha: number) => {
     ctx.save();
     ctx.translate(e.cx, e.cy);
@@ -140,16 +171,54 @@ function drawShadow(ctx: CanvasRenderingContext2D, e: Ellipse) {
     ctx.fill();
     ctx.restore();
   };
-  blob(e.rx * 1.1, e.ry * 1.6, 0.16);
-  blob(e.rx * 0.62, e.ry * 0.7, 0.3);
+  const k = opacity / 0.35;
+  blob(e.rx * 1.1, e.ry * 1.6, Math.min(1, 0.16 * k));
+  blob(e.rx * 0.62, e.ry * 0.7, Math.min(1, 0.3 * k));
 }
 
-/** The finished image: backdrop → shadow → subject. */
+/** Silhouette of the cut-out filled with one colour. */
+function silhouette(src: Bitmap | HTMLCanvasElement, color: string): HTMLCanvasElement {
+  const s = src instanceof HTMLCanvasElement ? { w: src.width, h: src.height } : bitmapSize(src);
+  const c = makeCanvas(s.w, s.h);
+  const ctx = ctx2d(c);
+  ctx.drawImage(src, 0, 0);
+  ctx.globalCompositeOperation = "source-in";
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, s.w, s.h);
+  return c;
+}
+
+/** The finished image: backdrop → shadow → outline → subject. */
 export function renderComposite(input: RenderInput): HTMLCanvasElement {
-  const { out, canvas, ctx, place } = frame(input);
+  const { out, canvas, ctx, place, k } = frame(input);
+  const { look } = input;
   drawBackdrop(ctx, input, out, Math.max(canvas.width, canvas.height));
-  if (input.look.shadow && place.shadow) drawShadow(ctx, place.shadow);
-  ctx.drawImage(input.cutout, place.x, place.y, input.work.w * place.scale, input.work.h * place.scale);
+  const dw = input.work.w * place.scale;
+  const dh = input.work.h * place.scale;
+  const subjectLong = Math.max(place.subject.w, place.subject.h);
+
+  const outlinePx = look.outline.on ? (look.outline.width / 1000) * Math.max(out.w, out.h) : 0;
+  const outline = outlinePx > 0 ? silhouette(input.cutout, look.outline.color) : null;
+  const drawShape = (dx: number) => {
+    if (outline) for (const [ox, oy] of outlineOffsets(outlinePx)) ctx.drawImage(outline, place.x + ox + dx, place.y + oy, dw, dh);
+    ctx.drawImage(input.cutout, place.x + dx, place.y, dw, dh);
+  };
+
+  if (look.shadow.kind === "contact" && input.bounds) drawContact(ctx, contactEllipse(place.subject, look.shadow), look.shadow.opacity);
+  if (look.shadow.kind === "drop" && look.shadow.opacity > 0) {
+    const { dx, dy } = dropShadowOffset(look.shadow.angle, look.shadow.distance, subjectLong);
+    // Draw the shape far off-canvas and throw only its shadow back in (works without ctx.filter).
+    const far = out.w + out.h + subjectLong * 2;
+    ctx.save();
+    ctx.shadowColor = `rgba(0,0,0,${look.shadow.opacity})`;
+    ctx.shadowBlur = shadowBlurPx(look.shadow.blur, subjectLong) * k;
+    ctx.shadowOffsetX = (far + dx) * k;
+    ctx.shadowOffsetY = dy * k;
+    drawShape(-far);
+    ctx.restore();
+  }
+  drawShape(0);
+  if (outline) releaseCanvas(outline);
   return canvas;
 }
 

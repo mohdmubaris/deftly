@@ -3,25 +3,17 @@ import { Archive, ArchiveRestore, Check, Hash, Pin, RotateCcw, Search, StickyNot
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useMemo, useState, type ReactNode } from "react";
 import { toast } from "sonner";
-import { Emoji3D } from "@/components/site/emoji3d";
 import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/ui/segmented";
 import { haptic } from "@/lib/client/haptics";
 import { deleteNote, emptyTrash, newNotesId, putNote } from "@/lib/client/notes-db";
 import { cn } from "@/lib/utils/cn";
+import { EmptyState } from "./empty-state";
 import { MarkdownView } from "./markdown-view";
 import { toggleTaskLine } from "./markdown-lite";
-import { allTags, daysLeftInTrash, filterNotes, makeNote, NOTE_COLOR_VAR, type Note, type NoteColor } from "./notes-model";
+import { allTags, daysLeftInTrash, filterNotes, makeNote, splitQuickNote, NOTE_COLOR_VAR, type Note, type NoteColor } from "./notes-model";
 import { ColorDots, NoteEditor } from "./note-editor";
 import { Sheet } from "./sheet";
-
-/** "First line\nrest" → title + body (a single line becomes the body). */
-export function splitQuickNote(text: string): { title: string; body: string } {
-  const t = text.trim();
-  const nl = t.indexOf("\n");
-  if (nl === -1) return { title: "", body: t };
-  return { title: t.slice(0, nl).trim().slice(0, 300), body: t.slice(nl + 1).trim() };
-}
 
 export function QuickAdd({ onAdded, compact }: { onAdded?: (n: Note) => void; compact?: boolean }) {
   const [text, setText] = useState("");
@@ -36,11 +28,11 @@ export function QuickAdd({ onAdded, compact }: { onAdded?: (n: Note) => void; co
       setText("");
       onAdded?.(n);
     } catch (e) {
-      toast.error((e as Error).message || "Couldn't save this note 😅");
+      toast.error((e as Error).message || "Couldn't save this note");
     }
   };
   return (
-    <div className="rounded-[24px] border border-line p-3 shadow-sm transition-colors" style={{ background: NOTE_COLOR_VAR[color] }}>
+    <div className="rounded-[16px] border border-line p-3 shadow-sm transition-colors" style={{ background: NOTE_COLOR_VAR[color] }}>
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
@@ -78,7 +70,7 @@ function NoteCard({ note, onOpen, now }: { note: Note; onOpen: () => void; now: 
       initial={reduce ? false : { opacity: 0, y: 12, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
-      className="group relative mb-4 cursor-pointer break-inside-avoid rounded-[24px] border border-black/5 p-4 shadow-[0_8px_24px_-18px_rgb(0_0_0/0.4)] transition-shadow hover:shadow-[0_14px_34px_-18px_rgb(0_0_0/0.45)] dark:border-white/5"
+      className="group relative mb-4 cursor-pointer break-inside-avoid rounded-[16px] border border-black/5 p-4 shadow-[0_8px_24px_-18px_rgb(0_0_0/0.4)] transition-shadow hover:shadow-[0_14px_34px_-18px_rgb(0_0_0/0.45)] dark:border-white/5"
       style={{ background: NOTE_COLOR_VAR[note.color] }}
       onClick={trashed ? undefined : onOpen}
       onKeyDown={(e) => !trashed && (e.key === "Enter" || e.key === " ") && e.target === e.currentTarget && (e.preventDefault(), onOpen())}
@@ -86,9 +78,9 @@ function NoteCard({ note, onOpen, now }: { note: Note; onOpen: () => void; now: 
       aria-label={note.title || "Note"}
     >
       {note.pinned && <Pin className="absolute end-3 top-3 h-4 w-4 fill-current text-accent" aria-label="Pinned" />}
-      {note.title && <h3 className="pe-6 text-[16px] font-bold leading-snug tracking-tight text-p-ink">{note.title}</h3>}
+      {note.title && <h3 className="pe-6 text-[16px] font-semibold leading-snug tracking-tight text-ink">{note.title}</h3>}
       {note.body.trim() && (
-        <MarkdownView source={note.body} clamp className={cn("text-p-ink/85", note.title && "mt-1.5")} onToggleTask={trashed ? undefined : (line) => update({ body: toggleTaskLine(note.body, line) })} />
+        <MarkdownView source={note.body} clamp className={cn("text-ink-2", note.title && "mt-1.5")} onToggleTask={trashed ? undefined : (line) => update({ body: toggleTaskLine(note.body, line) })} />
       )}
       {note.checklist.length > 0 && (
         <ul className="mt-2 space-y-1">
@@ -102,7 +94,7 @@ function NoteCard({ note, onOpen, now }: { note: Note; onOpen: () => void; now: 
                   haptic("tick");
                   update({ checklist: note.checklist.map((x, j) => (j === i ? { ...x, done: !x.done } : x)) });
                 }}
-                className="flex items-start gap-2 text-start text-[14px] text-p-ink/85"
+                className="flex items-start gap-2 text-start text-[14px] text-ink-2"
               >
                 <span className={cn("mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-[5px] border", c.done ? "border-accent bg-accent text-accent-ink" : "border-ink-3")}>{c.done && <Check className="h-3 w-3" />}</span>
                 <span className={cn(c.done && "text-ink-3 line-through")}>{c.text}</span>
@@ -116,7 +108,7 @@ function NoteCard({ note, onOpen, now }: { note: Note; onOpen: () => void; now: 
       {note.tags.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1">
           {note.tags.map((t) => (
-            <span key={t} className="rounded-full bg-black/5 px-2 py-0.5 text-[11px] font-semibold text-p-ink/80 dark:bg-white/10">
+            <span key={t} className="rounded-full bg-black/5 px-2 py-0.5 text-[11px] font-semibold text-ink-2 dark:bg-white/10">
               #{t}
             </span>
           ))}
@@ -154,7 +146,7 @@ function NoteCard({ note, onOpen, now }: { note: Note; onOpen: () => void; now: 
                 label="Archive"
                 onClick={() => {
                   update({ state: "archived", pinned: false });
-                  toast("Archived 📦", { action: { label: "Undo", onClick: () => void putNote({ ...note, updatedAt: Date.now() }) } });
+                  toast("Archived", { action: { label: "Undo", onClick: () => void putNote({ ...note, updatedAt: Date.now() }) } });
                 }}
               >
                 <Archive className="h-4 w-4" />
@@ -165,7 +157,7 @@ function NoteCard({ note, onOpen, now }: { note: Note; onOpen: () => void; now: 
               danger
               onClick={() => {
                 update({ state: "trashed", trashedAt: Date.now(), pinned: false });
-                toast("Moved to trash 🗑️", { description: "Kept for 30 days.", action: { label: "Undo", onClick: () => void putNote({ ...note, updatedAt: Date.now() }) } });
+                toast("Moved to trash", { description: "Kept for 30 days.", action: { label: "Undo", onClick: () => void putNote({ ...note, updatedAt: Date.now() }) } });
               }}
             >
               <Trash2 className="h-4 w-4" />
@@ -269,11 +261,9 @@ export function NotesBoard({ notes }: { notes: Note[] }) {
       )}
 
       {shown.length === 0 ? (
-        <div className="grid place-items-center rounded-[28px] border border-dashed border-line px-6 py-14 text-center">
-          <Emoji3D name={shelf === "trashed" ? "sparkles" : "notepad"} size={72} motion="bob" />
-          <p className="mt-3 text-lg font-bold text-ink">{query || tag ? "No notes match" : shelf === "active" ? "Your notes live here" : shelf === "archived" ? "Nothing archived" : "Trash is empty"}</p>
-          <p className="mt-1 max-w-sm text-sm text-ink-2">{shelf === "active" && !query && !tag ? "Write one above, or press Ctrl/⌘ K anywhere on Deftly and choose “Quick note”." : "Try a different search or tag."}</p>
-        </div>
+        <EmptyState icon={shelf === "trashed" ? Trash2 : shelf === "archived" ? Archive : StickyNote} title={query || tag ? "No notes match" : shelf === "active" ? "Your notes live here" : shelf === "archived" ? "Nothing archived" : "Trash is empty"}>
+          {shelf === "active" && !query && !tag ? "Write one above, or press Ctrl/⌘ K anywhere on Deftly and choose “Quick note”" : "Try a different search or tag"}
+        </EmptyState>
       ) : (
         <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
           <AnimatePresence initial={false}>
@@ -292,7 +282,7 @@ export function NotesBoard({ notes }: { notes: Note[] }) {
             onClose={() => setEditing(null)}
             onSave={(n) => {
               void putNote(n);
-              if (n.state === "trashed" && editing.state !== "trashed") toast("Moved to trash 🗑️", { description: "Kept for 30 days.", action: { label: "Undo", onClick: () => void putNote({ ...editing, updatedAt: Date.now() }) } });
+              if (n.state === "trashed" && editing.state !== "trashed") toast("Moved to trash", { description: "Kept for 30 days.", action: { label: "Undo", onClick: () => void putNote({ ...editing, updatedAt: Date.now() }) } });
             }}
           />
         )}
