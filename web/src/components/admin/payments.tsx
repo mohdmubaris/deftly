@@ -149,7 +149,7 @@ function Editor({ data, onSaved }: { data: View; onSaved: (v: View) => void }) {
   };
 
   return (
-    <div className="grid gap-4 pb-20" data-testid="admin-payments">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 pb-20" data-testid="admin-payments">
       <Panel
         title="Selling plans"
         description="Turn this on when at least one place to buy is ready: the website below, or the products in App Store Connect and Google Play."

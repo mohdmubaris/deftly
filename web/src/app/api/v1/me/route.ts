@@ -5,6 +5,7 @@ import { requireUser } from "@/lib/server/auth";
 import { devRemoveAccount } from "@/lib/server/dev-accounts";
 import { adminApp } from "@/lib/server/firebase-admin";
 import { route } from "@/lib/server/http";
+import { subscriberId } from "@/lib/server/newsletter";
 import { unsubscribeToken } from "@/lib/server/push";
 import { creditStatus } from "@/lib/server/quota";
 import { getSettings } from "@/lib/server/settings";
@@ -34,6 +35,7 @@ export const DELETE = route(async (req) => {
   const devices = await store.listDevicesForUser(user.uid);
   await Promise.allSettled(devices.map((d) => unsubscribeToken(d.token, ["all", d.platform])));
   await store.deleteUserData(user.uid);
+  if (user.email) await store.removeSubscriber(subscriberId(user.email.toLowerCase()));
   const app = adminApp();
   if (app) await getAuth(app).deleteUser(user.uid);
   else {

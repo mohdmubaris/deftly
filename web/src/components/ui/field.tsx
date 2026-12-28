@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils/cn";
 
 const control =
-  "w-full rounded-[14px] border border-line bg-surface px-3.5 text-[15px] text-ink placeholder:text-ink-3 outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/15 disabled:opacity-60";
+  "w-full rounded-[10px] border border-line bg-surface px-3.5 text-[15px] text-ink placeholder:text-ink-3 outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/15 disabled:opacity-60";
 
 export function Input({ className, ...p }: ComponentProps<"input">) {
   return <input className={cn(control, "h-11", className)} {...p} />;

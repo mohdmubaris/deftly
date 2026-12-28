@@ -71,12 +71,12 @@ export function Swatch({
         if (!active) haptic("tick");
         onClick();
       }}
-      className="group flex w-[68px] shrink-0 flex-col items-center gap-1.5 rounded-2xl p-1 text-center"
+      className="group flex w-[68px] shrink-0 flex-col items-center gap-1.5 rounded-[12px] p-1 text-center"
     >
       <span
         style={style}
         className={cn(
-          "relative grid h-14 w-14 place-items-center overflow-hidden rounded-2xl border border-line transition-[box-shadow,transform] group-hover:-translate-y-0.5",
+          "relative grid h-14 w-14 place-items-center overflow-hidden rounded-[12px] border border-line transition-[box-shadow,transform] group-hover:-translate-y-0.5",
           active && "ring-2 ring-accent ring-offset-2 ring-offset-surface",
           className,
         )}

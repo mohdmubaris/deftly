@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { ButtonLink } from "@/components/ui/button";
 import { useAuth } from "@/lib/client/auth";
 import { cn } from "@/lib/utils/cn";
 import { Logo } from "./logo";
@@ -17,7 +16,7 @@ const NAV = [
   { href: "/pricing", label: "Pricing" },
   { href: "/library", label: "My files" },
   { href: "/download", label: "Get the app" },
-  { href: "/privacy", label: "Privacy" },
+  { href: "/blog", label: "Blog" },
 ];
 
 export function openCommandPalette() {
@@ -84,7 +83,7 @@ export function SiteHeader() {
     <header className="wrap pointer-events-none sticky top-0 z-40 h-0 !px-3 pt-3 sm:!px-5 lg:!px-[5vw] [&>*]:pointer-events-auto">
       <div
         className={cn(
-          "relative flex h-14 items-center gap-2 rounded-[14px] bg-surface ps-4 pe-2 transition-shadow duration-150",
+          "relative flex h-14 items-center gap-2 rounded-[10px] bg-surface ps-4 pe-2 transition-shadow duration-150",
           scrolled || menu ? "shadow-[0_0_0_1px_var(--line),0_8px_24px_rgb(0_0_0/0.06)]" : "shadow-[0_0_0_1px_var(--line)]",
         )}
       >
@@ -128,7 +127,7 @@ export function SiteHeader() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="glass mt-2 max-h-[calc(100dvh-88px)] overflow-y-auto rounded-[14px] p-1 md:hidden"
+            className="glass mt-2 max-h-[calc(100dvh-88px)] overflow-y-auto rounded-[10px] p-1 md:hidden"
           >
             <p className="px-4 pb-1 pt-3 text-[13px] text-ink-3">Tools</p>
             <ul className="grid grid-cols-2 gap-1 px-1 pb-2">

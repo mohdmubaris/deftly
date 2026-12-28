@@ -16,8 +16,8 @@ export const nextId = (prefix = "i") => `${prefix}${++seq}`;
 /** A selected file with its size and a "remove" button. */
 export function FileSummary({ file, onClear, detail, icon }: { file: File; onClear?: () => void; detail?: ReactNode; icon?: ReactNode }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3">
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">{icon ?? <FileText className="h-5 w-5" />}</span>
+    <div className="flex items-center gap-3 rounded-[12px] border border-line bg-surface p-3">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[10px] bg-accent/10 text-accent">{icon ?? <FileText className="h-5 w-5" />}</span>
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold text-ink" title={file.name}>
           {file.name}
@@ -57,7 +57,7 @@ export function SizeCompare({ before, after, className }: { before: number; afte
 /** Loader + label + optional progress bar for long jobs. */
 export function Busy({ label, value, onCancel }: { label: string; value?: number | null; onCancel?: () => void }) {
   return (
-    <div className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4" aria-live="polite">
+    <div className="flex items-center gap-4 rounded-[12px] border border-line bg-surface p-4" aria-live="polite">
       <LensLoader size={36} label={label} />
       <div className="min-w-0 flex-1 space-y-2">
         <p className="text-sm font-medium text-ink">{label}</p>

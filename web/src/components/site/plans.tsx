@@ -112,7 +112,7 @@ export function Plans({ compact }: { compact?: boolean }) {
           >
             <div className="flex items-center justify-between">
               <h3 className="text-base font-medium text-ink">{c.name}</h3>
-              {c.id === "plus" && <span className="text-xs text-accent">Most chosen</span>}
+              {c.id === "plus" && <span className="text-xs text-accent">Good for most people</span>}
             </div>
             <p className="mt-1 text-sm text-ink-2">{c.tagline}</p>
             <p className="tabular mt-6 text-[32px] font-medium leading-none tracking-[-0.02em] text-ink">{c.price}</p>

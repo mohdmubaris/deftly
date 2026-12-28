@@ -2,21 +2,42 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";
 import { Logo } from "./logo";
+import { NewsletterForm } from "./newsletter-form";
 
 export function SiteFooter() {
   return (
     <footer className="mt-20 border-t border-line bg-surface sm:mt-24">
-      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div className="space-y-3">
+      <div className="wrap grid items-center gap-6 border-b border-line py-10 lg:grid-cols-[1fr_auto]">
+        <div>
+          <h2 className="text-lg font-medium text-ink">New tools and file tips by email</h2>
+          <p className="mt-1 text-sm text-ink-2">How to get photos, PDFs and recordings into the format you need.</p>
+        </div>
+        <NewsletterForm />
+      </div>
+      <div className="wrap grid grid-cols-2 gap-10 py-14 sm:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]">
+        <div className="col-span-full space-y-3 lg:col-span-1">
           <Logo />
           <p className="max-w-xs text-sm leading-relaxed text-ink-2">File tools that run on your device. Your files stay on your phone, in your own cloud or in your browser, never on our servers.</p>
         </div>
         <FooterCol title="Tools" links={TOOLS.map((t) => ({ href: `/tools/${t.slug}`, label: t.name }))} />
         <FooterCol
+          title="Learn"
+          links={[
+            { href: "/blog", label: "Blog" },
+            { href: "/how-to", label: "How-to guides" },
+            { href: "/convert", label: "File converters" },
+            { href: "/convert/heic-to-jpg", label: "HEIC to JPG" },
+            { href: "/convert/jpg-to-pdf", label: "JPG to PDF" },
+            { href: "/how-to/sign-a-pdf-online", label: "Sign a PDF" },
+            { href: "/how-to/compress-video-for-whatsapp", label: "Compress for WhatsApp" },
+          ]}
+        />
+        <FooterCol
           title="Deftly"
           links={[
             { href: "/download", label: "iPhone and Android apps" },
             { href: "/tools", label: "All tools" },
+            { href: "/pricing", label: "Pricing" },
             { href: "/library", label: "My files (this browser)" },
             { href: "/account", label: "Account" },
           ]}

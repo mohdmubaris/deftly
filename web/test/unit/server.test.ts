@@ -9,6 +9,8 @@ import { DELETE as meDELETE, GET as meGET } from "@/app/api/v1/me/route";
 import { DEFAULT_SETTINGS, normalizeSettings } from "@/lib/config-schema";
 import { mask, open, seal } from "@/lib/server/crypto";
 import { devIssueSession, devSessionEmail, devSignIn, devSignUp } from "@/lib/server/dev-accounts";
+import { PUT as billingPUT } from "@/app/api/admin/billing/route";
+import { clientIp } from "@/lib/server/rate-limit";
 import { consumeAiQuota } from "@/lib/server/quota";
 import { getStore } from "@/lib/server/store";
 import { addAdminSchema, notificationSchema, saveIntegrationSchema } from "@/lib/validation";
@@ -153,5 +155,24 @@ describe("local sign-in", () => {
     expect(ok.ok && devSessionEmail(ok.token)).toBe("pw@example.com");
     const forged = await meGET(new Request("http://localhost/api/v1/me", { headers: { Authorization: "Bearer dev:pw@example.com" } }), ctx);
     expect(forged.status).not.toBe(200);
+  });
+});
+
+describe("client address", () => {
+  it("ignores addresses the caller made up", () => {
+    const r = (xf: string) => new Request("http://localhost/", { headers: { "x-forwarded-for": xf } });
+    expect(clientIp(r("1.1.1.1, 203.0.113.9"))).toBe("203.0.113.9");
+    expect(clientIp(r("203.0.113.9"))).toBe("203.0.113.9");
+  });
+});
+
+describe("payment keys", () => {
+  it("saves one key on its own and only ever returns it masked", async () => {
+    const key = "sk_test_" + "0".repeat(20) + "4321";
+    const res = await billingPUT(req("/api/admin/billing", OWNER, json({ secrets: { "stripe-secret-test": key } })), ctx);
+    expect(res.status).toBe(200);
+    const text = await res.text();
+    expect(text).toContain("••••4321");
+    expect(text).not.toContain(key);
   });
 });

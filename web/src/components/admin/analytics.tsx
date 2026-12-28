@@ -242,7 +242,7 @@ function TimeSeries({ series, grain }: { series: Point[]; grain: Report["range"]
         </svg>
         {hp && hover !== null && (
           <div
-            className="pointer-events-none absolute top-2 z-10 rounded-xl border border-line bg-surface px-3 py-2 text-xs shadow-lg"
+            className="pointer-events-none absolute top-2 z-10 rounded-[10px] border border-line bg-surface px-3 py-2 text-xs shadow-lg"
             style={{ left: `${(x(hover) / W) * 100}%`, transform: `translateX(${hover > series.length / 2 ? "-105%" : "5%"})` }}
           >
             <p className="font-semibold text-ink">{fmtTick(hp.t, grain)}</p>
@@ -386,7 +386,7 @@ export function AnalyticsSection() {
       {!data ? (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-            <div key={i} className="skeleton h-20 rounded-2xl" />
+            <div key={i} className="skeleton h-20 rounded-[12px]" />
           ))}
         </div>
       ) : (

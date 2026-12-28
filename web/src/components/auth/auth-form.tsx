@@ -104,7 +104,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
           <p className="mt-1 text-ink-2">{t.sub}</p>
 
           {!auth.configured && !auth.devMode && (
-            <p className="mt-6 rounded-2xl bg-warning/12 p-4 text-sm text-warning" data-testid="auth-not-configured">
+            <p className="mt-6 rounded-[12px] bg-warning/12 p-4 text-sm text-warning" data-testid="auth-not-configured">
               Sign-in isn&apos;t set up on this site yet. All on-device tools still work without an account.
             </p>
           )}
@@ -144,7 +144,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
           )}
 
           {sent ? (
-            <div className="mt-6 rounded-2xl bg-success/12 p-4 text-sm text-success" role="status">
+            <div className="mt-6 rounded-[12px] bg-success/12 p-4 text-sm text-success" role="status">
               <Mail className="mb-1 h-5 w-5" /> If an account exists for {email}, a reset link is on its way. Check your inbox and spam folder.
             </div>
           ) : (
@@ -176,7 +176,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                   </Field>
                 )}
                 {error && (
-                  <p className="rounded-xl bg-danger/10 px-3 py-2 text-sm text-danger" role="alert" data-testid="auth-error">
+                  <p className="rounded-[10px] bg-danger/10 px-3 py-2 text-sm text-danger" role="alert" data-testid="auth-error">
                     {error}
                   </p>
                 )}

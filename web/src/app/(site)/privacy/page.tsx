@@ -105,6 +105,21 @@ export default function PrivacyPage() {
       </ul>
       <h3>Usage counters</h3>
       <p>To keep AI features fair, we count how many AI requests each account makes per day (a number only — not the content of the requests).</p>
+      <h3>Anonymous usage statistics</h3>
+      <p>
+        We count visits, pages, tool use, country, device type, browser and the site that referred you, so we know what to improve. This runs on our own server with no cookies and no
+        outside analytics company. A random session number is kept in your browser tab and disappears when you close it. We store totals only, never your IP address, account or files, and
+        we respect your browser&apos;s &ldquo;Do Not Track&rdquo; and Global Privacy Control settings.
+      </p>
+      <h3>Purchases</h3>
+      <p>
+        If you buy a plan, the payment is handled by Apple, Google, Paddle or Stripe. We receive your plan, its renewal date, the country and currency, and a reference number, which we need to
+        turn the plan on. We never receive your card number.
+      </p>
+      <h3>Newsletter</h3>
+      <p>If you sign up for our emails, we keep your address, the date and which form you used. Every email has an unsubscribe link, which deletes your address from the list.</p>
+      <h3>Passkeys</h3>
+      <p>If you add a passkey, we store its public key and a name so you can recognise it. Your fingerprint or face never leaves your device.</p>
       <h3>Device information for notifications</h3>
       <p>If you allow notifications in the app, we store a push token, the platform (iOS or Android), app version and language so we can send announcements and you can opt out.</p>
       <h3>Technical logs</h3>
@@ -127,6 +142,7 @@ export default function PrivacyPage() {
         <li>AI text recognition (enhanced OCR) — the image or page you choose.</li>
         <li>Form auto-fill — the names of the form&apos;s fields and the details you entered in &ldquo;My details&rdquo;.</li>
         <li>Transcription — the audio recording you choose. Summaries and action items — the transcript text.</li>
+        <li>Voice to to-do — the recording, then its transcript, to suggest tasks. Your notes, to-dos and reminders themselves stay on your device.</li>
         <li>Background removal (cloud option) — the photo you choose. AI backgrounds — the text description of the background.</li>
         <li>Price check — the barcode number only.</li>
       </ul>
@@ -188,6 +204,16 @@ export default function PrivacyPage() {
             <td>Barcode number only</td>
           </tr>
           <tr>
+            <td>Paddle or Stripe (one, as configured)</td>
+            <td>Payments, tax and invoices for plans bought on the website</td>
+            <td>What you enter at checkout, your email and plan</td>
+          </tr>
+          <tr>
+            <td>Hugging Face</td>
+            <td>Downloading background-removal models to your browser</td>
+            <td>Your IP address; never your photo</td>
+          </tr>
+          <tr>
             <td>Apple (Sign in with Apple, iCloud, Push Notification service) and Google (Sign-In, Play services)</td>
             <td>Sign-in, your iCloud storage, notifications, on-device ML</td>
             <td>As described in their own privacy policies</td>
@@ -224,6 +250,8 @@ export default function PrivacyPage() {
         <li>Account information and daily usage counters: while your account exists. They are deleted when you delete your account.</li>
         <li>Push tokens: until you sign out, turn off notifications, uninstall the app, or delete your account.</li>
         <li>AI request content: not stored by us. Providers may retain it briefly under their terms.</li>
+        <li>Newsletter address: until you unsubscribe or delete your account.</li>
+        <li>Purchase records: as long as tax and accounting law requires.</li>
         <li>Technical logs: kept by our hosting provider for a limited period (normally up to 30 days) for security and debugging.</li>
         <li>Admin audit logs: kept for as long as needed for security and accountability.</li>
       </ul>

@@ -46,7 +46,7 @@ export function Panel({ title, description, actions, children }: { title: string
     <section className="card p-5 sm:p-6">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-ink">{title}</h2>
+          <h2 className="text-lg font-medium text-ink">{title}</h2>
           {description && <p className="mt-0.5 max-w-2xl text-sm text-ink-2">{description}</p>}
         </div>
         {actions}
@@ -58,7 +58,7 @@ export function Panel({ title, description, actions, children }: { title: string
 
 export function ErrorNote({ error }: { error: string | null }) {
   if (!error) return null;
-  return <p className="rounded-2xl bg-danger/10 p-4 text-sm text-danger">{error}</p>;
+  return <p className="rounded-[12px] bg-danger/10 p-4 text-sm text-danger">{error}</p>;
 }
 
 export const when = (iso: string | null | undefined) => (iso ? new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)) : "—");

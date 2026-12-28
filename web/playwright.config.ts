@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = Number(process.env.E2E_PORT ?? 3000);
+const PORT = Number(process.env.E2E_PORT ?? 3012);
 
 export default defineConfig({
   testDir: "test/e2e",
@@ -27,6 +27,6 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
-    env: { DEFTLY_DEV_AUTH: "1", NEXT_PUBLIC_DEFTLY_DEV_AUTH: "1", SUPER_ADMIN_EMAILS: process.env.SUPER_ADMIN_EMAILS ?? "mohdmubaris1@gmail.com" },
+    env: { DEFTLY_DEV_AUTH: "1", NEXT_PUBLIC_DEFTLY_DEV_AUTH: "1", SUPER_ADMIN_EMAILS: "owner@example.test", DEFTLY_DEV_DATA_DIR: ".dev-data/e2e" },
   },
 });

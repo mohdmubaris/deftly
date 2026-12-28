@@ -160,7 +160,7 @@ export default function HomePage() {
       <PopularTasks />
 
       {/* FAQ */}
-      <section className="mx-auto max-w-3xl px-5 py-20 sm:px-8 sm:py-24">
+      <section className="wrap py-20 sm:py-24 [&>*]:mx-auto [&>*]:max-w-3xl">
         <SectionTitle title="Questions" />
         <HomeFaq />
       </section>

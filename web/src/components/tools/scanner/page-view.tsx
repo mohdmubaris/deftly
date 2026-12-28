@@ -81,7 +81,7 @@ export function PdfPageView({
     <div
       ref={wrap}
       dir="ltr"
-      className={cn("relative w-full overflow-hidden rounded-xl bg-white shadow-[0_10px_40px_-18px_rgb(0_0_0/0.35)] ring-1 ring-line", className)}
+      className={cn("relative w-full overflow-hidden rounded-[10px] bg-white shadow-[0_10px_40px_-18px_rgb(0_0_0/0.35)] ring-1 ring-line", className)}
       style={aspect ? { aspectRatio: String(aspect) } : { aspectRatio: "0.7071" }}
     >
       <canvas ref={canvas} aria-hidden className={cn("absolute inset-0 h-full w-full transition-opacity", ready ? "opacity-100" : "opacity-0")} />

@@ -26,7 +26,7 @@ function Preview({ file, onClose }: { file: LocalFile; onClose: () => void }) {
   const t = file.type;
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" onClick={onClose} role="dialog" aria-label={file.name}>
-      <div className="glass relative max-h-[90vh] w-full max-w-3xl overflow-auto rounded-[28px] border border-line p-4" onClick={(e) => e.stopPropagation()}>
+      <div className="glass relative max-h-[90vh] w-full max-w-3xl overflow-auto rounded-[16px] border border-line p-4" onClick={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-center justify-between gap-3">
           <p className="truncate font-semibold text-ink">{file.name}</p>
           <button type="button" onClick={onClose} className="rounded-full p-2 hover:bg-surface-2" aria-label="Close preview">
@@ -36,13 +36,13 @@ function Preview({ file, onClose }: { file: LocalFile; onClose: () => void }) {
         {url &&
           (t.startsWith("image/") ? (
             // eslint-disable-next-line @next/next/no-img-element -- local blob preview
-            <img src={url} alt={file.name} className="mx-auto max-h-[70vh] rounded-2xl bg-[repeating-conic-gradient(var(--surface-2)_0_25%,transparent_0_50%)] bg-[length:20px_20px]" />
+            <img src={url} alt={file.name} className="mx-auto max-h-[70vh] rounded-[12px] bg-[repeating-conic-gradient(var(--surface-2)_0_25%,transparent_0_50%)] bg-[length:20px_20px]" />
           ) : t.startsWith("video/") ? (
-            <video src={url} controls className="w-full rounded-2xl" />
+            <video src={url} controls className="w-full rounded-[12px]" />
           ) : t.startsWith("audio/") ? (
             <audio src={url} controls className="w-full" />
           ) : t === "application/pdf" ? (
-            <iframe src={url} title={file.name} className="h-[70vh] w-full rounded-2xl bg-white" />
+            <iframe src={url} title={file.name} className="h-[70vh] w-full rounded-[12px] bg-white" />
           ) : t.startsWith("text/") ? (
             <TextPreview blob={file.blob} />
           ) : (
@@ -61,7 +61,7 @@ function Preview({ file, onClose }: { file: LocalFile; onClose: () => void }) {
 function TextPreview({ blob }: { blob: Blob }) {
   const [text, setText] = useState("");
   useEffect(() => void blob.text().then(setText), [blob]);
-  return <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap rounded-2xl bg-surface-2 p-4 text-sm text-ink">{text}</pre>;
+  return <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap rounded-[12px] bg-surface-2 p-4 text-sm text-ink">{text}</pre>;
 }
 
 export function LibraryView() {
@@ -91,10 +91,10 @@ export function LibraryView() {
   const shownCodes = useMemo(() => (codes ?? []).filter((c) => `${c.text} ${c.note}`.toLowerCase().includes(q.toLowerCase())), [codes, q]);
 
   return (
-    <div className="mx-auto max-w-5xl px-5 py-10">
+    <div className="wrap py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="animate-rise">
-          <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">My files</h1>
+          <h1 className="text-[28px] font-medium tracking-[-0.02em] text-ink sm:text-4xl">My files</h1>
           <p className="mt-1 max-w-xl text-ink-2">
             Kept <strong className="text-ink">in this browser only</strong> — never on our servers. Clearing your browser data deletes them. Turn this off anytime in{" "}
             <Link href="/account" className="text-accent hover:underline">
@@ -135,7 +135,7 @@ export function LibraryView() {
         )}
       </div>
 
-      {error && <p className="mt-4 rounded-2xl bg-warning/12 p-4 text-sm text-warning">{error}</p>}
+      {error && <p className="mt-4 rounded-[12px] bg-warning/12 p-4 text-sm text-warning">{error}</p>}
 
       {tab === "files" ? (
         files === null ? (
@@ -225,7 +225,7 @@ function CodeRow({ code }: { code: CodeRecord }) {
 function Empty({ title, text, href = "/tools", cta = "Open a tool" }: { title: string; text: string; href?: string; cta?: string }) {
   return (
     <div className="card mt-6 flex flex-col items-center p-10 text-center" data-testid="library-empty">
-      <span className="bg-grad grid h-14 w-14 animate-float place-items-center rounded-2xl text-accent-ink">
+      <span className="bg-accent grid h-14 w-14 animate-float place-items-center rounded-[12px] text-accent-ink">
         <FolderOpen className="h-7 w-7" />
       </span>
       <p className="mt-4 text-lg font-semibold text-ink">{title}</p>

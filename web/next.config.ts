@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV !== "production";
 
 // Content Security Policy. Third-party origins: Firebase Auth (Google/Apple sign-in popups),
-// Google APIs (auth), Paddle checkout, MediaPipe models (Google storage), Tesseract language data (jsDelivr CDN).
+// Google APIs (auth), Paddle checkout, MediaPipe models (Google storage), Tesseract language data (jsDelivr CDN), background-removal models (Hugging Face).
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ""} https://apis.google.com https://cdn.jsdelivr.net https://cdn.paddle.com`,
@@ -12,7 +12,7 @@ const csp = [
   "media-src 'self' blob:",
   "font-src 'self' data:",
   "worker-src 'self' blob:",
-  "connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseapp.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com https://storage.googleapis.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com" + (isDev ? " ws: http://localhost:*" : ""),
+  "connect-src 'self' blob: data: https://*.googleapis.com https://*.firebaseapp.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com https://storage.googleapis.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://huggingface.co https://*.huggingface.co https://*.hf.co" + (isDev ? " ws: http://localhost:*" : ""),
   "frame-src 'self' blob: https://*.firebaseapp.com https://accounts.google.com https://appleid.apple.com https://buy.paddle.com https://sandbox-buy.paddle.com",
   "object-src 'none'",
   "base-uri 'self'",

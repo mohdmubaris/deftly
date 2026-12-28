@@ -37,7 +37,8 @@ export function safeHref(raw: string): string | null {
 
 const MAX_DEPTH = 4;
 
-export function parseInline(src: string, depth = 0): Inline[] {
+/** `href` decides which links survive; the default (used for notes) allows absolute links only. */
+export function parseInline(src: string, depth = 0, href: (raw: string) => string | null = safeHref): Inline[] {
   const out: Inline[] = [];
   let buf = "";
   const flush = () => {
@@ -60,7 +61,7 @@ export function parseInline(src: string, depth = 0): Inline[] {
       m = /^\*\*(?=\S)([\s\S]*?\S)\*\*/.exec(rest);
       if (m) {
         flush();
-        out.push({ t: "b", c: parseInline(m[1], depth + 1) });
+        out.push({ t: "b", c: parseInline(m[1], depth + 1, href) });
         i += m[0].length;
         continue;
       }
@@ -68,16 +69,16 @@ export function parseInline(src: string, depth = 0): Inline[] {
       m = /^([*_])(?=\S)([^*_\n]*?\S)\1(?![*_\w])/.exec(rest);
       if (m && (m[1] === "*" || !/\w/.test(src[i - 1] ?? ""))) {
         flush();
-        out.push({ t: "i", c: parseInline(m[2], depth + 1) });
+        out.push({ t: "i", c: parseInline(m[2], depth + 1, href) });
         i += m[0].length;
         continue;
       }
       // [label](url) — the URL may contain one level of balanced parentheses.
       m = /^\[([^\]\n]{1,300})\]\(((?:[^()\s]|\([^()\s]*\)){1,2000})\)/.exec(rest);
       if (m) {
-        const href = safeHref(m[2]);
+        const url = href(m[2]);
         flush();
-        if (href) out.push({ t: "a", href, c: parseInline(m[1], depth + 1) });
+        if (url) out.push({ t: "a", href: url, c: parseInline(m[1], depth + 1, href) });
         else out.push({ t: "text", v: m[1] });
         i += m[0].length;
         continue;
@@ -86,10 +87,10 @@ export function parseInline(src: string, depth = 0): Inline[] {
     // Bare URL
     const u = /^https?:\/\/[^\s<>()]+[^\s<>().,;:!?'"]/.exec(rest);
     if (u && !/[\w/]/.test(src[i - 1] ?? "")) {
-      const href = safeHref(u[0]);
-      if (href) {
+      const url = href(u[0]);
+      if (url) {
         flush();
-        out.push({ t: "a", href, c: [{ t: "text", v: u[0] }] });
+        out.push({ t: "a", href: url, c: [{ t: "text", v: u[0] }] });
         i += u[0].length;
         continue;
       }

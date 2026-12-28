@@ -28,7 +28,7 @@ export default function DownloadPage() {
       <Aurora />
       <div className="wrap grid items-center gap-12 py-14 lg:grid-cols-2">
         <div className="animate-rise">
-          <h1 className="text-balance text-4xl font-extrabold tracking-[-0.04em] text-ink sm:text-6xl">
+          <h1 className="text-balance text-4xl font-medium tracking-[-0.04em] text-ink sm:text-6xl">
             Deftly in your <span className="text-grad">pocket.</span>
           </h1>
           <p className="mt-4 max-w-lg text-lg text-ink-2">Free on iPhone and Android. Every tool works offline on your device — sign in only when you want AI extras.</p>

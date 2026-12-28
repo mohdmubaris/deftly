@@ -1,8 +1,10 @@
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Aurora } from "@/components/site/aurora";
+import { JsonLd } from "@/components/seo/json-ld";
+import { ToolReading } from "@/components/seo/tool-reading";
 import { ToolIcon } from "@/components/site/tool-icon";
+import { site } from "@/lib/site";
 import { toolById, type ToolId } from "@/lib/tools";
 
 /** Standard layout for every tool page: back link, icon, title, description, then the tool. */
@@ -10,7 +12,18 @@ export function ToolShell({ id, children }: { id: ToolId; children: ReactNode })
   const tool = toolById(id);
   return (
     <div className="relative">
-      <Aurora className="h-[420px] opacity-60" />
+      <JsonLd
+        data={{
+          "@type": "WebApplication",
+          name: `${tool.name} by ${site.name}`,
+          description: tool.description,
+          url: `${site.url}/tools/${tool.slug}`,
+          applicationCategory: "UtilitiesApplication",
+          operatingSystem: "Any (web browser), iOS, Android",
+          featureList: tool.highlights,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        }}
+      />
       <div className="wrap pb-10 pt-8">
         <Link href="/tools" className="inline-flex items-center gap-1 text-sm font-medium text-ink-2 hover:text-ink">
           <ChevronLeft className="h-4 w-4 rtl:-scale-x-100" /> All tools
@@ -23,6 +36,7 @@ export function ToolShell({ id, children }: { id: ToolId; children: ReactNode })
           </div>
         </div>
         <div className="mt-8">{children}</div>
+        <ToolReading slug={tool.slug} />
       </div>
     </div>
   );

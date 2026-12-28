@@ -6,7 +6,7 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
   return (
     <main className="grid min-h-[70dvh] place-items-center px-5 text-center">
       <div>
-        <h1 className="text-2xl font-bold text-ink">Something went wrong</h1>
+        <h1 className="text-2xl font-medium text-ink">Something went wrong</h1>
         <p className="mt-1 text-ink-2">Your files are safe — nothing was uploaded. Try again?</p>
         <div className="mt-6 flex justify-center gap-2">
           <Button onClick={reset}>

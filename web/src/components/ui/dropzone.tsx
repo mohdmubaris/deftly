@@ -49,12 +49,12 @@ export function Dropzone({
       }}
       onPaste={(e) => take(e.clipboardData.files)}
       className={cn(
-        "group flex min-h-48 cursor-pointer flex-col items-center justify-center gap-3 rounded-[28px] border-2 border-dashed p-8 text-center transition-all",
+        "group flex min-h-48 cursor-pointer flex-col items-center justify-center gap-3 rounded-[16px] border-2 border-dashed p-8 text-center transition-all",
         over ? "scale-[1.01] border-accent bg-accent/6" : "border-line bg-surface hover:border-accent/60 hover:bg-accent/[0.03]",
         className,
       )}
     >
-      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-accent/10 text-accent transition-transform group-hover:-translate-y-0.5">
+      <span className="grid h-14 w-14 place-items-center rounded-[12px] bg-accent/10 text-accent transition-transform group-hover:-translate-y-0.5">
         {icon ?? <Upload className="h-6 w-6" />}
       </span>
       <span className="text-lg font-semibold text-ink">{title}</span>

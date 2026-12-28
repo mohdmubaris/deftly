@@ -73,7 +73,7 @@ export function AccountView() {
   };
 
   return (
-    <div className="mx-auto grid max-w-3xl gap-4 px-5 py-10">
+    <div className="wrap grid gap-4 py-10 [&>*]:max-w-4xl">
       <div className="animate-rise">
         <h1 className="text-[28px] font-medium tracking-[-0.02em] text-ink sm:text-4xl">Account & settings</h1>
         <p className="mt-1 text-ink-2">Manage your profile, appearance and the data kept in this browser.</p>
@@ -255,7 +255,7 @@ export function AccountView() {
 
       {user && (
         <section className="card border-danger/30 p-5 sm:p-6">
-          <h2 className="flex items-center gap-2 text-lg font-bold text-danger">
+          <h2 className="flex items-center gap-2 text-lg font-medium text-danger">
             <Trash className="h-5 w-5" /> Delete account
           </h2>
           <p className="mt-1 text-ink-2">Permanently delete your Deftly account and everything we keep about it. Files on your devices are not affected.</p>

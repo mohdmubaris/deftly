@@ -14,7 +14,7 @@ interface Account { email: string; name: string; salt: string; hash: string; cre
 interface Session { email: string; expiresAt: number }
 interface Db { accounts: Record<string, Account>; sessions: Record<string, Session> }
 
-const FILE = path.join(process.cwd(), ".dev-data", "accounts.json");
+const FILE = path.join(process.cwd(), process.env.DEFTLY_DEV_DATA_DIR ?? ".dev-data", "accounts.json");
 const SESSION_MS = 30 * 24 * 3600 * 1000;
 const g = globalThis as unknown as { __deftlyDevDb?: Db };
 

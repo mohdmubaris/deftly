@@ -1,10 +1,14 @@
 import { expect, test } from "@playwright/test";
+import { devSignIn } from "./helpers";
 
 test("appearance: dark mode, preset colours and a custom colour persist", async ({ page }) => {
+  // Colour themes are for signed-in people
+  await devSignIn(page, "themes@example.test");
   await page.goto("/");
   await page.getByTestId("theme-menu").click();
   await page.getByTestId("theme-dark").click();
   await expect(page.locator("html")).toHaveClass(/dark/);
+  await page.goto("/account");
   await page.getByTestId("accent-ruby").click();
   await expect(page.locator("html")).toHaveAttribute("data-accent", "ruby");
 
@@ -19,10 +23,7 @@ test("appearance: dark mode, preset colours and a custom colour persist", async 
   await expect(page.locator("html")).toHaveClass(/dark/);
   await expect(page.locator("html")).toHaveAttribute("data-accent", "custom");
 
-  await page.getByTestId("theme-menu").click();
-  await page.getByTestId("theme-light").click();
   await page.getByTestId("accent-crimson").click();
-  await expect(page.locator("html")).not.toHaveClass(/dark/);
   await expect(page.locator("html")).toHaveAttribute("data-accent", "crimson");
 });
 

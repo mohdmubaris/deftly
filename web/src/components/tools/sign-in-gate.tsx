@@ -26,7 +26,7 @@ export function SignInGate({ children, enabled, what = "this AI feature" }: { ch
   if (!user) {
     return (
       <div className="card relative overflow-hidden p-6 text-center" data-testid="sign-in-gate">
-        <div aria-hidden className="bg-grad absolute inset-x-0 top-0 h-1" />
+        <div aria-hidden className="bg-accent absolute inset-x-0 top-0 h-1" />
         <Sparkles className="mx-auto h-6 w-6 text-accent" />
         <p className="mt-2 text-lg font-semibold text-ink">Sign in to use {what}</p>
         <p className="mx-auto mt-1 max-w-sm text-sm text-ink-2">It&apos;s free. We ask you to sign in so AI features stay fair for everyone. Your files still aren&apos;t stored.</p>

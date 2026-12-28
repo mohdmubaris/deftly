@@ -143,11 +143,11 @@ export function TranscriptView({
       )}
 
       {transcript.segments.length === 0 ? (
-        <p dir="auto" className="whitespace-pre-wrap rounded-2xl bg-surface-2 p-4 leading-relaxed text-ink">
+        <p dir="auto" className="whitespace-pre-wrap rounded-[12px] bg-surface-2 p-4 leading-relaxed text-ink">
           {transcript.text || "No speech was found in this recording 🤫"}
         </p>
       ) : visible.length === 0 ? (
-        <p className="rounded-2xl bg-surface-2 p-4 text-center text-sm text-ink-2">🔍 Nothing matches “{query.trim()}”.</p>
+        <p className="rounded-[12px] bg-surface-2 p-4 text-center text-sm text-ink-2">🔍 Nothing matches “{query.trim()}”.</p>
       ) : (
         <ol className="max-h-[32rem] space-y-1 overflow-y-auto pe-1" aria-label="Transcript">
           {visible.map((i) => {
@@ -155,7 +155,7 @@ export function TranscriptView({
             const prev = transcript.segments[i - 1];
             const showSpeaker = s.speaker && (query.trim() || !prev || prev.speaker !== s.speaker);
             return (
-              <li key={i} className={cn("rounded-2xl px-3 py-2.5 transition-colors", i === active ? "bg-accent/8" : "hover:bg-surface-2")}>
+              <li key={i} className={cn("rounded-[12px] px-3 py-2.5 transition-colors", i === active ? "bg-accent/8" : "hover:bg-surface-2")}>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"

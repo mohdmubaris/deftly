@@ -8,6 +8,8 @@ const copies = [
   // Image converter: AVIF / WebP wasm encoders (loaded via locateFile → /vendor/jsquash/*).
   ["node_modules/@jsquash/avif/codec/enc", `${out}/jsquash`],
   ["node_modules/@jsquash/webp/codec/enc", `${out}/jsquash`],
+  // Background remover: ONNX Runtime, loaded by matte.worker.ts from /vendor/ort/*.
+  ...["ort-wasm-simd-threaded", "ort-wasm-simd-threaded.asyncify"].flatMap((f) => ["mjs", "wasm"].map((e) => [`node_modules/onnxruntime-web/dist/${f}.${e}`, `${out}/ort/${f}.${e}`])),
 ];
 for (const [from, to] of copies) {
   if (existsSync(from)) cpSync(from, to, { recursive: true });

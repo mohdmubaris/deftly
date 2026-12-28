@@ -61,9 +61,9 @@ export function QueueRow({
       exit={{ opacity: 0, scale: 0.96 }}
       data-testid={testId}
       data-status={status}
-      className="relative flex gap-3 rounded-2xl border border-line bg-surface p-3"
+      className="relative flex gap-3 rounded-[12px] border border-line bg-surface p-3"
     >
-      <div className="relative grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-2xl bg-surface-2">
+      <div className="relative grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-[12px] bg-surface-2">
         {thumb ? (
           // eslint-disable-next-line @next/next/no-img-element -- local object URL preview
           <img src={thumb} alt="" className={cn("h-full w-full object-cover", status === "working" && "animate-pulse")} />

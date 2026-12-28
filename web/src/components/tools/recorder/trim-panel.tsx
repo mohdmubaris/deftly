@@ -94,7 +94,7 @@ export function TrimPanel({ blob, url, onTrimmed }: { blob: Blob; url: string; o
 
   return (
     <details
-      className="mt-4 rounded-2xl border border-line p-4"
+      className="mt-4 rounded-[12px] border border-line p-4"
       open={open}
       onToggle={(e) => {
         const isOpen = e.currentTarget.open;
@@ -160,7 +160,7 @@ export function TrimPanel({ blob, url, onTrimmed }: { blob: Blob; url: string; o
             </div>
             <div className="relative h-2 rounded-full bg-surface-2" aria-hidden>
               <span
-                className="bg-grad absolute inset-y-0 rounded-full"
+                className="bg-accent absolute inset-y-0 rounded-full"
                 style={{ insetInlineStart: `${(range.start / (duration || 1)) * 100}%`, width: `${((range.end - range.start) / (duration || 1)) * 100}%` }}
               />
             </div>

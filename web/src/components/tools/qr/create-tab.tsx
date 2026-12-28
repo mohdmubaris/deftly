@@ -212,15 +212,15 @@ export function CreateTab() {
           )}
           {error && <p className="text-sm text-danger" role="alert">{error}</p>}
 
-          <details className="rounded-2xl border border-line p-4 [&_summary]:cursor-pointer">
+          <details className="rounded-[12px] border border-line p-4 [&_summary]:cursor-pointer">
             <summary className="text-sm font-semibold text-ink">Style: colours, size, logo</summary>
             <div className="mt-4 space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <Field label="Foreground" htmlFor="qr-fg">
-                  <input id="qr-fg" type="color" value={fg} onChange={(e) => setFg(e.target.value)} className="h-11 w-full cursor-pointer rounded-[14px] border border-line bg-surface p-1" data-testid="qr-fg" />
+                  <input id="qr-fg" type="color" value={fg} onChange={(e) => setFg(e.target.value)} className="h-11 w-full cursor-pointer rounded-[10px] border border-line bg-surface p-1" data-testid="qr-fg" />
                 </Field>
                 <Field label="Background" htmlFor="qr-bg">
-                  <input id="qr-bg" type="color" value={bg} onChange={(e) => setBg(e.target.value)} className="h-11 w-full cursor-pointer rounded-[14px] border border-line bg-surface p-1" data-testid="qr-bg" />
+                  <input id="qr-bg" type="color" value={bg} onChange={(e) => setBg(e.target.value)} className="h-11 w-full cursor-pointer rounded-[10px] border border-line bg-surface p-1" data-testid="qr-bg" />
                 </Field>
               </div>
               {warn && (
@@ -264,7 +264,7 @@ export function CreateTab() {
         </div>
 
         <div className="space-y-3">
-          <div className="grid aspect-square place-items-center overflow-hidden rounded-[24px] border border-line bg-surface-2 p-4" data-testid="qr-preview">
+          <div className="grid aspect-square place-items-center overflow-hidden rounded-[16px] border border-line bg-surface-2 p-4" data-testid="qr-preview">
             {svg ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={svgUrl(svg)} alt="QR code preview" className="h-full w-full object-contain [image-rendering:pixelated]" />
@@ -292,7 +292,7 @@ export function CreateTab() {
         <>
           <style>{`@media print{body *{visibility:hidden!important}#qr-wifi-card,#qr-wifi-card *{visibility:visible!important}#qr-wifi-card{display:block!important;position:fixed;inset:0;margin:auto;width:90mm;height:120mm}@page{margin:12mm}}`}</style>
           <div id="qr-wifi-card" className="hidden" style={{ border: "2px solid #000", borderRadius: 24, background: "#fff", color: "#000", padding: 24, textAlign: "center" }} aria-hidden>
-            <p style={{ fontSize: 14, letterSpacing: 2, textTransform: "uppercase" }}>Wi-Fi</p>
+            <p style={{ fontSize: 14, letterSpacing: 2, textTransform: "" }}>Wi-Fi</p>
             <p style={{ fontSize: 22, fontWeight: 800, marginTop: 4, wordBreak: "break-all" }}>{f.ssid}</p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={svgUrl(svg)} alt="" style={{ width: "62mm", height: "62mm", margin: "10px auto" }} />

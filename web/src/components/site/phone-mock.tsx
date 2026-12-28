@@ -13,12 +13,12 @@ export function PhoneMock() {
             <div className="absolute inset-x-0 top-3 z-10">
               <IslandDemo />
             </div>
-            <div className="bg-grad-animated absolute inset-x-0 top-0 h-56 opacity-90" />
+            <div className="bg-accent absolute inset-x-0 top-0 h-56 opacity-90" />
             <div className="relative px-5 pt-16 text-white">
               <p className="text-sm opacity-85">Good evening</p>
-              <p className="text-2xl font-bold tracking-tight">What are we doing today?</p>
-              <div className="mt-4 flex items-center gap-3 rounded-3xl bg-black/25 p-3 backdrop-blur-md">
-                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white text-accent">
+              <p className="text-2xl font-medium tracking-tight">What are we doing today?</p>
+              <div className="mt-4 flex items-center gap-3 rounded-[16px] bg-black/25 p-3 backdrop-blur-md">
+                <span className="grid h-11 w-11 place-items-center rounded-[12px] bg-white text-accent">
                   <ToolIcon id="scanner" size="sm" />
                 </span>
                 <span>
@@ -29,7 +29,7 @@ export function PhoneMock() {
             </div>
             <div className="relative mt-6 grid grid-cols-3 gap-3 px-5">
               {TOOLS.map((t) => (
-                <div key={t.id} className="flex flex-col items-center gap-1.5 rounded-2xl bg-surface p-2.5 shadow-sm ring-1 ring-line">
+                <div key={t.id} className="flex flex-col items-center gap-1.5 rounded-[12px] bg-surface p-2.5 shadow-sm ring-1 ring-line">
                   <ToolIcon id={t.id} size="sm" />
                   <span className="text-center text-[10px] font-semibold leading-tight text-ink">{t.name.replace(" & ", " & ")}</span>
                 </div>

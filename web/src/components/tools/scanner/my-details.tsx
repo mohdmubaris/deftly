@@ -40,7 +40,7 @@ export function MyDetailsEditor({ profile, onChange, onClear }: { profile: Store
   return (
     <details className="card group p-0" data-testid="form-mydetails">
       <summary className="flex cursor-pointer list-none items-center gap-3 p-5 [&::-webkit-details-marker]:hidden">
-        <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent/10 text-accent">
+        <span className="grid h-10 w-10 place-items-center rounded-[10px] bg-accent/10 text-accent">
           <UserRound className="h-5 w-5" />
         </span>
         <span className="min-w-0 flex-1">

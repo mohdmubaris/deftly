@@ -171,7 +171,7 @@ function Working({ label, hint, onCancel }: { label: string; hint: string; onCan
 
 function ConfirmBar({ text, confirmLabel, cancelLabel, onConfirm, onCancel, testId }: { text: ReactNode; confirmLabel: string; cancelLabel: string; onConfirm: () => void; onCancel: () => void; testId: string }) {
   return (
-    <div role="alertdialog" aria-label={confirmLabel} className="mt-5 flex flex-col items-center gap-3 rounded-2xl border border-danger/30 bg-danger/8 p-4 text-center sm:flex-row sm:text-start">
+    <div role="alertdialog" aria-label={confirmLabel} className="mt-5 flex flex-col items-center gap-3 rounded-[12px] border border-danger/30 bg-danger/8 p-4 text-center sm:flex-row sm:text-start">
       <TriangleExclamationPoint aria-hidden className="h-5 w-5 shrink-0 text-danger" />
       <p className="flex-1 text-sm text-ink">{text}</p>
       <div className="flex gap-2">
@@ -575,7 +575,7 @@ export function RecorderTool() {
               </div>
 
               <div className="mt-5 text-center">
-                <div role="timer" aria-label="Recording time" data-testid="rec-timer" className="font-mono text-5xl font-bold tabular-nums tracking-tight text-ink sm:text-6xl">
+                <div role="timer" aria-label="Recording time" data-testid="rec-timer" className="font-mono text-5xl font-medium tabular-nums tracking-tight text-ink sm:text-6xl">
                   {formatTimestamp(rec.elapsed / 1000)}
                 </div>
                 <p className="mt-1 flex items-center justify-center gap-2 text-sm text-ink-2" aria-live="polite">
@@ -718,7 +718,7 @@ export function RecorderTool() {
             <span aria-hidden>·</span>
             <span>{formatBytes(clip.blob.size)}</span>
             <span aria-hidden>·</span>
-            <span className="uppercase">{clip.ext}</span>
+            <span className="">{clip.ext}</span>
             {keptAudio && <Badge tone="success">Kept in this browser</Badge>}
           </div>
 
@@ -801,7 +801,7 @@ export function RecorderTool() {
       {clip && (
         <section className="card p-5 sm:p-6" aria-label="Transcript and summary">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="flex items-center gap-2 text-lg font-bold tracking-[-0.02em] text-ink">
+            <h2 className="flex items-center gap-2 text-lg font-medium tracking-[-0.02em] text-ink">
               <Sparkles className="h-5 w-5 text-accent" /> Transcript &amp; summary
             </h2>
             <Segmented
@@ -824,7 +824,7 @@ export function RecorderTool() {
                   <div className="space-y-5">
                     {transcript && <TranscriptView transcript={transcript} names={names} onRename={(label, name) => setNames((n) => renameSpeaker(n, label, name))} onSeek={seek} currentTime={currentTime} />}
                     {transcript ? (
-                      <details className="group rounded-2xl border border-line p-4">
+                      <details className="group rounded-[12px] border border-line p-4">
                         <summary className="cursor-pointer text-sm font-semibold text-ink-2 hover:text-ink">Transcribe again with different options</summary>
                         <div className="mt-4">
                           <TranscribeForm
@@ -850,7 +850,7 @@ export function RecorderTool() {
             ) : (
               <SignInGate enabled={config.features.summaries} what="AI summaries">
                 {!transcript ? (
-                  <div className="rounded-2xl bg-surface-2 p-6 text-center">
+                  <div className="rounded-[12px] bg-surface-2 p-6 text-center">
                     <p className="font-semibold text-ink">📝 Transcribe first</p>
                     <p className="mt-1 text-sm text-ink-2">The summary and action items are made from the transcript.</p>
                     <Button className="mt-4" size="sm" variant="secondary" onClick={() => setAiTab("transcript")}>
@@ -939,12 +939,12 @@ function TranscribeForm({
             <option value="ar">Arabic — العربية</option>
           </SelectBox>
         </Field>
-        <div className="rounded-[14px] border border-line px-3.5 py-3 sm:self-end" data-testid="rec-diarize">
+        <div className="rounded-[10px] border border-line px-3.5 py-3 sm:self-end" data-testid="rec-diarize">
           <Switch checked={diarize} onChange={setDiarize} label="Speaker labels" description="Tell voices apart (Speaker 1, Speaker 2…)" />
         </div>
       </div>
       {tooBig && (
-        <p className="flex items-start gap-2 rounded-2xl bg-warning/12 p-3 text-sm text-ink" role="alert">
+        <p className="flex items-start gap-2 rounded-[12px] bg-warning/12 p-3 text-sm text-ink" role="alert">
           <TriangleExclamationPoint className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
           This recording is {formatBytes(size)}. Transcription accepts up to {maxMb} MB — record or upload a shorter clip.
         </p>

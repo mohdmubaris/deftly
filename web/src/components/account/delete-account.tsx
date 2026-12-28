@@ -45,7 +45,7 @@ export function DeleteAccount() {
     return (
       <div className="card p-8 text-center" data-testid="delete-done">
         <CircleCheck className="mx-auto h-10 w-10 text-success" />
-        <h2 className="mt-3 text-xl font-bold text-ink">Your account has been deleted</h2>
+        <h2 className="mt-3 text-xl font-medium text-ink">Your account has been deleted</h2>
         <p className="mt-1 text-ink-2">Thanks for trying Deftly. You can keep using the on-device tools without an account.</p>
         <ButtonLink href="/" className="mt-5">
           Back to Deftly
@@ -57,7 +57,7 @@ export function DeleteAccount() {
   return (
     <div className="grid gap-4">
       <div className="card p-6">
-        <h2 className="text-lg font-bold text-ink">What gets deleted</h2>
+        <h2 className="text-lg font-medium text-ink">What gets deleted</h2>
         <ul className="mt-3 list-disc space-y-1.5 ps-5 text-ink-2">
           <li>Your sign-in account (Apple, Google or email) for Deftly.</li>
           <li>Your AI usage counters, registered devices for notifications and any admin role.</li>

@@ -20,7 +20,7 @@ export function AppearancePicker({ compact, modesOnly }: { compact?: boolean; mo
     <div className="space-y-4">
       <div>
         <p className="mb-2 text-xs text-ink-3">Appearance</p>
-        <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-surface-2 p-1">
+        <div className="grid grid-cols-3 gap-1.5 rounded-[12px] bg-surface-2 p-1">
           {THEME_MODES.map((m) => {
             const Icon = MODE_ICON[m];
             return (
@@ -33,7 +33,7 @@ export function AppearancePicker({ compact, modesOnly }: { compact?: boolean; mo
                   haptic("tick");
                   setMode(m);
                 }}
-                className={cn("flex h-10 items-center justify-center gap-1.5 rounded-xl text-sm font-semibold transition", mode === m ? "bg-surface text-ink shadow-sm" : "text-ink-2 hover:text-ink")}
+                className={cn("flex h-10 items-center justify-center gap-1.5 rounded-[10px] text-sm font-semibold transition", mode === m ? "bg-surface text-ink shadow-sm" : "text-ink-2 hover:text-ink")}
               >
                 <Icon className="h-4 w-4" />
                 {MODE_LABEL[m]}
@@ -46,13 +46,13 @@ export function AppearancePicker({ compact, modesOnly }: { compact?: boolean; mo
         <Link
           href={user ? "/account#appearance" : "/sign-in?next=/account%23appearance"}
           data-testid="accent-link"
-          className="flex items-center gap-3 rounded-2xl bg-surface-2 p-3 text-sm text-ink-2 transition hover:text-ink"
+          className="flex items-center gap-3 rounded-[12px] bg-surface-2 p-3 text-sm text-ink-2 transition hover:text-ink"
         >
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] border border-line bg-surface text-ink-2">{user ? <Palette className="h-4 w-4" strokeWidth={1.5} /> : <Lock className="h-4 w-4" strokeWidth={1.5} />}</span>
           <span>{user ? "Choose your accent colour in Account settings" : "Sign in to choose your accent colour"}</span>
         </Link>
       ) : !user ? (
-        <div data-testid="accent-locked" className="rounded-2xl bg-surface-2 p-3">
+        <div data-testid="accent-locked" className="rounded-[12px] bg-surface-2 p-3">
           <p className="mb-2 text-xs text-ink-3">Colour</p>
           <div className="flex items-center gap-2" aria-hidden>
             {ACCENTS.slice(0, 6).map((a) => (
@@ -152,7 +152,7 @@ export function ThemeMenu() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 420, damping: 32 }}
-            className="glass absolute end-0 top-12 z-50 w-[320px] rounded-[24px] border border-line p-4"
+            className="glass absolute end-0 top-12 z-50 w-[320px] rounded-[16px] border border-line p-4"
           >
             <AppearancePicker compact modesOnly />
           </motion.div>

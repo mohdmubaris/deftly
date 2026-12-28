@@ -113,7 +113,7 @@ export function AiBackgroundPanel({
         </Button>
         {current && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={current.url} alt="Generated background" className="h-14 w-14 rounded-xl border border-line object-cover" />
+          <img src={current.url} alt="Generated background" className="h-14 w-14 rounded-[10px] border border-line object-cover" />
         )}
       </div>
     </div>

@@ -109,7 +109,7 @@ export function UsersSection({ myEmail }: { myEmail: string }) {
         <div className="-mx-5 overflow-x-auto sm:mx-0">
           <table className="w-full min-w-[720px] text-sm" data-testid="admin-users">
             <thead>
-              <tr className="border-b border-line text-start text-xs uppercase tracking-wide text-ink-3">
+              <tr className="border-b border-line text-start text-xs text-ink-3">
                 <th className="px-3 py-2 text-start font-semibold">User</th>
                 <th className="px-3 py-2 text-start font-semibold">Plan</th>
                 <th className="px-3 py-2 text-start font-semibold">Sign-in</th>

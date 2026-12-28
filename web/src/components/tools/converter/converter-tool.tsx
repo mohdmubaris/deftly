@@ -456,7 +456,7 @@ export function ConverterTool() {
 
           {bundle && (
             <div className="card flex flex-wrap items-center gap-3 p-4" data-testid="converter-bundle">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent/10 text-accent">
+              <span className="grid h-12 w-12 place-items-center rounded-[12px] bg-accent/10 text-accent">
                 <FileText className="h-6 w-6" />
               </span>
               <div className="min-w-0 flex-1">

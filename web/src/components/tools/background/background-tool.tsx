@@ -158,10 +158,11 @@ function cutoutTarget(look: Look, work: Size, bounds: Bounds | null): Size {
 async function encode(canvas: HTMLCanvasElement, format: Format): Promise<{ blob: Blob; ext: string }> {
   if (format === "avif") {
     try {
-      const { default: encodeAvif } = await import("@jsquash/avif/encode");
+      const { encodeAvif } = await import("@/lib/client/avif-encode");
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("no canvas");
-      const buf = await encodeAvif(ctx.getImageData(0, 0, canvas.width, canvas.height), { quality: 60 });
+      const px = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const buf = await encodeAvif(px.data, px.width, px.height, 60);
       return { blob: new Blob([buf], { type: "image/avif" }), ext: "avif" };
     } catch {
       toast.message("AVIF isn't available in this browser, so this one is WebP");

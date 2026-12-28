@@ -1126,7 +1126,7 @@ export function PdfStudio() {
                 const today = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date());
                 placeImage(await makeStamp(s, s === "PAID" || s === "APPROVED" || s === "RECEIVED" ? "#0f8a5f" : "#c8102e", today), 150, "image/png", s);
               }}
-              className="h-14 rounded-2xl border border-line bg-surface text-sm font-semibold text-ink transition hover:border-accent/60"
+              className="h-14 rounded-[12px] border border-line bg-surface text-sm font-semibold text-ink transition hover:border-accent/60"
             >
               {s}
             </button>
@@ -1210,8 +1210,8 @@ function EmptyState({ onFiles, opening }: { onFiles: (f: File[]) => void; openin
           { icon: <CopyPlus className="h-5 w-5" />, t: "Pages", d: "Reorder, rotate, merge, split" },
           { icon: <Send className="h-5 w-5" />, t: "Send it back", d: "Share, email or save" },
         ].map((f) => (
-          <div key={f.t} className="rounded-2xl border border-line bg-surface p-4">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-surface-2 text-accent">{f.icon}</span>
+          <div key={f.t} className="rounded-[12px] border border-line bg-surface p-4">
+            <span className="grid h-10 w-10 place-items-center rounded-[10px] bg-surface-2 text-accent">{f.icon}</span>
             <p className="mt-3 font-semibold text-ink">{f.t}</p>
             <p className="text-sm text-ink-2">{f.d}</p>
           </div>
@@ -1283,7 +1283,7 @@ function BigChoice({ label, icon, active, onClick }: { label: string; icon: Reac
         haptic("tick");
         onClick();
       }}
-      className={cn("flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-2xl border text-xs font-semibold transition", active ? "border-accent bg-accent/10 text-accent" : "border-line bg-surface text-ink hover:border-accent/50")}
+      className={cn("flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-[12px] border text-xs font-semibold transition", active ? "border-accent bg-accent/10 text-accent" : "border-line bg-surface text-ink hover:border-accent/50")}
     >
       {icon}
       {label}

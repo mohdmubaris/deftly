@@ -121,7 +121,7 @@ export function MergePdf() {
             data-testid="merge-item"
             {...itemProps(i)}
             className={cn(
-              "flex items-center gap-3 rounded-2xl border bg-surface p-2.5 pe-1.5 transition",
+              "flex items-center gap-3 rounded-[12px] border bg-surface p-2.5 pe-1.5 transition",
               dragging === i && "opacity-40",
               over === i && dragging !== i ? "border-accent ring-4 ring-accent/15" : "border-line",
             )}

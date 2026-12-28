@@ -287,13 +287,13 @@ export function FillForm({ onUseSign }: { onUseSign?: () => void }) {
 function FieldControl({ field: f, value, by, onChange }: { field: Field; value: Value | undefined; by?: "ai" | "quick"; onChange: (v: Value) => void }) {
   const id = `ff-${f.name.replace(/[^A-Za-z0-9_-]/g, "_")}`;
   const badge = by ? (
-    <span className={cn("ms-2 rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase", by === "ai" ? "bg-grad text-white" : "bg-accent/12 text-accent")}>{by === "ai" ? "AI" : "Filled"}</span>
+    <span className={cn("ms-2 rounded-full px-1.5 py-0.5 text-[10px] font-semibold", by === "ai" ? "bg-accent text-white" : "bg-accent/12 text-accent")}>{by === "ai" ? "AI" : "Filled"}</span>
   ) : null;
   const ring = by ? "border-accent/60" : "";
 
   if (f.type === "checkbox") {
     return (
-      <div className={cn("rounded-2xl border border-line p-3", f.multiline && "sm:col-span-2")} data-testid="form-field" data-field-name={f.name}>
+      <div className={cn("rounded-[12px] border border-line p-3", f.multiline && "sm:col-span-2")} data-testid="form-field" data-field-name={f.name}>
         <Switch checked={value === true} onChange={onChange} label={f.label} disabled={f.readOnly} />
         {badge}
       </div>

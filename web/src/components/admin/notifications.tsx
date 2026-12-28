@@ -72,7 +72,7 @@ export function NotificationsSection() {
         </form>
       </Panel>
       <div className="grid content-start gap-4">
-        <div className="rounded-[28px] bg-[#0b0b0c] p-4">
+        <div className="rounded-[16px] bg-[#0b0b0c] p-4">
           <p className="mb-2 text-center text-xs font-medium text-white/50">Preview</p>
           <div className="glass flex gap-3 rounded-[20px] border border-white/10 p-3 !bg-white/10 text-white">
             <LogoMark size={36} />
@@ -89,7 +89,7 @@ export function NotificationsSection() {
           <ErrorNote error={error} />
           <ul className="grid gap-3" data-testid="push-history">
             {(data?.notifications ?? []).map((n, i) => (
-              <li key={n.id ?? i} className="rounded-2xl bg-surface-2 p-3">
+              <li key={n.id ?? i} className="rounded-[12px] bg-surface-2 p-3">
                 <p className="flex items-center justify-between gap-2 text-sm font-semibold text-ink">
                   <span className="truncate">{n.title}</span>
                   <Badge tone={n.status === "sent" ? "success" : n.status === "failed" ? "danger" : "neutral"}>{n.status}</Badge>

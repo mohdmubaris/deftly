@@ -165,7 +165,7 @@ function ChatInner({ onUseOcr }: { onUseOcr?: () => void }) {
         }}
       />
       {doc.truncated && (
-        <p className="rounded-2xl bg-warning/12 px-4 py-3 text-sm text-ink" role="status">
+        <p className="rounded-[12px] bg-warning/12 px-4 py-3 text-sm text-ink" role="status">
           This PDF is long, so answers use the first {doc.pagesIncluded} of {doc.pages} pages.
         </p>
       )}
@@ -209,7 +209,7 @@ function ChatInner({ onUseOcr }: { onUseOcr?: () => void }) {
             {messages.map((m) =>
               m.role === "user" ? (
                 <div key={m.id} className="flex justify-end" data-testid="chat-message" data-role="user">
-                  <p className="max-w-[85%] whitespace-pre-wrap rounded-3xl rounded-ee-md bg-accent px-4 py-2.5 text-[15px] text-accent-ink" dir="auto">
+                  <p className="max-w-[85%] whitespace-pre-wrap rounded-[16px] rounded-ee-md bg-accent px-4 py-2.5 text-[15px] text-accent-ink" dir="auto">
                     {m.content}
                   </p>
                 </div>
@@ -217,7 +217,7 @@ function ChatInner({ onUseOcr }: { onUseOcr?: () => void }) {
                 <div key={m.id} className="flex flex-col items-start gap-1.5" data-testid="chat-message" data-role="assistant">
                   <div
                     className={cn(
-                      "max-w-[92%] rounded-3xl rounded-es-md border px-4 py-3 text-[15px] leading-relaxed",
+                      "max-w-[92%] rounded-[16px] rounded-es-md border px-4 py-3 text-[15px] leading-relaxed",
                       m.error ? "border-danger/30 bg-danger/5 text-danger" : "border-line bg-surface-2 text-ink",
                     )}
                     dir="auto"
@@ -255,7 +255,7 @@ function ChatInner({ onUseOcr }: { onUseOcr?: () => void }) {
               rows={1}
               maxLength={4000}
               dir="auto"
-              className="max-h-40 min-h-11 w-full resize-none rounded-[14px] border border-line bg-surface px-3.5 py-2.5 text-[15px] leading-relaxed text-ink outline-none transition placeholder:text-ink-3 focus:border-accent focus:ring-4 focus:ring-accent/15"
+              className="max-h-40 min-h-11 w-full resize-none rounded-[10px] border border-line bg-surface px-3.5 py-2.5 text-[15px] leading-relaxed text-ink outline-none transition placeholder:text-ink-3 focus:border-accent focus:ring-4 focus:ring-accent/15"
               data-testid="chat-input"
             />
             {streaming ? (

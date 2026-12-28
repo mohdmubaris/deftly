@@ -34,7 +34,7 @@ export function Overview({ me, go }: { me: AdminMe; go: (s: string) => void }) {
   if (data && data.integrations.configured.length === 0) warnings.push({ text: "No AI providers are connected yet, so AI features are hidden from users.", to: "integrations" });
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
       <ErrorNote error={error} />
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
         {data ? (
@@ -47,7 +47,7 @@ export function Overview({ me, go }: { me: AdminMe; go: (s: string) => void }) {
             <Stat icon={<ShieldCheck className="h-6 w-6" />} label="Extra admins" value={data.admins} />
           </>
         ) : (
-          [0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="skeleton h-36 rounded-[24px]" />)
+          [0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="skeleton h-36 rounded-[16px]" />)
         )}
       </div>
       {warnings.length > 0 && (
@@ -65,7 +65,7 @@ export function Overview({ me, go }: { me: AdminMe; go: (s: string) => void }) {
           ))}
         </div>
       )}
-      <div className="card flex items-center gap-3 p-4 text-sm text-ink-2">
+      <div className="card flex flex-wrap items-center gap-x-2 gap-y-1 p-4 text-sm text-ink-2">
         <Cpu className="h-4 w-4 text-ink-3" /> Data store: <strong className="text-ink">{me.backend}</strong> · Push: <strong className="text-ink">{me.pushDelivery}</strong> · Key encryption:{" "}
         <strong className="text-ink">{me.encryption}</strong>
       </div>

@@ -33,7 +33,7 @@ test("owner manages access, keys and site settings", async ({ page }) => {
   await page.getByTestId("admin-nav-site").click();
   const bannerSwitch = page.getByRole("switch", { name: "Show banner" });
   if ((await bannerSwitch.getAttribute("aria-checked")) !== "true") await bannerSwitch.click();
-  await page.getByLabel("Text").fill(`Hello from the dashboard ${Date.now()}`);
+  await page.locator("#b-text").fill(`Hello from the dashboard ${Date.now()}`);
   await page.getByTestId("admin-save-settings").click();
   await expect(page.getByText(/Saved/)).toBeVisible();
   await page.goto("/");
@@ -59,4 +59,31 @@ test("owner can send a (simulated) push notification", async ({ page }) => {
   page.once("dialog", (d) => d.accept());
   await page.getByTestId("push-send").click();
   await expect(page.getByTestId("push-history")).toContainText("Test title");
+});
+
+test("owner sees subscribers and payment settings; secrets come back masked", async ({ page }) => {
+  const email = `list-${Date.now()}@example.test`;
+  await page.request.post("/api/v1/newsletter", { data: { email } });
+  await devSignIn(page, OWNER, "/manage");
+  await page.getByTestId("admin-nav-newsletter").click();
+  await expect(page.getByTestId("subscribers-list")).toContainText(email);
+  const download = page.waitForEvent("download");
+  await page.getByTestId("subscribers-csv").click();
+  expect((await download).suggestedFilename()).toMatch(/deftly-subscribers-.*\.csv/);
+
+  await page.getByTestId("admin-nav-analytics").click();
+  await expect(page.getByTestId("analytics-export-csv")).toBeVisible();
+
+  await page.getByTestId("admin-nav-payments").click();
+  await page.getByLabel("Payment provider").selectOption("stripe");
+  const field = page.getByTestId("secret-stripe-secret-test");
+  await field.locator("input").fill("sk_test_0000000000000000000009876");
+  await field.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByTestId("admin-payments")).toBeVisible();
+  await page.getByLabel("Payment provider").selectOption("stripe");
+  await expect(page.getByTestId("secret-stripe-secret-test")).toContainText("9876");
+  await expect(page.locator("body")).not.toContainText("sk_test_0000");
+  page.once("dialog", (d) => d.accept());
+  await page.getByTestId("secret-stripe-secret-test").getByRole("button", { name: "Remove" }).click();
+  await expect(page.getByTestId("secret-stripe-secret-test")).toContainText("Not set");
 });

@@ -37,7 +37,7 @@ export function AuditSection() {
         <ol className="relative ms-2 border-s border-line" data-testid="audit-list">
           {rows.map((e, i) => (
             <li key={e.id ?? i} className="relative ps-5 pb-4">
-              <span className="bg-grad absolute -start-[5px] top-1.5 h-2.5 w-2.5 rounded-full" />
+              <span className="bg-accent absolute -start-[5px] top-1.5 h-2.5 w-2.5 rounded-full" />
               <p className="text-sm text-ink">
                 <strong>{e.actor}</strong> <code className="rounded bg-surface-2 px-1.5 py-0.5 text-xs">{e.action}</code> {e.target && <span className="text-ink-2">→ {e.target}</span>}
               </p>

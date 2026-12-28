@@ -49,7 +49,7 @@ const putSchema = z
   .object({
     config: billingConfigSchema.optional(),
     purchasesEnabled: z.boolean().optional(),
-    secrets: z.record(z.enum(Object.keys(SECRET_RULES) as [string, ...string[]]), z.string().trim().min(8).max(10_000)).optional(),
+    secrets: z.partialRecord(z.enum(Object.keys(SECRET_RULES) as [string, ...string[]]), z.string().trim().min(8).max(10_000)).optional(),
   })
   .strict();
 
@@ -98,7 +98,7 @@ export const GET = route(async (req) => {
 export const PUT = route(async (req) => {
   const { user } = await requireAdmin(req);
   const body = parseWith(putSchema, await readJson(req, 60_000));
-  for (const [id, value] of Object.entries(body.secrets ?? {})) {
+  for (const [id, value] of Object.entries(body.secrets ?? {}) as [string, string][]) {
     const rule = SECRET_RULES[id];
     const err = rule.check ? rule.check(value) : rule.re && !rule.re.test(value) ? rule.message : undefined;
     if (err) throw new ApiError("invalid_request", `${BILLING_SECRETS.find((s) => s.id === id)?.name}: ${err}`);
@@ -109,7 +109,7 @@ export const PUT = route(async (req) => {
     s.plans.purchasesEnabled = body.purchasesEnabled;
     await saveSettings(s);
   }
-  for (const [id, value] of Object.entries(body.secrets ?? {})) {
+  for (const [id, value] of Object.entries(body.secrets ?? {}) as [string, string][]) {
     const name = BILLING_SECRETS.find((s) => s.id === id)!.name;
     const secret = id === "google-play-sa" ? JSON.stringify(JSON.parse(value)) : value;
     const notes = id === "google-play-sa" ? parseServiceAccount(value).client_email : id === "apple-iap-key" ? "Private key saved" : undefined;

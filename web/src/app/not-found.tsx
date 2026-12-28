@@ -8,8 +8,8 @@ export default function NotFound() {
       <Aurora />
       <div className="animate-rise">
         <LogoMark size={64} className="mx-auto animate-float" />
-        <p className="text-grad mt-6 text-7xl font-extrabold tracking-tighter">404</p>
-        <h1 className="mt-2 text-2xl font-bold text-ink">This page wandered off.</h1>
+        <p className="text-grad mt-6 text-7xl font-medium tracking-tighter">404</p>
+        <h1 className="mt-2 text-2xl font-medium text-ink">This page wandered off.</h1>
         <p className="mt-1 text-ink-2">The link may be old or mistyped.</p>
         <div className="mt-6 flex justify-center gap-2">
           <ButtonLink href="/">Home</ButtonLink>

@@ -239,7 +239,7 @@ export function SignSheet({ open, onClose, onPick }: { open: boolean; onClose: (
                     onPick(await dataUrlToImage(s.dataUrl));
                     onClose();
                   }}
-                  className="grid h-28 w-full place-items-center rounded-2xl border border-line bg-white p-3 transition hover:border-accent hover:ring-4 hover:ring-accent/15"
+                  className="grid h-28 w-full place-items-center rounded-[12px] border border-line bg-white p-3 transition hover:border-accent hover:ring-4 hover:ring-accent/15"
                   aria-label="Use this signature"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- local data URL */}
@@ -260,7 +260,7 @@ export function SignSheet({ open, onClose, onPick }: { open: boolean; onClose: (
 
         {mode === "draw" && (
           <div className="space-y-3">
-            <div className="relative overflow-hidden rounded-2xl border border-line bg-white">
+            <div className="relative overflow-hidden rounded-[12px] border border-line bg-white">
               <canvas
                 ref={canvas}
                 data-testid="studio-sign-pad"
@@ -300,7 +300,7 @@ export function SignSheet({ open, onClose, onPick }: { open: boolean; onClose: (
                   role="radio"
                   aria-checked={font === f.id}
                   onClick={() => setFont(f.id)}
-                  className={cn("h-20 truncate rounded-2xl border bg-white px-4 text-3xl transition", font === f.id ? "border-accent ring-4 ring-accent/15" : "border-line hover:border-accent/50")}
+                  className={cn("h-20 truncate rounded-[12px] border bg-white px-4 text-3xl transition", font === f.id ? "border-accent ring-4 ring-accent/15" : "border-line hover:border-accent/50")}
                   style={{ fontFamily: f.stack, color }}
                   dir="auto"
                 >
@@ -315,7 +315,7 @@ export function SignSheet({ open, onClose, onPick }: { open: boolean; onClose: (
         )}
 
         {mode === "upload" && (
-          <label className="flex min-h-40 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line bg-surface p-6 text-center transition hover:border-accent/60">
+          <label className="flex min-h-40 cursor-pointer flex-col items-center justify-center gap-2 rounded-[12px] border-2 border-dashed border-line bg-surface p-6 text-center transition hover:border-accent/60">
             <ImageUp className="h-6 w-6 text-accent" />
             <span className="font-semibold text-ink">Choose a photo of your signature</span>
             <span className="max-w-sm text-sm text-ink-2">Sign on white paper and snap it — we&apos;ll remove the paper so only the ink remains.</span>
@@ -324,7 +324,7 @@ export function SignSheet({ open, onClose, onPick }: { open: boolean; onClose: (
         )}
 
         {mode !== "saved" && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl bg-surface-2 px-4 py-3">
+          <div className="flex items-center justify-between gap-3 rounded-[12px] bg-surface-2 px-4 py-3">
             <div>
               <p className="text-sm font-medium text-ink">Remember on this device</p>
               <p className="text-xs text-ink-2">Stored only in this browser — never on our servers.</p>

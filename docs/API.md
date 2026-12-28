@@ -56,6 +56,28 @@ Every AI request counts as 1 toward `limits.aiRequestsPerDay` (per user, UTC day
 
 ---
 
+### `POST /api/v1/newsletter`
+Body `{ email, source? }`. Always `{ ok: true }` for a valid address, whether or not it was already on the list. 5 per minute per address.
+
+### `POST /api/v1/newsletter/unsubscribe`
+Body `{ id, token }` from the link in each email.
+
+### `POST /api/v1/collect`
+Anonymous, cookieless usage counters. `204`. See `src/lib/server/analytics/aggregate.ts` for the schema.
+
+### Passkeys
+`POST /passkeys/login/options`, `POST /passkeys/login/verify` (public); `POST /passkeys/register/options`, `POST /passkeys/register/verify`, `GET|DELETE /passkeys` (🔒).
+
+## Billing
+
+| Route | Who | What |
+|---|---|---|
+| `GET /billing/status` | anyone; 🔒 for `subscription` | What's on sale, plus the caller's plan, renewal date and where to manage it |
+| `POST /billing/checkout` | 🔒 | `{ plan, interval }` or `{ product: "credits" }` → a Stripe address or a Paddle transaction |
+| `POST /billing/portal` | 🔒 | Address of the page to change or cancel |
+| `POST /billing/apple/verify`, `/google/verify` | 🔒 | The apps send the store's proof of purchase; the server confirms it with the store |
+| `POST /billing/{stripe,paddle}/webhook`, `/apple/notifications`, `/google/rtdn` | the provider | Signature-checked, handled once |
+
 ## Account 🔒
 
 ### `GET /api/v1/me`
@@ -165,3 +187,7 @@ Android channel ids: `announcements` (push), `tasks` (local progress/finished). 
 
 `/api/admin/me`, `/api/admin/stats`, `/api/admin/users`, `/api/admin/admins`, `/api/admin/integrations`
 (+ `/test`), `/api/admin/config`, `/api/admin/notifications`, `/api/admin/audit`. Not for mobile apps.
+
+
+### Payments, newsletter and analytics
+`GET|PUT|DELETE /api/admin/billing` (keys come back masked), `GET|DELETE /api/admin/subscribers` (`?format=csv|xlsx` downloads, logged), `GET /api/admin/analytics`, `/analytics/live`, `/analytics/export?format=csv|xlsx`.

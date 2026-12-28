@@ -196,7 +196,7 @@ export function SignatureCreator({ onReady, current }: { onReady: (img: StampIma
 
       {mode === "draw" ? (
         <div className="space-y-3">
-          <div className="relative overflow-hidden rounded-2xl border border-line bg-white">
+          <div className="relative overflow-hidden rounded-[12px] border border-line bg-white">
             <canvas
               ref={canvas}
               data-testid="sign-pad"
@@ -233,7 +233,7 @@ export function SignatureCreator({ onReady, current }: { onReady: (img: StampIma
                 aria-checked={font === f.id}
                 onClick={() => setFont(f.id)}
                 className={cn(
-                  "h-20 truncate rounded-2xl border bg-white px-4 text-3xl text-black transition",
+                  "h-20 truncate rounded-[12px] border bg-white px-4 text-3xl text-black transition",
                   font === f.id ? "border-accent ring-4 ring-accent/15" : "border-line hover:border-accent/50",
                 )}
                 style={{ fontFamily: f.stack, color }}
@@ -250,7 +250,7 @@ export function SignatureCreator({ onReady, current }: { onReady: (img: StampIma
       )}
 
       {current && (
-        <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface-2 p-3">
+        <div className="flex items-center gap-3 rounded-[12px] border border-line bg-surface-2 p-3">
           <span className="text-sm text-ink-2">Current:</span>
           {/* eslint-disable-next-line @next/next/no-img-element -- local preview */}
           <img src={current.url} alt="Your signature" className="h-10 w-auto max-w-[60%] rounded bg-white object-contain p-1" />

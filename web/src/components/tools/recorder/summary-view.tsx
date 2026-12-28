@@ -9,7 +9,7 @@ export function SummaryView({ summary, names, done, onToggle }: { summary: Summa
     <div className="space-y-6" data-testid="rec-summary">
       <div>
         {summary.title && (
-          <h3 dir="auto" className="text-xl font-bold tracking-[-0.02em] text-ink">
+          <h3 dir="auto" className="text-xl font-medium tracking-[-0.02em] text-ink">
             {summary.title}
           </h3>
         )}
@@ -22,13 +22,13 @@ export function SummaryView({ summary, names, done, onToggle }: { summary: Summa
 
       {summary.keyPoints.length > 0 && (
         <section aria-labelledby="rec-keypoints">
-          <h4 id="rec-keypoints" className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-ink-3">
+          <h4 id="rec-keypoints" className="flex items-center gap-2 text-sm font-semibold tracking-[0.12em] text-ink-3">
             <Sparkles className="h-4 w-4 text-accent" /> Key points
           </h4>
           <ul className="mt-3 space-y-2">
             {summary.keyPoints.map((k, i) => (
               <li key={i} dir="auto" className="flex gap-3 leading-relaxed text-ink">
-                <span aria-hidden className="bg-grad mt-2 h-1.5 w-1.5 shrink-0 rounded-full" />
+                <span aria-hidden className="bg-accent mt-2 h-1.5 w-1.5 shrink-0 rounded-full" />
                 <span>{k}</span>
               </li>
             ))}
@@ -37,7 +37,7 @@ export function SummaryView({ summary, names, done, onToggle }: { summary: Summa
       )}
 
       <section aria-labelledby="rec-actions">
-        <h4 id="rec-actions" className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-ink-3">
+        <h4 id="rec-actions" className="flex items-center gap-2 text-sm font-semibold tracking-[0.12em] text-ink-3">
           <ListChecks className="h-4 w-4 text-accent" /> Action items
           {summary.actionItems.length > 0 && (
             <span className="ms-auto text-xs font-medium normal-case tracking-normal text-ink-3">
@@ -54,7 +54,7 @@ export function SummaryView({ summary, names, done, onToggle }: { summary: Summa
               const checked = Boolean(done[i]);
               return (
                 <li key={i}>
-                  <label className={cn("flex cursor-pointer items-start gap-3 rounded-2xl border border-line p-3 transition-colors hover:bg-surface-2", checked && "bg-surface-2")}>
+                  <label className={cn("flex cursor-pointer items-start gap-3 rounded-[12px] border border-line p-3 transition-colors hover:bg-surface-2", checked && "bg-surface-2")}>
                     <input type="checkbox" className="peer sr-only" checked={checked} onChange={() => onToggle(i)} data-testid="rec-action-check" />
                     <span
                       aria-hidden

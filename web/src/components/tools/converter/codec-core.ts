@@ -39,7 +39,6 @@ export async function loadUtif(): Promise<Utif> {
 }
 
 const wasmPath =(p: string) => `/vendor/jsquash/${p}`;
-let avifReady: Promise<unknown> | null = null;
 let webpReady: Promise<unknown> | null = null;
 
 const own = (u: Uint8Array): ArrayBuffer => (u.byteOffset === 0 && u.byteLength === u.buffer.byteLength ? (u.buffer as ArrayBuffer) : (u.slice().buffer as ArrayBuffer));
@@ -48,10 +47,8 @@ export async function runCodec(req: CodecRequest): Promise<CodecResult> {
   const img = () => new ImageData(new Uint8ClampedArray(req.data.buffer as ArrayBuffer, req.data.byteOffset, req.data.byteLength), req.width, req.height);
   switch (req.op) {
     case "avif": {
-      const m = await import("@jsquash/avif/encode");
-      avifReady ??= m.init({ locateFile: wasmPath } as never);
-      await avifReady;
-      return m.default(img(), { quality: Math.round(req.quality * 0.9), speed: 7 });
+      const { encodeAvif } = await import("@/lib/client/avif-encode");
+      return encodeAvif(req.data, req.width, req.height, Math.round(req.quality * 0.9));
     }
     case "webp": {
       const m = await import("@jsquash/webp/encode");

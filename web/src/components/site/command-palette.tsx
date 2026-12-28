@@ -119,8 +119,8 @@ export function CommandPalette() {
               {results.length === 0 && <li className="px-4 py-8 text-center text-ink-2">No matches. Try another word.</li>}
               {results.map((r, i) => (
                 <li key={r.href}>
-                  <button type="button" onMouseEnter={() => setActive(i)} onClick={() => go(r.href)} className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-start ${i === active ? "bg-accent/10" : ""}`}>
-                    {r.tool ? <ToolIcon id={r.tool.id} hue={r.tool.hue} size="sm" /> : <span className="grid h-9 w-9 place-items-center rounded-xl bg-surface-2 text-ink-2"><ArrowRight className="h-4 w-4" /></span>}
+                  <button type="button" onMouseEnter={() => setActive(i)} onClick={() => go(r.href)} className={`flex w-full items-center gap-3 rounded-[12px] px-3 py-2.5 text-start ${i === active ? "bg-accent/10" : ""}`}>
+                    {r.tool ? <ToolIcon id={r.tool.id} hue={r.tool.hue} size="sm" /> : <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-surface-2 text-ink-2"><ArrowRight className="h-4 w-4" /></span>}
                     <span className="min-w-0">
                       <span className="block font-semibold text-ink">{r.label}</span>
                       {r.sub && <span className="block truncate text-sm text-ink-2">{r.sub}</span>}

@@ -7,9 +7,15 @@ import "server-only";
 const g = globalThis as unknown as { __deftlyRate?: Map<string, number[]> };
 const hits = (g.__deftlyRate ??= new Map());
 
+/**
+ * Caller's address for rate limits. Anyone can send their own X-Forwarded-For, and proxies append to it,
+ * so only the entries added by our own proxies count: we read from the right. TRUSTED_PROXY_HOPS is the
+ * number of proxies in front of the app that append an address (1 for a single load balancer).
+ */
 export function clientIp(req: Request): string {
-  const xf = req.headers.get("x-forwarded-for");
-  return (xf ? xf.split(",")[0] : req.headers.get("x-real-ip") ?? "local").trim().slice(0, 64);
+  const chain = (req.headers.get("x-forwarded-for") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  const hops = Math.max(1, Math.min(5, Number(process.env.TRUSTED_PROXY_HOPS) || 1));
+  return (chain[Math.max(0, chain.length - hops)] ?? "local").slice(0, 64);
 }
 
 /** Returns true when allowed. */

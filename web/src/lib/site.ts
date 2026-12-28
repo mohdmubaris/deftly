@@ -11,5 +11,5 @@ export const site = {
   legalEntity: process.env.NEXT_PUBLIC_LEGAL_ENTITY ?? "Deftly",
   legalAddress: process.env.NEXT_PUBLIC_LEGAL_ADDRESS ?? "Dubai, United Arab Emirates",
   governingLaw: process.env.NEXT_PUBLIC_GOVERNING_LAW ?? "the laws of the United Arab Emirates as applied in the Emirate of Dubai",
-  legalUpdated: "9 December 2026",
+  legalUpdated: "29 December 2026",
 } as const;

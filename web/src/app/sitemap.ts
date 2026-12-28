@@ -1,8 +1,20 @@
 import type { MetadataRoute } from "next";
+import { POSTS } from "@/content/blog";
+import { CONVERT_PAIRS } from "@/lib/seo/convert-pairs";
+import { HOW_TO_GUIDES } from "@/lib/seo/how-to";
 import { site } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/tools", "/download", "/privacy", "/terms", "/account/delete", ...TOOLS.map((t) => `/tools/${t.slug}`)];
-  return pages.map((p) => ({ url: `${site.url}${p}`, changeFrequency: "weekly", priority: p === "" ? 1 : p.startsWith("/tools") ? 0.8 : 0.5 }));
+  const page = (path: string, priority: number, lastModified?: string) => ({ url: `${site.url}${path}`, changeFrequency: "weekly" as const, priority, ...(lastModified ? { lastModified } : {}) });
+  return [
+    page("", 1),
+    page("/tools", 0.9),
+    ...TOOLS.map((t) => page(`/tools/${t.slug}`, 0.9)),
+    ...["/pricing", "/download", "/blog", "/convert", "/how-to"].map((p) => page(p, 0.7)),
+    ...CONVERT_PAIRS.map((p) => page(`/convert/${p.slug}`, 0.7)),
+    ...HOW_TO_GUIDES.map((g) => page(`/how-to/${g.slug}`, 0.7)),
+    ...POSTS.map((p) => page(`/blog/${p.slug}`, 0.6, p.updated ?? p.published)),
+    ...["/privacy", "/terms", "/account/delete"].map((p) => page(p, 0.3)),
+  ];
 }

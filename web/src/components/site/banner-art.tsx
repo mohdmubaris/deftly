@@ -67,7 +67,7 @@ export function BannerArt({ emoji, inverted }: { emoji: EmojiName; inverted?: bo
           <div className="absolute bottom-[18%] h-2 w-24 rounded-[50%] bg-black/15 blur-[3px]" />
           <div className="relative flex animate-float flex-col items-center [animation-duration:5s]">
             <div className="h-5 w-6 rounded-t-[4px] bg-[#3f3a33]" />
-            <div className="h-20 w-16 rounded-[14px] bg-[#c8283a]" />
+            <div className="h-20 w-16 rounded-[10px] bg-[#c8283a]" />
           </div>
         </div>
         <p className="readout mt-2 !text-inherit opacity-60">bottle.jpg → bottle.png</p>
