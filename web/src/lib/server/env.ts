@@ -9,7 +9,7 @@ export const env = {
     .split(",")
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean),
-  /** Local testing only: accepts "dev:<email>" bearer tokens. Never active in production. */
+  /** Local testing only: email + password accounts kept in .dev-data. Never active in production. */
   devAuth: !isProd && process.env.DEFTLY_DEV_AUTH === "1",
   encryptionKey: process.env.DEFTLY_ENCRYPTION_KEY ?? "",
   firebase: {

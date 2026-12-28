@@ -120,33 +120,48 @@ export default function TermsPage() {
         use of the Android app is also subject to Google Play&apos;s terms.
       </p>
 
-      <h2 id="ip">11. Our intellectual property</h2>
+      <h2 id="billing">11. Paid plans and AI credits</h2>
+      <p>
+        Every tool that runs on your device is free. Plus and Pro add AI credits and AI features. Prices are shown before you pay, and tax is added or included as the checkout
+        shows. Subscriptions renew at the end of each month or year until you cancel. You can cancel at any time where you subscribed: your Account page, your Apple subscriptions or
+        Google Play. You keep the plan until the end of the period you paid for.
+      </p>
+      <p>
+        Plan credits refill each month and don&apos;t carry over. Credits from a credit pack don&apos;t expire while your account is open. Credits have no cash value and can&apos;t be
+        transferred. Deleting your account ends your credits, but doesn&apos;t cancel a subscription bought through Apple or Google, so cancel that first.
+      </p>
+      <p>
+        Purchases on the website are handled by our payment provider, which may be the seller of record. Purchases in the apps are handled by Apple or Google, and refunds for them
+        follow their policies. For website purchases, contact us about a refund. Nothing here limits the refund or withdrawal rights the law gives you.
+      </p>
+
+      <h2 id="ip">12. Our intellectual property</h2>
       <p>
         The Service, including its software, design, the Deftly name and logo, is owned by us or our licensors. We give you a personal, non-exclusive, non-transferable, revocable
         licence to use the Service in line with these Terms. Open-source components are licensed under their own licences.
       </p>
 
-      <h2 id="changes">12. Changes and availability</h2>
+      <h2 id="changes">13. Changes and availability</h2>
       <p>
         We may improve, change, suspend or discontinue features at any time. We try to keep the Service available but don&apos;t guarantee it will always be uninterrupted or
         error-free. We may update these Terms; if a change is significant we will tell you in the app or by email before it takes effect. Continuing to use the Service after that
         means you accept the updated Terms.
       </p>
 
-      <h2 id="termination">13. Termination</h2>
+      <h2 id="termination">14. Termination</h2>
       <p>
         You can stop using the Service and delete your account at any time. We may suspend or close accounts that seriously or repeatedly break these Terms, or where required by
         law, and will tell you where appropriate. Sections that by their nature should continue (such as 4, 5, 14–17) survive termination.
       </p>
 
-      <h2 id="disclaimers">14. Disclaimers</h2>
+      <h2 id="disclaimers">15. Disclaimers</h2>
       <p>
         The Service is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;. To the fullest extent permitted by law, we disclaim all warranties, express or implied,
         including merchantability, fitness for a particular purpose and non-infringement. We don&apos;t warrant that results (including compression sizes, conversions, text
         recognition or AI output) will meet your requirements. Nothing in these Terms limits rights you have under consumer-protection laws that cannot be excluded.
       </p>
 
-      <h2 id="liability">15. Limitation of liability</h2>
+      <h2 id="liability">16. Limitation of liability</h2>
       <p>
         To the fullest extent permitted by law, we will not be liable for any indirect, incidental, special, consequential or punitive damages, or for loss of data, files,
         profits or goodwill, arising from your use of the Service — including loss of files stored on your device, in iCloud or in your browser. Our total liability for any claim
@@ -154,19 +169,19 @@ export default function TermsPage() {
         limited by law, such as for fraud or for death or personal injury caused by negligence.
       </p>
 
-      <h2 id="indemnity">16. Indemnity</h2>
+      <h2 id="indemnity">17. Indemnity</h2>
       <p>
         If you use the Service in breach of these Terms or the law, you agree to cover reasonable losses and costs (including legal fees) we incur because of claims by third
         parties arising from that use, to the extent permitted by law.
       </p>
 
-      <h2 id="law">17. Governing law and disputes</h2>
+      <h2 id="law">18. Governing law and disputes</h2>
       <p>
         These Terms are governed by {site.governingLaw}. Before starting any formal dispute, please contact us so we can try to resolve it informally. Subject to any mandatory
         rights you have as a consumer where you live, the courts of Dubai, United Arab Emirates, have jurisdiction.
       </p>
 
-      <h2 id="contact">18. Contact</h2>
+      <h2 id="contact">19. Contact</h2>
       <p>
         {site.legalEntity}, {site.legalAddress}. Email: <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.
       </p>

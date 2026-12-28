@@ -24,7 +24,7 @@ const PRIORITY_STYLE: Record<Priority, { ring: string; label: string; dot: strin
 };
 
 const VIEW_EMPTY: Record<TodoView, { icon: typeof ListTodo; title: string; text: string }> = {
-  today: { icon: CalendarCheck, title: "Nothing due today", text: "Add something below. Overdue to-dos show up here too" },
+  today: { icon: CalendarCheck, title: "Nothing due today", text: "Add something above. Overdue to-dos show up here too" },
   upcoming: { icon: CalendarClock, title: "Nothing coming up", text: "To-dos with a future due date appear here" },
   all: { icon: ListTodo, title: "No to-dos yet", text: "Add your first one above, or use Voice to to-do" },
   done: { icon: CircleCheck, title: "Nothing done yet", text: "Completed to-dos land here" },

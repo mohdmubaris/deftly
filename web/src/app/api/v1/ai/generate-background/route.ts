@@ -8,7 +8,7 @@ import { generateBackgroundSchema } from "@/lib/validation";
 export const maxDuration = 180;
 
 export const POST = route(async (req) => {
-  const user = await requireUser(req);
+  const user = await requireUser(req, { checkRevoked: true }); // Secu28: disabled accounts stop at once (CWE-613)
   const settings = await requireFeature("aiBackgrounds", "background");
   const body = parseWith(generateBackgroundSchema, await readJson(req, 20_000));
   await consumeAiQuota(user, settings);

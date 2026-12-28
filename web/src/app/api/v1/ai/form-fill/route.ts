@@ -8,7 +8,7 @@ import { formFillSchema } from "@/lib/validation";
 export const maxDuration = 120;
 
 export const POST = route(async (req) => {
-  const user = await requireUser(req);
+  const user = await requireUser(req, { checkRevoked: true }); // Secu28: disabled accounts stop at once (CWE-613)
   const settings = await requireFeature("aiFormFill", "scanner");
   const body = parseWith(formFillSchema, await readJson(req, 500_000));
   await consumeAiQuota(user, settings);

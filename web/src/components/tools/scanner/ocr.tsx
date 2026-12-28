@@ -103,6 +103,9 @@ export function OcrTool() {
     try {
       const { createWorker } = await import("tesseract.js");
       worker = await createWorker(TESS_LANGS[lang], 1, {
+        // Secu28: engine code comes from our own origin, never a public CDN (CWE-829). Only language data is downloaded.
+        workerPath: "/vendor/tesseract/worker.min.js",
+        corePath: `${window.location.origin}/vendor/tesseract`,
         logger: (m) => {
           if (m.status === "recognizing text") setProgress({ label: `Reading ${total > 1 ? `page ${current + 1} of ${total}` : "text"}…`, value: (current + m.progress) / total });
           else if (/load|initializ/i.test(m.status)) setProgress({ label: "Downloading language data (first time only)…", value: null });

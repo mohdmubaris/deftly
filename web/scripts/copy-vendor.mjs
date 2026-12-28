@@ -8,6 +8,9 @@ const copies = [
   // Image converter: AVIF / WebP wasm encoders (loaded via locateFile → /vendor/jsquash/*).
   ["node_modules/@jsquash/avif/codec/enc", `${out}/jsquash`],
   ["node_modules/@jsquash/webp/codec/enc", `${out}/jsquash`],
+  // Text recognition: worker and the LSTM engine builds it picks from.
+  ["node_modules/tesseract.js/dist/worker.min.js", `${out}/tesseract/worker.min.js`],
+  ...["lstm", "simd-lstm", "relaxedsimd-lstm"].map((f) => [`node_modules/tesseract.js-core/tesseract-core-${f}.wasm.js`, `${out}/tesseract/tesseract-core-${f}.wasm.js`]),
   // Background remover: ONNX Runtime, loaded by matte.worker.ts from /vendor/ort/*.
   ...["ort-wasm-simd-threaded", "ort-wasm-simd-threaded.asyncify"].flatMap((f) => ["mjs", "wasm"].map((e) => [`node_modules/onnxruntime-web/dist/${f}.${e}`, `${out}/ort/${f}.${e}`])),
 ];

@@ -2,7 +2,7 @@ import { after } from "next/server";
 import { collectSchema, countersFor, deltaFor } from "@/lib/server/analytics/aggregate";
 import { enqueue, flushSoon, hashSession } from "@/lib/server/analytics/collector";
 import { countryFrom, isBot, parseUserAgent } from "@/lib/server/analytics/ua";
-import { ApiError, parseWith, route } from "@/lib/server/http";
+import { ApiError, parseWith, readText, route } from "@/lib/server/http";
 import { allow, clientIp } from "@/lib/server/rate-limit";
 
 /**
@@ -12,8 +12,7 @@ import { allow, clientIp } from "@/lib/server/rate-limit";
 export const POST = route(async (req) => {
   // The IP is used in memory for rate limiting only and never stored.
   if (!allow(`collect:${clientIp(req)}`, 120, 60_000)) throw new ApiError("rate_limited", "Too many events.");
-  const text = await req.text();
-  if (text.length > 8_000) throw new ApiError("payload_too_large", "Too many events in one request.");
+  const text = await readText(req, 8_000);
   let raw: unknown;
   try {
     raw = JSON.parse(text);

@@ -6,7 +6,7 @@ const isDev = process.env.NODE_ENV !== "production";
 // Google APIs (auth), Paddle checkout, MediaPipe models (Google storage), Tesseract language data (jsDelivr CDN), background-removal models (Hugging Face).
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ""} https://apis.google.com https://cdn.jsdelivr.net https://cdn.paddle.com`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ""} https://apis.google.com https://cdn.paddle.com`,
   "style-src 'self' 'unsafe-inline' https://cdn.paddle.com",
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob:",
@@ -34,6 +34,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Loaded from node_modules at run time: its unzip dependency mentions an optional AWS package.
+  serverExternalPackages: ["exceljs"],
   turbopack: {
     rules: {
       "*.css": {

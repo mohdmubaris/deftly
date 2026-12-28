@@ -100,6 +100,8 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"processed
   if (!handled.includes(event.type)) return "ignored";
   return once(`stripe:${event.id}`, async () => {
     const cfg = await getBillingConfig();
+    // Secu28: once live, a test-mode purchase must never grant a real plan (CWE-840).
+    if (event.livemode !== (cfg.mode === "live")) return;
     const stripe = await stripeClient(event.livemode ? "live" : "test");
     const syncSubscription = async (subId: string, uidHint?: string | null) => {
       const sub = await stripe.subscriptions.retrieve(subId);

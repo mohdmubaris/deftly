@@ -8,7 +8,7 @@ import { summarizeSchema } from "@/lib/validation";
 export const maxDuration = 300;
 
 export const POST = route(async (req) => {
-  const user = await requireUser(req);
+  const user = await requireUser(req, { checkRevoked: true }); // Secu28: disabled accounts stop at once (CWE-613)
   const settings = await requireFeature("summaries", "recorder");
   const body = parseWith(summarizeSchema, await readJson(req, 3_000_000));
   // Speaker-labelled lines give the model ownership context for action items.

@@ -11,6 +11,9 @@ const schema = z.object({ response: z.record(z.string(), z.unknown()), name: z.s
 /** Step 2: verify the new credential and save its public key. */
 export const POST = route(async (req) => {
   const user = await requireUser(req, { checkRevoked: true });
+  // Secu28: without this, someone could sign up with another person's address, add a passkey and keep
+  // access after the real owner signs in (account pre-hijacking, CWE-287).
+  if (!user.emailVerified) throw new ApiError("email_not_verified", "Verify your email address before adding a passkey.");
   const body = parseWith(schema, await readJson(req, 64_000));
   const store = getStore();
   const challenge = await store.takeChallenge(`reg:${user.uid}`);

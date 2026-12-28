@@ -35,7 +35,8 @@ export const DELETE = route(async (req) => {
   const devices = await store.listDevicesForUser(user.uid);
   await Promise.allSettled(devices.map((d) => unsubscribeToken(d.token, ["all", d.platform])));
   await store.deleteUserData(user.uid);
-  if (user.email) await store.removeSubscriber(subscriberId(user.email.toLowerCase()));
+  // Secu28: only for a confirmed address, or anyone could unsubscribe someone else (CWE-639).
+  if (user.email && user.emailVerified) await store.removeSubscriber(subscriberId(user.email.toLowerCase()));
   const app = adminApp();
   if (app) await getAuth(app).deleteUser(user.uid);
   else {

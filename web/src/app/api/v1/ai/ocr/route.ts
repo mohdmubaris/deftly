@@ -8,7 +8,7 @@ import { ocrSchema } from "@/lib/validation";
 export const maxDuration = 120;
 
 export const POST = route(async (req) => {
-  const user = await requireUser(req);
+  const user = await requireUser(req, { checkRevoked: true }); // Secu28: disabled accounts stop at once (CWE-613)
   const settings = await requireFeature("aiOcr", "scanner");
   const body = parseWith(ocrSchema, await readJson(req, 7_500_000));
   const base64 = body.image.replace(/^data:[^,]+,/, "");

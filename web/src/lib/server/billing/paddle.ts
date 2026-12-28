@@ -127,6 +127,8 @@ export async function handlePaddleEvent(ev: PaddleEvent & { mode: "test" | "live
   if (!isSub && ev.event_type !== "transaction.completed") return "ignored";
   return once(`paddle:${ev.event_id}`, async () => {
     const cfg = await getBillingConfig();
+    // Secu28: once live, a sandbox purchase (test card) must never grant a real plan (CWE-840).
+    if (ev.mode !== cfg.mode) return;
     const store = getStore();
     if (isSub) {
       const sub = ev.data as unknown as PaddleSubscription;

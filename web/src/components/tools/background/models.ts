@@ -1,6 +1,8 @@
 /**
  * On-device background-removal models (all commercially usable; checked on the Hugging Face model cards).
- * - best:     onnx-community/BiRefNet_lite-ONNX — MIT. General salient objects, 1024 × 1024.
+ * - best:     onnx-community/ormbg-ONNX — Apache-2.0. People and clear subjects, 1024 × 1024.
+ *             (BiRefNet lite can't run in browsers: it needs 17 storage buffers on WebGPU, where 16 is
+ *             a common limit, and runs out of memory on WASM.)
  * - portrait: Xenova/modnet — Apache-2.0. Portrait matting (hair) at 512 px.
  * - fast:     MediaPipe DeepLab v3 + Magic Touch — Apache-2.0. Tiny, runs anywhere (also the fallback).
  * Model files download from the Hugging Face CDN at first use and are cached by the browser (Cache API).
@@ -25,11 +27,11 @@ export const MODELS: Record<QualityId, ModelInfo> = {
   best: {
     id: "best",
     label: "Best quality",
-    hint: "Sharpest edges on any subject — products, pets, people.",
-    repo: "onnx-community/BiRefNet_lite-ONNX",
-    licence: "MIT",
-    dtype: { webgpu: "fp16", wasm: "fp32" },
-    sizeMb: { webgpu: 115, wasm: 224 },
+    hint: "Sharpest edges for people and clear subjects.",
+    repo: "onnx-community/ormbg-ONNX",
+    licence: "Apache-2.0",
+    dtype: { webgpu: "fp16", wasm: "q8" },
+    sizeMb: { webgpu: 88, wasm: 44 },
   },
   portrait: {
     id: "portrait",
@@ -56,8 +58,20 @@ export const QUALITY_ORDER: QualityId[] = ["fast", "portrait", "best"];
 /** Long edge of the matte we keep and refine (memory stays sane with 30 photos). */
 export const MATTE_MAX = 2048;
 
-/** Default quality: the big model when WebGPU makes it quick, otherwise the small one. */
-export const defaultQuality = (webgpu: boolean): QualityId => (webgpu ? "best" : "fast");
+/**
+ * Default quality: the big model only once it's already saved in this browser (and WebGPU makes it
+ * quick). A first visit starts with the 3 MB model instead of waiting on an 88 MB download.
+ */
+export async function defaultQuality(webgpu: boolean): Promise<QualityId> {
+  if (!webgpu || typeof caches === "undefined") return "fast";
+  try {
+    const cache = await caches.open("transformers-cache");
+    const saved = (await cache.keys()).some((r) => r.url.includes(MODELS.best.repo!) && r.url.endsWith(".onnx"));
+    return saved ? "best" : "fast";
+  } catch {
+    return "fast";
+  }
+}
 
 export const downloadSizeMb = (q: QualityId, webgpu: boolean) => MODELS[q].sizeMb[webgpu ? "webgpu" : "wasm"];
 

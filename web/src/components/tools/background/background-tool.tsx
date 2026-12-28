@@ -243,10 +243,11 @@ export function BackgroundTool() {
   // ───────── environment ─────────
   useEffect(() => {
     let live = true;
-    void detectWebGpu().then((ok) => {
+    void detectWebGpu().then(async (ok) => {
+      const initial = await defaultQuality(ok);
       if (!live) return;
       setWebgpu(ok);
-      setQuality(defaultQuality(ok));
+      setQuality(initial);
     });
     return () => {
       live = false;

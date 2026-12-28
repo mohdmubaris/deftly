@@ -14,8 +14,10 @@ export const POST = route(async (req) => {
 });
 
 export const DELETE = route(async (req) => {
-  await requireUser(req);
+  const user = await requireUser(req);
   const { token } = parseWith(deviceDeleteSchema, await readJson(req, 20_000));
+  // Secu28: only the account that registered a device can remove it (IDOR, CWE-639).
+  if (!(await getStore().listDevicesForUser(user.uid)).some((d) => d.token === token)) return Response.json({ ok: true });
   await getStore().removeDevice(token);
   await unsubscribeToken(token, ["all", "ios", "android", "web"]).catch(() => undefined);
   return Response.json({ ok: true });

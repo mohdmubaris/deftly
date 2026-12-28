@@ -128,18 +128,25 @@ async function segment(req: SegmentRequest, forceWasm: boolean) {
   post({ type: "result", job: req.job, alpha, device }, [alpha.buffer]);
 }
 
+/** Models this GPU failed on: later photos go straight to WASM. */
+const gpuFailed = new Set<string>();
+
 ctx.onmessage = async (e: MessageEvent<SegmentRequest>) => {
   const req = e.data;
   if (req?.type !== "segment") return;
   try {
-    await segment(req, false);
+    await segment(req, gpuFailed.has(req.quality));
   } catch (err) {
     const message = (err as Error)?.message || "";
-    if (/fetch|network|load|download|404|quota/i.test(message) || !(await hasWebGpu())) {
+    if (/fetch|network|load|download|404|quota/i.test(message) || gpuFailed.has(req.quality) || !(await hasWebGpu())) {
       post({ type: "error", job: req.job, message });
       return;
     }
-    // A WebGPU hiccup (unsupported op, lost device): retry once on WASM.
+    // A WebGPU hiccup (unsupported op, lost device): retry on WASM and free the GPU copy.
+    gpuFailed.add(req.quality);
+    const broken = loaded.get(`${req.quality}:auto`);
+    loaded.delete(`${req.quality}:auto`);
+    void broken?.then((l) => (l.model as unknown as { dispose?: () => Promise<unknown> }).dispose?.()).catch(() => undefined);
     try {
       await segment(req, true);
     } catch (err2) {

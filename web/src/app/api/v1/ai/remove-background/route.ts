@@ -21,7 +21,7 @@ export const GET = route(async () => {
  * The photo is streamed to the provider and the result streamed back; nothing is stored.
  */
 export const POST = route(async (req) => {
-  const user = await requireUser(req);
+  const user = await requireUser(req, { checkRevoked: true }); // Secu28: disabled accounts stop at once (CWE-613)
   const settings = await requireFeature("remoteBackgroundRemoval", "background");
   const { file, form } = await readUpload(req, "image", 12, /^image\/(jpeg|png|webp)$|\.(jpe?g|png|webp)$/);
   const shadow = String(form.get("shadow") ?? "none") as AiShadow;

@@ -12,7 +12,7 @@ export const maxDuration = 120;
  * Nothing is stored: the text goes to the AI provider and the result comes straight back.
  */
 export const POST = route(async (req) => {
-  const user = await requireUser(req);
+  const user = await requireUser(req, { checkRevoked: true }); // Secu28: disabled accounts stop at once (CWE-613)
   const settings = await requireFeature("summaries", "notes");
   const body = parseWith(tasksRequestSchema, await readJson(req, 200_000));
   const now = body.now ? new Date(body.now) : new Date();

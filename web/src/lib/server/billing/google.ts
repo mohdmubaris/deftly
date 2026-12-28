@@ -10,6 +10,8 @@ import { recordRevenue } from "./revenue";
 
 /** Google Play Developer API with a service-account JWT (RS256 via node:crypto — no SDK). */
 const API = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications";
+/** Secu28: fixed, never taken from the pasted key file, so it can't point the server elsewhere (SSRF, CWE-918). */
+const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const b64u = (b: Buffer | string) => Buffer.from(b).toString("base64url");
 
 interface ServiceAccount {
@@ -45,7 +47,7 @@ async function accessToken(): Promise<string> {
   const sa = parseServiceAccount(raw);
   const c = g.__deftlyGoogleToken;
   if (c && c.email === sa.client_email && c.exp > Date.now() + 60_000) return c.token;
-  const res = await fetch(sa.token_uri ?? "https://oauth2.googleapis.com/token", {
+  const res = await fetch(TOKEN_URL, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: serviceAccountAssertion(sa, "https://www.googleapis.com/auth/androidpublisher") }),

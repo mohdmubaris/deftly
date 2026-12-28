@@ -28,6 +28,7 @@ export function allow(key: string, max: number, windowMs: number): boolean {
   }
   list.push(now);
   hits.set(key, list);
-  if (hits.size > 50_000) hits.clear(); // memory guard
+  // Memory guard. Secu28: drops the oldest keys instead of clearing all, which would reset everyone's limits (CWE-799).
+  if (hits.size > 50_000) for (const k of [...hits.keys()].slice(0, 10_000)) if (k !== key) hits.delete(k);
   return true;
 }

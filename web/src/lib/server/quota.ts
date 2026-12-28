@@ -90,3 +90,14 @@ export async function consumeAiQuota(user: AuthedUser, settings: Settings, credi
     { "Retry-After": String(secondsUntilUtcMidnight()) },
   );
 }
+
+/** Settles a cost that is only known afterwards: spends what's available, then records the rest as over the limit. */
+export async function chargeOverage(user: AuthedUser, settings: Settings, credits: number): Promise<void> {
+  try {
+    await consumeAiQuota(user, settings, credits);
+  } catch (e) {
+    if (!(e instanceof ApiError) || e.code !== "rate_limited") throw e;
+    const paid = (await planFor(user.uid)) !== "free";
+    await getStore().consumeUsage(user.uid, paid ? utcMonth() : utcDay(), Number.MAX_SAFE_INTEGER, credits);
+  }
+}

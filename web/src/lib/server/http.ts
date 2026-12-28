@@ -69,11 +69,29 @@ export function route<C = unknown>(fn: Handler<C>): Handler<C> {
   };
 }
 
+/**
+ * Secu28: the request with its body cut off at `maxBytes` while it streams in. Content-Length is only a
+ * claim (and missing on chunked requests), so checking it alone lets a client fill the memory (CWE-770).
+ */
+export function limitBody(req: Request, maxBytes: number, message = "Request body is too large."): Response {
+  if (Number(req.headers.get("content-length") ?? 0) > maxBytes) throw new ApiError("payload_too_large", message);
+  let seen = 0;
+  const capped = req.body?.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, controller) {
+        seen += chunk.byteLength;
+        if (seen > maxBytes) controller.error(new ApiError("payload_too_large", message));
+        else controller.enqueue(chunk);
+      },
+    }),
+  );
+  return new Response(capped ?? null, { headers: { "Content-Type": req.headers.get("content-type") ?? "" } });
+}
+
+export const readText = (req: Request, maxBytes: number): Promise<string> => limitBody(req, maxBytes).text();
+
 export async function readJson(req: Request, maxBytes = 2_000_000): Promise<unknown> {
-  const len = Number(req.headers.get("content-length") ?? 0);
-  if (len > maxBytes) throw new ApiError("payload_too_large", "Request body is too large.");
-  const text = await req.text();
-  if (text.length > maxBytes) throw new ApiError("payload_too_large", "Request body is too large.");
+  const text = await readText(req, maxBytes);
   try {
     return JSON.parse(text);
   } catch {

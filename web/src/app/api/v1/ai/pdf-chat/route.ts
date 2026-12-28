@@ -8,7 +8,7 @@ import { pdfChatSchema } from "@/lib/validation";
 export const maxDuration = 300;
 
 export const POST = route(async (req) => {
-  const user = await requireUser(req);
+  const user = await requireUser(req, { checkRevoked: true }); // Secu28: disabled accounts stop at once (CWE-613)
   const settings = await requireFeature("aiChat", "scanner");
   const body = parseWith(pdfChatSchema, await readJson(req, 4_500_000));
   if (body.documentText.length > settings.limits.maxPdfChars) {
