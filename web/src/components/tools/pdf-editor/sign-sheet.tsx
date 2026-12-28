@@ -150,7 +150,7 @@ export function SignSheet({ open, onClose, onPick }: { open: boolean; onClose: (
     setStrokes([]);
   };
 
-  const useDrawn = async () => {
+  const applyDrawn = async () => {
     const c = canvas.current;
     if (!c) return;
     const t = trimCanvas(c, 12);
@@ -158,12 +158,12 @@ export function SignSheet({ open, onClose, onPick }: { open: boolean; onClose: (
     const blob = await canvasToBlob(t, "image/png");
     await finish({ blob, url: URL.createObjectURL(blob), width: t.width, height: t.height });
   };
-  const useTyped = async () => {
+  const applyTyped = async () => {
     const stack = SCRIPT_FONTS.find((f) => f.id === font)!.stack;
     const img = await textToStamp(typed.trim(), stack, color, 110);
     if (img) await finish(img);
   };
-  const useUpload = async (file: File | undefined) => {
+  const applyUpload = async (file: File | undefined) => {
     if (!file) return;
     try {
       const img = await loadImage(file);
@@ -187,7 +187,7 @@ export function SignSheet({ open, onClose, onPick }: { open: boolean; onClose: (
       const blob = await canvasToBlob(t, "image/png");
       await finish({ blob, url: URL.createObjectURL(blob), width: t.width, height: t.height });
     } catch {
-      toast.error("That image couldn't be opened 😅");
+      toast.error("That image couldn't be opened");
     }
   };
 
@@ -206,7 +206,7 @@ export function SignSheet({ open, onClose, onPick }: { open: boolean; onClose: (
   ];
 
   return (
-    <Sheet open={open} onClose={onClose} title="✍️ Add your signature" wide testId="sign-sheet">
+    <Sheet open={open} onClose={onClose} title="Add your signature" wide testId="sign-sheet">
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Segmented ariaLabel="How to sign" value={mode} onChange={setMode} options={modes} />
@@ -276,7 +276,7 @@ export function SignSheet({ open, onClose, onPick }: { open: boolean; onClose: (
               {!strokes.length && <p className="pointer-events-none absolute inset-0 grid place-items-center text-sm text-black/35">Sign here with your finger, pen or mouse</p>}
             </div>
             <div className="flex flex-wrap gap-2">
-              <Button onClick={useDrawn} disabled={!strokes.length} data-testid="studio-sign-use">
+              <Button onClick={applyDrawn} disabled={!strokes.length} data-testid="studio-sign-use">
                 <Check className="h-4 w-4" /> Use signature
               </Button>
               <Button variant="secondary" onClick={() => setStrokes((s) => s.slice(0, -1))} disabled={!strokes.length}>
@@ -308,25 +308,25 @@ export function SignSheet({ open, onClose, onPick }: { open: boolean; onClose: (
                 </button>
               ))}
             </div>
-            <Button onClick={useTyped} disabled={!typed.trim()}>
+            <Button onClick={applyTyped} disabled={!typed.trim()}>
               <Check className="h-4 w-4" /> Use signature
             </Button>
           </div>
         )}
 
         {mode === "upload" && (
-          <label className="flex min-h-40 cursor-pointer flex-col items-center justify-center gap-2 rounded-[24px] border-2 border-dashed border-line bg-surface p-6 text-center transition hover:border-accent/60">
+          <label className="flex min-h-40 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line bg-surface p-6 text-center transition hover:border-accent/60">
             <ImageUp className="h-6 w-6 text-accent" />
             <span className="font-semibold text-ink">Choose a photo of your signature</span>
             <span className="max-w-sm text-sm text-ink-2">Sign on white paper and snap it — we&apos;ll remove the paper so only the ink remains.</span>
-            <input type="file" accept="image/*" className="sr-only" onChange={(e) => (void useUpload(e.target.files?.[0]), (e.target.value = ""))} />
+            <input type="file" accept="image/*" className="sr-only" onChange={(e) => (void applyUpload(e.target.files?.[0]), (e.target.value = ""))} />
           </label>
         )}
 
         {mode !== "saved" && (
           <div className="flex items-center justify-between gap-3 rounded-2xl bg-surface-2 px-4 py-3">
             <div>
-              <p className="text-sm font-medium text-ink">🔒 Remember on this device</p>
+              <p className="text-sm font-medium text-ink">Remember on this device</p>
               <p className="text-xs text-ink-2">Stored only in this browser — never on our servers.</p>
             </div>
             <Switch checked={remember} onChange={setRemember} label="Remember signature" />

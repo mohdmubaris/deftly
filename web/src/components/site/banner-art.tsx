@@ -9,7 +9,7 @@ const KIND: Partial<Record<EmojiName, Kind>> = {
   rocket: "compress", clamp: "compress",
   starstruck: "cutout", scissors: "cutout", camera: "cutout",
   phone: "qr",
-  notepad: "notes", alarm: "notes", mic: "notes",
+  notepad: "notes", mic: "notes",
 };
 
 /** Small product moments drawn in code for promo banners. Flat, neutral, one accent. */

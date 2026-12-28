@@ -22,7 +22,25 @@ export const PROVIDERS: ProviderInfo[] = [
   { id: "serpapi", name: "SerpApi", usedFor: "Store prices for barcode price check (Google Shopping)", docsUrl: "https://serpapi.com/manage-api-key", envFallback: "SERPAPI_API_KEY", keyHint: "64-character key" },
 ];
 
-export const providerById = (id: string) => PROVIDERS.find((p) => p.id === id);
+/**
+ * Payment secrets (dashboard → Payments). Stored with the same AES-256-GCM sealing but listed on the
+ * Payments screen, not in Integrations. Env vars are fallbacks when nothing is saved in the dashboard.
+ */
+export const BILLING_SECRETS: ProviderInfo[] = [
+  { id: "stripe-secret-test", name: "Stripe secret key (test)", usedFor: "Web checkout", docsUrl: "https://dashboard.stripe.com/test/apikeys", envFallback: "STRIPE_SECRET_KEY_TEST", keyHint: "sk_test_… or rk_test_…" },
+  { id: "stripe-secret-live", name: "Stripe secret key (live)", usedFor: "Web checkout", docsUrl: "https://dashboard.stripe.com/apikeys", envFallback: "STRIPE_SECRET_KEY", keyHint: "sk_live_… or rk_live_…" },
+  { id: "stripe-webhook-test", name: "Stripe webhook secret (test)", usedFor: "Webhook signatures", docsUrl: "https://dashboard.stripe.com/test/webhooks", envFallback: "STRIPE_WEBHOOK_SECRET_TEST", keyHint: "whsec_…" },
+  { id: "stripe-webhook-live", name: "Stripe webhook secret (live)", usedFor: "Webhook signatures", docsUrl: "https://dashboard.stripe.com/webhooks", envFallback: "STRIPE_WEBHOOK_SECRET", keyHint: "whsec_…" },
+  { id: "paddle-api-test", name: "Paddle API key (sandbox)", usedFor: "Web checkout", docsUrl: "https://sandbox-vendors.paddle.com/authentication-v2", envFallback: "PADDLE_API_KEY_TEST", keyHint: "pdl_sdbx_apikey_…" },
+  { id: "paddle-api-live", name: "Paddle API key (live)", usedFor: "Web checkout", docsUrl: "https://vendors.paddle.com/authentication-v2", envFallback: "PADDLE_API_KEY", keyHint: "pdl_live_apikey_…" },
+  { id: "paddle-webhook-test", name: "Paddle webhook secret (sandbox)", usedFor: "Webhook signatures", docsUrl: "https://sandbox-vendors.paddle.com/notifications", envFallback: "PADDLE_WEBHOOK_SECRET_TEST", keyHint: "pdl_ntfset_…" },
+  { id: "paddle-webhook-live", name: "Paddle webhook secret (live)", usedFor: "Webhook signatures", docsUrl: "https://vendors.paddle.com/notifications", envFallback: "PADDLE_WEBHOOK_SECRET", keyHint: "pdl_ntfset_…" },
+  { id: "apple-iap-key", name: "App Store Connect API key (.p8)", usedFor: "App Store purchases", docsUrl: "https://appstoreconnect.apple.com/access/integrations/api", envFallback: "APPLE_IAP_PRIVATE_KEY", keyHint: "-----BEGIN PRIVATE KEY-----" },
+  { id: "google-play-sa", name: "Google Play service account (JSON)", usedFor: "Google Play purchases", docsUrl: "https://play.google.com/console/developers/api-access", envFallback: "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON", keyHint: "{ \"type\": \"service_account\", … }" },
+  { id: "google-rtdn-token", name: "Play RTDN shared token", usedFor: "Pub/Sub push verification (alternative to OIDC)", docsUrl: "https://developer.android.com/google/play/billing/getting-ready#configure-rtdn", envFallback: "GOOGLE_RTDN_TOKEN", keyHint: "Random string ≥ 24 chars" },
+];
+
+export const providerById = (id: string) => PROVIDERS.find((p) => p.id === id) ?? BILLING_SECRETS.find((p) => p.id === id);
 
 export interface IntegrationView {
   id: string;

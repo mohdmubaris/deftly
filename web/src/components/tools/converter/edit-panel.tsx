@@ -53,7 +53,7 @@ function Chip({ active, onClick, children, testId }: { active: boolean; onClick:
       }}
       className={cn(
         "h-9 rounded-full border px-3.5 text-sm font-semibold transition",
-        active ? "border-transparent bg-accent text-accent-ink shadow-[0_6px_18px_-10px_var(--accent)]" : "border-line bg-surface text-ink-2 hover:text-ink",
+        active ? "border-transparent bg-accent text-accent-ink" : "border-line bg-surface text-ink-2 hover:text-ink",
       )}
     >
       {children}
@@ -84,10 +84,10 @@ export function FormatPicker({ s, set, hasPdfInput }: { s: ConvertSettings; set:
               }}
               className={cn(
                 "rounded-2xl border p-3 text-start transition",
-                active ? "border-transparent bg-[var(--p-converter)] ring-2 ring-accent" : "border-line bg-surface hover:border-accent/50",
+                active ? "border-transparent bg-accent/10 ring-2 ring-accent" : "border-line bg-surface hover:border-accent/50",
               )}
             >
-              <span className={cn("block text-base font-extrabold tracking-tight", active ? "text-grad" : "text-ink")}>{OUT_FORMATS[f].label}</span>
+              <span className={cn("block text-base font-semibold", active ? "text-accent" : "text-ink")}>{OUT_FORMATS[f].label}</span>
               <span className="mt-0.5 block text-[11px] leading-snug text-ink-2">{OUT_FORMATS[f].hint}</span>
             </button>
           );
@@ -105,7 +105,7 @@ export function FormatPicker({ s, set, hasPdfInput }: { s: ConvertSettings; set:
               step={1}
               value={e.quality}
               onChange={(ev) => setEdit({ quality: Number(ev.target.value) })}
-              className="w-full accent-[var(--accent)]"
+              className="w-full accent-accent"
               data-testid="converter-quality"
             />
             <p className="flex justify-between text-[11px] text-ink-3">
@@ -157,9 +157,9 @@ export function FormatPicker({ s, set, hasPdfInput }: { s: ConvertSettings; set:
                   type="button"
                   aria-pressed={s.trace === t}
                   onClick={() => set({ trace: t })}
-                  className={cn("rounded-2xl border p-2.5 text-start transition", s.trace === t ? "border-transparent bg-[var(--p-converter)] ring-2 ring-accent" : "border-line bg-surface")}
+                  className={cn("rounded-2xl border p-2.5 text-start transition", s.trace === t ? "border-transparent bg-accent/10 ring-2 ring-accent" : "border-line bg-surface")}
                 >
-                  <span className="block text-sm font-bold text-ink">{TRACE_PRESETS[t].label}</span>
+                  <span className="block text-sm font-semibold text-ink">{TRACE_PRESETS[t].label}</span>
                   <span className="block text-[11px] text-ink-2">{TRACE_PRESETS[t].hint}</span>
                 </button>
               ))}
@@ -314,7 +314,7 @@ export function EditTabs({ s, set, onCropTab }: { s: ConvertSettings; set: (p: P
           )}
           {e.resize.mode === "percent" && (
             <Field title={`Scale · ${e.resize.percent}%`} htmlFor="cv-pct" className="col-span-2 sm:col-span-1">
-              <input id="cv-pct" type="range" min={5} max={200} step={5} value={e.resize.percent} onChange={(ev) => setResize({ mode: "percent", percent: Number(ev.target.value) })} className="w-full accent-[var(--accent)]" />
+              <input id="cv-pct" type="range" min={5} max={200} step={5} value={e.resize.percent} onChange={(ev) => setResize({ mode: "percent", percent: Number(ev.target.value) })} className="w-full accent-accent" />
             </Field>
           )}
           {e.resize.mode === "longest" && (
@@ -431,10 +431,10 @@ export function EditTabs({ s, set, onCropTab }: { s: ConvertSettings; set: (p: P
                 </Select>
               </Field>
               <Field title={`Opacity · ${Math.round(wm.opacity * 100)}%`} htmlFor="cv-wm-op">
-                <input id="cv-wm-op" type="range" min={10} max={100} step={5} value={Math.round(wm.opacity * 100)} onChange={(ev) => setWm({ opacity: Number(ev.target.value) / 100 })} className="w-full accent-[var(--accent)]" />
+                <input id="cv-wm-op" type="range" min={10} max={100} step={5} value={Math.round(wm.opacity * 100)} onChange={(ev) => setWm({ opacity: Number(ev.target.value) / 100 })} className="w-full accent-accent" />
               </Field>
               <Field title={`Size · ${wm.size}%`} htmlFor="cv-wm-size">
-                <input id="cv-wm-size" type="range" min={2} max={20} step={1} value={wm.size} onChange={(ev) => setWm({ size: Number(ev.target.value) })} className="w-full accent-[var(--accent)]" />
+                <input id="cv-wm-size" type="range" min={2} max={20} step={1} value={wm.size} onChange={(ev) => setWm({ size: Number(ev.target.value) })} className="w-full accent-accent" />
               </Field>
             </>
           )}
@@ -465,7 +465,7 @@ export function EditTabs({ s, set, onCropTab }: { s: ConvertSettings; set: (p: P
             />
             <p className="flex items-start gap-1.5 text-xs text-ink-3">
               <MapPinOff className="mt-px h-3.5 w-3.5 shrink-0 text-success" />
-              {e.stripMetadata ? "Location is removed from every image 🔒" : "Info is kept for JPG → JPG only; other formats always start clean."}
+              {e.stripMetadata ? "Location is removed from every image" : "Info is kept for JPG → JPG only; other formats always start clean."}
             </p>
           </div>
         </div>
@@ -485,7 +485,7 @@ function ToolButton({ onClick, icon, label: text, active }: { onClick: () => voi
       }}
       className={cn(
         "flex h-20 flex-col items-center justify-center gap-1.5 rounded-2xl border text-xs font-semibold transition",
-        active ? "border-transparent bg-[var(--p-converter)] text-ink ring-2 ring-accent" : "border-line bg-surface text-ink-2 hover:text-ink",
+        active ? "border-transparent bg-accent/10 text-ink ring-2 ring-accent" : "border-line bg-surface text-ink-2 hover:text-ink",
       )}
     >
       {icon}

@@ -5,6 +5,9 @@ mkdirSync(out, { recursive: true });
 const copies = [
   ["node_modules/pdfjs-dist/build/pdf.worker.min.mjs", `${out}/pdf.worker.min.mjs`],
   ["node_modules/@mediapipe/tasks-vision/wasm", `${out}/mediapipe-wasm`],
+  // Image converter: AVIF / WebP wasm encoders (loaded via locateFile → /vendor/jsquash/*).
+  ["node_modules/@jsquash/avif/codec/enc", `${out}/jsquash`],
+  ["node_modules/@jsquash/webp/codec/enc", `${out}/jsquash`],
 ];
 for (const [from, to] of copies) {
   if (existsSync(from)) cpSync(from, to, { recursive: true });

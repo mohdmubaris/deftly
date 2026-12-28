@@ -30,8 +30,10 @@ export interface BlogPost {
   /** ISO date (YYYY-MM-DD). */
   published: string;
   updated?: string;
-  /** 3D emoji shown on the post card and header. */
+  /** Emoji key kept for the drawn fallback tile (not rendered as an image). */
   emoji: EmojiName;
+  /** Optional cover image path, e.g. "/blog/<slug>.webp" (files live in public/blog/). The drawn tile is used when missing. */
+  cover?: string;
   /** Tool slugs (see src/lib/tools.ts) this post is about — first one is the main call to action. */
   tools: string[];
   /** Markdown subset body (no H1 — the title is the H1). */

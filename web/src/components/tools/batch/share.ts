@@ -28,7 +28,7 @@ export async function shareFiles(files: File[], title = "From Deftly"): Promise<
     haptic("success");
     return true;
   } catch (e) {
-    if ((e as Error).name !== "AbortError") toast.error("Couldn't open sharing. Try downloading instead 😅");
+    if ((e as Error).name !== "AbortError") toast.error("Couldn't open sharing. Try downloading instead");
     return false;
   }
 }

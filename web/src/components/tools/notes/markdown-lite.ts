@@ -72,8 +72,8 @@ export function parseInline(src: string, depth = 0): Inline[] {
         i += m[0].length;
         continue;
       }
-      // [label](url)
-      m = /^\[([^\]\n]{1,300})\]\(([^)\s]{1,2000})\)/.exec(rest);
+      // [label](url) — the URL may contain one level of balanced parentheses.
+      m = /^\[([^\]\n]{1,300})\]\(((?:[^()\s]|\([^()\s]*\)){1,2000})\)/.exec(rest);
       if (m) {
         const href = safeHref(m[2]);
         flush();

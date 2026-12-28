@@ -7,10 +7,10 @@ import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
-import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
 import { AppearancePicker } from "@/components/site/theme-menu";
 import { PasskeysSection } from "./passkeys-section";
+import { SubscriptionSection } from "./subscription-section";
 import { api } from "@/lib/client/api";
 import { authErrorMessage, useAuth } from "@/lib/client/auth";
 import { haptic } from "@/lib/client/haptics";
@@ -75,7 +75,7 @@ export function AccountView() {
   return (
     <div className="mx-auto grid max-w-3xl gap-4 px-5 py-10">
       <div className="animate-rise">
-        <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Account & settings</h1>
+        <h1 className="text-[28px] font-medium tracking-[-0.02em] text-ink sm:text-4xl">Account & settings</h1>
         <p className="mt-1 text-ink-2">Manage your profile, appearance and the data kept in this browser.</p>
       </div>
 
@@ -87,7 +87,7 @@ export function AccountView() {
       ) : user ? (
         <Section icon={<UserRound className="h-5 w-5" />} title="Profile">
           <div className="flex flex-wrap items-center gap-4">
-            <span className="bg-grad grid h-16 w-16 place-items-center rounded-full text-2xl font-bold text-accent-ink">{(user.displayName || user.email || "?").slice(0, 1).toUpperCase()}</span>
+            <span className="grid h-14 w-14 place-items-center rounded-full bg-surface-2 text-xl font-medium text-ink">{(user.displayName || user.email || "?").slice(0, 1).toUpperCase()}</span>
             <div className="min-w-0 flex-1">
               {editing ? (
                 <form
@@ -131,20 +131,6 @@ export function AccountView() {
               <p className="mt-1 text-xs text-ink-3">Signed in with {user.providers.map((p) => PROVIDER_LABEL[p] ?? p).join(", ")}</p>
             </div>
           </div>
-          {me && (
-            <div className="mt-5 rounded-2xl bg-surface-2 p-4">
-              <p className="flex items-center justify-between text-sm font-medium text-ink">
-                <span className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-accent" /> AI uses today
-                </span>
-                <span className="font-mono tabular-nums" data-testid="ai-usage">
-                  {me.usage.aiRequestsToday} / {me.usage.aiRequestsPerDay ?? "∞"}
-                </span>
-              </p>
-              {me.usage.aiRequestsPerDay && <Progress className="mt-2" value={Math.min(1, me.usage.aiRequestsToday / me.usage.aiRequestsPerDay)} label="AI uses today" />}
-              <p className="mt-2 text-xs text-ink-3">Resets every day at midnight UTC.</p>
-            </div>
-          )}
           <div className="mt-5 flex flex-wrap gap-2">
             <Button variant="secondary" size="sm" onClick={signOut} data-testid="sign-out">
               <LogOut className="h-4 w-4" /> Sign out
@@ -153,7 +139,6 @@ export function AccountView() {
         </Section>
       ) : (
         <section className="card relative overflow-hidden p-6">
-          <div aria-hidden className="bg-grad absolute inset-x-0 top-0 h-1" />
           <p className="text-lg font-semibold text-ink">You&apos;re not signed in</p>
           <p className="mt-1 text-ink-2">You don&apos;t need an account for on-device tools. Sign in to use AI features like Chat with PDF and transcription.</p>
           <div className="mt-4 flex gap-2">
@@ -165,6 +150,12 @@ export function AccountView() {
             </ButtonLink>
           </div>
         </section>
+      )}
+
+      {user && (
+        <Section icon={<Sparkles className="h-5 w-5" />} title="Plan and AI credits" id="subscription">
+          <SubscriptionSection credits={me ? { used: me.usage.aiRequestsToday, limit: me.usage.aiRequestsPerDay } : null} />
+        </Section>
       )}
 
       <Section icon={<Palette className="h-5 w-5" />} title="Appearance" id="appearance">

@@ -1,6 +1,6 @@
 "use client";
 import { Download, FileSpreadsheet, Radio, RefreshCw } from "lucide-react";
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
@@ -21,7 +21,7 @@ interface Point {
 }
 interface Report {
   range: { from: string; to: string; grain: "minute" | "hour" | "day" };
-  totals: { pageviews: number; visits: number; toolOpens: number; toolUses: number; aiUses: number; signups: number };
+  totals: { pageviews: number; visits: number; toolOpens: number; toolUses: number; aiUses: number; signups: number; purchases: number; revenueCents: number };
   series: Point[];
   countries: Row[];
   devices: Row[];
@@ -35,6 +35,9 @@ interface Report {
   referrers: Row[];
   utm: { source: string; medium: string; campaign: string; count: number }[];
   signups: Row[];
+  purchases: Row[];
+  revenue: Row[];
+  currency: string;
 }
 interface Live {
   activeNow: number;
@@ -47,19 +50,22 @@ type RangeId = "60m" | "24h" | "7d" | "30d" | "custom";
 
 const nf = new Intl.NumberFormat();
 const regionNames = typeof Intl !== "undefined" && "DisplayNames" in Intl ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
-export function flag(code: string) {
-  if (!/^[A-Z]{2}$/.test(code)) return "🌐";
-  return String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
-}
 const countryLabel = (code: string) => {
-  if (code === "unknown") return "🌐 Unknown";
+  if (code === "unknown") return "Unknown";
   let name = code;
   try {
     name = regionNames?.of(code) ?? code;
   } catch {
     /* unknown code */
   }
-  return `${flag(code)} ${name}`;
+  return name === code ? code : `${name} (${code})`;
+};
+const money = (cents: number, currency: string) => {
+  try {
+    return new Intl.NumberFormat(undefined, { style: "currency", currency }).format(cents / 100);
+  } catch {
+    return (cents / 100).toFixed(2);
+  }
 };
 const toolName = (id: string) => TOOLS.find((t) => t.id === id)?.name ?? id;
 const today = () => new Date().toISOString().slice(0, 10);
@@ -102,18 +108,14 @@ function LivePanel() {
       .catch((e: Error) => setError(e.message));
   }, 5000);
   return (
-    <section className="card relative overflow-hidden p-5 sm:p-6" aria-live="polite" data-testid="analytics-live">
-      <span aria-hidden className="bg-grad absolute -end-10 -top-10 h-32 w-32 rounded-full opacity-15 blur-2xl" />
+    <section className="card p-5 sm:p-6" aria-live="polite" data-testid="analytics-live">
       <div className="grid gap-5 md:grid-cols-[220px_1fr_1fr]">
         <div>
           <p className="flex items-center gap-2 text-sm font-semibold text-ink-2">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60 motion-reduce:hidden" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-success" />
-            </span>
+            <span aria-hidden className="inline-flex h-2.5 w-2.5 rounded-full bg-success" />
             Visitors right now
           </p>
-          <p className="mt-2 text-5xl font-extrabold tabular-nums tracking-tight text-ink" data-testid="analytics-active-now">
+          <p className="mt-2 text-5xl font-semibold tabular-nums tracking-tight text-ink" data-testid="analytics-active-now">
             {live ? nf.format(live.activeNow) : "–"}
           </p>
           <p className="mt-1 text-xs text-ink-3">
@@ -121,8 +123,8 @@ function LivePanel() {
           </p>
           <ErrorNote error={error} />
         </div>
-        <MiniList title="Pages being viewed" rows={live?.pages ?? []} empty="Nobody on a page right now." />
-        <MiniList title="Where they are" rows={(live?.countries ?? []).map((r) => ({ ...r, key: countryLabel(r.key) }))} empty="No visits in the last 5 minutes." />
+        <MiniList title="Pages being viewed" rows={live?.pages ?? []} empty="Nobody on a page right now" />
+        <MiniList title="Where they are" rows={(live?.countries ?? []).map((r) => ({ ...r, key: countryLabel(r.key) }))} empty="No visits in the last 5 minutes" />
       </div>
     </section>
   );
@@ -148,10 +150,10 @@ function MiniList({ title, rows, empty }: { title: string; rows: Row[]; empty: s
   );
 }
 
-function Tile({ label, value }: { label: string; value: number }) {
+function Tile({ label, value, display }: { label: string; value: number; display?: string }) {
   return (
     <div className="card p-4">
-      <p className="text-2xl font-extrabold tabular-nums tracking-tight text-ink">{nf.format(value)}</p>
+      <p className="text-2xl font-semibold tabular-nums tracking-tight text-ink">{display ?? nf.format(value)}</p>
       <p className="text-sm text-ink-2">{label}</p>
     </div>
   );
@@ -168,7 +170,6 @@ const fmtTick = (t: string, grain: Report["range"]["grain"]) => {
 
 /** Pageviews (solid line + soft area) and visits (dashed line) on one axis, with a hover crosshair. */
 function TimeSeries({ series, grain }: { series: Point[]; grain: Report["range"]["grain"] }) {
-  const gid = useId().replace(/:/g, "");
   const [hover, setHover] = useState<number | null>(null);
   const W = 720;
   const H = 220;
@@ -213,12 +214,6 @@ function TimeSeries({ series, grain }: { series: Point[]; grain: Report["range"]
           onPointerMove={onMove}
           onPointerLeave={() => setHover(null)}
         >
-          <defs>
-            <linearGradient id={`fill-${gid}`} x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
-            </linearGradient>
-          </defs>
           {ticks.map((t) => (
             <g key={t}>
               <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} stroke="var(--line)" strokeWidth={1} />
@@ -234,7 +229,7 @@ function TimeSeries({ series, grain }: { series: Point[]; grain: Report["range"]
               </text>
             ) : null,
           )}
-          {area && <path d={area} fill={`url(#fill-${gid})`} />}
+          {area && <path d={area} fill="var(--accent)" fillOpacity={0.1} />}
           <path d={line("pageviews")} fill="none" stroke="var(--accent)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
           <path d={line("visits")} fill="none" stroke="var(--ink-2)" strokeWidth={2} strokeDasharray="5 4" strokeLinejoin="round" strokeLinecap="round" />
           {hp && hover !== null && (
@@ -284,17 +279,17 @@ function TimeSeries({ series, grain }: { series: Point[]; grain: Report["range"]
 }
 
 /** Horizontal bars, one series: label, bar (share of the top row) and value. */
-function BarList({ rows, label = (k) => k, empty = "No data yet.", unit }: { rows: Row[]; label?: (k: string) => string; empty?: string; unit: string }) {
+function BarList({ rows, label = (k) => k, empty = "No data yet", unit, format = (n) => nf.format(n) }: { rows: Row[]; label?: (k: string) => string; empty?: string; unit: string; format?: (n: number) => string }) {
   const max = Math.max(1, ...rows.map((r) => r.count));
   if (!rows.length) return <p className="text-sm text-ink-3">{empty}</p>;
   return (
     <ul className="space-y-1.5">
       {rows.slice(0, 10).map((r) => (
-        <li key={r.key} className="group relative" title={`${label(r.key)}: ${nf.format(r.count)} ${unit}`}>
+        <li key={r.key} className="group relative" title={`${label(r.key)}: ${format(r.count)} ${unit}`.trim()}>
           <div className="absolute inset-y-0 start-0 rounded-[4px] bg-accent/12 transition-colors group-hover:bg-accent/20" style={{ width: `${(r.count / max) * 100}%` }} />
           <div className="relative flex items-center justify-between gap-3 px-2 py-1.5 text-sm">
             <span className="truncate text-ink">{label(r.key)}</span>
-            <span className="shrink-0 tabular-nums text-ink-2">{nf.format(r.count)}</span>
+            <span className="shrink-0 tabular-nums text-ink-2">{format(r.count)}</span>
           </div>
         </li>
       ))}
@@ -305,7 +300,7 @@ function BarList({ rows, label = (k) => k, empty = "No data yet.", unit }: { row
 function Card({ title, children, hint }: { title: string; children: React.ReactNode; hint?: string }) {
   return (
     <section className="card p-5">
-      <h3 className="font-bold text-ink">{title}</h3>
+      <h3 className="font-semibold text-ink">{title}</h3>
       {hint && <p className="text-xs text-ink-3">{hint}</p>}
       <div className="mt-3">{children}</div>
     </section>
@@ -389,20 +384,22 @@ export function AnalyticsSection() {
       </div>
       <ErrorNote error={error} />
       {!data ? (
-        <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="skeleton h-20 rounded-[24px]" />
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+            <div key={i} className="skeleton h-20 rounded-2xl" />
           ))}
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Tile label="Visits" value={t!.visits} />
             <Tile label="Pageviews" value={t!.pageviews} />
             <Tile label="Tool opens" value={t!.toolOpens} />
             <Tile label="Tool uses" value={t!.toolUses} />
             <Tile label="AI uses" value={t!.aiUses} />
             <Tile label="New sign-ups" value={t!.signups} />
+            <Tile label="Purchases" value={t!.purchases} />
+            <Tile label="Revenue (estimate)" value={t!.revenueCents} display={money(t!.revenueCents, data.currency)} />
           </div>
           <Panel title="Traffic" description={`Times are UTC, per ${data.range.grain}. A visit is one anonymous browser-tab or app session.`}>
             <TimeSeries series={data.series} grain={data.range.grain} />
@@ -470,6 +467,18 @@ export function AnalyticsSection() {
             </Card>
             <Card title="Tool actions" hint="What people finish with each tool">
               <BarList rows={data.toolActions} unit="times" />
+            </Card>
+            <Card title="Purchases" hint="New subscriptions, renewals and credit packs, by product">
+              <BarList rows={data.purchases} unit="purchases" empty="No purchases in this range" />
+            </Card>
+            <Card title="Revenue by channel" hint="Estimated at list price, before tax and store or gateway fees. Payouts are in your Stripe or Paddle, App Store Connect and Play Console reports">
+              <BarList
+                rows={data.revenue}
+                unit=""
+                label={(k) => ({ stripe: "Website (Stripe)", paddle: "Website (Paddle)", appstore: "App Store", play: "Google Play" })[k] ?? k}
+                format={(n) => money(n, data.currency)}
+                empty="No revenue in this range"
+              />
             </Card>
           </div>
           <p className="flex items-center gap-2 text-xs text-ink-3">

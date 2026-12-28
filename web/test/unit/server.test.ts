@@ -8,6 +8,7 @@ import { PATCH as usersPATCH } from "@/app/api/admin/users/route";
 import { DELETE as meDELETE, GET as meGET } from "@/app/api/v1/me/route";
 import { DEFAULT_SETTINGS, normalizeSettings } from "@/lib/config-schema";
 import { mask, open, seal } from "@/lib/server/crypto";
+import { devIssueSession, devSessionEmail, devSignIn, devSignUp } from "@/lib/server/dev-accounts";
 import { consumeAiQuota } from "@/lib/server/quota";
 import { getStore } from "@/lib/server/store";
 import { addAdminSchema, notificationSchema, saveIntegrationSchema } from "@/lib/validation";
@@ -16,7 +17,7 @@ const OWNER = "owner@example.com";
 const req = (path: string, email?: string, init: RequestInit = {}) =>
   new Request(`http://localhost${path}`, {
     ...init,
-    headers: { ...(email ? { Authorization: `Bearer dev:${email}` } : {}), ...(init.body ? { "Content-Type": "application/json" } : {}) },
+    headers: { ...(email ? { Authorization: `Bearer ${devIssueSession(email)}` } : {}), ...(init.body ? { "Content-Type": "application/json" } : {}) },
   });
 const json = (body: unknown) => ({ method: "PUT", body: JSON.stringify(body) });
 const ctx = undefined as never;
@@ -140,5 +141,17 @@ describe("accounts & quotas", () => {
     await usersPATCH(req("/api/admin/users", OWNER, { method: "PATCH", body: JSON.stringify({ uid: me.uid, disabled: false }) }), ctx);
     const del = await meDELETE(req("/api/v1/me", email, { method: "DELETE" }), ctx);
     expect(del.status).toBe(200);
+  });
+});
+
+describe("local sign-in", () => {
+  it("needs the right password and never accepts a bare email token", async () => {
+    expect(devSignUp("pw@example.com", "correct-horse-1", "Pat").ok).toBe(true);
+    expect(devSignUp("pw@example.com", "another-pass-2", "Pat")).toEqual({ ok: false, reason: "exists" });
+    expect(devSignIn("pw@example.com", "wrong")).toEqual({ ok: false, reason: "invalid" });
+    const ok = devSignIn("pw@example.com", "correct-horse-1");
+    expect(ok.ok && devSessionEmail(ok.token)).toBe("pw@example.com");
+    const forged = await meGET(new Request("http://localhost/api/v1/me", { headers: { Authorization: "Bearer dev:pw@example.com" } }), ctx);
+    expect(forged.status).not.toBe(200);
   });
 });

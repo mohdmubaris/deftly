@@ -1,5 +1,5 @@
 import {
-  AlarmClock, Bot, Camera, Crown, FileText, Gem, Laptop, Lock, Mic, NotebookPen, PartyPopper, ScrollText,
+  Bot, Camera, Crown, FileText, Gem, Laptop, Lock, Mic, NotebookPen, PartyPopper, ScrollText,
   Rocket, Scissors, Shield, Smartphone, Smile, Sparkles, Star, Shrink, Hand, type LucideIcon,
 } from "lucide-react";
 import type { EmojiName } from "./emoji";
@@ -30,5 +30,4 @@ export const EMOJI_ICONS: Record<EmojiName, LucideIcon> = {
   crown: Crown,
   memo: ScrollText,
   notepad: NotebookPen,
-  alarm: AlarmClock,
 };

@@ -1,5 +1,5 @@
 import "server-only";
-import type { AdminRecord, AuditEntry, DeviceRecord, IntegrationRecord, NotificationRecord, PasskeyRecord, PlanRecord, Store } from "./types";
+import type { AdminRecord, AuditEntry, DeviceRecord, IntegrationRecord, NotificationRecord, PasskeyRecord, PlanRecord, SubscriberRecord, Store } from "./types";
 import type { AnalyticsBucket, AnalyticsCounters, AnalyticsDelta, AnalyticsGrain } from "./types";
 
 /** In-process store for local development and tests. Shared across route bundles via globalThis. */
@@ -163,6 +163,24 @@ class MemoryStore implements Store {
     const all = new Set<string>();
     for (const k of minuteKeys) this.activeSessions.get(k)?.ids.forEach((i) => all.add(i));
     return all.size;
+  }
+
+  // ───────── Newsletter ─────────
+  subscribers = new Map<string, SubscriberRecord>();
+  async getSubscriber(id: string) {
+    return this.subscribers.get(id) ?? null;
+  }
+  async putSubscriber(rec: SubscriberRecord) {
+    this.subscribers.set(rec.id, { ...rec });
+  }
+  async removeSubscriber(id: string) {
+    this.subscribers.delete(id);
+  }
+  async listSubscribers(limit: number) {
+    return [...this.subscribers.values()].sort((a, b) => b.subscribedAt.localeCompare(a.subscribedAt)).slice(0, limit);
+  }
+  async countSubscribers() {
+    return this.subscribers.size;
   }
 
   // ───────── Billing ─────────

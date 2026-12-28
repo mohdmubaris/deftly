@@ -31,7 +31,7 @@ export function PlansPanel({ draft, set }: { draft: Settings; set: SetFn }) {
               checked={p.purchasesEnabled}
               onChange={(v) => set((s) => void (s.plans.purchasesEnabled = v))}
               label="Sell plans"
-              description="Turn on once the App Store / Google Play products exist. Until then upgrade buttons say “Coming soon”."
+              description="Turn on once Payments is set up or the store products exist. Until then upgrade buttons say “Coming soon”."
             />
           </div>
         </div>

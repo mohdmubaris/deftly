@@ -1,6 +1,6 @@
 "use client";
 import type { VideoCodec } from "mediabunny";
-import { decodeImage } from "@/components/tools/scanner/pdf";
+import { decodeAny, probeFormat } from "@/components/tools/converter/decode";
 import { canvasToBlob } from "@/lib/client/files";
 import { planVideo } from "@/lib/utils/compression";
 import { fitToBudget, scaleToMaxEdge } from "./budget";
@@ -15,9 +15,12 @@ export class SkipError extends Error {
 export async function compressImage(file: File, target: number, format: ImageFormat, maxEdge: number | null, signal?: AbortSignal): Promise<{ blob: Blob; fits: boolean }> {
   let img;
   try {
-    img = await decodeImage(file);
-  } catch {
-    throw new SkipError(/\.(heic|heif)$/i.test(file.name) || /hei[cf]/i.test(file.type) ? "This browser can't open HEIC photos — Safari can, or use the Deftly app." : "This image can't be opened in this browser.");
+    const fmt = await probeFormat(file);
+    if (fmt === "svg" || fmt === "pdf") throw new SkipError(fmt === "svg" ? "SVGs are already tiny vector files, so there's nothing to compress." : "Not an image.");
+    img = await decodeAny(file, fmt);
+  } catch (e) {
+    if (e instanceof SkipError) throw e;
+    throw new SkipError(/\.(heic|heif)$/i.test(file.name) || /hei[cf]/i.test(file.type) ? "This HEIC photo couldn't be opened here. Try Safari, or the Deftly app." : "This image can't be opened in this browser.");
   }
   try {
     const base = scaleToMaxEdge(img.width, img.height, maxEdge);

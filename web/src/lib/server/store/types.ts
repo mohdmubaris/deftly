@@ -87,6 +87,17 @@ export interface PasskeyRecord {
   lastUsedAt: string | null;
 }
 
+export interface SubscriberRecord {
+  /** First 32 hex characters of sha256(email). */
+  id: string;
+  email: string;
+  /** Random token for the unsubscribe link. */
+  token: string;
+  /** Where they signed up, e.g. "footer" or "blog". */
+  source: string;
+  subscribedAt: string;
+}
+
 export interface Store {
   readonly kind: "firestore" | "memory";
   getSettings(): Promise<unknown | null>;
@@ -142,6 +153,14 @@ export interface Store {
   readAnalytics(grain: AnalyticsGrain, fromKey: string, toKey: string): Promise<AnalyticsBucket[]>;
   /** Distinct hashed session ids across the given minute keys. */
   countActiveSessions(minuteKeys: string[]): Promise<number>;
+
+  // ───────── Newsletter ─────────
+  getSubscriber(id: string): Promise<SubscriberRecord | null>;
+  putSubscriber(rec: SubscriberRecord): Promise<void>;
+  removeSubscriber(id: string): Promise<void>;
+  /** Newest first. */
+  listSubscribers(limit: number): Promise<SubscriberRecord[]>;
+  countSubscribers(): Promise<number>;
 
   // ───────── Billing ─────────
   /** Small server-only config docs (config/{id}), e.g. "billing". */

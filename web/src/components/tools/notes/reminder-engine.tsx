@@ -21,17 +21,17 @@ function alert(title: string, body: string, tag: string, todo?: Todo) {
     ...(todo
       ? {
           action: {
-            label: "Done ✓",
+            label: "Done",
             onClick: () => void putTodo({ ...todo, done: true, doneAt: Date.now(), remindedAt: todo.remindedAt ?? Date.now(), updatedAt: Date.now() }),
           },
         }
-      : { action: { label: "Open", onClick: () => window.location.assign("/tools/notes?view=today") } }),
+      : { action: { label: "Open", onClick: () => (window.location.href = "/tools/notes?view=today") } }),
   });
 }
 
 function dailyBody(todos: Todo[]) {
   const st = todayStats(todos, new Date());
-  if (!st.open) return "Nothing due today — enjoy it, or plan something new ✨";
+  if (!st.open) return "Nothing due today";
   const first = st.next.map((t) => t.title).join(" · ");
   return `${st.open} to-do${st.open === 1 ? "" : "s"} for today${st.overdue ? ` (${st.overdue} overdue)` : ""}: ${first}`;
 }
@@ -59,8 +59,8 @@ function startEngine(): () => void {
     if (due.length) {
       const stamp = Date.now();
       await putTodos(due.map((t) => ({ ...t, remindedAt: stamp })));
-      if (due.length === 1) alert(`⏰ ${due[0].title}`, first ? "Reminder (while you were away)" : "Reminder", `todo-${due[0].id}`, due[0]);
-      else alert(`⏰ ${due.length} reminders`, due.map((t) => t.title).join(" · "), "todos-batch");
+      if (due.length === 1) alert(`${due[0].title}`, first ? "Reminder (while you were away)" : "Reminder", `todo-${due[0].id}`, due[0]);
+      else alert(`${due.length} reminders`, due.map((t) => t.title).join(" · "), "todos-batch");
       return; // the write triggers a re-plan
     }
 
@@ -70,7 +70,7 @@ function startEngine(): () => void {
     const missed = missedDaily(settings.daily, last, new Date(now));
     if (missed) {
       localStorage.setItem(DAILY_LAST, String(now));
-      alert("☀️ Your day in Deftly", dailyBody(todos), "daily");
+      alert("Your day in Deftly", dailyBody(todos), "daily");
     } else if (settings.daily.enabled && last === null) {
       // First run after enabling: don't fire for a time that already passed today.
       localStorage.setItem(DAILY_LAST, String(now));
@@ -80,7 +80,7 @@ function startEngine(): () => void {
     const nextTodo = nextTodoReminder(todos, now);
     const nextDaily = settings.daily.enabled ? nextDailyOccurrence(settings.daily, new Date(now)) : null;
     const at = Math.min(nextTodo?.at ?? Infinity, nextDaily?.getTime() ?? Infinity);
-    if (nextTodo) void scheduleTriggered(`⏰ ${nextTodo.todo.title}`, "Reminder from Deftly", `todo-${nextTodo.todo.id}`, nextTodo.at);
+    if (nextTodo) void scheduleTriggered(`${nextTodo.todo.title}`, "Reminder from Deftly", `todo-${nextTodo.todo.id}`, nextTodo.at);
     if (at !== Infinity) timer = window.setTimeout(() => void plan(), timerDelay(at, now) + 250);
   };
 

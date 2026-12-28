@@ -2,6 +2,7 @@ import { getAuth } from "firebase-admin/auth";
 import { adminRoleFor } from "@/lib/server/admins";
 import { audit } from "@/lib/server/audit";
 import { requireUser } from "@/lib/server/auth";
+import { devRemoveAccount } from "@/lib/server/dev-accounts";
 import { adminApp } from "@/lib/server/firebase-admin";
 import { route } from "@/lib/server/http";
 import { unsubscribeToken } from "@/lib/server/push";
@@ -35,7 +36,10 @@ export const DELETE = route(async (req) => {
   await store.deleteUserData(user.uid);
   const app = adminApp();
   if (app) await getAuth(app).deleteUser(user.uid);
-  else await devDirectory().remove(user.uid);
+  else {
+    await devDirectory().remove(user.uid);
+    if (user.email) devRemoveAccount(user.email);
+  }
   await audit(user.email ?? user.uid, "account.delete", user.uid);
   return Response.json({ ok: true });
 });

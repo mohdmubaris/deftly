@@ -16,9 +16,8 @@ interface Stats {
 function Stat({ icon, label, value, sub }: { icon: ReactNode; label: string; value: ReactNode; sub?: string }) {
   return (
     <div className="card relative overflow-hidden p-5">
-      <span aria-hidden className="bg-grad absolute -end-8 -top-8 h-24 w-24 rounded-full opacity-15 blur-2xl" />
       <span className="text-accent">{icon}</span>
-      <p className="mt-3 text-2xl font-extrabold tabular-nums tracking-tight text-ink sm:text-3xl">{value}</p>
+      <p className="mt-3 text-2xl font-medium tabular-nums tracking-[-0.02em] text-ink sm:text-3xl">{value}</p>
       <p className="text-sm font-medium text-ink-2">{label}</p>
       {sub && <p className="mt-1 text-xs text-ink-3">{sub}</p>}
     </div>
@@ -44,7 +43,7 @@ export function Overview({ me, go }: { me: AdminMe; go: (s: string) => void }) {
             <Stat icon={<Sparkles className="h-6 w-6" />} label="AI requests today (UTC)" value={data.aiRequestsToday} />
             <Stat icon={<Bell className="h-6 w-6" />} label="Devices for notifications" value={data.devices} />
             <Stat icon={<Blocks className="h-6 w-6" />} label="AI providers connected" value={`${data.integrations.configured.length}/${data.integrations.total}`} sub={data.integrations.configured.join(", ") || "None yet"} />
-            <Stat icon={<Wrench className="h-6 w-6" />} label="Tools enabled" value={`${data.toolsEnabled}/6`} />
+            <Stat icon={<Wrench className="h-6 w-6" />} label="Tools enabled" value={`${data.toolsEnabled}/8`} />
             <Stat icon={<ShieldCheck className="h-6 w-6" />} label="Extra admins" value={data.admins} />
           </>
         ) : (

@@ -44,7 +44,7 @@ export function MarkdownView({ source, className, onToggleTask, clamp }: { sourc
             );
           case "h":
             return (
-              <p key={i} className={cn("font-bold tracking-tight", b.level === 1 ? "text-lg" : "text-base")}>
+              <p key={i} className={cn("font-semibold tracking-tight", b.level === 1 ? "text-lg" : "text-base")}>
                 {renderInline(b.c)}
               </p>
             );

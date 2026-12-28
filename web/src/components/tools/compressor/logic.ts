@@ -3,7 +3,7 @@
 export type MediaKind = "image" | "video" | "pdf";
 
 const VIDEO_EXT = /\.(mp4|m4v|mov|webm|mkv|avi|3gp|ts)$/i;
-const IMAGE_EXT = /\.(jpe?g|png|webp|avif|gif|bmp|heic|heif)$/i;
+const IMAGE_EXT = /\.(jpe?g|png|webp|avif|gif|bmp|heic|heif|tiff?)$/i;
 
 export function kindOf(file: { name: string; type: string }): MediaKind | null {
   if (file.type === "application/pdf" || /\.pdf$/i.test(file.name)) return "pdf";

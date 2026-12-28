@@ -21,6 +21,7 @@ const g = globalThis as unknown as { __deftlyDevDb?: Db };
 function db(): Db {
   if (g.__deftlyDevDb) return g.__deftlyDevDb;
   try {
+    if (process.env.VITEST) throw new Error("tests stay in memory");
     g.__deftlyDevDb = JSON.parse(readFileSync(FILE, "utf8")) as Db;
   } catch {
     g.__deftlyDevDb = { accounts: {}, sessions: {} };
@@ -28,6 +29,7 @@ function db(): Db {
   return g.__deftlyDevDb;
 }
 function save() {
+  if (process.env.VITEST) return;
   try {
     mkdirSync(path.dirname(FILE), { recursive: true });
     writeFileSync(FILE, JSON.stringify(db()), { mode: 0o600 });
@@ -92,6 +94,14 @@ export function devIssueSession(email: string): string | null {
   if (!env.devAuth) return null;
   const r = issue(email);
   return r.ok ? r.token : null;
+}
+
+export function devRemoveAccount(email: string) {
+  if (!env.devAuth) return;
+  const d = db();
+  delete d.accounts[email];
+  for (const [k, s] of Object.entries(d.sessions)) if (s.email === email) delete d.sessions[k];
+  save();
 }
 
 export function devChangePassword(email: string, current: string, next: string): boolean {

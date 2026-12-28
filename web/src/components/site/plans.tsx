@@ -1,10 +1,12 @@
 "use client";
 import { Check } from "lucide-react";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button, ButtonLink } from "@/components/ui/button";
 import type { PlanId } from "@/lib/config-schema";
 import { useAuth } from "@/lib/client/auth";
+import { billingStatus, startCheckout } from "@/lib/client/checkout";
 import { useConfig } from "@/lib/client/config";
 import { cn } from "@/lib/utils/cn";
 import { Sparkle } from "./ai-badge";
@@ -14,14 +16,44 @@ const money = (n: number, currency: string) => new Intl.NumberFormat("en", { sty
 /** Pricing cards. Prices and credits come from the dashboard (config.plans). */
 export function Plans({ compact }: { compact?: boolean }) {
   const { config } = useConfig();
-  const { user } = useAuth();
+  const { user, getToken } = useAuth();
+  const router = useRouter();
   const [yearly, setYearly] = useState(true);
+  const [busy, setBusy] = useState<PlanId | null>(null);
+  const [current, setCurrent] = useState<PlanId | null>(null);
+  const [webCheckout, setWebCheckout] = useState(false);
   const p = config.plans;
   const cur = p.currency;
 
-  const upgrade = (id: Exclude<PlanId, "free">) => {
+  useEffect(() => {
+    let alive = true;
+    billingStatus(user ? getToken : undefined)
+      .then((s) => {
+        if (!alive) return;
+        setWebCheckout(s.billing.webCheckout);
+        setCurrent(s.subscription?.plan ?? null);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [user, getToken]);
+
+  const upgrade = async (id: Exclude<PlanId, "free">) => {
     if (!p.purchasesEnabled) {
       toast(`${p[id].name} is coming soon`, { description: "Plans launch with the iPhone and Android apps. Everything on your device stays free meanwhile." });
+      return;
+    }
+    if (webCheckout) {
+      if (!user) return router.push("/sign-in?next=/pricing");
+      setBusy(id);
+      try {
+        await startCheckout({ plan: id, interval: yearly ? "year" : "month" }, getToken);
+      } catch (e) {
+        toast.error((e as Error).message);
+      } finally {
+        setBusy(null);
+      }
       return;
     }
     toast(`Get ${p[id].name} in the Deftly app`, { description: "Subscriptions are handled by the App Store and Google Play, so you can manage or cancel them there." });
@@ -102,9 +134,15 @@ export function Plans({ compact }: { compact?: boolean }) {
                   {user ? "Open the tools" : "Start free"}
                 </ButtonLink>
               ) : (
-                <Button className="w-full justify-center" variant={c.id === "plus" ? "primary" : "secondary"} onClick={() => upgrade(c.id)} data-testid={`upgrade-${c.id}`}>
-                  {p.purchasesEnabled ? `Get ${c.name}` : "Coming soon"}
+                current === c.id || (current === "pro" && c.id === "plus") ? (
+                <ButtonLink href="/account#subscription" variant="secondary" className="w-full justify-center">
+                  {current === c.id ? "Your plan" : "Included in your plan"}
+                </ButtonLink>
+              ) : (
+                <Button className="w-full justify-center" variant={c.id === "plus" ? "primary" : "secondary"} disabled={busy !== null} onClick={() => void upgrade(c.id)} data-testid={`upgrade-${c.id}`}>
+                  {busy === c.id ? "Opening checkout" : p.purchasesEnabled ? `Get ${c.name}` : "Coming soon"}
                 </Button>
+                )
               )}
             </div>
           </div>

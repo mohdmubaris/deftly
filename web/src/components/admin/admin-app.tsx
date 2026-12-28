@@ -1,5 +1,5 @@
 "use client";
-import { Bell, Blocks, ChevronLeft, Gauge, History, LayoutGrid, Lock, LogOut, Settings2, ShieldCheck, Users } from "lucide-react";
+import { Bell, Blocks, ChartLine, ChevronLeft, CreditCard, Gauge, History, LayoutGrid, Lock, LogOut, Mail, Settings2, ShieldCheck, Users } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -11,18 +11,24 @@ import { api, ApiClientError } from "@/lib/client/api";
 import { useAuth } from "@/lib/client/auth";
 import { cn } from "@/lib/utils/cn";
 import { AdminsSection } from "./admins";
+import { AnalyticsSection } from "./analytics";
 import { AuditSection } from "./audit";
 import { IntegrationsSection } from "./integrations";
 import { NotificationsSection } from "./notifications";
 import { Overview } from "./overview";
+import { PaymentsSection } from "./payments";
 import { SettingsEditor } from "./settings";
 import type { AdminMe } from "./shared";
+import { SubscribersSection } from "./subscribers";
 import { UsersSection } from "./users";
 
 const SECTIONS = [
   { id: "overview", label: "Overview", icon: Gauge },
+  { id: "analytics", label: "Analytics", icon: ChartLine },
   { id: "users", label: "Users", icon: Users },
   { id: "admins", label: "Dashboard access", icon: ShieldCheck },
+  { id: "payments", label: "Payments", icon: CreditCard },
+  { id: "newsletter", label: "Newsletter", icon: Mail },
   { id: "integrations", label: "Integrations & keys", icon: Blocks },
   { id: "tools", label: "Tools & AI", icon: LayoutGrid },
   { id: "notifications", label: "Push notifications", icon: Bell },
@@ -36,10 +42,10 @@ function Gate({ title, text, children }: { title: string; text: string; children
   return (
     <div className="grid min-h-dvh place-items-center px-5">
       <div className="card w-full max-w-md p-8 text-center" data-testid="admin-gate">
-        <span className="bg-grad mx-auto grid h-14 w-14 place-items-center rounded-2xl text-accent-ink">
-          <Lock className="h-7 w-7" />
+        <span className="mx-auto grid h-11 w-11 place-items-center rounded-[10px] bg-accent-tint text-accent">
+          <Lock className="h-5 w-5" strokeWidth={1.75} />
         </span>
-        <h1 className="mt-4 text-xl font-bold text-ink">{title}</h1>
+        <h1 className="mt-4 text-xl font-medium text-ink">{title}</h1>
         <p className="mt-1 text-ink-2">{text}</p>
         <div className="mt-5 flex justify-center gap-2">{children}</div>
       </div>
@@ -97,16 +103,15 @@ export function AdminApp() {
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[264px_1fr]">
       <aside className="border-line lg:sticky lg:top-0 lg:h-dvh lg:border-e">
-        <div className="relative flex h-full flex-col overflow-hidden bg-[#0b0b0c] p-4 text-white">
-          <div aria-hidden className="bg-grad-animated absolute -start-20 -top-24 h-64 w-64 rounded-full opacity-40 blur-[80px]" />
+        <div className="relative flex h-full flex-col overflow-hidden bg-surface p-4">
           <div className="relative flex items-center gap-2.5 px-2 py-1">
-            <LogoMark size={34} />
+            <LogoMark size={28} animated />
             <div>
-              <p className="font-extrabold tracking-tight">deftly</p>
-              <p className="text-xs text-white/50">Admin</p>
+              <p className="text-[15px] font-medium leading-5 text-ink">deftly</p>
+              <p className="text-xs text-ink-3">Admin</p>
             </div>
           </div>
-          <nav aria-label="Admin sections" className="no-scrollbar relative mt-5 flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
+          <nav aria-label="Admin sections" className="no-scrollbar relative mt-5 flex gap-0.5 overflow-x-auto lg:flex-col lg:overflow-visible">
             {SECTIONS.map((s) => (
               <button
                 key={s.id}
@@ -115,16 +120,16 @@ export function AdminApp() {
                 data-testid={`admin-nav-${s.id}`}
                 aria-current={section === s.id ? "page" : undefined}
                 className={cn(
-                  "flex shrink-0 items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition",
-                  section === s.id ? "bg-white/12 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]" : "text-white/60 hover:bg-white/5 hover:text-white",
+                  "flex h-9 shrink-0 items-center gap-2.5 rounded-[8px] px-3 text-sm transition-colors",
+                  section === s.id ? "bg-surface-2 text-ink" : "text-ink-2 hover:text-ink",
                 )}
               >
-                <s.icon className={cn("h-[18px] w-[18px]", section === s.id && "text-spark")} /> {s.label}
+                <s.icon className={cn("h-4 w-4", section === s.id ? "text-accent" : "text-ink-3")} strokeWidth={1.75} /> {s.label}
               </button>
             ))}
           </nav>
           <div className="relative mt-auto hidden space-y-2 pt-6 lg:block">
-            <Link href="/" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-white/60 hover:text-white">
+            <Link href="/" className="flex items-center gap-2 rounded-[8px] px-3 py-2 text-sm text-ink-3 transition-colors hover:text-ink">
               <ChevronLeft className="h-4 w-4" /> Back to site
             </Link>
           </div>
@@ -133,7 +138,7 @@ export function AdminApp() {
       <div className="min-w-0">
         <header className="glass sticky top-0 z-30 flex items-center gap-3 border-b border-line px-5 py-3">
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-xl font-extrabold tracking-tight text-ink">{current.label}</h1>
+            <h1 className="truncate text-lg font-medium text-ink">{current.label}</h1>
           </div>
           <span className="hidden text-sm text-ink-2 sm:inline" data-testid="admin-email">
             {me.email}
@@ -146,6 +151,9 @@ export function AdminApp() {
         </header>
         <main className="mx-auto max-w-6xl animate-rise p-5" key={section}>
           {section === "overview" && <Overview me={me} go={go} />}
+          {section === "analytics" && <AnalyticsSection />}
+          {section === "payments" && <PaymentsSection />}
+          {section === "newsletter" && <SubscribersSection />}
           {section === "users" && <UsersSection myEmail={me.email} />}
           {section === "admins" && <AdminsSection role={me.role} />}
           {section === "integrations" && <IntegrationsSection />}

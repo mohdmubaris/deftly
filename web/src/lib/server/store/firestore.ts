@@ -1,6 +1,6 @@
 import "server-only";
 import { FieldValue, type Firestore } from "firebase-admin/firestore";
-import type { AdminRecord, AuditEntry, DeviceRecord, IntegrationRecord, NotificationRecord, Store, PlanRecord, PasskeyRecord } from "./types";
+import type { AdminRecord, AuditEntry, DeviceRecord, IntegrationRecord, NotificationRecord, Store, PlanRecord, SubscriberRecord, PasskeyRecord } from "./types";
 import { Timestamp } from "firebase-admin/firestore";
 import type { AnalyticsCounters, AnalyticsDelta, AnalyticsGrain } from "./types";
 
@@ -202,6 +202,23 @@ export class FirestoreStore implements Store {
   }
   async releaseEvent(key: string) {
     await this.db.doc(`billingEvents/${encodeURIComponent(key)}`).delete();
+  }
+  async getSubscriber(id: string) {
+    const d = await this.db.doc(`subscribers/${id}`).get();
+    return d.exists ? (d.data() as SubscriberRecord) : null;
+  }
+  async putSubscriber(rec: SubscriberRecord) {
+    await this.db.doc(`subscribers/${rec.id}`).set({ ...rec });
+  }
+  async removeSubscriber(id: string) {
+    await this.db.doc(`subscribers/${id}`).delete();
+  }
+  async listSubscribers(limit: number) {
+    const q = await this.db.collection("subscribers").orderBy("subscribedAt", "desc").limit(limit).get();
+    return q.docs.map((d) => d.data() as SubscriberRecord);
+  }
+  async countSubscribers() {
+    return (await this.db.collection("subscribers").count().get()).data().count;
   }
   async getBillingLink(key: string) {
     const d = await this.db.doc(`billingLinks/${encodeURIComponent(key)}`).get();
