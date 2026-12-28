@@ -23,9 +23,8 @@ import app.deftly.R
 import app.deftly.core.designsystem.AiBadge
 import app.deftly.core.designsystem.CardShape
 import app.deftly.core.designsystem.Deftly
-import app.deftly.core.designsystem.Emoji3D
+import app.deftly.core.designsystem.IconTile
 import app.deftly.core.designsystem.InfoBanner
-import app.deftly.core.designsystem.pastelFor
 import app.deftly.core.nav.LocalAppNavigator
 import app.deftly.core.tools.ToolActions
 import app.deftly.core.tools.ToolId
@@ -50,13 +49,13 @@ fun ShareTargetSheet() {
                 add(ShareAction(ToolId.Qr, R.string.share_scan_codes, ToolActions.SCAN_IMAGE))
             }
             mime == "application/pdf" -> {
+                add(ShareAction(ToolId.PdfEditor, R.string.tool_pdf_editor, null))
                 add(ShareAction(ToolId.Scanner, R.string.share_pdf_tools, ToolActions.PDF))
                 add(ShareAction(ToolId.Compressor, R.string.share_compress, null))
             }
             mime.startsWith("video/") -> add(ShareAction(ToolId.Compressor, R.string.share_compress, null))
             mime.startsWith("audio/") -> {
                 add(ShareAction(ToolId.Recorder, R.string.share_transcribe, ToolActions.TRANSCRIBE, ai = true))
-                add(ShareAction(ToolId.Compressor, R.string.share_compress, null))
             }
         }
     }
@@ -73,11 +72,12 @@ fun ShareTargetSheet() {
                         nav.openToolWith(a.tool, share.uris, a.action)
                     },
                     shape = CardShape,
-                    color = pastelFor(info),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Deftly.colors.line),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Emoji3D(info.emoji, size = 40.dp, float = false)
+                        IconTile(info.icon, app.deftly.core.designsystem.toolColor(info), size = 40.dp)
                         Text(stringResource(a.label), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                         if (a.ai) AiBadge()
                     }

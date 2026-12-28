@@ -1,4 +1,5 @@
 import Combine
+import QuickLook
 import SwiftUI
 
 struct RootView: View {
@@ -30,6 +31,7 @@ struct RootView: View {
         .sheet(isPresented: $appState.showPaywall) {
             NavigationStack { PlansView(isSheet: true) }
         }
+        .quickLookPreview($appState.previewURL)
         .deftlyHaptics(HapticBus.shared)
         .onChange(of: scenePhase) { _, phase in
             switch phase {
@@ -37,6 +39,7 @@ struct RootView: View {
                 AppLock.shared.showWindowIfLocked()
                 Task { await AppLock.shared.unlock() }
                 if let url = DeepLinkHandoff.takePending() { appState.open(url: url) }
+                appState.importShareInbox()
                 Task {
                     await RemoteConfigService.shared.refreshIfNeeded()
                     await AuthService.shared.reload()

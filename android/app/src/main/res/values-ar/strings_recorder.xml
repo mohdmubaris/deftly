@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recorder_start">بدء التسجيل</string>
+    <string name="recorder_recording">جارٍ التسجيل</string>
+    <string name="recorder_paused">متوقف مؤقتًا</string>
+    <string name="recorder_pause">إيقاف مؤقت</string>
+    <string name="recorder_resume">استئناف</string>
+    <string name="recorder_stop">إيقاف</string>
+    <string name="recorder_stop_save">إيقاف وحفظ</string>
+    <string name="recorder_mark">علامة</string>
+    <string name="recorder_play">تشغيل</string>
+    <string name="recorder_notif_text">يُحفظ على جهازك عند الإيقاف</string>
+    <string name="recorder_default_title">تسجيل، %1$s</string>
+    <string name="recorder_failed">تعذر التسجيل. قد يكون تطبيق آخر يستخدم الميكروفون</string>
+    <string name="recorder_import">فتح ملف صوتي</string>
+    <string name="recorder_empty_title">لا توجد تسجيلات بعد</string>
+    <string name="recorder_empty_body">يستمر التسجيل والشاشة مغلقة. يبقى كل شيء على جهازك</string>
+    <string name="recorder_has_transcript">نص مكتوب</string>
+    <string name="recorder_discard">تجاهل</string>
+    <string name="recorder_discard_title">تجاهل هذا التسجيل؟</string>
+    <string name="recorder_delete_title">حذف هذا التسجيل؟</string>
+    <string name="recorder_delete_body">لا يمكن التراجع عن ذلك</string>
+    <string name="recorder_detail">التسجيل</string>
+    <string name="recorder_name">الاسم</string>
+    <string name="recorder_transcript">النص المكتوب</string>
+    <string name="recorder_transcribe_note">يرسل هذا التسجيل إلى مزود الذكاء الاصطناعي لكتابته. يستهلك رصيدًا</string>
+    <string name="recorder_transcribe">تحويل إلى نص</string>
+    <string name="recorder_transcribing">جارٍ التحويل إلى نص</string>
+    <string name="recorder_summarise">تلخيص</string>
+    <string name="recorder_summarising">جارٍ التلخيص</string>
+    <string name="recorder_no_speech">لم يُسمع كلام في هذا التسجيل</string>
+    <string name="recorder_kind_note">ملاحظة</string>
+    <string name="recorder_kind_meeting">اجتماع</string>
+    <string name="recorder_kind_lecture">محاضرة</string>
+    <string name="recorder_summary">الملخص</string>
+    <string name="recorder_actions">المهام</string>
+    <string name="recorder_ai_note">كتبه الذكاء الاصطناعي. راجع الأسماء والأرقام والتواريخ</string>
+</resources>

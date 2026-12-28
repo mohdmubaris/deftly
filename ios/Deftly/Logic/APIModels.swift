@@ -22,6 +22,8 @@ nonisolated struct DeftlyAPIError: Error, LocalizedError, Equatable, Sendable {
 
     var isUnauthorized: Bool { status == 401 || code == "unauthorized" }
     var isRateLimited: Bool { status == 429 || code == "rate_limited" }
+    /// Plan or credit gate: the feature needs an upgrade (show the paywall).
+    var needsUpgrade: Bool { status == 402 || status == 403 || code == "quota_exceeded" || code == "upgrade_required" }
     var isUnavailable: Bool {
         status == 503 || ["provider_not_configured", "maintenance", "backend_not_configured", "tool_disabled"].contains(code)
     }
@@ -115,7 +117,7 @@ nonisolated struct RemoteConfig: Codable, Equatable, Sendable {
     }
 
     nonisolated struct Limits: Codable, Equatable, Sendable {
-        var aiRequestsPerDay = 50
+        var aiRequestsPerDay = 3
         var maxUploadMb = 25
         var maxPdfChars = 400_000
 
@@ -123,7 +125,7 @@ nonisolated struct RemoteConfig: Codable, Equatable, Sendable {
 
         init(from decoder: any Decoder) throws {
             let c = try decoder.container(keyedBy: CodingKeys.self)
-            aiRequestsPerDay = try c.decodeIfPresent(Int.self, forKey: .aiRequestsPerDay) ?? 50
+            aiRequestsPerDay = try c.decodeIfPresent(Int.self, forKey: .aiRequestsPerDay) ?? 3
             maxUploadMb = try c.decodeIfPresent(Int.self, forKey: .maxUploadMb) ?? 25
             maxPdfChars = try c.decodeIfPresent(Int.self, forKey: .maxPdfChars) ?? 400_000
         }
@@ -171,8 +173,8 @@ nonisolated struct RemoteConfig: Codable, Equatable, Sendable {
         var heroSubtitle = ""
         var ctaPrimary = "Scan"
         var ctaSecondary = ""
-        /// e.g. "Hello, {name} 👋"
-        var appGreeting = "Hello, {name} 👋"
+        /// e.g. "Hello, {name} "
+        var appGreeting = "Hello, {name} "
         var faq: [FAQ] = []
 
         init() {}
@@ -190,14 +192,14 @@ nonisolated struct RemoteConfig: Codable, Equatable, Sendable {
             faq = (try? c.decodeIfPresent([FAQ].self, forKey: .faq)) ?? []
         }
 
-        /// "Hello, {name} 👋" → "Hello, Sara 👋"; without a name the placeholder and its comma go.
+        /// "Hello, {name} " → "Hello, Sara "; without a name the placeholder and its comma go.
         static func greeting(_ template: String, name: String?) -> String {
             let t = template.isEmpty ? Content().appGreeting : template
             if let name, !name.isEmpty { return t.replacingOccurrences(of: "{name}", with: name) }
-            var out = t.replacingOccurrences(of: ", {name}", with: "")
-                .replacingOccurrences(of: " {name}", with: "")
-                .replacingOccurrences(of: "{name}", with: "")
-            while out.contains("  ") { out = out.replacingOccurrences(of: "  ", with: " ") }
+            var out = t.replacingOccurrences(of: ", {name}", with:")
+                .replacingOccurrences(of: " {name}", with:")
+                .replacingOccurrences(of: "{name}", with:")
+            while out.contains("") { out = out.replacingOccurrences(of: "  ", with: "") }
             return out.trimmingCharacters(in: .whitespaces)
         }
     }
@@ -231,11 +233,11 @@ nonisolated struct RemoteConfig: Codable, Equatable, Sendable {
         /// Off until App Store products exist — buttons say "Coming soon".
         var purchasesEnabled = false
         var currency = "USD"
-        var freePerks = ["All 6 tools, unlimited on your device", "No watermarks, no ads", "5 AI credits every day",
+        var freePerks = ["All 6 tools, unlimited on your device", "No watermarks, no ads", "3 AI credits every day",
                          "Files stay on your device"]
-        var plus = PaidPlan(name: "Plus", tagline: "For everyday AI help", monthly: 2.99, yearly: 19.99, creditsPerMonth: 500,
+        var plus = PaidPlan(name: "Plus", tagline: "For everyday AI help", monthly: 1.99, yearly: 19.99, creditsPerMonth: 500,
                             perks: ["500 AI credits a month", "Chat with long PDFs", "Recordings up to 2 hours", "Batch AI backgrounds"])
-        var pro = PaidPlan(name: "Pro", tagline: "For work and small business", monthly: 6.99, yearly: 49.99, creditsPerMonth: 2000,
+        var pro = PaidPlan(name: "Pro", tagline: "For work and small business", monthly: 4.99, yearly: 49.99, creditsPerMonth: 2000,
                            perks: ["2,000 AI credits a month", "Recordings up to 4 hours", "Priority processing",
                                    "Early access to new tools"])
 
@@ -336,7 +338,7 @@ nonisolated struct MeResponse: Codable, Sendable, Equatable {
         }
 
         var resetDate: Date? {
-            resetsAt.flatMap { ISO8601DateFormatter().date(from: $0) }
+            resetsAt.flatMap(ServerDate.parse)
         }
     }
 
@@ -579,7 +581,7 @@ nonisolated enum Base64URL {
         data.base64EncodedString()
             .replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_")
-            .replacingOccurrences(of: "=", with: "")
+            .replacingOccurrences(of: "=", with:")
     }
 
     static func decode(_ string: String) -> Data? {

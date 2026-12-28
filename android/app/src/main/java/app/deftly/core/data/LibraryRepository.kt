@@ -16,8 +16,9 @@ class LibraryRepository(
     fun recent(limit: Int = 12): Flow<List<LibraryItemEntity>> = db.library().observeRecent(limit)
 
     /** Indexes a freshly saved file so it shows up in Library and Home › Recents. */
-    suspend fun record(saved: SavedFile, tool: String, title: String = saved.displayName, extra: String? = null): Long =
-        db.library().insert(
+    suspend fun record(saved: SavedFile, tool: String, title: String = saved.displayName, extra: String? = null): Long {
+        app.deftly.core.network.Analytics.toolUse(tool)
+        return db.library().insert(
             LibraryItemEntity(
                 kind = FileKind.fromMime(saved.mime).id,
                 tool = tool,
@@ -30,6 +31,7 @@ class LibraryRepository(
                 extra = extra,
             ),
         )
+    }
 
     suspend fun setNote(id: Long, note: String?) = db.library().setNote(id, note?.takeIf { it.isNotBlank() })
 

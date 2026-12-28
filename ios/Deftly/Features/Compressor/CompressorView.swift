@@ -91,7 +91,7 @@ final class CompressionQueue {
             if !finished.isEmpty {
                 HapticBus.shared.succeeded()
                 let body = String(localized: "\(finished.count) file(s) done — saved \(ByteFormat.string(totalSaved)).")
-                await LocalNotifier.taskFinished(title: String(localized: "🎉 Compression finished"), body: body,
+                await LocalNotifier.taskFinished(title: String(localized: "Compression finished"), body: body,
                                                  deeplink: DeftlyTool.compressor.deepLinkURL)
             }
         }
@@ -179,8 +179,8 @@ struct CompressorView: View {
                 if queue.items.isEmpty {
                     FluentEmoji(asset: DeftlyTool.compressor.emojiAsset, fallback: DeftlyTool.compressor.emoji, size: 110)
                         .floating(amplitude: 5, period: 4)
-                    Text("Make videos, photos and PDFs smaller").font(.title3.weight(.bold)).multilineTextAlignment(.center)
-                    Text("Compressed on your iPhone. Free, no limits 🔒").font(.subheadline).foregroundStyle(Palette.ink2)
+                    Text("Make videos, photos and PDFs smaller").font(.title3.weight(.semibold)).multilineTextAlignment(.center)
+                    Text("Compressed on your iPhone. Free, no limits").font(.subheadline).foregroundStyle(Palette.ink2)
                 }
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Target").font(.headline)
@@ -226,7 +226,7 @@ struct CompressorView: View {
                         .buttonStyle(.deftlyPrimary)
                     } else {
                         if queue.totalSaved > 0 {
-                            Text("🎉 You saved \(ByteFormat.string(queue.totalSaved))").font(.headline)
+                            Text("You saved \(ByteFormat.string(queue.totalSaved))").font(.headline)
                         }
                         Button("Start over") { queue.clear() }.buttonStyle(.deftlySecondary)
                     }
@@ -261,14 +261,14 @@ struct CompressorView: View {
                 .frame(width: 36, height: 36)
                 .overlay {
                     if item.resultBytes != nil {
-                        Image(systemName: "checkmark").font(.caption.weight(.bold)).foregroundStyle(Palette.success)
+                        Image(systemName: "checkmark").font(.caption.weight(.semibold)).foregroundStyle(Palette.success)
                     }
                 }
             VStack(alignment: .leading, spacing: 3) {
                 Text(item.name).font(.subheadline.weight(.semibold)).lineLimit(1)
                 Group {
                     if let error = item.error {
-                        Text("😅 \(error)").foregroundStyle(Palette.danger)
+                        Text("\(error)").foregroundStyle(Palette.danger)
                     } else if item.alreadySmall {
                         Text("Already under the target — left as is")
                     } else if let result = item.resultBytes {

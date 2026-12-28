@@ -96,6 +96,7 @@ private class ShellNavigator(
     private val context: android.content.Context,
 ) : AppNavigator {
     override fun openTool(tool: ToolId, action: String?) {
+        app.deftly.core.network.Analytics.toolOpen(tool)
         nav.navigate(Routes.tool(tool, action)) { launchSingleTop = true }
     }
 
@@ -160,6 +161,12 @@ fun AppShell(settings: AppSettings) {
             is Destination.Tool -> navigator.openTool(d.tool, d.action)
             Destination.SignIn -> navigator.openSignIn()
         }
+    }
+
+    // Tool screens are counted by openTool.
+    LaunchedEffect(route) {
+        val screen = route?.substringBefore('?')?.substringBefore('/') ?: return@LaunchedEffect
+        if (screen != "tool") app.deftly.core.network.Analytics.screen("/$screen")
     }
 
     val items = listOf(
@@ -228,6 +235,7 @@ fun AppShell(settings: AppSettings) {
                             "about" -> AboutScreen(onBack = navigator::back)
                             "permissions" -> PermissionsScreen(onBack = navigator::back)
                             "plans" -> PlansScreen(onBack = navigator::back)
+                            "passkeys" -> app.deftly.ui.more.PasskeysScreen(onBack = navigator::back)
                             else -> MoreScreen(settings)
                         }
                     }

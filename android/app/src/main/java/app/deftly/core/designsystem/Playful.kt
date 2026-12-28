@@ -1,25 +1,26 @@
 package app.deftly.core.designsystem
 
-import androidx.annotation.DrawableRes
-import androidx.compose.foundation.Image
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.interaction.collectIsDraggedAsState
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -31,16 +32,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -48,92 +51,47 @@ import androidx.compose.ui.unit.dp
 import app.deftly.R
 import app.deftly.core.network.Promo
 import app.deftly.core.tools.ToolInfo
-import kotlin.math.PI
-import kotlin.math.sin
+import kotlinx.coroutines.delay
 
-val CardShape = RoundedCornerShape(28.dp)
+/** Card radius (16) and banner/panel radius (20) from design v3. */
+val CardShape = RoundedCornerShape(DeftlyRadius.card)
+val BannerShape = RoundedCornerShape(DeftlyRadius.sheet)
 
-/** Fluent Emoji 3D drawables (MIT, microsoft/fluentui-emoji), keyed like web/src/lib/emoji.ts. */
-object Emoji {
-    @DrawableRes
-    fun forKey(key: String?): Int = when (key?.lowercase()) {
-        "page", "scanner" -> R.drawable.emoji_page
-        "phone", "qr" -> R.drawable.emoji_phone
-        "scissors", "background" -> R.drawable.emoji_scissors
-        "clamp", "compressor" -> R.drawable.emoji_clamp
-        "mic", "recorder" -> R.drawable.emoji_mic
-        "camera", "converter" -> R.drawable.emoji_camera
-        "wave" -> R.drawable.emoji_wave
-        "party" -> R.drawable.emoji_party
-        "lock" -> R.drawable.emoji_lock
-        "gem" -> R.drawable.emoji_gem
-        "rocket" -> R.drawable.emoji_rocket
-        "robot" -> R.drawable.emoji_robot
-        "cool" -> R.drawable.emoji_cool
-        "starstruck" -> R.drawable.emoji_starstruck
-        "shield" -> R.drawable.emoji_shield
-        "laptop" -> R.drawable.emoji_laptop
-        "sweat" -> R.drawable.emoji_sweat
-        "crown" -> R.drawable.emoji_crown
-        else -> R.drawable.emoji_sparkles
+/** A flat solid tile with a white line icon (tool tiles, friendly headers). No emoji in UI. */
+@Composable
+fun IconTile(icon: ImageVector, color: Color = Deftly.colors.accent, modifier: Modifier = Modifier, size: Dp = 44.dp) {
+    Box(
+        modifier.size(size).clip(RoundedCornerShape(DeftlyRadius.control)).background(color),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(size * 0.52f))
     }
 }
 
-/** A 3D emoji with an optional gentle float loop (6 s). */
-@Composable
-fun Emoji3D(@DrawableRes res: Int, modifier: Modifier = Modifier, size: Dp = 64.dp, float: Boolean = true, delay: Float = 0f) {
-    val phase = rememberLoopPhase(DeftlyMotion.FLOAT_MS, still = 0.25f)
-    Image(
-        painterResource(res),
-        contentDescription = null,
-        modifier = modifier
-            .size(size)
-            .graphicsLayer {
-                if (float) {
-                    val t = ((phase.value + delay) % 1f) * 2f * PI.toFloat()
-                    translationY = sin(t) * size.toPx() * 0.06f
-                    rotationZ = sin(t + 0.6f) * 3f
-                }
-            },
-    )
-}
+fun toolColor(tool: ToolInfo): Color = Color(tool.color)
 
-/**
- * Every AI feature shows the 4-point sparkle + "AI" in the red gradient (DESIGN.md "AI marker").
- */
+/** Every AI feature shows the sparkle + "AI" in the accent colour (design v3). */
 @Composable
 fun AiBadge(modifier: Modifier = Modifier, showText: Boolean = true) {
     val c = Deftly.colors
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-        Icon(Icons.Rounded.AutoAwesome, contentDescription = stringResource(R.string.ai_badge_cd), tint = c.accent, modifier = Modifier.size(16.dp))
+        Icon(Icons.Rounded.AutoAwesome, contentDescription = stringResource(R.string.ai_badge_cd), tint = c.accent, modifier = Modifier.size(15.dp))
         if (showText) {
-            Text(
-                stringResource(R.string.ai_badge),
-                style = MaterialTheme.typography.labelMedium.copy(
-                    brush = Brush.linearGradient(c.gradient),
-                    fontWeight = FontWeight.ExtraBold,
-                ),
-            )
+            Text(stringResource(R.string.ai_badge), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), color = c.accent)
         }
     }
 }
 
-/** A label followed by the AI marker, e.g. "Chat with this PDF ✦AI". */
+/** A label followed by the AI marker. */
 @Composable
-fun AiLabel(text: String, modifier: Modifier = Modifier, style: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.titleMedium) {
+fun AiLabel(text: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.titleMedium) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(text, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
         AiBadge()
     }
 }
 
-@Composable
-fun pastelFor(tool: ToolInfo): Color = Color(if (Deftly.colors.dark) tool.pastelDark else tool.pastelLight)
-
-/**
- * Big soft pastel tool card: 3D emoji overflowing the top-right corner with a float loop, bold
- * title bottom-left (DESIGN.md). Two per row on phones.
- */
+/** Tool card: hairline card, flat colour tile with a white icon, title (and description). */
 @Composable
 fun ToolCard(
     tool: ToolInfo,
@@ -141,66 +99,57 @@ fun ToolCard(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     badge: String? = null,
-    index: Int = 0,
+    @Suppress("UNUSED_PARAMETER") index: Int = 0,
 ) {
     val interaction = remember { MutableInteractionSource() }
-    Box(modifier.padding(top = 14.dp)) {
-        Surface(
-            onClick = onClick,
-            shape = CardShape,
-            color = pastelFor(tool),
-            interactionSource = interaction,
-            modifier = Modifier.fillMaxWidth().aspectRatio(if (subtitle != null) 0.92f else 1.08f).pressScale(interaction, 0.97f),
-        ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.Bottom) {
-                if (badge != null) {
-                    Badge(badge)
-                    Spacer(Modifier.height(6.dp))
-                }
+    Surface(
+        onClick = onClick,
+        shape = CardShape,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, Deftly.colors.line),
+        interactionSource = interaction,
+        modifier = modifier.fillMaxWidth().pressScale(interaction, 0.98f),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.Top) {
+                IconTile(tool.icon, toolColor(tool))
                 Spacer(Modifier.weight(1f))
-                Text(
-                    stringResource(tool.name),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                if (subtitle != null) {
-                    Text(
-                        subtitle,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Deftly.colors.ink2,
-                        maxLines = 3,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+                if (badge != null) Badge(badge, filled = false)
+            }
+            Text(
+                stringResource(tool.name),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (subtitle != null) {
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = Deftly.colors.ink2, maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
         }
-        Emoji3D(
-            tool.emoji,
-            size = 76.dp,
-            delay = index * 0.17f,
-            modifier = Modifier.align(Alignment.TopEnd).offset(x = 6.dp, y = (-14).dp),
-        )
     }
 }
 
-/** Vivid promo tones (dashboard `tone`): gradient stops + whether text is light. */
-data class PromoTone(val stops: List<Color>, val lightText: Boolean)
+// ---------------------------------------------------------------- Promo banners
 
-fun promoTone(tone: String, accentGradient: List<Color>): PromoTone = when (tone) {
-    "dark" -> PromoTone(listOf(Color(0xFF26262B), Color(0xFF0B0B0C)), true)
-    "lavender" -> PromoTone(listOf(Color(0xFF8B7BFF), Color(0xFF4B3BCF)), true)
-    "mint" -> PromoTone(listOf(Color(0xFF2FCB8E), Color(0xFF0E7C57)), true)
-    "peach" -> PromoTone(listOf(Color(0xFFFF9A6B), Color(0xFFD9542B)), true)
-    "sky" -> PromoTone(listOf(Color(0xFF5AA8FF), Color(0xFF1E5FD1)), true)
-    "butter" -> PromoTone(listOf(Color(0xFFFFD84D), Color(0xFFF0A500)), false)
-    else -> PromoTone(accentGradient, true)
+/** Banner art kinds (mirrors web banner-art.tsx). */
+enum class BannerKind { Doc, Plan, Compress, Cutout, Qr, Notes }
+
+object BannerArtMap {
+    fun kind(emoji: String?): BannerKind = when (emoji?.lowercase()) {
+        "robot", "page", "memo", "sparkles" -> BannerKind.Doc
+        "gem", "crown", "cool" -> BannerKind.Plan
+        "rocket", "clamp" -> BannerKind.Compress
+        "starstruck", "scissors", "camera" -> BannerKind.Cutout
+        "phone" -> BannerKind.Qr
+        "notepad", "alarm", "mic" -> BannerKind.Notes
+        else -> BannerKind.Doc
+    }
 }
 
 /**
- * Auto-advancing promo carousel (`/config` → `promos`): rounded 28dp vivid cards, a 3D emoji
- * spilling out on the right with a bob/wiggle loop, title, subtitle and a CTA chip.
+ * Dashboard promo carousel (`/config` → `promos`): rounded 20 cards, swipeable, auto-advance 6 s.
+ * `red` = accent fill, `dark` = ink fill, pastel tones = plain card with a hairline.
  */
 @Composable
 fun PromoCarousel(promos: List<Promo>, onOpen: (Promo) -> Unit, modifier: Modifier = Modifier) {
@@ -213,49 +162,51 @@ fun PromoCarousel(promos: List<Promo>, onOpen: (Promo) -> Unit, modifier: Modifi
         LaunchedEffect(pager, dragged) {
             if (dragged) return@LaunchedEffect
             while (true) {
-                delay(5_000)
+                delay(6_000)
                 pager.animateScrollToPage((pager.currentPage + 1) % promos.size)
             }
         }
     }
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        HorizontalPager(
-            pager,
-            contentPadding = PaddingValues(horizontal = 20.dp),
-            pageSpacing = 12.dp,
-            modifier = Modifier.fillMaxWidth(),
-        ) { i ->
+        HorizontalPager(pager, contentPadding = PaddingValues(horizontal = 20.dp), pageSpacing = 12.dp, modifier = Modifier.fillMaxWidth()) { i ->
             val promo = promos[i]
-            val tone = promoTone(promo.tone, c.gradient)
-            val fg = if (tone.lightText) Color.White else c.black
-            Box(Modifier.fillMaxWidth().padding(top = 16.dp)) {
-                Surface(onClick = { onOpen(promo) }, shape = CardShape, color = Color.Transparent, modifier = Modifier.fillMaxWidth().height(148.dp)) {
-                    Box(Modifier.background(Brush.linearGradient(tone.stops, start = Offset.Zero, end = Offset.Infinite)).padding(18.dp)) {
-                        Column(Modifier.fillMaxWidth(0.64f).align(Alignment.CenterStart), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(promo.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold), color = fg, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            if (promo.subtitle.isNotBlank()) {
-                                Text(promo.subtitle, style = MaterialTheme.typography.bodySmall, color = fg.copy(alpha = 0.88f), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            }
-                            if (promo.cta.isNotBlank()) {
-                                Text(
-                                    promo.cta,
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = if (tone.lightText) c.black else Color.White,
-                                    modifier = Modifier.padding(top = 4.dp).clip(PillShape)
-                                        .background(if (tone.lightText) Color.White else c.black).padding(horizontal = 12.dp, vertical = 5.dp),
-                                )
-                            }
+            val (bg, fg, inverted) = when (promo.tone) {
+                "red" -> Triple(c.accent, c.onAccent, true)
+                "dark" -> Triple(if (c.dark) BrandTokens.Dark.RAISED.let(::Color) else c.ink, if (c.dark) c.ink else Color.White, true)
+                else -> Triple(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.onSurface, false)
+            }
+            Surface(
+                onClick = { onOpen(promo) },
+                shape = BannerShape,
+                color = bg,
+                border = if (inverted) null else BorderStroke(1.dp, c.line),
+                modifier = Modifier.fillMaxWidth().height(156.dp),
+            ) {
+                Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(promo.title, style = MaterialTheme.typography.titleMedium, color = fg, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        if (promo.subtitle.isNotBlank()) {
+                            Text(promo.subtitle, style = MaterialTheme.typography.bodySmall, color = fg.copy(alpha = 0.8f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        }
+                        if (promo.cta.isNotBlank()) {
+                            Text(
+                                promo.cta,
+                                style = MaterialTheme.typography.labelLarge,
+                                color = if (inverted) bg else c.onAccent,
+                                modifier = Modifier.padding(top = 6.dp).clip(RoundedCornerShape(DeftlyRadius.control))
+                                    .background(if (inverted) fg else c.accent).padding(horizontal = 12.dp, vertical = 6.dp),
+                            )
                         }
                     }
+                    BannerArt(BannerArtMap.kind(promo.emoji), inverted, Modifier.width(112.dp).fillMaxHeight())
                 }
-                WigglingEmoji(Emoji.forKey(promo.emoji), Modifier.align(Alignment.TopEnd).offset(x = (-6).dp, y = (-14).dp), delay = i * 0.3f)
             }
         }
         if (promos.size > 1) {
             Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 repeat(promos.size) { i ->
                     Box(
-                        Modifier.height(6.dp).width(if (i == pager.currentPage) 18.dp else 6.dp).clip(PillShape)
+                        Modifier.height(6.dp).width(if (i == pager.currentPage) 16.dp else 6.dp).clip(PillShape)
                             .background(if (i == pager.currentPage) c.accent else c.line),
                     )
                 }
@@ -264,17 +215,99 @@ fun PromoCarousel(promos: List<Promo>, onOpen: (Promo) -> Unit, modifier: Modifi
     }
 }
 
-/** Big 3D emoji with a bob + wiggle loop (still under Reduce Motion). */
+/** Small product moments drawn in code: flat, neutral, one accent. */
 @Composable
-private fun WigglingEmoji(@DrawableRes res: Int, modifier: Modifier, delay: Float) {
-    val phase = rememberLoopPhase(3_200, still = 0.25f)
-    Image(
-        painterResource(res),
-        contentDescription = null,
-        modifier = modifier.size(112.dp).graphicsLayer {
-            val t = ((phase.value + delay) % 1f) * 2f * PI.toFloat()
-            translationY = sin(t) * 6.dp.toPx()
-            rotationZ = sin(t * 2f) * 6f
-        },
-    )
+fun BannerArt(kind: BannerKind, inverted: Boolean, modifier: Modifier = Modifier) {
+    val c = Deftly.colors
+    val sheet = if (inverted) Color.White.copy(alpha = 0.95f) else MaterialTheme.colorScheme.background
+    val ink = Color(BrandTokens.Light.INK)
+    val line = if (inverted) ink.copy(alpha = 0.12f) else c.line
+    val accent = c.accent
+    val phase = rememberLoopPhase(2_400, still = 0.6f)
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val r = CornerRadius(10.dp.toPx())
+        fun card(x: Float, y: Float, cw: Float, ch: Float) = drawRoundRect(sheet, Offset(x, y), Size(cw, ch), r)
+        fun bar(x: Float, y: Float, bw: Float, color: Color = line, bh: Float = 5.dp.toPx()) =
+            drawRoundRect(color, Offset(x, y), Size(bw, bh), CornerRadius(bh / 2))
+        when (kind) {
+            BannerKind.Doc -> {
+                card(0f, h * 0.05f, w * 0.86f, h * 0.9f)
+                listOf(0.7f, 0.56f, 0.64f, 0.4f).forEachIndexed { i, f -> bar(w * 0.1f, h * (0.18f + i * 0.11f), w * f) }
+                // Answer bubble with a page citation.
+                drawRoundRect(accent, Offset(w * 0.3f, h * 0.64f), Size(w * 0.68f, h * 0.24f), r)
+                bar(w * 0.36f, h * 0.73f, w * 0.44f * (0.4f + 0.6f * phase.value), Color.White.copy(alpha = 0.85f))
+            }
+            BannerKind.Plan -> {
+                card(0f, h * 0.15f, w, h * 0.7f)
+                bar(w * 0.1f, h * 0.3f, w * 0.5f)
+                val track = Offset(w * 0.1f, h * 0.55f)
+                drawRoundRect(line, track, Size(w * 0.8f, 8.dp.toPx()), CornerRadius(4.dp.toPx()))
+                drawRoundRect(accent, track, Size(w * 0.8f * (0.25f + 0.5f * phase.value), 8.dp.toPx()), CornerRadius(4.dp.toPx()))
+                drawSparkle(Offset(w * 0.82f, h * 0.32f), 8.dp.toPx(), accent)
+            }
+            BannerKind.Compress -> {
+                card(0f, h * 0.1f, w, h * 0.8f)
+                val big = w * 0.72f
+                bar(w * 0.1f, h * 0.35f, big, line, 10.dp.toPx())
+                bar(w * 0.1f, h * 0.58f, big * (0.12f + 0.25f * (1f - phase.value)), accent, 10.dp.toPx())
+            }
+            BannerKind.Cutout -> {
+                val cell = 8.dp.toPx()
+                val left = w * 0.04f
+                val top = h * 0.08f
+                val cw = w * 0.92f
+                val ch = h * 0.84f
+                drawRoundRect(sheet, Offset(left, top), Size(cw, ch), r)
+                var y = top
+                var row = 0
+                while (y < top + ch - 0.5f) {
+                    var x = left + if (row % 2 == 0) 0f else cell
+                    while (x < left + cw - 0.5f) {
+                        drawRect(line, Offset(x, y), Size(minOf(cell, left + cw - x), minOf(cell, top + ch - y)))
+                        x += cell * 2
+                    }
+                    y += cell; row++
+                }
+                drawCircle(accent, radius = w * 0.18f, center = Offset(w * 0.5f, h * 0.42f))
+                drawRoundRect(accent, Offset(w * 0.26f, h * 0.6f), Size(w * 0.48f, h * 0.3f), CornerRadius(w * 0.2f))
+            }
+            BannerKind.Qr -> {
+                card(w * 0.08f, h * 0.06f, w * 0.84f, h * 0.88f)
+                val n = 9
+                val q = minOf(w * 0.64f, h * 0.7f) / n
+                val ox = (w - q * n) / 2
+                val oy = (h - q * n) / 2
+                for (yy in 0 until n) for (xx in 0 until n) {
+                    val finder = (xx < 3 && yy < 3) || (xx > 5 && yy < 3) || (xx < 3 && yy > 5)
+                    val on = if (finder) !(xx % 6 == 1 && yy % 6 == 1) else (xx * 7 + yy * 3) % 5 < 2
+                    if (on) drawRect(ink, Offset(ox + xx * q, oy + yy * q), Size(q, q))
+                }
+                val scanY = oy + q * n * phase.value
+                drawRect(accent, Offset(ox - 4f, scanY), Size(q * n + 8f, 2.dp.toPx()))
+            }
+            BannerKind.Notes -> {
+                card(0f, h * 0.05f, w, h * 0.9f)
+                repeat(3) { i ->
+                    val y = h * (0.22f + i * 0.24f)
+                    val box = 12.dp.toPx()
+                    if (i == 0) drawRoundRect(accent, Offset(w * 0.08f, y), Size(box, box), CornerRadius(3.dp.toPx()))
+                    else drawRoundRect(line, Offset(w * 0.08f, y), Size(box, box), CornerRadius(3.dp.toPx()), style = Stroke(1.5.dp.toPx()))
+                    bar(w * 0.08f + box + 8.dp.toPx(), y + box / 2 - 2.5.dp.toPx(), w * (0.6f - i * 0.08f))
+                }
+            }
+        }
+    }
 }
+
+/** 4-point sparkle (the AI hint) drawn flat. */
+fun DrawScope.drawSparkle(center: Offset, r: Float, color: Color) {
+    drawPath(LogoGeometry.sparkle(center.x, center.y, r), color)
+}
+
+@Suppress("unused")
+private val keepEasing = FastOutSlowInEasing
+
+@Suppress("unused")
+private fun Modifier.hairline(color: Color) = border(1.dp, color, CardShape)

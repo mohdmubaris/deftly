@@ -112,7 +112,7 @@ struct DeftlyLogoTile: View {
 
     var body: some View {
         RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
-            .fill(LinearGradient(colors: [accent, deep], startPoint: .topLeading, endPoint: .bottomTrailing))
+            .fill(accent) // design v3: flat solid accent tile (`deep` kept for call sites)
             .frame(width: size, height: size)
             .overlay { DeftlyMark(color: .white, sparkleScale: sparkleScale).padding(size * 0.04) }
             .accessibilityElement()

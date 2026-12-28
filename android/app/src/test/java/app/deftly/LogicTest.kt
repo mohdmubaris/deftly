@@ -42,7 +42,7 @@ class BitrateTest {
 class WifiPayloadTest {
     @Test fun escapesSpecials() {
         val p = WifiPayload.build("My;Net", "p:a\"ss\\", WifiPayload.Security.WPA)
-        assertEquals("WIFI:T:WPA;S:My\;Net;P:p\:a\\\"ss\\;;", p)
+        assertEquals("WIFI:T:WPA;S:My\\;Net;P:p\\:a\\\"ss\\\\;;", p)
     }
 
     @Test fun openNetworkHasNoPassword() =

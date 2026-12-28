@@ -1,86 +1,71 @@
 import SwiftUI
 
-// Calm looping animations from BRAND.md. Every loop pauses (and shows a still frame)
-// when Reduce Motion is on.
+// Design v3 motion: one curve (cubic-bezier 0.22, 1, 0.36, 1), 120–180 ms feedback,
+// 300–500 ms entrances that rise 8 pt. Loops only where they show something real (processing,
+// scan line, recording level, progress). Everything is still under Reduce Motion.
+
+nonisolated enum Motion {
+    static let curve = UnitCurve.bezier(startControlPoint: UnitPoint(x: 0.22, y: 1), endControlPoint: UnitPoint(x: 0.36, y: 1))
+    static let feedback = Animation.timingCurve(0.22, 1, 0.36, 1, duration: 0.15)
+    static let entrance = Animation.timingCurve(0.22, 1, 0.36, 1, duration: 0.4)
+}
+
+/// Rise-and-fade entrance (8 pt), once, when the view appears. Off with Reduce Motion.
+struct AppearRise: ViewModifier {
+    var delay: Double = 0
+    @State private var shown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(shown || reduceMotion ? 1 : 0)
+            .offset(y: shown || reduceMotion ? 0 : 8)
+            .onAppear {
+                guard !shown else { return }
+                withAnimation(Motion.entrance.delay(delay)) { shown = true }
+            }
+    }
+}
+
+extension View {
+    func appearRise(delay: Double = 0) -> some View { modifier(AppearRise(delay: delay)) }
+
+    /// Scroll reveal for grid/list items.
+    func scrollReveal() -> some View {
+        scrollTransition(.animated(Motion.entrance)) { content, phase in
+            content.opacity(phase.isIdentity ? 1 : 0.4).offset(y: phase.isIdentity ? 0 : 8)
+        }
+    }
+}
 
 /// Seconds since a fixed reference, for time-driven loops.
 private func loopTime(_ date: Date) -> Double { date.timeIntervalSinceReferenceDate }
 
-/// The signature gradient slowly panning (8 s loop) — primary buttons, headline highlights.
+/// Design v3: flat fill (the old panning gradient is retired; kept as a type for call sites).
 struct PanningGradient: View {
     var accent: Color
     var period: Double = 8
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { context in
-            let t = reduceMotion ? 0 : loopTime(context.date)
-            let phase = (sin(t / period * 2 * .pi) + 1) / 2
-            let shift = phase * 0.7 - 0.35
-            SignatureGradient.linear(accent,
-                                     startPoint: UnitPoint(x: -0.15 + shift, y: 0),
-                                     endPoint: UnitPoint(x: 1.15 + shift, y: 1))
-        }
-    }
+    var body: some View { accent }
 }
 
-/// Drifting dark-red / red / light-red aurora blobs (20 s) behind Home.
+/// Design v3: plain page colour (no blobs). Kept so screens don't need restructuring.
 struct AuroraBackground: View {
     var accent: Color
     var intensity: Double = 1
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.colorScheme) private var colorScheme
-
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 24.0, paused: reduceMotion)) { context in
-            let t = reduceMotion ? 0 : loopTime(context.date)
-            let w = 2 * Double.pi / 20
-            GeometryReader { geo in
-                let width = geo.size.width
-                let height = geo.size.height
-                ZStack {
-                    Circle()
-                        .fill(SignatureGradient.deep(accent))
-                        .frame(width: width * 0.95, height: width * 0.95)
-                        .position(x: width * (0.25 + 0.12 * sin(t * w)),
-                                  y: height * (0.18 + 0.06 * cos(t * w * 0.8)))
-                    Circle()
-                        .fill(accent)
-                        .frame(width: width * 0.75, height: width * 0.75)
-                        .position(x: width * (0.78 + 0.10 * cos(t * w * 1.1)),
-                                  y: height * (0.12 + 0.07 * sin(t * w * 0.9)))
-                    Circle()
-                        .fill(accent.mix(with: .black, by: 0.25))
-                        .frame(width: width * 0.6, height: width * 0.6)
-                        .position(x: width * (0.55 + 0.16 * sin(t * w * 0.7 + 1.3)),
-                                  y: height * (0.32 + 0.05 * cos(t * w * 1.2 + 0.4)))
-                }
-                .blur(radius: 70)
-                .opacity((colorScheme == .dark ? 0.55 : 0.32) * intensity)
-            }
-        }
-        .drawingGroup()
-        .ignoresSafeArea()
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
+        Palette.paper.ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true)
     }
 }
 
-/// A conic gradient ring rotating around a card (14 s).
+/// Design v3: a hairline border (no rotating gradient).
 struct RotatingGradientRing: View {
     var accent: Color
     var cornerRadius: CGFloat = Radius.card
-    var lineWidth: CGFloat = 2
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
+    var lineWidth: CGFloat = 1
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { context in
-            let t = reduceMotion ? 0 : loopTime(context.date)
-            let angle = Angle.degrees((t.truncatingRemainder(dividingBy: 14)) / 14 * 360)
-            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .strokeBorder(SignatureGradient.angular(accent, angle: angle), lineWidth: lineWidth)
-        }
-        .allowsHitTesting(false)
+        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+            .strokeBorder(Palette.line, lineWidth: 1)
+            .allowsHitTesting(false)
     }
 }
 
@@ -111,32 +96,13 @@ struct RippleDot: View {
     }
 }
 
-/// Slow "breathing" scale + glow (record button, main CTA).
-struct BreathingModifier: ViewModifier {
-    var color: Color
-    var active: Bool = true
-    var period: Double = 2.4
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    func body(content: Content) -> some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion || !active)) { context in
-            let t = (reduceMotion || !active) ? 0 : loopTime(context.date)
-            let p = (sin(t / period * 2 * .pi) + 1) / 2
-            content
-                .scaleEffect(1 + 0.04 * p)
-                .shadow(color: color.opacity(active ? 0.25 + 0.3 * p : 0.15), radius: 10 + 14 * p)
-        }
-    }
-}
-
+/// Design v3: no glows or idle pulsing. `breathing` is a no-op kept for call sites.
 extension View {
-    func breathing(color: Color, active: Bool = true) -> some View {
-        modifier(BreathingModifier(color: color, active: active))
-    }
+    func breathing(color: Color, active: Bool = true) -> some View { self }
 
-    /// Soft accent-tinted shadow (never pure black).
+    /// Small neutral shadow (design v3: no coloured shadows).
     func tintedShadow(_ color: Color, opacity: Double = 0.14, radius: CGFloat = 16, y: CGFloat = 6) -> some View {
-        shadow(color: color.opacity(opacity), radius: radius, x: 0, y: y)
+        shadow(color: .black.opacity(0.06), radius: 6, x: 0, y: 2)
     }
 }
 
@@ -204,8 +170,8 @@ struct SkeletonRow: View {
     }
 }
 
-/// The Deftly loader (logo v2): the sparkles twinkle (0.82↔1.0) while a 270° arc painted with
-/// the red → dark-red gradient orbits the D.
+/// Processing indicator: a thin accent arc turning around the flat logo tile (a real "working"
+/// loop). Static under Reduce Motion.
 struct LensLoader: View {
     var accent: Color
     var size: CGFloat = 56
@@ -214,15 +180,14 @@ struct LensLoader: View {
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { context in
             let t = reduceMotion ? 0 : loopTime(context.date)
-            let pulse = 0.82 + 0.18 * ((sin(t / 1.2 * 2 * .pi) + 1) / 2)
-            let rotation = Angle.degrees((t.truncatingRemainder(dividingBy: 1.4)) / 1.4 * 360)
+            let rotation = Angle.degrees((t.truncatingRemainder(dividingBy: 1.2)) / 1.2 * 360)
             ZStack {
+                Circle().stroke(Palette.line, lineWidth: size * 0.05)
                 Circle()
-                    .trim(from: 0, to: 0.75)
-                    .stroke(SignatureGradient.angular(accent), style: StrokeStyle(lineWidth: size * 0.07, lineCap: .round))
+                    .trim(from: 0, to: 0.28)
+                    .stroke(accent, style: StrokeStyle(lineWidth: size * 0.05, lineCap: .round))
                     .rotationEffect(rotation)
-                DeftlyMark(color: accent, sparkleScale: pulse)
-                    .frame(width: size * 0.62, height: size * 0.62)
+                DeftlyLogoTile(accent: accent, deep: accent, size: size * 0.5)
             }
             .frame(width: size, height: size)
         }
@@ -231,50 +196,10 @@ struct LensLoader: View {
     }
 }
 
-/// Gentle float loop (tool-card emoji, promo emoji).
-struct FloatingModifier: ViewModifier {
-    var amplitude: CGFloat = 4
-    var period: Double = 4
-    var phase: Double = 0
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    func body(content: Content) -> some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { context in
-            let t = reduceMotion ? 0 : loopTime(context.date)
-            let y = sin(t / period * 2 * .pi + phase) * amplitude
-            content
-                .offset(y: y)
-                .rotationEffect(.degrees(sin(t / period * 2 * .pi + phase) * 2))
-        }
-    }
-}
-
+/// Design v3: decorative floating/wiggling loops are retired; these are no-ops for call sites.
 extension View {
-    func floating(amplitude: CGFloat = 4, period: Double = 4, phase: Double = 0) -> some View {
-        modifier(FloatingModifier(amplitude: amplitude, period: period, phase: phase))
-    }
-}
-
-/// Playful wiggle loop (alternate promo emoji): small rotation + scale pulse.
-struct WiggleModifier: ViewModifier {
-    var period: Double = 2.6
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    func body(content: Content) -> some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { context in
-            let t = reduceMotion ? 0 : loopTime(context.date)
-            let p = (t.truncatingRemainder(dividingBy: period)) / period
-            // Wiggle during the first 30 % of each period, rest otherwise.
-            let wiggle = p < 0.3 ? sin(p / 0.3 * 4 * .pi) * 7 * (1 - p / 0.3) : 0
-            content
-                .rotationEffect(.degrees(wiggle))
-                .scaleEffect(1 + (p < 0.3 ? 0.04 * sin(p / 0.3 * .pi) : 0))
-        }
-    }
-}
-
-extension View {
-    func wiggling(period: Double = 2.6) -> some View { modifier(WiggleModifier(period: period)) }
+    func floating(amplitude: CGFloat = 4, period: Double = 4, phase: Double = 0) -> some View { self }
+    func wiggling(period: Double = 2.6) -> some View { self }
 }
 
 /// Full-area loading overlay with an optional message.

@@ -253,19 +253,19 @@ fun GradientIconTile(icon: ImageVector, modifier: Modifier = Modifier, size: Dp 
     }
 }
 
-/** Small rounded badge ("NEW", "BETA", "SOON"). */
+/** Small tag ("New", "Beta", "Soon"): radius 6, sentence case. */
 @Composable
 fun Badge(text: String, modifier: Modifier = Modifier, filled: Boolean = true) {
     val c = Deftly.colors
     Box(
         modifier
-            .clip(PillShape)
-            .then(if (filled) Modifier.background(c.accent) else Modifier.border(1.dp, c.accent, PillShape))
-            .padding(horizontal = 8.dp, vertical = 2.dp),
+            .clip(RoundedCornerShape(DeftlyRadius.chip))
+            .then(if (filled) Modifier.background(c.accent) else Modifier.border(1.dp, c.accent, RoundedCornerShape(DeftlyRadius.chip)))
+            .padding(horizontal = 6.dp, vertical = 2.dp),
     ) {
         Text(
-            text.uppercase(),
-            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+            text,
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
             color = if (filled) c.onAccent else c.accent,
         )
     }

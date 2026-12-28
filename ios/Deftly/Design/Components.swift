@@ -2,7 +2,7 @@ import SwiftUI
 
 // MARK: - Buttons
 
-/// Primary CTA: signature gradient slowly panning, text in white / near-black (WCAG rule).
+/// Primary CTA (design v3): flat accent fill, radius 10, semibold label in white / near-black.
 struct PrimaryGradientButtonStyle: ButtonStyle {
     var fullWidth: Bool = true
 
@@ -18,20 +18,16 @@ struct PrimaryGradientButtonStyle: ButtonStyle {
 
         var body: some View {
             configuration.label
-                .font(.headline)
+                .font(.body.weight(.semibold))
                 .foregroundStyle(theme.onAccentColor)
-                .padding(.horizontal, 22)
-                .padding(.vertical, 15)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 13)
                 .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: 44)
-                .background {
-                    PanningGradient(accent: theme.accentColor)
-                        .clipShape(Capsule())
-                }
-                .tintedShadow(theme.accentColor, opacity: 0.28, radius: 14, y: 6)
+                .background(theme.accentColor.opacity(configuration.isPressed ? 0.86 : 1),
+                            in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
                 .opacity(isEnabled ? 1 : 0.45)
-                .scaleEffect(configuration.isPressed ? 0.97 : 1)
-                .animation(.bouncy(duration: 0.25), value: configuration.isPressed)
-                .contentShape(Capsule())
+                .animation(Motion.feedback, value: configuration.isPressed)
+                .contentShape(RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
         }
     }
 }
@@ -42,15 +38,16 @@ struct SecondaryButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.headline)
-            .foregroundStyle(.tint)
-            .padding(.horizontal, 20)
-            .padding(.vertical, 14)
+            .font(.body.weight(.semibold))
+            .foregroundStyle(Palette.ink)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 12)
             .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: 44)
-            .background(Palette.surface2, in: Capsule())
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .animation(.bouncy(duration: 0.25), value: configuration.isPressed)
-            .contentShape(Capsule())
+            .background(configuration.isPressed ? Palette.surface2 : Palette.surface,
+                        in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Radius.control, style: .continuous).stroke(Palette.line, lineWidth: 1))
+            .animation(Motion.feedback, value: configuration.isPressed)
+            .contentShape(RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
     }
 }
 
@@ -121,8 +118,8 @@ struct ToolIconTile: View {
     }
 }
 
-/// A bundled Fluent Emoji 3D image, falling back to the system emoji glyph when the asset
-/// isn't in the bundle (run scripts/fetch-emoji.sh to bundle them).
+/// Design v3: no emoji in the UI. Former emoji slots render a flat solid tile with a white
+/// SF Symbol (tool colour when the key names a tool, accent otherwise).
 struct FluentEmoji: View {
     var asset: String
     var fallback: String
@@ -139,18 +136,66 @@ struct FluentEmoji: View {
     }
 
     var body: some View {
-        if let image = UIImage(named: asset) {
-            Image(uiImage: image)
-                .resizable()
-                .interpolation(.high)
-                .scaledToFit()
-                .frame(width: size, height: size)
-                .accessibilityHidden(true)
-        } else {
-            Text(fallback)
-                .font(.system(size: size * 0.82))
-                .frame(width: size, height: size)
-                .accessibilityHidden(true)
+        let key = FluentEmojiKey(rawValue: asset.replacingOccurrences(of: "Emoji/", with: "")) ?? .sparkles
+        SymbolTile(symbol: key.symbol, hex: key.tool?.tileHex, size: size * 0.72)
+            .accessibilityHidden(true)
+    }
+}
+
+/// Flat solid tile with a white line icon (tool tiles, empty states).
+struct SymbolTile: View {
+    var symbol: String
+    /// Fill colour; nil = accent.
+    var hex: UInt32?
+    var size: CGFloat = 44
+    @Environment(ThemeStore.self) private var theme
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: size * 0.26, style: .continuous)
+            .fill(hex.map { Color(hex: $0) } ?? theme.accentColor)
+            .frame(width: size, height: size)
+            .overlay {
+                Image(systemName: symbol)
+                    .font(.system(size: size * 0.46, weight: .medium))
+                    .foregroundStyle(.white)
+            }
+    }
+}
+
+extension FluentEmojiKey {
+    var symbol: String {
+        switch self {
+        case .page: "doc.text"
+        case .phone: "qrcode"
+        case .scissors: "scissors"
+        case .clamp: "arrow.down.right.and.arrow.up.left"
+        case .mic: "waveform"
+        case .camera: "photo"
+        case .sparkles, .robot: "sparkle"
+        case .wave: "hand.wave"
+        case .party: "checkmark"
+        case .lock, .shield: "lock"
+        case .gem, .crown, .cool: "creditcard"
+        case .rocket: "bolt"
+        case .starstruck: "star"
+        case .laptop: "laptopcomputer"
+        case .sweat: "exclamationmark.triangle"
+        case .memo: "checklist"
+        case .pencil: "pencil.and.outline"
+        }
+    }
+
+    var tool: DeftlyTool? {
+        switch self {
+        case .page: .scanner
+        case .phone: .qr
+        case .scissors: .background
+        case .clamp: .compressor
+        case .mic: .recorder
+        case .camera: .converter
+        case .memo: .notes
+        case .pencil: .pdfEditor
+        default: nil
         }
     }
 }
@@ -162,8 +207,8 @@ nonisolated enum Emoji {
     static let locked = ("Emoji/lock", "🔒")
 }
 
-/// Pastel tool card (DESIGN.md v2): 28 pt corners, pastel fill, a chunky 3D emoji overflowing the
-/// top-right corner with a gentle float, bold title bottom-left.
+/// Tool card (design v3): white card, hairline, radius 16, flat tool-colour tile with a white
+/// line icon, semibold sentence-case title.
 struct ToolCard: View {
     var tool: DeftlyTool
     var badge: String?
@@ -172,43 +217,41 @@ struct ToolCard: View {
     var hasAI = false
 
     var body: some View {
-        let pastel = Color.dynamic(light: tool.pastelHex.light, dark: tool.pastelHex.dark)
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 6) {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .top) {
+                SymbolTile(symbol: tool.symbol, hex: tool.tileHex, size: 40)
+                Spacer(minLength: 4)
                 if let badge { BadgeLabel(badge: badge) }
-                if hasAI { AIBadge(compact: true) }
             }
-            Spacer(minLength: 46)
-            Text(tool.title)
-                .font(.headline.weight(.bold))
-                .foregroundStyle(Palette.ink)
-                .lineLimit(2)
-                .minimumScaleFactor(0.85)
-                .fixedSize(horizontal: false, vertical: true)
-            if showsSubtitle {
-                Text(tool.subtitle)
-                    .font(.caption)
-                    .foregroundStyle(Palette.ink2)
+            Spacer(minLength: 0)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(tool.title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Palette.ink)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
+                if showsSubtitle {
+                    Text(tool.subtitle)
+                        .font(.caption)
+                        .foregroundStyle(Palette.ink2)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if hasAI { AIBadge(compact: true).padding(.top, 2) }
             }
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, minHeight: showsSubtitle ? 168 : 142, alignment: .topLeading)
-        .background(pastel, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .overlay(alignment: .topTrailing) {
-            FluentEmoji(asset: tool.emojiAsset, fallback: tool.emoji, size: 74)
-                .floating(amplitude: 3, period: 4, phase: Double(DeftlyTool.allCases.firstIndex(of: tool) ?? 0))
-                .offset(x: 8, y: -16)
-        }
+        .padding(14)
+        .frame(maxWidth: .infinity, minHeight: showsSubtitle ? 150 : 124, alignment: .topLeading)
+        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Radius.card, style: .continuous).stroke(Palette.line, lineWidth: 1))
         .opacity(disabled ? 0.5 : 1)
-        .contentShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }
 
-/// AI marker (DESIGN.md v2): a 4-point sparkle + "AI" in the red gradient. Shown next to every
-/// AI feature so people can tell at a glance what uses AI credits.
+/// AI marker (design v3): sparkle + "AI" in the accent colour, no fill effects. Shown next to
+/// every AI feature so people can tell what uses AI credits.
 struct AIBadge: View {
     var compact = false
     @Environment(ThemeStore.self) private var theme
@@ -216,14 +259,11 @@ struct AIBadge: View {
     var body: some View {
         HStack(spacing: 3) {
             Image(systemName: "sparkle")
-                .font(compact ? .caption2.weight(.bold) : .caption.weight(.bold))
+                .font(compact ? .caption2.weight(.semibold) : .caption.weight(.semibold))
             Text("AI")
-                .font(compact ? .caption2.weight(.heavy) : .caption.weight(.heavy))
+                .font(compact ? .caption2.weight(.semibold) : .caption.weight(.semibold))
         }
-        .foregroundStyle(theme.gradient)
-        .padding(.horizontal, compact ? 6 : 8)
-        .padding(.vertical, compact ? 3 : 4)
-        .background(theme.accentColor.opacity(0.12), in: Capsule())
+        .foregroundStyle(theme.accentColor)
         .accessibilityElement()
         .accessibilityLabel(Text("Uses AI"))
     }
@@ -249,9 +289,9 @@ struct AICreditNote: View {
     var body: some View {
         Group {
             if credits == 1 {
-                Text("✨ Uses 1 AI credit. On-device tools are always free.")
+                Text("Uses 1 AI credit. On-device tools are always free")
             } else {
-                Text("✨ Uses \(credits) AI credits. On-device tools are always free.")
+                Text("Uses \(credits) AI credits. On-device tools are always free")
             }
         }
         .font(.caption)
@@ -265,12 +305,11 @@ struct BadgeLabel: View {
 
     var body: some View {
         Text(label)
-            .font(.caption2.weight(.bold))
-            .textCase(.uppercase)
+            .font(.caption2.weight(.semibold))
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .foregroundStyle(theme.accentColor)
-            .background(theme.accentColor.opacity(0.14), in: Capsule())
+            .background(theme.accentColor.opacity(0.14), in: RoundedRectangle(cornerRadius: Radius.tag, style: .continuous))
     }
 
     private var label: LocalizedStringKey {

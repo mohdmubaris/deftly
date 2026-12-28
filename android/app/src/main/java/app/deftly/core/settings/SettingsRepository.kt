@@ -74,6 +74,7 @@ data class AppSettings(
     val taskNotifications: Boolean = true,
     val announcements: Boolean = true,
     val notificationsAsked: Boolean = false,
+    val usageStats: Boolean = true,
     val profile: UserProfile = UserProfile(),
 )
 
@@ -93,6 +94,7 @@ class SettingsRepository(private val context: Context) {
         val taskNotifications = booleanPreferencesKey("task_notifications")
         val announcements = booleanPreferencesKey("announcements")
         val notificationsAsked = booleanPreferencesKey("notifications_asked")
+        val usageStats = booleanPreferencesKey("usage_stats")
         val pFullName = stringPreferencesKey("profile_full_name")
         val pEmail = stringPreferencesKey("profile_email")
         val pPhone = stringPreferencesKey("profile_phone")
@@ -122,6 +124,7 @@ class SettingsRepository(private val context: Context) {
             taskNotifications = p[Keys.taskNotifications] ?: true,
             announcements = p[Keys.announcements] ?: true,
             notificationsAsked = p[Keys.notificationsAsked] ?: false,
+            usageStats = p[Keys.usageStats] ?: true,
             profile = UserProfile(
                 fullName = p[Keys.pFullName].orEmpty(),
                 email = p[Keys.pEmail].orEmpty(),
@@ -160,6 +163,8 @@ class SettingsRepository(private val context: Context) {
     suspend fun setTaskNotifications(enabled: Boolean) = store.edit { it[Keys.taskNotifications] = enabled }
     suspend fun setAnnouncements(enabled: Boolean) = store.edit { it[Keys.announcements] = enabled }
     suspend fun setNotificationsAsked(asked: Boolean) = store.edit { it[Keys.notificationsAsked] = asked }
+
+    suspend fun setUsageStats(enabled: Boolean) = store.edit { it[Keys.usageStats] = enabled }
 
     suspend fun setProfile(profile: UserProfile) = store.edit {
         it[Keys.pFullName] = profile.fullName

@@ -38,7 +38,7 @@ final class StorageService {
     }
 
     private init() {
-        preferredLocation = StorageLocation(rawValue: UserDefaults.standard.string(forKey: PrefKey.storageLocation) ?? "") ?? .device
+        preferredLocation = StorageLocation(rawValue: UserDefaults.standard.string(forKey: PrefKey.storageLocation) ??") ?? .device
     }
 
     var iCloudAvailable: Bool { iCloudRoot != nil }
@@ -77,6 +77,7 @@ final class StorageService {
         let folder = root.appending(path: tool.folderName, directoryHint: .isDirectory)
         let destination = try await FileOps.place(source, in: folder, preferredName: FileNaming.sanitize(fileName), move: move)
         let size = FileOps.size(of: destination)
+        Analytics.shared.track(.toolUse, tool: tool)
         return SavedFile(url: destination, relativePath: "\(tool.folderName)/\(destination.lastPathComponent)",
                          location: location, byteSize: size)
     }

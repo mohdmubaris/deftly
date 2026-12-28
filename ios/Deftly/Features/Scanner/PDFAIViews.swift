@@ -1,7 +1,7 @@
 @preconcurrency import PDFKit
 import SwiftUI
 
-/// ✨ Chat with PDF: text with "[Page N]" markers goes to `/api/v1/ai/pdf-chat`; the answer streams in.
+/// Chat with PDF: text with "[Page N]" markers goes to `/api/v1/ai/pdf-chat`; the answer streams in.
 struct PDFChatView: View {
     let workspace: PDFWorkspace
     @Environment(\.dismiss) private var dismiss
@@ -112,7 +112,7 @@ struct PDFChatView: View {
         input = ""
         messages.append(ChatMessage(role: "user", content: trimmed))
         let history = Array(messages.suffix(12))
-        messages.append(ChatMessage(role: "assistant", content: ""))
+        messages.append(ChatMessage(role: "assistant", content:"))
         let index = messages.count - 1
         streaming = true
         streamTask = Task {
@@ -133,7 +133,7 @@ struct PDFChatView: View {
     }
 }
 
-/// ✨ Auto-fill: reads the PDF's AcroForm widgets, sends field names + local "My details" to
+/// Auto-fill: reads the PDF's AcroForm widgets, sends field names + local "My details" to
 /// `/api/v1/ai/form-fill`, writes values back into the widgets.
 struct FormFillView: View {
     let workspace: PDFWorkspace
@@ -150,7 +150,7 @@ struct FormFillView: View {
             Form {
                 if fields.isEmpty {
                     Section {
-                        Text("This PDF has no fillable form fields 😅").foregroundStyle(Palette.ink2)
+                        Text("This PDF has no fillable form fields").foregroundStyle(Palette.ink2)
                     }
                 } else {
                     Section {
@@ -246,7 +246,7 @@ struct FormFillView: View {
         }
         if let data = document.dataRepresentation() {
             workspace.replace(data)
-            appState.showToast(String(localized: "🎉 Form filled — check it, then Save"))
+            appState.showToast(String(localized: "Form filled — check it, then Save"))
         }
         dismiss()
     }

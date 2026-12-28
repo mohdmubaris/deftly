@@ -1,39 +1,19 @@
 import SwiftUI
 
-/// Animated splash (DESIGN.md v2): red → dark-red gradient, white mark scales 0.85 → 1 and the
-/// sparkle twinkles twice (~900 ms), then fades into the app. Picks up from the static
-/// `UILaunchScreen` (same red background).
+/// Splash (design v3): continues the static launch screen — flat accent fill, the white mark,
+/// no logo animation — then fades into the app.
 struct SplashView: View {
     var onFinished: () -> Void
-    @Environment(ThemeStore.self) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var markScale: CGFloat = 0.85
-    @State private var sparkle: CGFloat = 1
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [Color(hex: ColorMath.brandRed), Color(hex: 0x7A0A16)],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
-                .ignoresSafeArea()
-            DeftlyMark(color: .white, sparkleScale: sparkle)
-                .frame(width: 132, height: 132)
-                .scaleEffect(markScale)
+            Color.dynamic(light: ColorMath.brandRed, dark: ColorMath.brandRedDark).ignoresSafeArea()
+            DeftlyMark(color: .white)
+                .frame(width: 120, height: 120)
         }
         .task {
-            if reduceMotion {
-                try? await Task.sleep(for: .milliseconds(250))
-                onFinished()
-                return
-            }
-            withAnimation(.smooth(duration: 0.45)) { markScale = 1 }
-            for _ in 0..<2 {
-                withAnimation(.easeOut(duration: 0.11)) { sparkle = 1.35 }
-                try? await Task.sleep(for: .milliseconds(110))
-                withAnimation(.easeIn(duration: 0.11)) { sparkle = 0.9 }
-                try? await Task.sleep(for: .milliseconds(110))
-            }
-            withAnimation(.easeOut(duration: 0.1)) { sparkle = 1 }
-            try? await Task.sleep(for: .milliseconds(460))
+            try? await Task.sleep(for: .milliseconds(reduceMotion ? 150 : 450))
             onFinished()
         }
         .accessibilityHidden(true)
@@ -54,11 +34,11 @@ struct OnboardingView: View {
     }
 
     private let pages: [Page] = [
-        Page(id: 0, emoji: Emoji.wave, title: "Hi, I'm Deftly 👋",
+        Page(id: 0, emoji: Emoji.wave, title: "Hi, I'm Deftly",
              text: "Six everyday tools in one app: scan & PDF, QR codes, cut-outs, compressor, voice recorder and image converter."),
-        Page(id: 1, emoji: Emoji.locked, title: "Your files stay yours 🔒",
+        Page(id: 1, emoji: Emoji.locked, title: "Your files stay yours",
              text: "Everything is saved on your iPhone or in your own iCloud Drive. Every on-device tool is free, with no limits."),
-        Page(id: 2, emoji: Emoji.sparkles, title: "AI when you want it ✨",
+        Page(id: 2, emoji: Emoji.sparkles, title: "AI when you want it",
              text: "Chat with a PDF, transcribe with speaker names, summarise meetings. AI features use AI credits — look for the sparkle."),
     ]
 
@@ -74,7 +54,7 @@ struct OnboardingView: View {
                             FluentEmoji(asset: p.emoji.0, fallback: p.emoji.1, size: 140)
                                 .floating(amplitude: 6, period: 5)
                             Text(p.title)
-                                .font(.largeTitle.weight(.bold))
+                                .font(.largeTitle.weight(.semibold))
                                 .multilineTextAlignment(.center)
                                 .foregroundStyle(Palette.ink)
                             Text(p.text)
@@ -116,7 +96,7 @@ struct AppLockScreen: View {
                 .ignoresSafeArea()
             VStack(spacing: 20) {
                 DeftlyMark(color: .white).frame(width: 96, height: 96)
-                Text("Deftly is locked 🔒").font(.title2.weight(.bold)).foregroundStyle(.white)
+                Text("Deftly is locked").font(.title2.weight(.semibold)).foregroundStyle(.white)
                 Button {
                     Task { await lock.unlock() }
                 } label: {

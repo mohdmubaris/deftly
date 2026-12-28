@@ -63,7 +63,7 @@ struct QRScanView: View {
                 .ignoresSafeArea(edges: .bottom)
                 viewfinder
             } else if cameraAllowed == false {
-                EmptyStateView(symbol: "camera.fill", title: "Camera is off 😅",
+                EmptyStateView(symbol: "camera.fill", title: "Camera is off",
                                message: "Allow camera access in Settings to scan codes, or scan from a photo below.")
             } else if cameraAllowed == true {
                 EmptyStateView(symbol: "qrcode.viewfinder", title: "Live scanning isn't available",
@@ -71,7 +71,7 @@ struct QRScanView: View {
             } else {
                 VStack(spacing: 16) {
                     FluentEmoji(asset: DeftlyTool.qr.emojiAsset, fallback: DeftlyTool.qr.emoji, size: 96)
-                    Text("Deftly uses the camera only while you scan. Nothing is uploaded 🔒")
+                    Text("Deftly uses the camera only while you scan. Nothing is uploaded")
                         .multilineTextAlignment(.center).foregroundStyle(Palette.ink2).padding(.horizontal, 32)
                     Button("Start scanning") { Task { cameraAllowed = await Permissions.requestCamera() } }
                         .buttonStyle(.deftlyPrimary).padding(.horizontal, 40)
@@ -133,7 +133,7 @@ struct QRScanView: View {
             HapticBus.shared.captured()
             found(raw, symbology)
         } else {
-            appState.showToast(String(localized: "😅 No code found in that photo."), symbol: "qrcode", isError: true)
+            appState.showToast(String(localized: "No code found in that photo."), symbol: "qrcode", isError: true)
         }
     }
 
@@ -311,7 +311,7 @@ struct ScanResultSheet: View {
                 Button {
                     if let link = offer.url, let url = URL(string: link) { openURL(url) }
                 } label: {
-                    LabeledContent(offer.store, value: offer.price.map { String(format: "%.2f %@", $0, offer.currency ?? "") } ?? "—")
+                    LabeledContent(offer.store, value: offer.price.map { String(format: "%.2f %@", $0, offer.currency ??") } ?? "—")
                 }
             }
             ForEach(lookup.searchLinks ?? [], id: \.self) { link in
@@ -333,7 +333,7 @@ struct ScanResultSheet: View {
         config.hidden = wifi.hidden
         do {
             try await NEHotspotConfigurationManager.shared.apply(config)
-            appState.showToast(String(localized: "🎉 Joining \(wifi.ssid)"))
+            appState.showToast(String(localized: "Joining \(wifi.ssid)"))
         } catch {
             let nsError = error as NSError
             if nsError.domain == NEHotspotConfigurationErrorDomain,
@@ -499,7 +499,7 @@ struct QRGeneratorView: View {
             item.payload = payload
             LibraryStore.shared.save()
             HapticBus.shared.succeeded()
-            appState.showToast("🎉 " + file.savedMessage)
+            appState.showToast(file.savedMessage)
         } catch {
             appState.showError(error)
         }

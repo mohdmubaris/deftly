@@ -3,25 +3,30 @@ import WidgetKit
 
 /// Brand palette (BRAND.md) as dynamic light/dark colours.
 nonisolated enum Palette {
-    static let paper = Color.dynamic(light: 0xF7F6F6, dark: 0x070708)
-    static let surface = Color.dynamic(light: 0xFFFFFF, dark: 0x121213)
-    static let surface2 = Color.dynamic(light: 0xF1EFEF, dark: 0x1A1A1C)
-    static let ink = Color.dynamic(light: 0x0B0B0C, dark: 0xF5F3F3)
-    static let ink2 = Color.dynamic(light: 0x57545A, dark: 0xAAA5A7)
-    static let line = Color.dynamic(light: 0xE8E5E5, dark: 0x29272A)
-    static let success = Color.dynamic(light: 0x0F9F74, dark: 0x3DD9A4)
-    static let warning = Color.dynamic(light: 0xB87800, dark: 0xFFC24D)
-    static let danger = Color.dynamic(light: 0xD81D36, dark: 0xFF5468)
+    // Design v3 tokens: warm paper neutrals.
+    static let paper = Color.dynamic(light: 0xF7F5F1, dark: 0x141312)
+    static let surface = Color.dynamic(light: 0xFFFFFF, dark: 0x1B1A18)
+    static let surface2 = Color.dynamic(light: 0xF0EDE8, dark: 0x252321)
+    static let ink = Color.dynamic(light: 0x1C1A17, dark: 0xEEEAE4)
+    static let ink2 = Color.dynamic(light: 0x57524B, dark: 0xA9A39A)
+    static let muted = Color.dynamic(light: 0x78726A, dark: 0x8A847B)
+    /// Hairline: ink at 9 % (light) / 8 % (dark), pre-mixed on the page colour.
+    static let line = Color.dynamic(light: 0xE3E0DB, dark: 0x2C2A28)
+    static let success = Color.dynamic(light: 0x0B7A5A, dark: 0x3CC69A)
+    static let warning = Color.dynamic(light: 0x8F5D00, dark: 0xE0A93A)
+    static let danger = Color.dynamic(light: 0xB42318, dark: 0xF2675B)
     static let spark = Color.dynamic(light: 0xFFFFFF, dark: 0xFFFFFF)
-    static let black = Color(hex: 0x0B0B0C)
+    static let black = Color(hex: 0x1C1A17)
 }
 
 /// Corner radii (BRAND.md): chips 10 · controls 16 · cards 24 · sheets 32.
 nonisolated enum Radius {
+    static let tag: CGFloat = 6
     static let chip: CGFloat = 10
-    static let control: CGFloat = 16
-    static let card: CGFloat = 24
-    static let sheet: CGFloat = 32
+    static let control: CGFloat = 10
+    static let card: CGFloat = 16
+    static let banner: CGFloat = 20
+    static let sheet: CGFloat = 20
 }
 
 /// Live theme (accent preset / custom colour / appearance), persisted in the App Group so
@@ -161,7 +166,7 @@ extension View {
             .sensoryFeedback(.impact(flexibility: .rigid), trigger: bus.capture) { _, _ in AppPreferences.hapticsEnabled }
             .sensoryFeedback(.success, trigger: bus.success) { _, _ in AppPreferences.hapticsEnabled }
             .sensoryFeedback(.error, trigger: bus.failure) { _, _ in AppPreferences.hapticsEnabled }
-            .sensoryFeedback(.impact(weight: .heavy), trigger: bus.record) { _, _ in AppPreferences.hapticsEnabled }
+            .sensoryFeedback(.impact(weight: .semibold), trigger: bus.record) { _, _ in AppPreferences.hapticsEnabled }
     }
 
     /// Local selection haptic for pickers/toggles.

@@ -94,8 +94,8 @@ struct ScannerView: View {
                 FluentEmoji(asset: DeftlyTool.scanner.emojiAsset, fallback: DeftlyTool.scanner.emoji, size: 110)
                     .floating(amplitude: 5, period: 4)
                     .padding(.top, 12)
-                Text("Scan documents into a clean PDF").font(.title3.weight(.bold)).multilineTextAlignment(.center)
-                Text("Edge detection and auto-crop happen on your iPhone. Free, no limits 🔒")
+                Text("Scan documents into a clean PDF").font(.title3.weight(.semibold)).multilineTextAlignment(.center)
+                Text("Edge detection and auto-crop happen on your iPhone. Free, no limits")
                     .font(.subheadline).foregroundStyle(Palette.ink2).multilineTextAlignment(.center)
                 Button {
                     Task { await openCamera() }
@@ -146,7 +146,7 @@ struct ScannerView: View {
             return
         }
         guard await Permissions.requestCamera() else {
-            appState.showToast(String(localized: "😅 Allow camera access in Settings › Deftly to scan."), symbol: "camera", isError: true)
+            appState.showToast(String(localized: "Allow camera access in Settings › Deftly to scan."), symbol: "camera", isError: true)
             return
         }
         showCamera = true
@@ -186,11 +186,11 @@ struct ScannerView: View {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         guard let data = try? Data(contentsOf: url) else {
-            appState.showToast(String(localized: "😅 Couldn't open that PDF."), isError: true)
+            appState.showToast(String(localized: "Couldn't open that PDF."), isError: true)
             return
         }
         if let document = PDFDocument(data: data), document.isLocked {
-            appState.showToast(String(localized: "😅 That PDF is password-protected. Unlock it first."), isError: true)
+            appState.showToast(String(localized: "That PDF is password-protected. Unlock it first."), isError: true)
             return
         }
         workspace = PDFWorkspace(data: data, name: url.lastPathComponent)

@@ -34,7 +34,7 @@ fun SettingsGroup(title: String?, modifier: Modifier = Modifier, content: @Compo
     Column(modifier.fillMaxWidth()) {
         if (title != null) {
             Text(
-                title.uppercase(),
+                title,
                 style = MaterialTheme.typography.labelMedium,
                 color = Deftly.colors.ink2,
                 modifier = Modifier.padding(start = 16.dp, bottom = 6.dp, top = 16.dp),

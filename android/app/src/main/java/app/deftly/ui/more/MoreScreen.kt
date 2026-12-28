@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.Badge
 import androidx.compose.material.icons.rounded.DeleteForever
@@ -24,6 +25,8 @@ import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Gavel
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Palette
@@ -62,7 +65,7 @@ import app.deftly.core.designsystem.AiBadge
 import app.deftly.core.designsystem.Deftly
 import app.deftly.core.designsystem.DeftlyCard
 import app.deftly.core.designsystem.DeftlyLogo
-import app.deftly.core.designsystem.Emoji3D
+import app.deftly.core.designsystem.IconTile
 import app.deftly.core.designsystem.GradientButton
 import app.deftly.core.designsystem.LocalSnackbarHostState
 import app.deftly.core.nav.LocalAppNavigator
@@ -164,6 +167,14 @@ fun MoreScreen(settings: AppSettings) {
             SettingsGroup(stringResource(R.string.section_privacy)) {
                 SettingsRow(stringResource(R.string.settings_privacy), icon = Icons.Rounded.PrivacyTip, onClick = { nav.openWeb("/privacy") })
                 SettingsDivider()
+                SettingsSwitch(
+                    stringResource(R.string.usage_stats),
+                    settings.usageStats,
+                    { v -> scope.launch { AppGraph.settings.setUsageStats(v) } },
+                    subtitle = stringResource(R.string.usage_stats_desc),
+                    icon = Icons.Rounded.Insights,
+                )
+                SettingsDivider()
                 SettingsRow(stringResource(R.string.settings_terms), icon = Icons.Rounded.Gavel, onClick = { nav.openWeb("/terms") })
                 SettingsDivider()
                 SettingsRow(
@@ -179,6 +190,15 @@ fun MoreScreen(settings: AppSettings) {
         if (user != null) {
             item {
                 SettingsGroup(stringResource(R.string.section_account)) {
+                    SettingsRow(
+                        stringResource(R.string.passkeys_title),
+                        subtitle = stringResource(R.string.passkeys_desc),
+                        icon = Icons.Rounded.Key,
+                        onClick = { nav.openSettings("passkeys") },
+                    )
+                    SettingsDivider()
+                    SettingsRow(stringResource(R.string.appearance_colour), icon = Icons.Rounded.Palette, onClick = { nav.openSettings("appearance") })
+                    SettingsDivider()
                     SettingsRow(stringResource(R.string.auth_sign_out), icon = Icons.AutoMirrored.Rounded.Logout, chevron = false, onClick = { confirmSignOut = true })
                     SettingsDivider()
                     SettingsRow(
@@ -284,9 +304,9 @@ private fun AccountCard(user: app.deftly.core.auth.AuthUser?, onSignIn: () -> Un
     DeftlyCard(Modifier.fillMaxWidth()) {
         if (user == null) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                Emoji3D(R.drawable.emoji_wave, size = 52.dp)
+                IconTile(Icons.Rounded.AccountCircle, size = 48.dp)
                 Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.account_not_signed_in_title), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+                    Text(stringResource(R.string.account_not_signed_in_title), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold))
                     Text(stringResource(R.string.account_not_signed_in_body), style = MaterialTheme.typography.bodySmall, color = Deftly.colors.ink2)
                 }
             }
@@ -296,7 +316,7 @@ private fun AccountCard(user: app.deftly.core.auth.AuthUser?, onSignIn: () -> Un
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 DeftlyLogo(size = 48.dp)
                 Column(Modifier.weight(1f)) {
-                    Text(user.displayName ?: user.email.orEmpty(), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+                    Text(user.displayName ?: user.email.orEmpty(), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold))
                     user.email?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Deftly.colors.ink2) }
                     Text(
                         stringResource(if (user.emailVerified) R.string.account_verified else R.string.account_unverified),

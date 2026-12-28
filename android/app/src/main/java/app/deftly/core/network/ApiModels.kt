@@ -105,6 +105,8 @@ data class Plan(
     val productIds: Map<String, String> = emptyMap(),
 ) {
     companion object {
+        /** One-time pack of extra AI credits. */
+        const val CREDIT_PACK = "deftly.credits.100"
         val ProductIds = listOf("deftly.plus.monthly", "deftly.plus.yearly", "deftly.pro.monthly", "deftly.pro.yearly")
 
         fun from(config: PlansConfig, freePerDay: Int): List<Plan> {
@@ -354,3 +356,58 @@ data class PasskeyInfo(
 
 @Serializable
 data class PasskeyList(val passkeys: List<PasskeyInfo> = emptyList())
+
+// ---- Voice → to-dos, billing, analytics ---------------------------------------------------------
+
+@Serializable
+data class AiTasksRequest(val text: String, val timeZone: String, val now: String, val locale: String? = null)
+
+@Serializable
+data class AiTodo(
+    val title: String,
+    val notes: String? = null,
+    /** ISO-8601 instant. */
+    val due: String? = null,
+    /** True when only a day was mentioned, not a time. */
+    val allDay: Boolean = false,
+    /** low | medium | high */
+    val priority: String = "medium",
+)
+
+@Serializable
+data class AiTasksResponse(val tasks: List<AiTodo> = emptyList(), val summary: AiTasksSummary = AiTasksSummary())
+
+@Serializable
+data class AiTasksSummary(val title: String = "", val text: String = "")
+
+@Serializable
+data class BillingVerifyRequest(val productId: String, val purchaseToken: String)
+
+@Serializable
+data class BillingVerifyResponse(
+    /** subscription | credits */
+    val kind: String = "",
+    val plan: String? = null,
+    val active: Boolean = false,
+    val granted: Boolean = false,
+)
+
+@Serializable
+data class CollectEvent(
+    /** pageview | tool_open | tool_use | ai_use | signup (the server rejects anything else) */
+    val type: String,
+    val path: String? = null,
+    val tool: String? = null,
+    val feature: String? = null,
+    /** First event since the app was launched: counts a visit. */
+    val newSession: Boolean? = null,
+)
+
+@Serializable
+data class CollectRequest(
+    /** Random id made at every launch. */
+    val sid: String,
+    val events: List<CollectEvent>,
+    val platform: String = "android",
+    val appVersion: String? = null,
+)

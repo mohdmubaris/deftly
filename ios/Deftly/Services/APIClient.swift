@@ -2,7 +2,7 @@ import Foundation
 
 /// HTTP client for the Deftly API (docs/API.md).
 /// - Base URL from Info.plist `DeftlyAPIBaseURL` (default https://deftly.app).
-/// - Bearer token from Firebase `getIDToken()` for 🔒 endpoints.
+/// - Bearer token from Firebase `getIDToken()` for endpoints.
 /// - Non-2xx responses are decoded from the error envelope into `DeftlyAPIError`.
 final class APIClient {
     static let shared = APIClient()
@@ -73,6 +73,10 @@ final class APIClient {
             throw DeftlyAPIError.decode(status: http.statusCode, data: data,
                                         retryAfterHeader: http.value(forHTTPHeaderField: "Retry-After"))
         }
+        // Counted once per finished request: "summarize", "ocr", "remove-background"...
+        if let path = request.url?.path(), let range = path.range(of: "/api/v1/ai/") {
+            Analytics.shared.track(.aiUse, feature: String(path[range.upperBound...]))
+        }
         return data
     }
 
@@ -98,6 +102,13 @@ final class APIClient {
         let request = try await makeRequest("POST", path, auth: true, body: form.finalized(),
                                             contentType: form.contentType, timeout: timeout)
         return try Self.decode(type, from: try await send(request))
+    }
+
+    /// Multipart upload that returns the raw response body (e.g. a PNG from remove-background).
+    func postMultipartData(_ path: String, form: MultipartForm, timeout: TimeInterval = 180) async throws -> Data {
+        let request = try await makeRequest("POST", path, auth: true, body: form.finalized(),
+                                            contentType: form.contentType, timeout: timeout)
+        return try await send(request)
     }
 
     /// Streams a `text/plain` chunked answer (pdf-chat). The request must already carry auth.

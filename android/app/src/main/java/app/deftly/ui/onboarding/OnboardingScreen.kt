@@ -16,6 +16,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -35,20 +39,20 @@ import app.deftly.R
 import app.deftly.core.designsystem.Aurora
 import app.deftly.core.designsystem.Deftly
 import app.deftly.core.designsystem.DeftlyLogo
-import app.deftly.core.designsystem.Emoji3D
+import app.deftly.core.designsystem.IconTile
 import app.deftly.core.designsystem.GradientButton
 import app.deftly.core.nav.Destination
 import kotlinx.coroutines.launch
 
-private data class Page(val emoji: Int, val title: Int, val body: Int)
+private data class Page(val icon: androidx.compose.ui.graphics.vector.ImageVector, val title: Int, val body: Int)
 
 /** Three friendly pages, then into the app (optionally straight to sign-in). */
 @Composable
 fun OnboardingScreen() {
     val pages = listOf(
-        Page(R.drawable.emoji_wave, R.string.onb_1_title, R.string.onb_1_body),
-        Page(R.drawable.emoji_lock, R.string.onb_2_title, R.string.onb_2_body),
-        Page(R.drawable.emoji_sparkles, R.string.onb_3_title, R.string.onb_3_body),
+        Page(Icons.Rounded.Apps, R.string.onb_1_title, R.string.onb_1_body),
+        Page(Icons.Rounded.Lock, R.string.onb_2_title, R.string.onb_2_body),
+        Page(Icons.Rounded.AutoAwesome, R.string.onb_3_title, R.string.onb_3_body),
     )
     val pager = rememberPagerState { pages.size }
     val scope = rememberCoroutineScope()
@@ -73,7 +77,7 @@ fun OnboardingScreen() {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
                 ) {
-                    Emoji3D(page.emoji, size = 160.dp, delay = i * 0.2f)
+                    IconTile(page.icon, size = 96.dp)
                     Text(stringResource(page.title), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
                     Text(stringResource(page.body), style = MaterialTheme.typography.bodyLarge, color = Deftly.colors.ink2, textAlign = TextAlign.Center)
                 }

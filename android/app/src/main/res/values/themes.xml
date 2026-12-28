@@ -8,11 +8,10 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
-    <!-- SplashScreen API (DESIGN.md): brand red background + animated white mark (~900 ms). -->
+    <!-- SplashScreen API (design v3): flat accent background + the static white mark. -->
     <style name="Theme.Deftly.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/deftly_red</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon_animated</item>
-        <item name="windowSplashScreenAnimationDuration">900</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
         <item name="postSplashScreenTheme">@style/Theme.Deftly</item>
     </style>
 </resources>

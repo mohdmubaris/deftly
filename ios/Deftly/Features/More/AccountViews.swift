@@ -23,8 +23,8 @@ struct SignInSheet: View {
                 VStack(spacing: 20) {
                     DeftlyLogoTile(accent: theme.accentColor, deep: theme.deepColor, size: 72)
                         .padding(.top, 12)
-                    Text("Sign in to Deftly ✨").font(.title2.weight(.bold))
-                    Text("Unlock AI features and colour themes. Your files stay on your iPhone either way 🔒")
+                    Text("Sign in to Deftly").font(.title2.weight(.semibold))
+                    Text("Unlock AI features and colour themes. Your files stay on your iPhone either way")
                         .font(.subheadline).foregroundStyle(Palette.ink2).multilineTextAlignment(.center)
 
                     if !auth.isConfigured {
@@ -32,6 +32,23 @@ struct SignInSheet: View {
                                 text: "Sign-in isn't configured yet. All on-device tools keep working.",
                                 tint: Palette.warning)
                     }
+
+                    Button {
+                        run {
+                            do {
+                                try await PasskeyService.shared.signIn()
+                                if auth.isSignedIn { finish() }
+                            } catch PasskeyService.Failure.cancelled {
+                                return
+                            }
+                        }
+                    } label: {
+                        Label("Sign in with a passkey", systemImage: "person.badge.key.fill")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity, minHeight: 50)
+                    }
+                    .buttonStyle(.deftlyPrimary)
+                    .disabled(!auth.isConfigured || working)
 
                     SignInWithAppleButton(.signIn) { request in
                         auth.prepareAppleRequest(request)
@@ -50,7 +67,7 @@ struct SignInSheet: View {
                         }
                     } label: {
                         HStack(spacing: 10) {
-                            Text("G").font(.headline.weight(.black)).foregroundStyle(.blue)
+                            Text("G").font(.headline.weight(.semibold)).foregroundStyle(.blue)
                             Text("Continue with Google").font(.headline)
                         }
                         .frame(maxWidth: .infinity, minHeight: 50)
@@ -90,7 +107,7 @@ struct SignInSheet: View {
                                 try await auth.signIn(email: email, password: password)
                             } else {
                                 try await auth.signUp(email: email, password: password)
-                                appState.showToast(String(localized: "🎉 Account created — check your inbox to verify your email"))
+                                appState.showToast(String(localized: "Account created — check your inbox to verify your email"))
                             }
                             finish()
                         }
@@ -102,7 +119,7 @@ struct SignInSheet: View {
                         Button("Forgot password?") {
                             run {
                                 try await auth.sendPasswordReset(email: email)
-                                message = String(localized: "📬 Check your inbox for a reset link.")
+                                message = String(localized: "Check your inbox for a reset link.")
                             }
                         }
                         .font(.subheadline)
@@ -133,7 +150,7 @@ struct SignInSheet: View {
             do {
                 try await action()
             } catch {
-                message = "😅 " + error.localizedDescription
+                message = error.localizedDescription
                 HapticBus.shared.failed()
             }
             working = false
@@ -141,7 +158,7 @@ struct SignInSheet: View {
     }
 
     private func finish() {
-        appState.showToast(String(localized: "🎉 You're signed in"))
+        appState.showToast(String(localized: "You're signed in"))
         dismiss()
     }
 }
@@ -172,10 +189,10 @@ struct ChangePasswordView: View {
                         Task {
                             do {
                                 try await auth.changePassword(current: current, new: new)
-                                appState.showToast(String(localized: "🎉 Password changed"))
+                                appState.showToast(String(localized: "Password changed"))
                                 dismiss()
                             } catch {
-                                self.error = "😅 " + error.localizedDescription
+                                self.error = error.localizedDescription
                             }
                             working = false
                         }
@@ -241,7 +258,7 @@ struct DeleteAccountView: View {
                                 appState.showToast(String(localized: "Your account was deleted"))
                                 dismiss()
                             } catch {
-                                self.error = "😅 " + error.localizedDescription
+                                self.error = error.localizedDescription
                                 HapticBus.shared.failed()
                             }
                             working = false
@@ -274,16 +291,18 @@ struct PlansView: View {
     @Environment(ThemeStore.self) private var theme
     @Environment(AppState.self) private var appState
     @Environment(\.dismiss) private var dismiss
-    @State private var yearly = true
+    @State private var yearly = false
     @State private var buying: String?
+
+    private var plans: RemoteConfig.Plans { remote.config.plans }
 
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
-                FluentEmoji(asset: Emoji.sparkles.0, fallback: Emoji.sparkles.1, size: 84)
+                FluentEmoji(key: .sparkles, size: 84)
                     .floating(amplitude: 4, period: 4)
-                Text("More AI credits ✨").font(.title.weight(.bold))
-                Text("Every tool is free and unlimited on your iPhone. Plans add AI credits for chat with PDF, AI OCR, form auto-fill, transcription with speaker names, summaries and AI backgrounds.")
+                Text("More AI credits").font(.title.weight(.semibold))
+                Text("Every on-device tool is free and unlimited. Plans add AI credits for chat with PDF, AI OCR, form auto-fill, transcription with speaker names, summaries, voice to-dos and AI backgrounds.")
                     .font(.subheadline).foregroundStyle(Palette.ink2).multilineTextAlignment(.center)
                 if let credits = auth.me?.credits {
                     CreditsMeter(credits: credits, plan: auth.me?.plan)
@@ -296,25 +315,27 @@ struct PlansView: View {
                 }
                 .pickerStyle(.segmented)
 
-                ForEach(remote.config.plans) { plan in
-                    planCard(plan)
-                }
+                freeCard
+                paidCard(id: "plus", plan: plans.plus, highlighted: true)
+                paidCard(id: "pro", plan: plans.pro, highlighted: false)
+                creditPack
 
-                Text("1 AI credit = one AI action (a PDF chat message, an OCR page, a form auto-fill, a summary, a background removal or an AI background). Transcription uses 1 credit per started 10 minutes.")
+                Text("1 AI credit = one AI action (a PDF chat message, an OCR page, a form auto-fill, a summary, a voice to-do, a background removal or an AI background). Transcription uses 1 credit per started 10 minutes.")
                     .font(.caption).foregroundStyle(Palette.ink2).multilineTextAlignment(.center)
 
                 if let error = purchases.lastError {
-                    Text("😅 \(error)").font(.footnote).foregroundStyle(Palette.danger)
+                    Text("\(error)").font(.footnote).foregroundStyle(Palette.danger).multilineTextAlignment(.center)
                 }
 
+                Button("Restore purchases") { Task { await purchases.restore() } }
+                    .font(.subheadline.weight(.semibold))
+                Text("Payment is charged to your Apple Account at confirmation. Subscriptions renew automatically at the same price unless cancelled at least 24 hours before the end of the current period. Manage or cancel in Settings › Apple Account › Subscriptions. Prices include any applicable taxes.")
+                    .font(.caption2).foregroundStyle(Palette.ink2).multilineTextAlignment(.center)
                 HStack(spacing: 20) {
-                    Button("Restore purchases") { Task { await purchases.restore() } }
-                    Link("Terms", destination: APIClient.shared.webURL("terms"))
-                    Link("Privacy", destination: APIClient.shared.webURL("privacy"))
+                    Link("Terms of Use", destination: APIClient.shared.webURL("terms"))
+                    Link("Privacy Policy", destination: APIClient.shared.webURL("privacy"))
                 }
                 .font(.footnote)
-                Text("Subscriptions renew automatically until cancelled in Settings › Apple Account › Subscriptions.")
-                    .font(.caption2).foregroundStyle(Palette.ink2).multilineTextAlignment(.center)
             }
             .padding(20)
         }
@@ -326,59 +347,170 @@ struct PlansView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
             }
         }
-        .task { await purchases.loadProducts() }
+        .task {
+            Analytics.shared.track(.pageview, path: "/pricing")
+            await purchases.loadProducts()
+        }
     }
 
-    private func planCard(_ plan: RemoteConfig.Plan) -> some View {
-        let productID = yearly ? (plan.productIdYearly ?? plan.productIdMonthly) : plan.productIdMonthly
-        let product = purchases.product(id: productID)
-        let isCurrent = purchases.currentPlanID == plan.id
-        let price = product?.displayPrice ?? (yearly ? (plan.priceYearly ?? plan.priceMonthly) : plan.priceMonthly) ?? ""
-        let creditsText = plan.creditsPeriod == "day"
-            ? String(localized: "\(plan.credits) AI credits a day")
-            : String(localized: "\(plan.credits) AI credits a month")
-        return VStack(alignment: .leading, spacing: 10) {
+    private var freeCard: some View {
+        planShell(id: "free", highlighted: false) {
             HStack {
-                Text(plan.name).font(.title3.weight(.bold))
-                if plan.id == "pro" { AIBadge(compact: true) }
+                Text("Free").font(.title3.weight(.semibold))
                 Spacer()
-                Text(price).font(.headline)
-                if productID != nil { Text(yearly ? "/yr" : "/mo").font(.caption).foregroundStyle(Palette.ink2) }
+                Text(Double(0), format: .currency(code: plans.currency)).font(.headline)
             }
-            Label(creditsText, systemImage: "sparkle").font(.subheadline.weight(.semibold))
-            ForEach(plan.extras, id: \.self) { extra in
-                Label(extra, systemImage: "checkmark").font(.subheadline).foregroundStyle(Palette.ink2)
+            ForEach(plans.freePerks, id: \.self) { perk in
+                Label(perk, systemImage: "checkmark").font(.subheadline).foregroundStyle(Palette.ink2)
+            }
+        }
+    }
+
+    private func paidCard(id: String, plan: RemoteConfig.PaidPlan, highlighted: Bool) -> some View {
+        let ids = RemoteConfig.Plans.productIDs[id]
+        let productID = yearly ? ids?.yearly : ids?.monthly
+        let product = purchases.product(id: productID)
+        let isCurrent = purchases.currentPlanID == id
+        return planShell(id: id, highlighted: highlighted || isCurrent) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(plan.name).font(.title3.weight(.semibold))
+                AIBadge(compact: true)
+                Spacer()
+                if let product {
+                    Text(product.displayPrice).font(.headline)
+                } else {
+                    Text(yearly ? plan.yearly : plan.monthly, format: .currency(code: plans.currency)).font(.headline)
+                }
+                Text(yearly ? "/yr" : "/mo").font(.caption).foregroundStyle(Palette.ink2)
+            }
+            if !plan.tagline.isEmpty { Text(plan.tagline).font(.subheadline).foregroundStyle(Palette.ink2) }
+            Label("\(plan.creditsPerMonth) AI credits a month", systemImage: "sparkle").font(.subheadline.weight(.semibold))
+            ForEach(plan.perks, id: \.self) { perk in
+                Label(perk, systemImage: "checkmark").font(.subheadline).foregroundStyle(Palette.ink2)
             }
             if isCurrent {
-                Text("Your plan 🎉").font(.subheadline.weight(.bold)).foregroundStyle(Palette.success)
+                Text("Your plan").font(.subheadline.weight(.semibold)).foregroundStyle(Palette.success)
+            } else if !plans.purchasesEnabled {
+                Text("Coming soon").font(.subheadline.weight(.semibold)).foregroundStyle(Palette.ink2)
             } else if let product {
-                Button {
-                    guard auth.isSignedIn else { appState.showSignIn = true; return }
-                    buying = product.id
-                    Task {
-                        if await purchases.purchase(product) {
-                            appState.showToast(String(localized: "🎉 Welcome to \(plan.name)!"))
-                        }
-                        buying = nil
-                    }
-                } label: {
-                    HStack {
-                        Text("Choose \(plan.name)")
-                        if buying == product.id { ProgressView().tint(.white) }
-                    }
-                }
-                .buttonStyle(.deftlyPrimary)
-                .disabled(buying != nil)
-            } else if productID != nil {
+                buyButton(product, title: "Choose \(plan.name)", toast: String(localized: "Welcome to \(plan.name)"))
+            } else {
                 Text("Not available in the App Store yet.").font(.footnote).foregroundStyle(Palette.ink2)
             }
         }
-        .padding(18)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 28, style: .continuous)
-                .stroke(isCurrent || plan.id == "plus" ? AnyShapeStyle(theme.gradient) : AnyShapeStyle(Palette.line),
-                        lineWidth: isCurrent || plan.id == "plus" ? 2 : 0.5)
+    }
+
+    @ViewBuilder
+    private var creditPack: some View {
+        if plans.purchasesEnabled, let pack = purchases.product(id: PurchaseService.creditPackID) {
+            planShell(id: "credits", highlighted: false) {
+                HStack {
+                    Label("100 AI credits", systemImage: "sparkles").font(.headline)
+                    Spacer()
+                    Text(pack.displayPrice).font(.headline)
+                }
+                Text("A one-time top-up. Credits never expire.").font(.footnote).foregroundStyle(Palette.ink2)
+                buyButton(pack, title: "Buy 100 credits", toast: String(localized: "100 AI credits added"))
+            }
         }
+    }
+
+    private func buyButton(_ product: Product, title: LocalizedStringKey, toast: String) -> some View {
+        Button {
+            guard auth.isSignedIn else { appState.showSignIn = true; return }
+            buying = product.id
+            Task {
+                if await purchases.purchase(product) { appState.showToast(toast) }
+                buying = nil
+            }
+        } label: {
+            HStack {
+                Text(title)
+                if buying == product.id { ProgressView().tint(.white) }
+            }
+        }
+        .buttonStyle(.deftlyPrimary)
+        .disabled(buying != nil)
+    }
+
+    private func planShell<C: View>(id: String, highlighted: Bool, @ViewBuilder content: () -> C) -> some View {
+        VStack(alignment: .leading, spacing: 10, content: content)
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.surface, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 28, style: .continuous)
+                    .stroke(highlighted ? AnyShapeStyle(theme.gradient) : AnyShapeStyle(Palette.line),
+                            lineWidth: highlighted ? 2 : 0.5)
+            }
+    }
+}
+
+/// More › Account › Passkeys: list, add, remove.
+struct PasskeysView: View {
+    @Environment(AppState.self) private var appState
+    @State private var service = PasskeyService.shared
+    @State private var working = false
+    @State private var confirmRemove: PasskeyInfo?
+
+    var body: some View {
+        List {
+            Section {
+                if service.passkeys.isEmpty {
+                    Text("No passkeys yet. Add one to sign in with Face ID — no password needed.")
+                        .font(.subheadline).foregroundStyle(Palette.ink2)
+                }
+                ForEach(service.passkeys) { key in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(key.name).font(.headline)
+                        Text("Added \(Self.date(key.createdAt))").font(.caption).foregroundStyle(Palette.ink2)
+                    }
+                    .swipeActions {
+                        Button(role: .destructive) { confirmRemove = key } label: { Label("Remove", systemImage: "trash") }
+                    }
+                }
+            } footer: {
+                Text("Passkeys are stored in your iCloud Keychain. Deftly's server only keeps the public key.")
+            }
+            Section {
+                Button {
+                    working = true
+                    Task {
+                        do {
+                            try await service.add(name: UIDevice.current.name)
+                            appState.showToast(String(localized: "Passkey added"))
+                        } catch PasskeyService.Failure.cancelled {
+                        } catch {
+                            appState.showError(error)
+                        }
+                        working = false
+                    }
+                } label: {
+                    HStack { Label("Add a passkey", systemImage: "plus.circle.fill"); Spacer(); if working { ProgressView() } }
+                }
+                .disabled(working)
+            }
+        }
+        .navigationTitle("Passkeys")
+        .task { await service.refreshList() }
+        .confirmationDialog("Remove this passkey?", isPresented: Binding(get: { confirmRemove != nil }, set: { if !$0 { confirmRemove = nil } }),
+                            titleVisibility: .visible) {
+            Button("Remove", role: .destructive) {
+                if let key = confirmRemove {
+                    Task {
+                        do { try await service.remove(key) } catch { appState.showError(error) }
+                    }
+                }
+            }
+        } message: {
+            Text("You won't be able to sign in with it any more. Also delete it from Settings › Passwords if you like.")
+        }
+    }
+
+    static func date(_ iso: String) -> String {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        let date = formatter.date(from: iso) ?? ISO8601DateFormatter().date(from: iso)
+        return date?.formatted(date: .abbreviated, time: .omitted) ?? iso
     }
 }

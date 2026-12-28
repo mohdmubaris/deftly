@@ -51,7 +51,6 @@
     <string name="tool_converter">Image Converter</string>
     <string name="tool_converter_short">Convert</string>
     <string name="tool_converter_desc">HEIC, JPG, PNG, WebP and size presets</string>
-    <string name="tool_coming_soon">This tool is on its way.</string>
     <string name="badge_new">New</string>
     <string name="badge_beta">Beta</string>
     <string name="badge_soon">Soon</string>
@@ -74,7 +73,7 @@
     <string name="home_tools">Tools</string>
     <string name="home_recents">Recents</string>
     <string name="home_see_all">See all</string>
-    <string name="home_recents_empty">🔒 Files you make show up here. They stay on this device.</string>
+    <string name="home_recents_empty">Files you make show up here. They stay on this device.</string>
     <string name="home_tip_title">Tip of the day</string>
     <string-array name="home_tips">
         <item>Long-press the Deftly icon for quick shortcuts.</item>
@@ -87,7 +86,7 @@
 
     <!-- Tools tab -->
     <string name="tools_title">Tools</string>
-    <string name="tools_subtitle">Every tool is free and unlimited on your device. Only ✨ AI features use AI credits.</string>
+    <string name="tools_subtitle">Every tool is free and unlimited on your device. Only AI features use AI credits.</string>
 
     <!-- Library -->
     <string name="library_title">Library</string>
@@ -175,7 +174,7 @@
     <string name="auth_reset_body">We\'ll email you a link to set a new password.</string>
     <string name="auth_reset_send">Send link</string>
     <string name="auth_check_email">Check your inbox. We sent a verification link to %1$s.</string>
-    <string name="auth_signed_in">You\'re signed in 🎉</string>
+    <string name="auth_signed_in">You\'re signed in</string>
     <string name="auth_email_invalid">Enter a valid email</string>
     <string name="auth_password_short">Use at least 6 characters</string>
     <string name="auth_show_password">Show password</string>
@@ -275,11 +274,11 @@
     <string name="settings_delete_data_desc">History, recordings and files kept in Deftly</string>
     <string name="delete_data_title">Delete all data on this device?</string>
     <string name="delete_data_body">This removes your Library, scan history, recordings and every file kept in Deftly, and resets settings. Copies saved to Gallery, Downloads or other folders are not touched.</string>
-    <string name="delete_data_done">All Deftly data on this device was deleted 🧹</string>
+    <string name="delete_data_done">All Deftly data on this device was deleted</string>
     <string name="settings_about">About</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_licences">Open-source licences</string>
-    <string name="about_privacy_promise">🔒 Deftly never stores your files on its servers. AI features send content for processing only.</string>
+    <string name="about_privacy_promise">Deftly never stores your files on its servers. AI features send content for processing only.</string>
     <string name="about_made_with">Made with Kotlin, Jetpack Compose and Material 3.</string>
     <string name="settings_profile">My details</string>
     <string name="settings_profile_desc">Used to auto-fill PDF forms. Stays on this device.</string>
@@ -297,7 +296,7 @@
     <string name="profile_note">Only sent to Deftly when you tap “Auto-fill” on a PDF form, and never stored.</string>
 
     <!-- Errors -->
-    <string name="error_network">You\'re offline 😅 Check your connection and try again.</string>
+    <string name="error_network">You\'re offline. Check your connection and try again.</string>
     <string name="error_sign_in_again">Please sign in again.</string>
     <string name="error_rate_limited">You\'ve reached today\'s AI limit. It resets tomorrow.</string>
     <plurals name="error_rate_limited_hours">
@@ -310,7 +309,7 @@
     <string name="error_provider">The AI service had a problem. Try again.</string>
     <string name="error_maintenance">Deftly is under maintenance. Try again soon.</string>
     <string name="error_unavailable">This feature isn\'t available right now.</string>
-    <string name="error_generic">Something went wrong 😅 Try again.</string>
+    <string name="error_generic">Something went wrong. Try again.</string>
     <string name="error_too_big_for_device">That file is too big to process on this device.</string>
     <string name="error_no_app_to_open">No app can open this file.</string>
     <string name="error_cant_read_file">Couldn\'t open that file.</string>
@@ -366,7 +365,7 @@
     <string name="onb_2_title">Your files stay yours.</string>
     <string name="onb_2_body">Everything runs on this device. Deftly never keeps your files on a server.</string>
     <string name="onb_3_title">Make it yours.</string>
-    <string name="onb_3_body">✨ AI features use AI credits (5 free a day). Everything else is free, forever.</string>
+    <string name="onb_3_body">AI features use AI credits (5 free a day). Everything else is free, forever.</string>
     <string name="onb_get_started">Get started</string>
     <string name="onb_sign_in">I have an account</string>
     <string name="onb_page">Page %1$d of %2$d</string>
@@ -409,14 +408,14 @@
     <string name="ai_badge_cd">Uses AI</string>
     <string name="credits_label">AI credits</string>
     <string name="credits_free_daily">5 free AI credits a day. On-device tools are always free.</string>
-    <string name="credits_unlimited">Unlimited AI credits ✨</string>
+    <string name="credits_unlimited">Unlimited AI credits</string>
     <string name="credits_meter_day">%1$d of %2$d AI credits used today</string>
     <string name="credits_meter_month">%1$d of %2$d AI credits used this month</string>
-    <string name="credits_free_note">Every tool is free and unlimited on your device. Only ✨ AI features use AI credits.</string>
+    <string name="credits_free_note">Every tool is free and unlimited on your device. Only AI features use AI credits.</string>
     <string name="settings_plans">Plans &amp; AI credits</string>
     <string name="settings_plans_desc">Free, Plus or Pro</string>
     <string name="plans_title">Plans</string>
-    <string name="plans_headline">Get more AI credits ✨</string>
+    <string name="plans_headline">Get more AI credits</string>
     <string name="plans_manage">Manage subscription in Google Play</string>
     <string name="plan_free">Free</string>
     <string name="plan_plus">Plus</string>
@@ -430,14 +429,14 @@
     <string name="plan_subscribe">Get %1$s</string>
     <string name="plan_current">Current plan</string>
     <string name="plan_restore">Restore purchases</string>
-    <string name="plan_store_unavailable">Google Play isn\'t available right now 😅</string>
+    <string name="plan_store_unavailable">Google Play isn\'t available right now</string>
     <string name="plan_sign_in_needed">Sign in so your AI credits follow you.</string>
     <string name="plan_cost_note">1 AI credit = one AI action: a PDF chat message, an OCR page, a form auto-fill, a summary, a background removal or an AI background. Transcription uses 1 credit per started 10 minutes of audio.</string>
-    <string name="plan_thanks">You\'re all set 🎉 Enjoy your AI credits.</string>
+    <string name="plan_thanks">You\'re all set Enjoy your AI credits.</string>
     <string name="plan_feature_all_tools">All tools, unlimited on-device</string>
     <string name="permissions_title">Permissions</string>
     <string name="permissions_row_desc">Camera, microphone, photos, notifications</string>
-    <string name="perm_intro">🔒 Deftly asks only when a tool needs something, and tells you why first.</string>
+    <string name="perm_intro">Deftly asks only when a tool needs something, and tells you why first.</string>
     <string name="perm_camera">Camera</string>
     <string name="perm_camera_reason">To scan documents, QR codes and barcodes.</string>
     <string name="perm_mic">Microphone</string>
@@ -452,5 +451,26 @@
     <string name="perm_ask_note">You can change these any time in Android Settings.</string>
     <string name="about_emoji_credit">3D emoji: Fluent Emoji by Microsoft, MIT licence.</string>
     <string name="about_oss_credit">Also built with AndroidX, Jetpack Compose, Firebase, ML Kit, CameraX, Media3, OkHttp, ZXing and PdfBox-Android.</string>
-    <string name="appearance_colour_sign_in">Sign in to pick your own app colour ✨</string>
+    <string name="appearance_colour_sign_in">Sign in to pick your own app colour</string>
+    <string name="auth_error_no_passkey">No passkey for Deftly on this device yet Sign in another way, then add one in More → Passkeys.</string>
+    <string name="auth_continue_passkey">Sign in with a passkey</string>
+    <string name="passkeys_title">Passkeys</string>
+    <string name="passkeys_desc">Sign in with your fingerprint or face, no password</string>
+    <string name="passkeys_add">Add a passkey</string>
+    <string name="passkeys_added">Passkey added</string>
+    <string name="passkeys_removed">Passkey removed</string>
+    <string name="passkeys_empty">No passkeys yet. Add one to sign in with a tap.</string>
+    <string name="passkeys_remove_title">Remove this passkey?</string>
+    <string name="passkeys_synced">Synced</string>
+    <string name="home_free_line">Most tools are free · AI when you want it</string>
+    <string name="tool_notes">Notes &amp; To-dos</string>
+    <string name="tool_notes_short">Notes</string>
+    <string name="tool_notes_desc">Pastel notes, checklists and to-dos with reminders. Turn your voice into a to-do list</string>
+    <string name="tool_pdf_editor">PDF Studio</string>
+    <string name="tool_pdf_editor_short">PDF Studio</string>
+    <string name="tool_pdf_editor_desc">Sign, draw, add text, and reorder, rotate or merge pages.</string>
+    <string name="plan_unconfirmed">Payment received. We\'ll add it to your account shortly</string>
+    <string name="plan_credit_pack">Get 100 extra AI credits for %1$s</string>
+    <string name="usage_stats">Share usage counts</string>
+    <string name="usage_stats_desc">Counts which tools are used. Never your files, name or account</string>
 </resources>

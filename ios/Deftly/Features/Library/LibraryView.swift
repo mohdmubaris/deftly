@@ -15,8 +15,8 @@ struct LibraryView: View {
             guard !search.isEmpty else { return true }
             return item.title.localizedCaseInsensitiveContains(search)
                 || item.note.localizedCaseInsensitiveContains(search)
-                || (item.payload ?? "").localizedCaseInsensitiveContains(search)
-                || (item.transcript ?? "").localizedCaseInsensitiveContains(search)
+                || (item.payload ??").localizedCaseInsensitiveContains(search)
+                || (item.transcript ??").localizedCaseInsensitiveContains(search)
         }
     }
 
@@ -41,7 +41,7 @@ struct LibraryView: View {
 
             if filtered.isEmpty {
                 EmptyStateView(symbol: "tray", title: items.isEmpty ? "Nothing here yet" : "No matches",
-                               message: "Files you create and codes you scan show up here. They stay on your iPhone 🔒")
+                               message: "Files you create and codes you scan show up here. They stay on your iPhone")
                     .listRowBackground(Color.clear)
             } else {
                 ForEach(filtered) { item in
@@ -185,7 +185,7 @@ struct SearchView: View {
         guard !query.isEmpty else { return [] }
         return items.filter {
             $0.title.localizedCaseInsensitiveContains(query) || $0.note.localizedCaseInsensitiveContains(query)
-                || ($0.payload ?? "").localizedCaseInsensitiveContains(query)
+                || ($0.payload ??").localizedCaseInsensitiveContains(query)
         }
     }
 

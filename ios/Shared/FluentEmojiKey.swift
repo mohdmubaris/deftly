@@ -6,6 +6,8 @@ import Foundation
 nonisolated enum FluentEmojiKey: String, CaseIterable, Sendable {
     case page, phone, scissors, clamp, mic, camera, sparkles, wave, party, lock
     case gem, rocket, robot, cool, starstruck, shield, laptop, sweat, crown
+    /// App-only extras (Notes, PDF Studio).
+    case memo, pencil
 
     var assetName: String { "Emoji/\(rawValue)" }
 
@@ -30,6 +32,8 @@ nonisolated enum FluentEmojiKey: String, CaseIterable, Sendable {
         case .laptop: "💻"
         case .sweat: "😅"
         case .crown: "👑"
+        case .memo: "📝"
+        case .pencil: "✏️"
         }
     }
 

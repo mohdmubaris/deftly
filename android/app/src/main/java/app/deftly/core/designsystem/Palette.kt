@@ -7,36 +7,42 @@ import kotlin.math.pow
 import kotlin.math.roundToInt
 
 /**
- * Brand tokens from docs/BRAND.md (red & black) as plain ARGB longs so the mapping logic stays
+ * Brand tokens from DESIGN-v3 (warm paper neutrals + one accent) as plain ARGB longs so the mapping logic stays
  * pure and unit-testable on the JVM. Compose converts them with `Color(long)`.
  */
 object BrandTokens {
-    const val RED = 0xFFE5243B
-    const val RED_DARK = 0xFFFF3B52
-    const val RED_DEEP = 0xFF7A0A16
+    const val RED = 0xFFC8283A
+    const val RED_DARK = 0xFFD63A4B
+    const val RED_DEEP = 0xFF8C1C29
     const val RED_LIGHT = 0xFFFF8A92
-    const val BLACK = 0xFF0B0B0C
+    const val BLACK = 0xFF1C1A17
     const val WHITE = 0xFFFFFFFF
 
     object Light {
-        const val INK = 0xFF0B0B0C
-        const val INK2 = 0xFF57545A
-        const val PAPER = 0xFFF7F6F6
+        const val INK = 0xFF1C1A17
+        const val INK2 = 0xFF57524B
+        const val MUTED = 0xFF78726A
+        const val PAPER = 0xFFF7F5F1
         const val SURFACE = 0xFFFFFFFF
-        const val LINE = 0xFFE8E5E5
-        const val SPARK = 0xFFE5243B
+        const val RAISED = 0xFFF0EDE8
+        /** Hairline: ink @ 9% on paper. */
+        const val LINE = 0xFFE3E0DB
+        const val SPARK = 0xFFC8283A
         const val SUCCESS = 0xFF0F9F74
         const val WARNING = 0xFFB87800
         const val DANGER = 0xFFD81D36
     }
 
     object Dark {
-        const val INK = 0xFFF5F3F3
-        const val INK2 = 0xFFAAA5A7
-        const val PAPER = 0xFF070708
-        const val SURFACE = 0xFF121213
-        const val LINE = 0xFF29272A
-        const val SPARK = 0xFFFF3B52
+        const val INK = 0xFFEEEAE4
+        const val INK2 = 0xFFA9A39A
+        const val MUTED = 0xFF8A847B
+        const val PAPER = 0xFF141312
+        const val SURFACE = 0xFF1B1A18
+        const val RAISED = 0xFF252321
+        /** Hairline: ink @ 8% on page. */
+        const val LINE = 0xFF2E2C29
+        const val SPARK = 0xFFD63A4B
         const val SUCCESS = 0xFF3DD9A4
         const val WARNING = 0xFFFFC24D
         const val DANGER = 0xFFFF5468
@@ -53,15 +59,15 @@ object BrandTokens {
 
 /** The 9 user-selectable presets — same ids and order on every platform. */
 enum class AccentPreset(val id: String, val hex: Long) {
-    Crimson("crimson", 0xFFE5243B),
-    Ruby("ruby", 0xFFA3122A),
-    Coral("coral", 0xFFF2525A),
-    Sunset("sunset", 0xFFF2601E),
-    Amber("amber", 0xFFD98E00),
-    Mint("mint", 0xFF0FA57A),
-    Ocean("ocean", 0xFF0A84FF),
-    Iris("iris", 0xFF5B4DFF),
-    Graphite("graphite", 0xFF4A4F57);
+    Crimson("crimson", 0xFFC8283A),
+    Ruby("ruby", 0xFF9E1830),
+    Coral("coral", 0xFFC43C3C),
+    Sunset("sunset", 0xFFB9480F),
+    Amber("amber", 0xFF8F5D00),
+    Mint("mint", 0xFF0B7A5A),
+    Ocean("ocean", 0xFF0B62C4),
+    Iris("iris", 0xFF4C3FD6),
+    Graphite("graphite", 0xFF3F444C);
 
     companion object {
         val Default = Crimson

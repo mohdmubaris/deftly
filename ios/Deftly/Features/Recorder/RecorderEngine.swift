@@ -117,7 +117,7 @@ final class RecorderEngine {
             LibraryStore.shared.save()
             lastSaved = item
             HapticBus.shared.succeeded()
-            AppState.shared.showToast("🎉 " + file.savedMessage)
+            AppState.shared.showToast(file.savedMessage)
             await LocalNotifier.taskFinished(title: String(localized: "Recording saved"), body: file.savedMessage,
                                              deeplink: DeftlyTool.recorder.deepLinkURL)
         } catch {

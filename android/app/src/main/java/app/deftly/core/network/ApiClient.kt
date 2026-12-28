@@ -177,13 +177,41 @@ class ApiClient(
         mimeType: String = "audio/mp4",
         language: String = "auto",
         diarize: Boolean = true,
+        durationSec: Int? = null,
     ): TranscribeResponse {
         val body = MultipartBody.Builder().setType(MultipartBody.FORM)
             .addFormDataPart("audio", audio.name, audio.asRequestBody(mimeType.toMediaType()))
             .addFormDataPart("language", language)
             .addFormDataPart("diarize", diarize.toString())
+            .apply { if (durationSec != null) addFormDataPart("durationSec", durationSec.toString()) }
             .build()
         return executeJson(request("api/v1/ai/transcribe").post(body).build(), TranscribeResponse.serializer())
+    }
+
+    /** ✦ Voice → to-dos: `POST /ai/tasks {text, timeZone, now, locale}` (1 AI credit). */
+    suspend fun aiTasks(text: String): AiTasksResponse =
+        executeJson(post("api/v1/ai/tasks", AiTasksRequest(text, java.util.TimeZone.getDefault().id, java.time.Instant.now().toString(), Locale.getDefault().language.takeIf { it.length in 2..3 })), AiTasksResponse.serializer())
+
+    /** 🔒 Play purchase verification: `POST /billing/google/verify {productId, purchaseToken}`. */
+    suspend fun verifyGooglePurchase(productId: String, purchaseToken: String): BillingVerifyResponse =
+        executeJson(post("api/v1/billing/google/verify", BillingVerifyRequest(productId, purchaseToken)), BillingVerifyResponse.serializer())
+
+    /** Anonymous usage event (`POST /collect`); never throws and never carries the sign-in token. */
+    suspend fun collect(sid: String, event: CollectEvent) {
+        runCatching { execute(post("api/v1/collect", CollectRequest(sid, listOf(event), appVersion = appVersion.take(20))), auth = false) { } }
+    }
+
+    /**
+     * Escape hatch for endpoints without a typed wrapper: POSTs [jsonBody] and returns the raw
+     * response body. [auth] adds the Firebase bearer token.
+     */
+    suspend fun postRaw(path: String, jsonBody: String, auth: Boolean = true): String = execute(
+        request(path.removePrefix("/")).post(jsonBody.toRequestBody(jsonMedia)).build(), auth = auth,
+    ) { it.bodyString() }
+
+    /** Multipart variant of [postRaw]. */
+    suspend fun postMultipartRaw(path: String, body: MultipartBody, auth: Boolean = true): Response = withContext(Dispatchers.IO) {
+        executeRaw(request(path.removePrefix("/")).post(body).build(), auth)
     }
 
     suspend fun summarize(request: SummarizeRequest): SummarizeResponse =
@@ -266,6 +294,8 @@ class ApiClient(
             response.close()
             throw ApiErrorParser.parse(code, body, retryAfter)
         }
+        // Counted once per finished request: "summarize", "ocr", "remove-background"...
+        request.url.encodedPath.substringAfter("/api/v1/ai/", "").takeIf { it.isNotEmpty() }?.let(Analytics::aiUse)
         return response
     }
 

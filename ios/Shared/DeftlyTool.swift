@@ -1,6 +1,6 @@
 import Foundation
 
-/// The six Deftly tools. Raw values are the ids shared with the web app, Android and the API.
+/// The Deftly tools. Raw values are the ids shared with the web app, Android and the API.
 nonisolated enum DeftlyTool: String, CaseIterable, Identifiable, Codable, Sendable, Hashable {
     case scanner
     case qr
@@ -8,6 +8,8 @@ nonisolated enum DeftlyTool: String, CaseIterable, Identifiable, Codable, Sendab
     case compressor
     case recorder
     case converter
+    case notes
+    case pdfEditor = "pdf-editor"
 
     var id: String { rawValue }
 
@@ -20,6 +22,8 @@ nonisolated enum DeftlyTool: String, CaseIterable, Identifiable, Codable, Sendab
         case .compressor: "compressor"
         case .recorder: "voice-recorder"
         case .converter: "image-converter"
+        case .notes: "notes"
+        case .pdfEditor: "pdf-editor"
         }
     }
 
@@ -36,6 +40,8 @@ nonisolated enum DeftlyTool: String, CaseIterable, Identifiable, Codable, Sendab
         case .compressor: "Compressor"
         case .recorder: "Voice Recorder"
         case .converter: "Image Converter"
+        case .notes: "Notes & To-do"
+        case .pdfEditor: "PDF Studio"
         }
     }
 
@@ -47,6 +53,8 @@ nonisolated enum DeftlyTool: String, CaseIterable, Identifiable, Codable, Sendab
         case .compressor: "Compress"
         case .recorder: "Record"
         case .converter: "Convert"
+        case .notes: "Notes"
+        case .pdfEditor: "PDF Studio"
         }
     }
 
@@ -57,7 +65,9 @@ nonisolated enum DeftlyTool: String, CaseIterable, Identifiable, Codable, Sendab
         case .background: "Lift subjects and make product shots"
         case .compressor: "Shrink videos, photos and PDFs"
         case .recorder: "Record, transcribe and summarise"
-        case .converter: "HEIC, PNG, JPEG and resize presets"
+        case .converter: "HEIC, WebP, PNG, PDF and resize presets"
+        case .notes: "Notes, checklists and voice to-dos"
+        case .pdfEditor: "Draw, sign, fill and arrange PDFs"
         }
     }
 
@@ -69,6 +79,8 @@ nonisolated enum DeftlyTool: String, CaseIterable, Identifiable, Codable, Sendab
         case .compressor: "arrow.down.right.and.arrow.up.left"
         case .recorder: "waveform"
         case .converter: "photo.on.rectangle.angled"
+        case .notes: "checklist"
+        case .pdfEditor: "pencil.and.outline"
         }
     }
 
@@ -81,6 +93,8 @@ nonisolated enum DeftlyTool: String, CaseIterable, Identifiable, Codable, Sendab
         case .compressor: "Compressed"
         case .recorder: "Recordings"
         case .converter: "Converted"
+        case .notes: "Notes"
+        case .pdfEditor: "PDFs"
         }
     }
 
@@ -93,6 +107,22 @@ nonisolated enum DeftlyTool: String, CaseIterable, Identifiable, Codable, Sendab
         case .compressor: (0xFFF2C7, 0x3A321A)
         case .recorder: (0xDDEBFF, 0x1B2A40)
         case .converter: (0xFFE1E6, 0x3D1F25)
+        case .notes: (0xFFF4D6, 0x3A3220)
+        case .pdfEditor: (0xE3F1FF, 0x1C2C3D)
+        }
+    }
+
+    /// Design v3 tool colour: flat solid tile behind a white line icon.
+    var tileHex: UInt32 {
+        switch self {
+        case .scanner: 0xC8283A
+        case .qr: 0x2357D6
+        case .background: 0x7442D8
+        case .compressor: 0x0E7F74
+        case .recorder: 0xC4470F
+        case .converter: 0x0B6F94
+        case .pdfEditor: 0xB8306F
+        case .notes: 0x8A6200
         }
     }
 
@@ -105,6 +135,8 @@ nonisolated enum DeftlyTool: String, CaseIterable, Identifiable, Codable, Sendab
         case .compressor: "Emoji/clamp"
         case .recorder: "Emoji/mic"
         case .converter: "Emoji/camera"
+        case .notes: "Emoji/memo"
+        case .pdfEditor: "Emoji/pencil"
         }
     }
 
@@ -117,10 +149,12 @@ nonisolated enum DeftlyTool: String, CaseIterable, Identifiable, Codable, Sendab
         case .compressor: "🗜️"
         case .recorder: "🎙️"
         case .converter: "📸"
+        case .notes: "📝"
+        case .pdfEditor: "✏️"
         }
     }
 
     var deepLinkURL: URL {
-        URL(string: "\(DeftlyShared.urlScheme)://tool/\(rawValue)")!
+        URL(string: "\(DeftlyShared.urlScheme)://tools/\(rawValue)")!
     }
 }

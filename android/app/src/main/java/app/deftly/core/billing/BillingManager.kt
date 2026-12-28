@@ -2,7 +2,6 @@ package app.deftly.core.billing
 
 import android.app.Activity
 import android.content.Context
-import com.android.billingclient.api.AcknowledgePurchaseParams
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClientStateListener
 import com.android.billingclient.api.BillingFlowParams
@@ -22,14 +21,16 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 
-/** A store offer for one subscription product, with its localized price. */
-data class StoreOffer(val productId: String, val formattedPrice: String, val offerToken: String, val details: ProductDetails)
+/** A store offer with its localized price. [offerToken] is null for one-time products. */
+data class StoreOffer(val productId: String, val formattedPrice: String, val offerToken: String?, val details: ProductDetails)
 
 sealed interface BillingStatus {
     data object Idle : BillingStatus
     data object Unavailable : BillingStatus
     data object Ready : BillingStatus
     data object Purchased : BillingStatus
+    /** Paid, but the server could not confirm it yet. Tried again on the next launch. */
+    data object Unconfirmed : BillingStatus
     data class Failed(val code: Int) : BillingStatus
 }
 
@@ -37,10 +38,14 @@ sealed interface BillingStatus {
  * Google Play Billing for the Plus / Pro subscriptions (DESIGN.md product ids). Prices come from
  * the store; entitlement (AI credits) is granted by the server, reported back in `GET /me` → `plan` / `credits`.
  *
- * STUB: there's no purchase-verification endpoint in API.md yet, so purchases are acknowledged
- * on-device; move acknowledgement + verification server-side when the endpoint exists.
+ * [verify] sends each purchase to `POST /billing/google/verify`. The server checks it with Google, adds the
+ * plan or credits, and acknowledges or consumes it. Google refunds a purchase nobody acknowledges.
  */
-class BillingManager(context: Context, private val scope: CoroutineScope) {
+class BillingManager(
+    context: Context,
+    private val scope: CoroutineScope,
+    private val verify: suspend (productId: String, purchaseToken: String) -> Unit,
+) {
     private val _offers = MutableStateFlow<Map<String, StoreOffer>>(emptyMap())
     val offers: StateFlow<Map<String, StoreOffer>> = _offers.asStateFlow()
 
@@ -52,7 +57,7 @@ class BillingManager(context: Context, private val scope: CoroutineScope) {
 
     private val listener = PurchasesUpdatedListener { result, purchases ->
         when (result.responseCode) {
-            BillingClient.BillingResponseCode.OK -> purchases.orEmpty().forEach { handle(it) }
+            BillingClient.BillingResponseCode.OK -> scope.launch { purchases.orEmpty().forEach { handle(it) } }
             BillingClient.BillingResponseCode.USER_CANCELED -> _status.value = BillingStatus.Ready
             else -> _status.value = BillingStatus.Failed(result.responseCode)
         }
@@ -86,60 +91,69 @@ class BillingManager(context: Context, private val scope: CoroutineScope) {
                 _status.value = BillingStatus.Unavailable
                 return@launch
             }
-            val params = QueryProductDetailsParams.newBuilder().setProductList(
-                productIds.map {
-                    QueryProductDetailsParams.Product.newBuilder().setProductId(it).setProductType(BillingClient.ProductType.SUBS).build()
-                },
-            ).build()
-            val details = suspendCancellableCoroutine { cont ->
-                client.queryProductDetailsAsync(params) { _, result -> if (cont.isActive) cont.resume(result.productDetailsList) }
-            }
-            _offers.value = details.mapNotNull { d ->
+            val subs = query(productIds, BillingClient.ProductType.SUBS).mapNotNull { d ->
                 val offer = d.subscriptionOfferDetails?.firstOrNull() ?: return@mapNotNull null
                 val price = offer.pricingPhases.pricingPhaseList.lastOrNull()?.formattedPrice ?: return@mapNotNull null
-                d.productId to StoreOffer(d.productId, price, offer.offerToken, d)
-            }.toMap()
+                StoreOffer(d.productId, price, offer.offerToken, d)
+            }
+            val packs = query(listOf(Plan.CREDIT_PACK), BillingClient.ProductType.INAPP).mapNotNull { d ->
+                d.oneTimePurchaseOfferDetails?.let { StoreOffer(d.productId, it.formattedPrice, null, d) }
+            }
+            _offers.value = (subs + packs).associateBy { it.productId }
             _status.value = BillingStatus.Ready
             refreshPurchases()
         }
     }
 
-    private suspend fun refreshPurchases() {
-        val purchases = suspendCancellableCoroutine { cont ->
-            client.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build()) { _, list ->
-                if (cont.isActive) cont.resume(list)
-            }
+    private suspend fun query(ids: List<String>, type: String): List<ProductDetails> {
+        val params = QueryProductDetailsParams.newBuilder().setProductList(
+            ids.map { QueryProductDetailsParams.Product.newBuilder().setProductId(it).setProductType(type).build() },
+        ).build()
+        return suspendCancellableCoroutine { cont ->
+            client.queryProductDetailsAsync(params) { _, result -> if (cont.isActive) cont.resume(result.productDetailsList) }
         }
-        purchases.forEach { handle(it, quiet = true) }
-        _activeProducts.value = purchases.filter { it.purchaseState == Purchase.PurchaseState.PURCHASED }.flatMap { it.products }.toSet()
     }
 
-    /** Opens Google Play's purchase sheet. [accountId] is an obfuscated id (the Firebase uid hash). */
-    fun purchase(activity: Activity, productId: String, accountId: String?): Boolean {
+    private suspend fun owned(type: String): List<Purchase> = suspendCancellableCoroutine { cont ->
+        client.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(type).build()) { _, list ->
+            if (cont.isActive) cont.resume(list)
+        }
+    }
+
+    private suspend fun refreshPurchases() {
+        val subs = owned(BillingClient.ProductType.SUBS)
+        (subs + owned(BillingClient.ProductType.INAPP)).forEach { handle(it, quiet = true) }
+        _activeProducts.value = subs.filter { it.purchaseState == Purchase.PurchaseState.PURCHASED }.flatMap { it.products }.toSet()
+    }
+
+    /** Opens Google Play's purchase sheet. [accountId] comes from [playAccountId]. */
+    fun purchase(activity: Activity, productId: String, accountId: String): Boolean {
         val offer = _offers.value[productId] ?: return false
         val product = BillingFlowParams.ProductDetailsParams.newBuilder()
             .setProductDetails(offer.details)
-            .setOfferToken(offer.offerToken)
+            .apply { offer.offerToken?.let { setOfferToken(it) } }
             .build()
         val params = BillingFlowParams.newBuilder()
             .setProductDetailsParamsList(listOf(product))
-            .apply { if (accountId != null) setObfuscatedAccountId(accountId) }
+            .setObfuscatedAccountId(accountId)
             .build()
         return client.launchBillingFlow(activity, params).responseCode == BillingClient.BillingResponseCode.OK
     }
 
     fun restore() = scope.launch { if (connect()) refreshPurchases() else _status.value = BillingStatus.Unavailable }
 
-    private fun handle(purchase: Purchase, quiet: Boolean = false) {
+    /** After launch: finishes purchases that were paid while the app was closed or offline. */
+    fun syncPending() = scope.launch { if (connect()) refreshPurchases() }
+
+    private suspend fun handle(purchase: Purchase, quiet: Boolean = false) {
         if (purchase.purchaseState != Purchase.PurchaseState.PURCHASED) return
-        _activeProducts.value = _activeProducts.value + purchase.products
-        if (!quiet) _status.value = BillingStatus.Purchased
-        if (!purchase.isAcknowledged) {
-            client.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder().setPurchaseToken(purchase.purchaseToken).build()) { }
-        }
+        val productId = purchase.products.firstOrNull() ?: return
+        val confirmed = runCatching { verify(productId, purchase.purchaseToken) }.isSuccess
+        if (productId != Plan.CREDIT_PACK) _activeProducts.value = _activeProducts.value + productId
+        if (!quiet) _status.value = if (confirmed) BillingStatus.Purchased else BillingStatus.Unconfirmed
     }
 
     fun consumeStatus() {
-        if (_status.value is BillingStatus.Purchased || _status.value is BillingStatus.Failed) _status.value = BillingStatus.Ready
+        if (_status.value is BillingStatus.Purchased || _status.value is BillingStatus.Unconfirmed || _status.value is BillingStatus.Failed) _status.value = BillingStatus.Ready
     }
 }

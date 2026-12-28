@@ -8,6 +8,9 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.padding
@@ -42,7 +45,7 @@ import kotlin.math.sin
  * The signature gradient (DESIGN.md v2): red → dark red, i.e. the accent → the accent mixed 50%
  * with black, so it works for custom colours too. No light red.
  */
-fun signatureColors(accent: Color): List<Color> = listOf(accent, lerp(accent, Color.Black, 0.5f))
+fun signatureColors(accent: Color): List<Color> = listOf(accent, accent)
 
 @Composable
 fun signatureColors(): List<Color> = Deftly.colors.gradient
@@ -70,117 +73,41 @@ fun rememberLoopPhase(durationMs: Int, reverse: Boolean = false, still: Float = 
     )
 }
 
-/** Draws the signature gradient panning slowly across the element (8 s loop). */
+/** Design v3 is flat: a solid fill in the first colour (kept for call-site compatibility). */
 @Composable
-fun Modifier.animatedSignatureBackground(shape: Shape, colors: List<Color> = Deftly.colors.gradient): Modifier {
-    val phase = rememberLoopPhase(DeftlyMotion.GRADIENT_PAN_MS, reverse = true, still = 0.25f)
-    return this
-        .clip(shape)
-        .drawBehind { drawPanningGradient(colors, phase.value) }
-}
+fun Modifier.animatedSignatureBackground(shape: Shape, colors: List<Color> = Deftly.colors.gradient): Modifier =
+    this.clip(shape).background(colors.first())
 
 fun DrawScope.drawPanningGradient(colors: List<Color>, phase: Float) {
-    val w = max(size.width, 1f)
-    val h = max(size.height, 1f)
-    // The gradient spans twice the width and pans by one width, mirrored so it never jumps.
-    val shift = phase * w
-    drawRect(
-        Brush.linearGradient(
-            colors = colors,
-            start = Offset(-shift, 0f),
-            end = Offset(-shift + w * 1.6f, h * 1.2f),
-            tileMode = TileMode.Mirror,
-        ),
-    )
+    drawRect(colors.first())
 }
 
-/** Animated brush for headline text highlights (`TextStyle(brush = …)`). */
+/** Flat text colour as a brush (design v3 has no gradient text). */
 @Composable
 fun rememberPanningTextBrush(widthPx: Float = 600f): State<Brush> {
-    val colors = Deftly.colors.gradient
-    val phase = rememberLoopPhase(DeftlyMotion.GRADIENT_PAN_MS, reverse = true, still = 0.2f)
-    return remember(colors, widthPx) {
-        object : State<Brush> {
-            override val value: Brush
-                get() {
-                    val shift = phase.value * widthPx
-                    return Brush.linearGradient(
-                        colors,
-                        start = Offset(-shift, 0f),
-                        end = Offset(-shift + widthPx, 0f),
-                        tileMode = TileMode.Mirror,
-                    )
-                }
-        }
-    }
+    val c = Deftly.colors.accent
+    return remember(c, widthPx) { mutableStateOf<Brush>(androidx.compose.ui.graphics.SolidColor(c)) }
 }
 
-/**
- * Looping "aurora": dark-red / red / light-red blobs drifting slowly (20 s) behind Home and
- * onboarding. Static under Reduce Motion.
- */
+/** Design v3 removed the aurora blobs; kept as a no-op so old call sites compile. */
 @Composable
 fun Aurora(modifier: Modifier = Modifier, intensity: Float = 1f) {
-    val c = Deftly.colors
-    val phase = rememberLoopPhase(DeftlyMotion.AURORA_MS, still = 0.15f)
-    val baseAlpha = (if (c.dark) 0.55f else 0.38f) * intensity
-    Canvas(modifier) {
-        val t = phase.value * 2f * PI.toFloat()
-        val w = size.width
-        val h = size.height
-        val r = max(w, h)
-        fun blob(color: Color, cx: Float, cy: Float, radius: Float, alpha: Float) {
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(color.copy(alpha = alpha), color.copy(alpha = 0f)),
-                    center = Offset(cx, cy),
-                    radius = radius,
-                ),
-                radius = radius,
-                center = Offset(cx, cy),
-            )
-        }
-        blob(c.gradientDeep, w * (0.18f + 0.12f * cos(t)), h * (0.22f + 0.10f * sin(t)), r * 0.62f, baseAlpha)
-        blob(c.accent, w * (0.78f + 0.10f * sin(t * 1f + 1.3f)), h * (0.18f + 0.12f * cos(t + 0.7f)), r * 0.5f, baseAlpha * 0.85f)
-        blob(c.gradientDeep, w * (0.55f + 0.16f * cos(t + 2.1f)), h * (0.62f + 0.10f * sin(t + 2.4f)), r * 0.45f, baseAlpha * 0.6f)
-    }
+    Box(modifier)
 }
 
-/**
- * A conic (sweep) signature-gradient ring rotating slowly (14 s) around its content — used on the
- * Home hero card. [thickness] is the visible ring width.
- */
+/** A card with a hairline border (design v3 replaced the rotating gradient ring). */
 @Composable
 fun RotatingGradientRing(
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(DeftlyRadius.card),
-    thickness: Dp = 2.dp,
-    innerColor: Color = Deftly.colors.black,
+    thickness: Dp = 1.dp,
+    innerColor: Color = MaterialTheme.colorScheme.surface,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    val c = Deftly.colors
-    val phase = rememberLoopPhase(DeftlyMotion.RING_MS, still = 0.1f)
-    val sweep = remember(c.gradient) {
-        Brush.sweepGradient(listOf(c.accent, c.gradientDeep, c.accent, c.gradientDeep, c.accent))
-    }
     Box(
-        modifier
-            .clip(shape)
-            .drawBehind {
-                rotate(phase.value * 360f) {
-                    val d = max(size.width, size.height) * 1.5f
-                    drawRect(
-                        brush = sweep,
-                        topLeft = Offset(center.x - d / 2, center.y - d / 2),
-                        size = androidx.compose.ui.geometry.Size(d, d),
-                    )
-                }
-            }
-            .padding(thickness),
-    ) {
-        Box(Modifier.matchParentSize().clip(shape).background(innerColor))
-        content()
-    }
+        modifier.clip(shape).background(innerColor).border(thickness, Deftly.colors.line, shape),
+        content = content,
+    )
 }
 
 /** A "live" dot with ripple rings (recording, scanning). */
@@ -240,20 +167,12 @@ fun ScanBeam(modifier: Modifier = Modifier, color: Color = Deftly.colors.accent)
     val phase = rememberLoopPhase(2200, reverse = true, still = 0.5f)
     Canvas(modifier) {
         val y = size.height * (0.08f + 0.84f * phase.value)
-        drawRect(
-            Brush.verticalGradient(
-                listOf(Color.Transparent, color.copy(alpha = 0.28f), Color.Transparent),
-                startY = y - 60f,
-                endY = y + 6f,
-            ),
-            topLeft = Offset(0f, y - 60f),
-            size = androidx.compose.ui.geometry.Size(size.width, 66f),
-        )
+        // Design v3: a plain scan line, no glow.
         drawLine(
-            Brush.horizontalGradient(listOf(Color.Transparent, color, Color.White, color, Color.Transparent)),
+            color,
             start = Offset(size.width * 0.04f, y),
             end = Offset(size.width * 0.96f, y),
-            strokeWidth = 3.dp.toPx(),
+            strokeWidth = 2.dp.toPx(),
         )
     }
 }

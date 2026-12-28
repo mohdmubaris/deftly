@@ -122,8 +122,8 @@ struct BackgroundRemoverView: View {
                 if jobs.isEmpty {
                     FluentEmoji(asset: DeftlyTool.background.emojiAsset, fallback: DeftlyTool.background.emoji, size: 110)
                         .floating(amplitude: 5, period: 4)
-                    Text("Lift the subject from any photo").font(.title3.weight(.bold))
-                    Text("Runs on your iPhone. Free, no limits, nothing uploaded 🔒")
+                    Text("Lift the subject from any photo").font(.title3.weight(.semibold))
+                    Text("Runs on your iPhone. Free, no limits, nothing uploaded")
                         .font(.subheadline).foregroundStyle(Palette.ink2).multilineTextAlignment(.center)
                 } else {
                     preview
@@ -165,7 +165,7 @@ struct BackgroundRemoverView: View {
                             Image(uiImage: image).resizable().scaledToFit()
                                 .transition(.opacity.combined(with: .scale(scale: 0.96)))
                         } else if job.failed {
-                            Text("😅 No subject found").font(.footnote)
+                            Text("No subject found").font(.footnote)
                         } else {
                             ProgressView()
                         }
@@ -184,7 +184,7 @@ struct BackgroundRemoverView: View {
                 Text("Transparent").tag(StyleChoice.transparent)
                 Text("White").tag(StyleChoice.white)
                 Text("Colour").tag(StyleChoice.colour)
-                Text("✨ AI").tag(StyleChoice.ai)
+                Text("AI").tag(StyleChoice.ai)
             }
             .pickerStyle(.segmented)
             if style == .colour {
@@ -289,7 +289,7 @@ struct BackgroundRemoverView: View {
             HapticBus.shared.succeeded()
             if let last {
                 savedMessage = last.savedMessage
-                appState.showToast("🎉 " + last.savedMessage)
+                appState.showToast(last.savedMessage)
             }
         } catch {
             appState.showError(error)
