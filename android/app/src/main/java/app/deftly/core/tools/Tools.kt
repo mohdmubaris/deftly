@@ -1,10 +1,11 @@
 package app.deftly.core.tools
 
-import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ContentCut
+import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.material.icons.rounded.Compress
+import androidx.compose.material.icons.rounded.Draw
 import androidx.compose.material.icons.rounded.DocumentScanner
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.QrCodeScanner
@@ -19,21 +20,20 @@ data class ToolInfo(
     @StringRes val short: Int,
     @StringRes val description: Int,
     val icon: ImageVector,
-    /** Fluent Emoji 3D (MIT) shown on the pastel card. */
-    @DrawableRes val emoji: Int,
-    /** DESIGN.md pastel card fills (ARGB). */
-    val pastelLight: Long,
-    val pastelDark: Long,
+    /** Design v3 flat tool colour (solid tile behind a white line icon). */
+    val color: Long,
 )
 
 object Tools {
     val all: List<ToolInfo> = listOf(
-        ToolInfo(ToolId.Scanner, R.string.tool_scanner, R.string.tool_scanner_short, R.string.tool_scanner_desc, Icons.Rounded.DocumentScanner, R.drawable.emoji_page, 0xFFECE6FF, 0xFF2A2440),
-        ToolInfo(ToolId.Qr, R.string.tool_qr, R.string.tool_qr_short, R.string.tool_qr_desc, Icons.Rounded.QrCodeScanner, R.drawable.emoji_phone, 0xFFDDF5E6, 0xFF1D3328),
-        ToolInfo(ToolId.Background, R.string.tool_background, R.string.tool_background_short, R.string.tool_background_desc, Icons.Rounded.ContentCut, R.drawable.emoji_scissors, 0xFFFFE6D8, 0xFF3A271D),
-        ToolInfo(ToolId.Compressor, R.string.tool_compressor, R.string.tool_compressor_short, R.string.tool_compressor_desc, Icons.Rounded.Compress, R.drawable.emoji_clamp, 0xFFFFF2C7, 0xFF3A321A),
-        ToolInfo(ToolId.Recorder, R.string.tool_recorder, R.string.tool_recorder_short, R.string.tool_recorder_desc, Icons.Rounded.Mic, R.drawable.emoji_mic, 0xFFDDEBFF, 0xFF1B2A40),
-        ToolInfo(ToolId.Converter, R.string.tool_converter, R.string.tool_converter_short, R.string.tool_converter_desc, Icons.Rounded.Transform, R.drawable.emoji_camera, 0xFFFFE1E6, 0xFF3D1F25),
+        ToolInfo(ToolId.Scanner, R.string.tool_scanner, R.string.tool_scanner_short, R.string.tool_scanner_desc, Icons.Rounded.DocumentScanner, 0xFFC8283A),
+        ToolInfo(ToolId.Qr, R.string.tool_qr, R.string.tool_qr_short, R.string.tool_qr_desc, Icons.Rounded.QrCodeScanner, 0xFF2357D6),
+        ToolInfo(ToolId.Background, R.string.tool_background, R.string.tool_background_short, R.string.tool_background_desc, Icons.Rounded.ContentCut, 0xFF7442D8),
+        ToolInfo(ToolId.Compressor, R.string.tool_compressor, R.string.tool_compressor_short, R.string.tool_compressor_desc, Icons.Rounded.Compress, 0xFF0E7F74),
+        ToolInfo(ToolId.Recorder, R.string.tool_recorder, R.string.tool_recorder_short, R.string.tool_recorder_desc, Icons.Rounded.Mic, 0xFFC4470F),
+        ToolInfo(ToolId.Converter, R.string.tool_converter, R.string.tool_converter_short, R.string.tool_converter_desc, Icons.Rounded.Transform, 0xFF0B6F94),
+        ToolInfo(ToolId.Notes, R.string.tool_notes, R.string.tool_notes_short, R.string.tool_notes_desc, Icons.Rounded.Checklist, 0xFF8A6200),
+        ToolInfo(ToolId.PdfEditor, R.string.tool_pdf_editor, R.string.tool_pdf_editor_short, R.string.tool_pdf_editor_desc, Icons.Rounded.Draw, 0xFFB8306F),
     )
 
     fun info(id: ToolId): ToolInfo = all.first { it.id == id }

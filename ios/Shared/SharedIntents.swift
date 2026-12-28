@@ -7,8 +7,9 @@ import Foundation
 // - `StopRecordingIntent` is a LiveActivityIntent: the system runs it in the app process.
 
 /// App Intents–facing mirror of `DeftlyTool`.
-nonisolated enum DeftlyToolOption: String, AppEnum {
-    case scanner, qr, background, compressor, recorder, converter
+nonisolated enum DeftlyToolOption: String, AppEnum, CaseIterable {
+    case scanner, qr, background, compressor, recorder, converter, notes
+    case pdfEditor = "pdf-editor"
 
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Deftly tool"
 
@@ -19,6 +20,8 @@ nonisolated enum DeftlyToolOption: String, AppEnum {
         .compressor: DisplayRepresentation(title: "Compressor", image: .init(systemName: "arrow.down.right.and.arrow.up.left")),
         .recorder: DisplayRepresentation(title: "Voice Recorder", image: .init(systemName: "waveform")),
         .converter: DisplayRepresentation(title: "Image Converter", image: .init(systemName: "photo.on.rectangle.angled")),
+        .notes: DisplayRepresentation(title: "Notes & To-do", image: .init(systemName: "checklist")),
+        .pdfEditor: DisplayRepresentation(title: "PDF Studio", image: .init(systemName: "pencil.and.outline")),
     ]
 
     var tool: DeftlyTool { DeftlyTool(rawValue: rawValue) ?? .scanner }

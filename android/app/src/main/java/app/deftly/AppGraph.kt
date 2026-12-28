@@ -1,5 +1,6 @@
 package app.deftly
 
+import app.deftly.core.auth.PasskeyManager
 import app.deftly.core.billing.BillingManager
 import android.app.Application
 import android.os.Build
@@ -50,6 +51,7 @@ object AppGraph {
     val notifier: TaskNotifier by lazy { TaskNotifier(app) }
     val push: PushRegistrar by lazy { PushRegistrar(app, api, settings, auth) }
     val account: AccountManager by lazy { AccountManager(auth, api, settings, push) }
+    val passkeys: PasskeyManager by lazy { PasskeyManager(auth, api) }
     val inbox: ShareInbox by lazy { ShareInbox() }
-    val billing: BillingManager by lazy { BillingManager(app, appScope) }
+    val billing: BillingManager by lazy { BillingManager(app, appScope) { id, token -> api.verifyGooglePurchase(id, token) } }
 }

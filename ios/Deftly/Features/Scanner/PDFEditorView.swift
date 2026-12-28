@@ -122,7 +122,7 @@ struct PDFEditorView: View {
         run("Compressing…") {
             let out = try await PDFProcessing.compress(pdf: workspace.data, targetBytes: target)
             workspace.replace(out)
-            appState.showToast(String(localized: "🎉 \(ByteFormat.string(Int64(before))) → \(ByteFormat.string(Int64(out.count)))"))
+            appState.showToast(String(localized: "\(ByteFormat.string(Int64(before))) → \(ByteFormat.string(Int64(out.count)))"))
         }
     }
 
@@ -142,7 +142,7 @@ struct PDFEditorView: View {
             _ = LibraryStore.shared.addFile(file, tool: .scanner)
             HapticBus.shared.succeeded()
             withAnimation(.bouncy) { saved = file }
-            appState.showToast("🎉 " + file.savedMessage)
+            appState.showToast(file.savedMessage)
             await LocalNotifier.taskFinished(title: String(localized: "PDF saved"), body: file.savedMessage, deeplink: URL(string: "deftly://library"))
         } catch {
             appState.showError(error)
@@ -227,7 +227,7 @@ struct PDFTextView: View {
                     } else {
                         if !arabicOnDevice {
                             Callout(symbol: "character.book.closed",
-                                    text: "On-device Arabic text recognition isn't available on this iOS version. Use ✨ Enhanced OCR for Arabic.")
+                                    text: "On-device Arabic text recognition isn't available on this iOS version. Use Enhanced OCR for Arabic.")
                         }
                         Button {
                             Task { await enhance() }
@@ -413,7 +413,7 @@ struct PasswordSheet: View {
                     SecureField("Password", text: $password).textContentType(.newPassword)
                     SecureField("Confirm password", text: $confirm).textContentType(.newPassword)
                 } footer: {
-                    Text("🔒 Saves a protected copy. Deftly can't recover a forgotten password.")
+                    Text("Saves a protected copy. Deftly can't recover a forgotten password.")
                 }
             }
             .navigationTitle("Password-protect")
@@ -436,7 +436,7 @@ struct PasswordSheet: View {
             let file = try await StorageService.shared.save(temp, tool: .scanner, fileName: temp.lastPathComponent)
             _ = LibraryStore.shared.addFile(file, tool: .scanner)
             HapticBus.shared.succeeded()
-            appState.showToast("🎉 " + file.savedMessage)
+            appState.showToast(file.savedMessage)
             dismiss()
         } catch {
             appState.showError(error)

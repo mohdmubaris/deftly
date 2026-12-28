@@ -23,6 +23,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Audiotrack
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Image
@@ -54,7 +56,7 @@ import app.deftly.core.designsystem.BannerTone
 import app.deftly.core.designsystem.Deftly
 import app.deftly.core.designsystem.DeftlyCard
 import app.deftly.core.designsystem.DeftlyLogo
-import app.deftly.core.designsystem.Emoji3D
+import app.deftly.core.designsystem.IconTile
 import app.deftly.core.designsystem.GradientIconTile
 import app.deftly.core.designsystem.InfoBanner
 import app.deftly.core.designsystem.PromoCarousel
@@ -120,12 +122,8 @@ fun HomeScreen(settings: AppSettings) {
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f, fill = false),
                             )
-                            if (!title.contains("👋")) {
-                                Spacer(Modifier.width(6.dp))
-                                Emoji3D(R.drawable.emoji_wave, size = 32.dp)
-                            }
                         }
-                        Text(stringResource(R.string.home_subtitle), style = MaterialTheme.typography.bodyMedium, color = c.ink2)
+                        Text(stringResource(R.string.home_free_line), style = MaterialTheme.typography.bodyMedium, color = c.ink2)
                     }
                     DeftlyLogo(size = 44.dp)
                 }
@@ -184,7 +182,7 @@ fun HomeScreen(settings: AppSettings) {
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        Emoji3D(R.drawable.emoji_lock, size = 36.dp, float = false)
+                        IconTile(Icons.Rounded.Lock, Deftly.colors.ink2, size = 36.dp)
                         Text(stringResource(R.string.home_recents_empty), style = MaterialTheme.typography.bodyMedium, color = c.ink2)
                     }
                 } else {
@@ -196,7 +194,7 @@ fun HomeScreen(settings: AppSettings) {
             item {
                 DeftlyCard(Modifier.padding(horizontal = 20.dp).fillMaxWidth()) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Emoji3D(R.drawable.emoji_sparkles, size = 40.dp)
+                        IconTile(Icons.Rounded.Lightbulb, size = 40.dp)
                         Column {
                             Text(stringResource(R.string.home_tip_title), style = MaterialTheme.typography.labelLarge, color = c.accent)
                             Text(tip, style = MaterialTheme.typography.bodyMedium)
@@ -228,7 +226,9 @@ private fun RecentCard(item: LibraryItemEntity, onClick: () -> Unit) {
 }
 
 /** Fills the dashboard greeting ("Hello, {name} 👋"); drops the name part when signed out. */
-internal fun greetingText(template: String, name: String?): String? {
+internal fun greetingText(raw: String, name: String?): String? {
+    // Design v3: no emoji in UI, even when the dashboard copy has one.
+    val template = raw.replace(Regex("""[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{FE0F}\x{200D}]"""), "").trim()
     if (template.isBlank()) return null
     return if (name != null) template.replace("{name}", name)
     else template.replace(Regex("""[,،]?\s*\{name}"""), "").replace(Regex("""\s{2,}"""), " ").trim()

@@ -5,6 +5,7 @@ import android.content.Intent
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
@@ -33,7 +34,7 @@ import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import androidx.glance.unit.ColorProvider
+import androidx.glance.color.ColorProvider
 import app.deftly.MainActivity
 import app.deftly.R
 import app.deftly.core.nav.DeepLinks
@@ -54,6 +55,8 @@ private val widgetTools = listOf(
     WidgetTool(ToolId.Compressor, R.string.tool_compressor_short, R.drawable.ic_tool_compressor),
     WidgetTool(ToolId.Recorder, R.string.tool_recorder_short, R.drawable.ic_tool_recorder, ToolActions.RECORD),
     WidgetTool(ToolId.Converter, R.string.tool_converter_short, R.drawable.ic_tool_converter),
+    WidgetTool(ToolId.Notes, R.string.tool_notes_short, R.drawable.ic_tool_notes, "todos"),
+    WidgetTool(ToolId.PdfEditor, R.string.tool_pdf_editor_short, R.drawable.ic_tool_pdf_editor),
 )
 
 @Composable
@@ -75,7 +78,7 @@ private fun ToolButton(tool: WidgetTool, modifier: GlanceModifier = GlanceModifi
             Text(
                 context.getString(tool.label),
                 maxLines = 1,
-                style = TextStyle(color = ColorProvider(R.color.widget_on_background), fontSize = 12.sp),
+                style = TextStyle(color = ColorProvider(day = Color(0xFF1C1A17), night = Color(0xFFEEEAE4)), fontSize = 12.sp),
             )
         }
     }
@@ -101,7 +104,7 @@ class QuickScanWidget : GlanceAppWidget() {
                     Spacer(GlanceModifier.width(6.dp))
                     Text(
                         ctx.getString(R.string.widget_scan),
-                        style = TextStyle(color = ColorProvider(R.color.deftly_white), fontWeight = FontWeight.Bold, fontSize = 15.sp),
+                        style = TextStyle(color = ColorProvider(day = Color.White, night = Color.White), fontWeight = FontWeight.Medium, fontSize = 15.sp),
                     )
                 }
                 Spacer(GlanceModifier.width(8.dp))
@@ -117,7 +120,7 @@ class QuickScanWidget : GlanceAppWidget() {
     }
 }
 
-/** Tools (4×2): all six tools. */
+/** Tools (4×2): every tool. */
 class ToolsWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         provideContent {
@@ -125,7 +128,7 @@ class ToolsWidget : GlanceAppWidget() {
                 modifier = GlanceModifier.fillMaxSize().background(ImageProvider(R.drawable.widget_bg)).padding(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                for (row in widgetTools.chunked(3)) {
+                for (row in widgetTools.chunked(4)) {
                     Row(modifier = GlanceModifier.fillMaxWidth().defaultWeight(), verticalAlignment = Alignment.CenterVertically) {
                         row.forEach { ToolButton(it, GlanceModifier.defaultWeight()) }
                     }

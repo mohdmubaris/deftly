@@ -24,6 +24,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Animation
 import androidx.compose.material.icons.rounded.Campaign
 import androidx.compose.material.icons.rounded.Check
@@ -70,7 +72,7 @@ import app.deftly.core.designsystem.ColorMath
 import app.deftly.core.designsystem.Deftly
 import app.deftly.core.designsystem.DeftlyCard
 import app.deftly.core.designsystem.DeftlyLogo
-import app.deftly.core.designsystem.Emoji3D
+import app.deftly.core.designsystem.IconTile
 import app.deftly.core.designsystem.GradientButton
 import app.deftly.core.designsystem.InfoBanner
 import app.deftly.core.designsystem.LocalSnackbarHostState
@@ -142,7 +144,7 @@ fun AppearanceScreen(settings: AppSettings, onBack: () -> Unit) {
         SettingsGroup(stringResource(R.string.appearance_colour)) {
             if (!signedIn) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Emoji3D(R.drawable.emoji_sparkles, size = 40.dp)
+                    IconTile(Icons.Rounded.Palette, size = 40.dp)
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.appearance_colour_sign_in), style = MaterialTheme.typography.bodyMedium)
                     }
@@ -406,7 +408,7 @@ fun AboutScreen(onBack: () -> Unit) {
         }
         DeftlyCard(Modifier.fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Emoji3D(R.drawable.emoji_lock, size = 44.dp)
+                IconTile(Icons.Rounded.Lock, size = 44.dp)
                 Text(stringResource(R.string.about_privacy_promise), style = MaterialTheme.typography.bodyMedium)
             }
         }
@@ -417,8 +419,6 @@ fun AboutScreen(onBack: () -> Unit) {
         }
         Text(stringResource(R.string.about_licences), style = MaterialTheme.typography.labelMedium, color = Deftly.colors.ink2, modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 6.dp))
         DeftlyCard(Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.about_emoji_credit), style = MaterialTheme.typography.bodySmall)
-            Spacer(Modifier.height(6.dp))
             Text(stringResource(R.string.about_oss_credit), style = MaterialTheme.typography.bodySmall, color = Deftly.colors.ink2)
         }
         Text(

@@ -16,11 +16,11 @@ nonisolated enum DeepLink: Equatable, Sendable {
 
         if scheme == DeftlyShared.urlScheme {
             // deftly://tool/scanner → host = "tool", path = "/scanner"
-            let host = (url.host ?? "").lowercased()
+            let host = (url.host ??").lowercased()
             let parts = url.path.split(separator: "/").map { String($0).lowercased() }
             switch host {
             case "tool", "tools":
-                guard let id = parts.first, let tool = DeftlyTool(rawValue: id) else { return nil }
+                guard let id = parts.first, let tool = DeftlyTool(rawValue: id) ?? DeftlyTool(webSlug: id) else { return nil }
                 self = .tool(tool, preset: preset)
             case "library":
                 self = .library
@@ -62,7 +62,7 @@ nonisolated enum DeepLink: Equatable, Sendable {
         case let .tool(tool, preset):
             var components = URLComponents()
             components.scheme = DeftlyShared.urlScheme
-            components.host = "tool"
+            components.host = "tools"
             components.path = "/\(tool.rawValue)"
             if let preset {
                 components.queryItems = [URLQueryItem(name: "preset", value: preset)]

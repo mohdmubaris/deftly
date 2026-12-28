@@ -16,9 +16,9 @@ nonisolated struct AccountInfo: Equatable, Sendable {
     var usesApple: Bool { providers.contains("apple.com") }
     var usesGoogle: Bool { providers.contains("google.com") }
 
-    /// First name for the 👋 greeting.
+    /// First name for the greeting.
     var firstName: String? {
-        if let name = displayName?.split(separator: " ").first, !name.isEmpty { return String(name) }
+        if let name = displayName?.split(separator: "").first, !name.isEmpty { return String(name) }
         if let local = email?.split(separator: "@").first, !local.isEmpty { return String(local).capitalized }
         return nil
     }
@@ -172,6 +172,13 @@ final class AuthService {
     func signIn(email: String, password: String) async throws {
         guard isConfigured else { throw AuthFailure.notConfigured }
         _ = try await Auth.auth().signIn(withEmail: email, password: password)
+        await didSignIn()
+    }
+
+    /// Passkey sign-in: the server verifies the WebAuthn assertion and returns a Firebase custom token.
+    func signIn(customToken: String) async throws {
+        guard isConfigured else { throw AuthFailure.notConfigured }
+        _ = try await Auth.auth().signIn(withCustomToken: customToken)
         await didSignIn()
     }
 

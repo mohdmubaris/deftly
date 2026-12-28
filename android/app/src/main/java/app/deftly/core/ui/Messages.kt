@@ -43,6 +43,7 @@ fun AuthException.userMessage(context: Context): String = context.getString(
         AuthErrorKind.TooManyRequests -> R.string.auth_error_too_many
         AuthErrorKind.Network -> R.string.error_network
         AuthErrorKind.MissingClientId -> R.string.auth_error_missing_client_id
+        AuthErrorKind.NoPasskey -> R.string.auth_error_no_passkey
         AuthErrorKind.Unknown -> R.string.error_generic
     },
 )

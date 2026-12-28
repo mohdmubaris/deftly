@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recorder_start">Start recording</string>
+    <string name="recorder_recording">Recording</string>
+    <string name="recorder_paused">Paused</string>
+    <string name="recorder_pause">Pause</string>
+    <string name="recorder_resume">Resume</string>
+    <string name="recorder_stop">Stop</string>
+    <string name="recorder_stop_save">Stop and save</string>
+    <string name="recorder_mark">Mark</string>
+    <string name="recorder_play">Play</string>
+    <string name="recorder_notif_text">Saved on this device when you stop</string>
+    <string name="recorder_default_title">Recording, %1$s</string>
+    <string name="recorder_failed">Couldn\'t record. Another app may be using the microphone</string>
+    <string name="recorder_import">Open an audio file</string>
+    <string name="recorder_empty_title">No recordings yet</string>
+    <string name="recorder_empty_body">Recording keeps going with the screen off. Everything stays on this device</string>
+    <string name="recorder_has_transcript">Transcript</string>
+    <string name="recorder_discard">Discard</string>
+    <string name="recorder_discard_title">Discard this recording?</string>
+    <string name="recorder_delete_title">Delete this recording?</string>
+    <string name="recorder_delete_body">This can\'t be undone</string>
+    <string name="recorder_detail">Recording</string>
+    <string name="recorder_name">Name</string>
+    <string name="recorder_transcript">Transcript</string>
+    <string name="recorder_transcribe_note">Sends this recording to our AI provider to write it out. Uses AI credits</string>
+    <string name="recorder_transcribe">Write it out</string>
+    <string name="recorder_transcribing">Writing it out</string>
+    <string name="recorder_summarise">Summarise</string>
+    <string name="recorder_summarising">Summarising</string>
+    <string name="recorder_no_speech">No speech was heard in this recording</string>
+    <string name="recorder_kind_note">Note</string>
+    <string name="recorder_kind_meeting">Meeting</string>
+    <string name="recorder_kind_lecture">Lecture</string>
+    <string name="recorder_summary">Summary</string>
+    <string name="recorder_actions">Things to do</string>
+    <string name="recorder_ai_note">Written by AI. Check names, numbers and dates</string>
+</resources>

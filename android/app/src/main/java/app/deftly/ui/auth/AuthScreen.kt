@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.AlertDialog
@@ -109,6 +110,9 @@ fun AuthScreen(onDone: () -> Unit) {
             DeftlyLogo(size = 72.dp)
             Text(stringResource(R.string.auth_subtitle), style = MaterialTheme.typography.bodyMedium, color = Deftly.colors.ink2, textAlign = TextAlign.Center)
             error?.let { InfoBanner(it, tone = BannerTone.Error) }
+            GradientButton(stringResource(R.string.auth_continue_passkey), {
+                context.findActivity()?.let { a -> run { AppGraph.passkeys.signIn(a) } }
+            }, Modifier.fillMaxWidth(), icon = Icons.Rounded.Key, enabled = !busy)
             SecondaryButton(stringResource(R.string.auth_continue_google), {
                 context.findActivity()?.let { a -> run { AppGraph.auth.signInWithGoogle(a) } }
             }, Modifier.fillMaxWidth(), enabled = !busy)

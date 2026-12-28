@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- docs/BRAND.md: red & black -->
-    <color name="deftly_red">#E5243B</color>
-    <color name="deftly_red_dark">#FF3B52</color>
-    <color name="deftly_red_deep">#7A0A16</color>
-    <color name="deftly_red_light">#FF8A92</color>
-    <color name="deftly_black">#0B0B0C</color>
+    <color name="deftly_red">#C8283A</color>
+    <color name="deftly_red_dark">#D63A4B</color>
+    <color name="deftly_red_deep">#8C1C29</color>
+    <color name="deftly_red_light">#E8A0A8</color>
+    <color name="deftly_black">#1C1A17</color>
     <color name="deftly_white">#FFFFFF</color>
-    <color name="ic_launcher_background">#0B0B0C</color>
-    <color name="window_background">#F7F6F6</color>
+    <color name="ic_launcher_background">#C8283A</color>
+    <color name="window_background">#F7F5F1</color>
     <color name="widget_background">#FFFFFF</color>
-    <color name="widget_on_background">#0B0B0C</color>
+    <color name="widget_on_background">#1C1A17</color>
 </resources>

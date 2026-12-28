@@ -8,7 +8,7 @@ struct ToolsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Callout(symbol: "lock.fill",
-                        text: "🔒 Every tool is free and unlimited on your iPhone. Only features marked ✨ AI use AI credits.")
+                        text: "Every tool is free and unlimited on your iPhone. Only features marked AI use AI credits.")
                 LazyVGrid(columns: columns, spacing: 24) {
                     ForEach(DeftlyTool.allCases) { tool in
                         NavigationLink(value: Route.tool(tool)) {
@@ -42,14 +42,19 @@ struct ToolScreen: View {
                 case .compressor: CompressorView()
                 case .recorder: RecorderView()
                 case .converter: ConverterView()
+                case .notes: NotesView()
+                case .pdfEditor: PDFStudioView()
                 }
             } else {
-                EmptyStateView(symbol: "pause.circle", title: "Unavailable right now 😅",
+                EmptyStateView(symbol: "pause.circle", title: "Unavailable right now",
                                message: "This tool is switched off for a moment. Please try again later.")
                     .navigationTitle(Text(tool.title))
             }
         }
-        .onAppear { UserDefaults.standard.set(tool.rawValue, forKey: PrefKey.recentTool) }
+        .onAppear {
+            UserDefaults.standard.set(tool.rawValue, forKey: PrefKey.recentTool)
+            Analytics.shared.track(.toolOpen, tool: tool)
+        }
     }
 }
 
@@ -81,7 +86,7 @@ struct ResultActions: View {
                                 if isVideo { try await PhotoLibrarySaver.saveVideo(at: url) }
                                 else { try await PhotoLibrarySaver.saveImage(at: url) }
                                 HapticBus.shared.succeeded()
-                                appState.showToast(String(localized: "🎉 Saved to Photos"))
+                                appState.showToast(String(localized: "Saved to Photos"))
                             } catch {
                                 appState.showError(error)
                             }
@@ -96,7 +101,7 @@ struct ResultActions: View {
             .font(.subheadline.weight(.semibold))
         }
         .saveToFiles(url: $exportURL) { ok in
-            if ok { appState.showToast(String(localized: "🎉 Saved to Files")) }
+            if ok { appState.showToast(String(localized: "Saved to Files")) }
         }
     }
 }

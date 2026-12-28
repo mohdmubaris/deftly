@@ -39,10 +39,16 @@ struct MoreView: View {
             } header: {
                 Text("Storage")
             } footer: {
-                Text("🔒 Deftly never stores your files on its servers. History sync uses your own iCloud and applies after a restart.")
+                Text("Deftly never stores your files on its servers. History sync uses your own iCloud and applies after a restart.")
             }
             Section("Preferences") {
                 Toggle(isOn: $haptics) { Label("Haptics", systemImage: "hand.tap.fill") }
+                Toggle(isOn: Binding(get: { Analytics.shared.isEnabled }, set: { Analytics.shared.isEnabled = $0 })) {
+                    Label("Share anonymous usage stats", systemImage: "chart.bar.fill")
+                }
+                NavigationLink { NotesSettingsView() } label: {
+                    Label("To-do reminders & sounds", systemImage: "bell.and.waves.left.and.right")
+                }
                 Toggle(isOn: Binding(get: { appLock }, set: { newValue in
                     Task {
                         if newValue {
@@ -125,7 +131,7 @@ struct MoreView: View {
                         Task {
                             do {
                                 try await auth.resendVerification()
-                                appState.showToast(String(localized: "📬 Verification email sent"))
+                                appState.showToast(String(localized: "Verification email sent"))
                             } catch { appState.showError(error) }
                         }
                     } label: { Label("Resend verification email", systemImage: "envelope.badge") }
@@ -137,11 +143,14 @@ struct MoreView: View {
                             Task {
                                 do {
                                     try await auth.sendPasswordReset(email: email)
-                                    appState.showToast(String(localized: "📬 Password reset email sent"))
+                                    appState.showToast(String(localized: "Password reset email sent"))
                                 } catch { appState.showError(error) }
                             }
                         } label: { Label("Reset password by email", systemImage: "envelope") }
                     }
+                }
+                NavigationLink { PasskeysView() } label: {
+                    Label("Passkeys", systemImage: "person.badge.key.fill")
                 }
                 Button { confirmSignOut = true } label: {
                     Label("Sign out", systemImage: "rectangle.portrait.and.arrow.right")
@@ -151,7 +160,7 @@ struct MoreView: View {
                 }
             } else {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Sign in for AI features ✨").font(.headline)
+                    Text("Sign in for AI features").font(.headline)
                     Text("Chat with PDFs, transcribe with speaker names, AI backgrounds — plus colour themes. All on-device tools stay free without an account.")
                         .font(.subheadline).foregroundStyle(Palette.ink2)
                     Button("Sign in") { appState.showSignIn = true }
@@ -214,7 +223,7 @@ struct AppearanceSection: View {
                 LinearGradient(colors: [theme.accentColor, theme.deepColor], startPoint: .leading, endPoint: .trailing)
                     .frame(height: 36)
                     .clipShape(RoundedRectangle(cornerRadius: Radius.chip, style: .continuous))
-                    .overlay(Text("Your gradient").font(.caption.weight(.bold)).foregroundStyle(theme.onAccentColor))
+                    .overlay(Text("Your gradient").font(.caption.weight(.semibold)).foregroundStyle(theme.onAccentColor))
                     .accessibilityHidden(true)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 5), spacing: 12) {
                     ForEach(AccentPreset.presets) { preset in
@@ -230,7 +239,7 @@ struct AppearanceSection: View {
                 }
             } else {
                 Button { appState.showSignIn = true } label: {
-                    Label("Sign in to pick a colour theme 🎨", systemImage: "paintpalette")
+                    Label("Sign in to pick a colour theme", systemImage: "paintpalette")
                 }
             }
         } header: {
@@ -252,7 +261,7 @@ struct AppearanceSection: View {
                 .frame(width: 40, height: 40)
                 .overlay {
                     if selected {
-                        Image(systemName: "checkmark").font(.headline.weight(.bold))
+                        Image(systemName: "checkmark").font(.headline.weight(.semibold))
                             .foregroundStyle(Color(hex: ColorMath.onAccentHex(hex)))
                     }
                 }
@@ -281,7 +290,7 @@ struct MyDetailsView: View {
                 TextField("Nationality", text: $draft.nationality)
                 TextField("Date of birth", text: $draft.dateOfBirth)
             } footer: {
-                Text("🔒 Stored only on this iPhone. Sent only when you tap ✨ Auto-fill on a PDF form.")
+                Text("Stored only on this iPhone. Sent only when you tap Auto-fill on a PDF form.")
             }
             Section {
                 Button("Clear my details", role: .destructive) { draft = MyDetails(); store.clear() }
@@ -355,16 +364,15 @@ struct AboutView: View {
             Section {
                 VStack(spacing: 10) {
                     DeftlyLogoTile(accent: theme.accentColor, deep: theme.deepColor, size: 80)
-                    Text("Deftly").font(.title2.weight(.bold))
+                    Text("Deftly").font(.title2.weight(.semibold))
                     Text("Version \(APIClient.appVersion)").font(.subheadline).foregroundStyle(Palette.ink2)
-                    Text("Everyday tools, done deftly. Your files stay yours 🔒")
+                    Text("Everyday tools, done deftly. Your files stay yours")
                         .font(.footnote).foregroundStyle(Palette.ink2).multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
             }
             Section("Licences") {
-                licence("Fluent Emoji 3D", "© Microsoft — MIT License", "https://github.com/microsoft/fluentui-emoji")
                 licence("Firebase iOS SDK", "© Google — Apache License 2.0", "https://github.com/firebase/firebase-ios-sdk")
                 licence("Google Sign-In for iOS", "© Google — Apache License 2.0", "https://github.com/google/GoogleSignIn-iOS")
             }
@@ -399,12 +407,12 @@ struct CreditsMeter: View {
                 .font(.subheadline.weight(.semibold))
                 Spacer()
                 Text((plan ?? credits.plan ?? "free").capitalized)
-                    .font(.caption.weight(.bold))
+                    .font(.caption.weight(.semibold))
                     .padding(.horizontal, 8).padding(.vertical, 3)
                     .background(theme.accentColor.opacity(0.12), in: Capsule())
             }
             if credits.unlimited {
-                Text("✨ Unlimited AI credits").font(.footnote).foregroundStyle(Palette.ink2)
+                Text("Unlimited AI credits").font(.footnote).foregroundStyle(Palette.ink2)
             } else if let left = credits.left, let limit = credits.limit {
                 ProgressView(value: credits.fractionUsed)
                     .tint(theme.accentColor)

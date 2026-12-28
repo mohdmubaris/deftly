@@ -47,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -119,6 +120,7 @@ private enum class Target { App, Shared, Folder }
 @Composable
 fun rememberFileSaver(tool: ToolId): FileSaver {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val snackbar = LocalSnackbarHostState.current
     val haptics = LocalHaptics.current
     var pending by remember { mutableStateOf<Pair<List<SaveItem>, (List<SavedFile>) -> Unit>?>(null) }
@@ -130,13 +132,13 @@ fun rememberFileSaver(tool: ToolId): FileSaver {
         AppGraph.appScope.launch(Dispatchers.Main) {
             val first = saved.first()
             val message = if (saved.size == 1) {
-                context.getString(R.string.saved_to, first.locationLabel)
+                resources.getString(R.string.saved_to, first.locationLabel)
             } else {
-                context.resources.getQuantityString(R.plurals.saved_many_to, saved.size, saved.size, first.locationLabel)
+                resources.getQuantityString(R.plurals.saved_many_to, saved.size, saved.size, first.locationLabel)
             }
             val result = snackbar.showSnackbar(
                 message = message,
-                actionLabel = if (saved.size == 1) context.getString(R.string.action_open) else null,
+                actionLabel = if (saved.size == 1) resources.getString(R.string.action_open) else null,
                 withDismissAction = saved.size != 1,
                 duration = SnackbarDuration.Long,
             )
@@ -144,7 +146,7 @@ fun rememberFileSaver(tool: ToolId): FileSaver {
                 try {
                     context.startActivity(AppGraph.files.viewIntent(first.uri, first.mime))
                 } catch (_: ActivityNotFoundException) {
-                    snackbar.showSnackbar(context.getString(R.string.error_no_app_to_open))
+                    snackbar.showSnackbar(resources.getString(R.string.error_no_app_to_open))
                 }
             }
         }

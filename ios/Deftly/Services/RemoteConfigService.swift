@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import StoreKit
 
@@ -7,6 +8,8 @@ final class RemoteConfigService {
     static let shared = RemoteConfigService()
 
     private(set) var config: RemoteConfig
+    /// True once a cached or fresh config is available (Home shows a skeleton until then).
+    private(set) var hasLoaded = false
     @ObservationIgnored private var fetchedAt: Date?
     private static let dataKey = "remoteConfig.data"
     private static let dateKey = "remoteConfig.fetchedAt"
@@ -15,6 +18,7 @@ final class RemoteConfigService {
         if let data = UserDefaults.standard.data(forKey: Self.dataKey),
            let cached = try? JSONDecoder().decode(RemoteConfig.self, from: data) {
             config = cached
+            hasLoaded = true
             fetchedAt = UserDefaults.standard.object(forKey: Self.dateKey) as? Date
         } else {
             config = .defaults
@@ -28,6 +32,7 @@ final class RemoteConfigService {
             let data = try await APIClient.shared.send(request)
             let decoded = try JSONDecoder().decode(RemoteConfig.self, from: data)
             config = decoded
+            hasLoaded = true
             fetchedAt = Date()
             if let encoded = try? JSONEncoder().encode(decoded) {
                 UserDefaults.standard.set(encoded, forKey: Self.dataKey)
@@ -35,17 +40,24 @@ final class RemoteConfigService {
             UserDefaults.standard.set(fetchedAt, forKey: Self.dateKey)
         } catch {
             // Keep the cached / default config.
+            hasLoaded = true
         }
     }
 }
 
-/// StoreKit 2 subscriptions for AI credits (Plus / Pro). On-device tools are always free.
-/// The server is the source of truth for credits; after a purchase the app refreshes `/me`.
+/// StoreKit 2: Plus / Pro subscriptions + a consumable 100-credit pack. On-device tools are always
+/// free. The server is the source of truth for plan and credits: after every verified transaction
+/// the app sends the signed JWS to `POST /api/v1/billing/apple/verify`, then refreshes `/me`.
+///
+/// `appAccountToken` comes from `StoreAccount.token(for:)`. The server recomputes it from the uid to tie
+/// App Store Server Notifications to the account.
 @Observable
 final class PurchaseService {
     static let shared = PurchaseService()
 
-    static let productIDs = ["deftly.plus.monthly", "deftly.plus.yearly", "deftly.pro.monthly", "deftly.pro.yearly"]
+    static let subscriptionIDs = ["deftly.plus.monthly", "deftly.plus.yearly", "deftly.pro.monthly", "deftly.pro.yearly"]
+    static let creditPackID = "deftly.credits.100"
+    static var productIDs: [String] { subscriptionIDs + [creditPackID] }
 
     private(set) var products: [Product] = []
     private(set) var activeProductIDs: Set<String> = []
@@ -55,11 +67,12 @@ final class PurchaseService {
 
     private init() {}
 
-    /// Current plan id derived from App Store entitlements ("free" when none).
+    /// Current plan: server plan from `/me` wins; App Store entitlements fill in until it syncs.
     var currentPlanID: String {
+        if let plan = AuthService.shared.me?.plan, plan != "free" { return plan }
         if activeProductIDs.contains(where: { $0.hasPrefix("deftly.pro") }) { return "pro" }
         if activeProductIDs.contains(where: { $0.hasPrefix("deftly.plus") }) { return "plus" }
-        return AuthService.shared.me?.plan ?? "free"
+        return "free"
     }
 
     func product(id: String?) -> Product? {
@@ -71,10 +84,7 @@ final class PurchaseService {
         guard updatesTask == nil else { return }
         updatesTask = Task {
             for await update in Transaction.updates {
-                if case .verified(let transaction) = update {
-                    await transaction.finish()
-                    await PurchaseService.shared.refreshEntitlements()
-                }
+                await PurchaseService.shared.handle(update)
             }
         }
         Task {
@@ -107,17 +117,18 @@ final class PurchaseService {
     /// Returns true when the purchase completed.
     func purchase(_ product: Product) async -> Bool {
         lastError = nil
+        guard let uid = AuthService.shared.account?.uid else {
+            AppState.shared.showSignIn = true
+            return false
+        }
         do {
-            let result = try await product.purchase()
+            let result = try await product.purchase(options: [.appAccountToken(StoreAccount.token(for: uid))])
             switch result {
             case .success(let verification):
-                guard case .verified(let transaction) = verification else {
+                guard await handle(verification) else {
                     lastError = String(localized: "The App Store couldn't verify this purchase.")
                     return false
                 }
-                await transaction.finish()
-                await refreshEntitlements()
-                await AuthService.shared.reload()
                 HapticBus.shared.succeeded()
                 return true
             case .pending:
@@ -135,6 +146,25 @@ final class PurchaseService {
         }
     }
 
+    /// Sends the signed transaction to the server, then finishes it. Unverified ones are ignored.
+    @discardableResult
+    private func handle(_ verification: VerificationResult<Transaction>) async -> Bool {
+        guard case .verified(let transaction) = verification else { return false }
+        do {
+            struct Body: Encodable { let signedTransaction: String }
+            let body = try JSONEncoder().encode(Body(signedTransaction: verification.jwsRepresentation))
+            let request = try await APIClient.shared.makeRequest("POST", "api/v1/billing/apple/verify", auth: true, body: body)
+            _ = try await APIClient.shared.send(request)
+            await transaction.finish()
+        } catch {
+            // Not finished: StoreKit re-delivers it via Transaction.updates, so the server catches up later.
+            lastError = String(localized: "Purchase received — we'll add it to your account shortly.")
+        }
+        await refreshEntitlements()
+        await AuthService.shared.reload()
+        return true
+    }
+
     func restore() async {
         do {
             try await AppStore.sync()
@@ -142,6 +172,7 @@ final class PurchaseService {
             lastError = error.localizedDescription
         }
         await refreshEntitlements()
+        for await result in Transaction.currentEntitlements { await handle(result) }
     }
 
     func clearCachedAccountState() {

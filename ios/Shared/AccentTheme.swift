@@ -22,15 +22,15 @@ nonisolated enum AccentPreset: String, CaseIterable, Identifiable, Codable, Send
     /// Light-appearance hex. `nil` for `custom`.
     var hex: UInt32? {
         switch self {
-        case .crimson: 0xE5243B
-        case .ruby: 0xA3122A
-        case .coral: 0xF2525A
-        case .sunset: 0xF2601E
-        case .amber: 0xD98E00
-        case .mint: 0x0FA57A
-        case .ocean: 0x0A84FF
-        case .iris: 0x5B4DFF
-        case .graphite: 0x4A4F57
+        case .crimson: 0xC8283A
+        case .ruby: 0x9E1830
+        case .coral: 0xC43C3C
+        case .sunset: 0xB9480F
+        case .amber: 0x8F5D00
+        case .mint: 0x0B7A5A
+        case .ocean: 0x0B62C4
+        case .iris: 0x4C3FD6
+        case .graphite: 0x3F444C
         case .custom: nil
         }
     }
@@ -76,8 +76,8 @@ nonisolated enum AppearanceMode: String, CaseIterable, Identifiable, Codable, Se
 
 /// Pure colour maths (hex parsing/formatting, WCAG luminance, mixing). Unit-tested.
 nonisolated enum ColorMath {
-    static let brandRed: UInt32 = 0xE5243B
-    static let brandRedDark: UInt32 = 0xFF3B52
+    static let brandRed: UInt32 = 0xC8283A
+    static let brandRedDark: UInt32 = 0xD63A4B
     static let nearBlack: UInt32 = 0x0B0B0C
 
     /// Parses `#RRGGBB`, `RRGGBB`, `#RGB` (case-insensitive). Returns nil for anything else.
@@ -140,7 +140,7 @@ nonisolated struct ThemeSnapshot: Equatable, Sendable {
 
     static let standard = ThemeSnapshot(accent: .crimson, customHex: ColorMath.brandRed, appearance: .system)
 
-    /// Resolved accent hex. Crimson brightens to #FF3B52 in dark mode (BRAND.md).
+    /// Resolved accent hex. Crimson brightens to #D63A4B in dark mode (DESIGN-v3).
     func accentHex(dark: Bool) -> UInt32 {
         switch accent {
         case .crimson: return dark ? ColorMath.brandRedDark : ColorMath.brandRed
@@ -161,14 +161,14 @@ nonisolated struct ThemeSnapshot: Equatable, Sendable {
     }
 
     /// `prefix` separates the user's chosen theme ("chosen.") from the effective one (App Group).
-    static func load(from defaults: UserDefaults = DeftlyShared.defaults, prefix: String = "") -> ThemeSnapshot {
+    static func load(from defaults: UserDefaults = DeftlyShared.defaults, prefix: String =") -> ThemeSnapshot {
         let accent = AccentPreset.from(id: defaults.string(forKey: prefix + DeftlyShared.Keys.accent))
         let custom = defaults.string(forKey: prefix + DeftlyShared.Keys.accentCustom).flatMap(ColorMath.parseHex) ?? ColorMath.brandRed
-        let appearance = AppearanceMode(rawValue: defaults.string(forKey: prefix + DeftlyShared.Keys.appearance) ?? "") ?? .system
+        let appearance = AppearanceMode(rawValue: defaults.string(forKey: prefix + DeftlyShared.Keys.appearance) ??") ?? .system
         return ThemeSnapshot(accent: accent, customHex: custom, appearance: appearance)
     }
 
-    func save(to defaults: UserDefaults = DeftlyShared.defaults, prefix: String = "") {
+    func save(to defaults: UserDefaults = DeftlyShared.defaults, prefix: String =") {
         defaults.set(accent.rawValue, forKey: prefix + DeftlyShared.Keys.accent)
         defaults.set(ColorMath.hexString(customHex), forKey: prefix + DeftlyShared.Keys.accentCustom)
         defaults.set(appearance.rawValue, forKey: prefix + DeftlyShared.Keys.appearance)
@@ -200,8 +200,9 @@ nonisolated enum SignatureGradient {
 
     static let brandDeep = Color.dynamic(light: 0x7A0A16, dark: 0x8E0E1C)
 
+    /// Design v3 is flat: both stops are the accent (API kept so call sites stay simple).
     static func colors(_ accent: Color, deep: Color? = nil) -> [Color] {
-        [accent, deep ?? Self.deep(accent)]
+        [accent, accent]
     }
 
     static func linear(_ accent: Color,
@@ -214,15 +215,15 @@ nonisolated enum SignatureGradient {
     /// Loops back to the start colour so a rotating ring has no seam.
     static func angular(_ accent: Color, deep: Color? = nil, angle: Angle = .zero) -> AngularGradient {
         let d = deep ?? Self.deep(accent)
-        return AngularGradient(gradient: Gradient(colors: [accent, d, accent]), center: .center, angle: angle)
+        _ = d
+        return AngularGradient(gradient: Gradient(colors: [accent, accent]), center: .center, angle: angle)
     }
 }
 
 extension ThemeSnapshot {
     /// Dark gradient stop for this theme.
-    var deepColor: Color {
-        accent == .crimson ? SignatureGradient.brandDeep : SignatureGradient.deep(accentColor)
-    }
+    /// Design v3: no second stop — the "deep" colour is the accent itself.
+    var deepColor: Color { accentColor }
 
     var gradient: LinearGradient { SignatureGradient.linear(accentColor, deep: deepColor) }
 }

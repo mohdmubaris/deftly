@@ -3,6 +3,14 @@ import Foundation
 /// Identifiers and keys shared by the app, the widget extension and the tests.
 nonisolated enum DeftlyShared {
     static let appGroupID = "group.app.deftly"
+
+    /// Inbox the Share extension writes to ("Open in Deftly"); the app imports it on launch.
+    static var shareInboxURL: URL? {
+        guard let root = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupID) else { return nil }
+        let inbox = root.appending(path: "ShareInbox", directoryHint: .isDirectory)
+        try? FileManager.default.createDirectory(at: inbox, withIntermediateDirectories: true)
+        return inbox
+    }
     static let iCloudContainerID = "iCloud.app.deftly"
     static let urlScheme = "deftly"
     static let webHost = "deftly.app"

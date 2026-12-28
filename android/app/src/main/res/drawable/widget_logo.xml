@@ -1,23 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Logo v2 tile used in widget previews. -->
+<!-- Logo tile (design v3, flat) used in widget previews. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="48dp"
     android:height="48dp"
     android:viewportWidth="1024"
     android:viewportHeight="1024">
-    <path android:pathData="M230,0H794A230,230 0,0 1,1024 230V794A230,230 0,0 1,794 1024H230A230,230 0,0 1,0 794V230A230,230 0,0 1,230 0Z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:endColor="#7A0A16"
-                android:endX="1024"
-                android:endY="1024"
-                android:startColor="#E5243B"
-                android:startX="0"
-                android:startY="0"
-                android:type="linear" />
-        </aapt:attr>
-    </path>
+    <path android:fillColor="#C8283A" android:pathData="M230,0H794A230,230 0,0 1,1024 230V794A230,230 0,0 1,794 1024H230A230,230 0,0 1,0 794V230A230,230 0,0 1,230 0Z" />
     <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M322,272H502A240,240 0,0 1,502 752H322Q282,752 282,712V312Q282,272 322,272ZM418,392H502A120,120 0,0 1,502 632H418Q402,632 402,616V408Q402,392 418,392Z" />
     <path android:fillColor="#FFFFFF" android:pathData="M742,150Q762.2,241.8 854,262Q762.2,282.2 742,374Q721.8,282.2 630,262Q721.8,241.8 742,150Z" />
     <path android:fillColor="#FFFFFF" android:pathData="M858,340Q867.4,382.6 910,392Q867.4,401.4 858,444Q848.6,401.4 806,392Q848.6,382.6 858,340Z" />

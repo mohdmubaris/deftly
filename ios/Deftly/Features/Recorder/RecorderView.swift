@@ -16,7 +16,7 @@ struct RecorderView: View {
             VStack(spacing: 22) {
                 VStack(spacing: 14) {
                     Text(TimeFormat.clock(recorder.elapsed))
-                        .font(.system(size: 54, weight: .bold, design: .rounded).monospacedDigit())
+                        .font(.system(size: 54, weight: .semibold, design: .rounded).monospacedDigit())
                         .contentTransition(.numericText())
                         .foregroundStyle(Palette.ink)
                     WaveformBars(levels: recorder.isRecording ? Array(recorder.levels.suffix(48)) : Array(repeating: 0.06, count: 48),
@@ -31,7 +31,7 @@ struct RecorderView: View {
                             }
                         }
                     } else {
-                        Text("Records in the background and on the Lock Screen. Free, on your iPhone 🔒")
+                        Text("Records in the background and on the Lock Screen. Free, on your iPhone")
                             .font(.footnote).foregroundStyle(Palette.ink2).multilineTextAlignment(.center)
                     }
                 }
@@ -57,7 +57,7 @@ struct RecorderView: View {
                         ZStack {
                             Circle().fill(theme.gradient).frame(width: 88, height: 88)
                             Image(systemName: recorder.isRecording ? "stop.fill" : "mic.fill")
-                                .font(.system(size: 32, weight: .bold))
+                                .font(.system(size: 32, weight: .semibold))
                                 .foregroundStyle(.white)
                                 .contentTransition(.symbolEffect(.replace))
                         }
@@ -108,7 +108,7 @@ struct RecorderView: View {
     }
 }
 
-/// Playback, on-device transcription (free), ✨ AI transcription with speakers, ✨ summary,
+/// Playback, on-device transcription (free), AI transcription with speakers, summary,
 /// action items → Reminders, export .txt / .md / .pdf.
 struct RecordingDetailView: View {
     @Bindable var item: LibraryItem
@@ -164,7 +164,7 @@ struct RecordingDetailView: View {
                 Button { Task { await summarize() } } label: {
                     HStack { AILabel(title: "Summary & action items"); Spacer() }
                 }
-                .disabled((item.transcript ?? "").isEmpty)
+                .disabled((item.transcript ??").isEmpty)
             } header: {
                 Text("Transcript")
             } footer: {
@@ -193,8 +193,8 @@ struct RecordingDetailView: View {
                     } else {
                         ForEach(segments, id: \.self) { segment in
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("\(segment.speaker ?? "") · \(TimeFormat.clock(segment.start))")
-                                    .font(.caption.weight(.bold)).foregroundStyle(theme.accentColor)
+                                Text("\(segment.speaker ??") · \(TimeFormat.clock(segment.start))")
+                                    .font(.caption.weight(.semibold)).foregroundStyle(theme.accentColor)
                                 Text(segment.text).font(.callout).textSelection(.enabled)
                             }
                             .onTapGesture { seek(segment.start) }
@@ -240,7 +240,7 @@ struct RecordingDetailView: View {
     private func transcribeOnDevice() async {
         guard let fileURL else { return }
         guard await SpeechAuthorization.request() else {
-            appState.showToast(String(localized: "😅 Allow Speech Recognition in Settings › Deftly."), isError: true)
+            appState.showToast(String(localized: "Allow Speech Recognition in Settings › Deftly."), isError: true)
             return
         }
         working = "Transcribing on your iPhone…"
@@ -262,7 +262,8 @@ struct RecordingDetailView: View {
         defer { working = nil }
         do {
             var form = MultipartForm()
-            form.addFile(name: "audio", fileName: fileURL.lastPathComponent, mimeType: "audio/mp4", data: try Data(contentsOf: fileURL))
+            form.addFile(name: "audio", filename: fileURL.lastPathComponent, mimeType: "audio/mp4", data: try Data(contentsOf: fileURL))
+            form.addField(name: "durationSec", value: String(Int(item.durationSeconds.rounded(.up))))
             form.addField(name: "diarize", value: "true")
             let response = try await APIClient.shared.postMultipart(TranscriptionResponse.self, "api/v1/ai/transcribe", form: form)
             segments = response.segments ?? []
@@ -298,7 +299,7 @@ struct RecordingDetailView: View {
     private func addReminders(_ actions: [ActionItem]) async {
         do {
             let count = try await RemindersService.add(actions.map(\.task))
-            appState.showToast(String(localized: "🎉 Added \(count) to Reminders"))
+            appState.showToast(String(localized: "Added \(count) to Reminders"))
         } catch {
             appState.showError(error)
         }
@@ -308,7 +309,7 @@ struct RecordingDetailView: View {
 
     private func export(_ ext: String) {
         let text = TranscriptExport.markdown(title: item.title, date: item.createdAt, summary: item.summary,
-                                             actions: summary?.actionItems?.map(\.task) ?? [], transcript: item.transcript ?? "")
+                                             actions: summary?.actionItems?.map(\.task) ?? [], transcript: item.transcript ??")
         let base = FileNaming.sanitize(item.title.isEmpty ? "Transcript" : item.title)
         let url = TempFiles.url(named: "\(base).\(ext)")
         do {
@@ -342,7 +343,7 @@ nonisolated enum OnDeviceTranscriber {
     nonisolated enum Failure: LocalizedError {
         case unavailable
         var errorDescription: String? {
-            String(localized: "On-device transcription isn't available for this language. Try ✨ AI transcription.")
+            String(localized: "On-device transcription isn't available for this language. Try AI transcription.")
         }
     }
 
@@ -392,7 +393,7 @@ nonisolated enum TranscriptExport {
         md.split(separator: "\n", omittingEmptySubsequences: false).map { line -> String in
             var l = String(line)
             while l.hasPrefix("#") { l.removeFirst() }
-            if l.hasPrefix("- [ ] ") { l = "• " + l.dropFirst(6) }
+            if l.hasPrefix("- [ ]") { l = "• " + l.dropFirst(6) }
             if l.hasPrefix("_"), l.hasSuffix("_"), l.count > 1 { l = String(l.dropFirst().dropLast()) }
             return l.trimmingCharacters(in: .whitespaces)
         }.joined(separator: "\n")

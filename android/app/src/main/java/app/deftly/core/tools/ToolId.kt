@@ -7,7 +7,9 @@ enum class ToolId(val id: String, val webSlug: String) {
     Background("background", "background-remover"),
     Compressor("compressor", "compressor"),
     Recorder("recorder", "voice-recorder"),
-    Converter("converter", "image-converter");
+    Converter("converter", "image-converter"),
+    Notes("notes", "notes"),
+    PdfEditor("pdf-editor", "pdf-editor");
 
     companion object {
         fun fromId(id: String?): ToolId? = entries.firstOrNull { it.id == id }

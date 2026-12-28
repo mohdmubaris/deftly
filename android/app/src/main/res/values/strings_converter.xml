@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="converter_empty_title">Change any image</string>
+    <string name="converter_empty_body">HEIC, JPG, PNG, WebP, GIF or PDF in. Up to 30 files at once, on this device</string>
+    <string name="converter_pick_pdf">Choose from files</string>
+    <string name="converter_add">Add photos</string>
+    <string name="converter_limit">You can add up to 30 files at a time</string>
+    <string name="converter_remove">Remove %1$s</string>
+    <string name="converter_format">Convert to</string>
+    <string name="converter_quality">Quality %1$d%%</string>
+    <string name="converter_one_pdf">Put everything in one PDF</string>
+    <string name="converter_size">Size</string>
+    <string name="converter_size_original">Original</string>
+    <string name="converter_size_web">Web, 1920 px</string>
+    <string name="converter_size_email">Email, 1280 px</string>
+    <string name="converter_size_instagram">Instagram post</string>
+    <string name="converter_size_story">Story</string>
+    <string name="converter_size_whatsapp">WhatsApp photo</string>
+    <string name="converter_size_passport">Passport, 35 × 45 mm</string>
+    <string name="converter_size_custom">Custom</string>
+    <string name="converter_custom_edge">Longest side %1$d px</string>
+    <string name="converter_adjust">Adjust</string>
+    <string name="converter_rotate">Rotate</string>
+    <string name="converter_flip">Flip</string>
+    <string name="converter_grayscale">Black and white</string>
+    <string name="converter_brightness">Brightness %1$d</string>
+    <string name="converter_contrast">Contrast %1$d</string>
+    <string name="converter_run">Convert to %1$s</string>
+    <string name="converter_progress">%1$d of %2$d done</string>
+    <string name="converter_failed">Couldn\'t read some files (%1$d)</string>
+    <string name="converter_save_all">Save all</string>
+    <string name="converter_privacy">Location and camera details are removed from every converted photo</string>
+</resources>

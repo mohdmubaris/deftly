@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Mic
@@ -48,11 +50,12 @@ import app.deftly.AppGraph
 import app.deftly.R
 import app.deftly.core.auth.AuthState
 import app.deftly.core.billing.BillingStatus
+import app.deftly.core.billing.playAccountId
 import app.deftly.core.designsystem.AiBadge
 import app.deftly.core.designsystem.BannerTone
 import app.deftly.core.designsystem.CardShape
 import app.deftly.core.designsystem.Deftly
-import app.deftly.core.designsystem.Emoji3D
+import app.deftly.core.designsystem.IconTile
 import app.deftly.core.designsystem.GradientButton
 import app.deftly.core.designsystem.InfoBanner
 import app.deftly.core.designsystem.LocalSnackbarHostState
@@ -67,7 +70,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import java.security.MessageDigest
 
 // ---------------------------------------------------------------- Permissions (DESIGN.md)
 
@@ -99,7 +101,7 @@ fun PermissionsScreen(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Emoji3D(R.drawable.emoji_lock, size = 48.dp)
+                IconTile(Icons.Rounded.Lock, size = 44.dp)
                 Text(stringResource(R.string.perm_intro), style = MaterialTheme.typography.bodyMedium, color = Deftly.colors.ink2, modifier = Modifier.weight(1f))
             }
             items.forEach { item ->
@@ -148,6 +150,7 @@ fun PlansScreen(onBack: () -> Unit) {
     val user = (auth as? AuthState.SignedIn)?.user
     val thanks = stringResource(R.string.plan_thanks)
     val failed = stringResource(R.string.plan_store_unavailable)
+    val unconfirmed = stringResource(R.string.plan_unconfirmed)
 
     LaunchedEffect(Unit) {
         AppGraph.billing.load(config.effectivePlans.flatMap { it.productIds.values }.ifEmpty { Plan.ProductIds })
@@ -156,6 +159,7 @@ fun PlansScreen(onBack: () -> Unit) {
     LaunchedEffect(status) {
         when (status) {
             BillingStatus.Purchased -> { snackbar.showSnackbar(thanks); AppGraph.account.refreshMe(); AppGraph.billing.consumeStatus() }
+            BillingStatus.Unconfirmed -> { snackbar.showSnackbar(unconfirmed); AppGraph.billing.consumeStatus() }
             is BillingStatus.Failed -> { snackbar.showSnackbar(failed); AppGraph.billing.consumeStatus() }
             else -> Unit
         }
@@ -168,9 +172,9 @@ fun PlansScreen(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Emoji3D(R.drawable.emoji_sparkles, size = 56.dp)
+                IconTile(Icons.Rounded.AutoAwesome, size = 44.dp)
                 Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.plans_headline), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold))
+                    Text(stringResource(R.string.plans_headline), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold))
                     Text(stringResource(R.string.credits_free_note), style = MaterialTheme.typography.bodySmall, color = Deftly.colors.ink2)
                 }
             }
@@ -198,12 +202,18 @@ fun PlansScreen(onBack: () -> Unit) {
                             val activity = context.findActivity()
                             when {
                                 user == null -> nav.openSignIn()
-                                activity == null || !AppGraph.billing.purchase(activity, productId, sha256(user.uid)) ->
+                                activity == null || !AppGraph.billing.purchase(activity, productId, playAccountId(user.uid)) ->
                                     AppGraph.billing.load()
                             }
                         }
                     },
                 )
+            }
+            offers[Plan.CREDIT_PACK]?.let { pack ->
+                OutlineButton(stringResource(R.string.plan_credit_pack, pack.formattedPrice), {
+                    val activity = context.findActivity()
+                    if (user == null) nav.openSignIn() else if (activity != null) AppGraph.billing.purchase(activity, Plan.CREDIT_PACK, playAccountId(user.uid))
+                }, Modifier.fillMaxWidth())
             }
             Text(stringResource(R.string.plan_cost_note), style = MaterialTheme.typography.bodySmall, color = Deftly.colors.ink2)
             OutlineButton(stringResource(R.string.plan_restore), { AppGraph.billing.restore() }, Modifier.fillMaxWidth())
@@ -226,7 +236,7 @@ private fun PlanCard(plan: Plan, price: String, yearly: Boolean, current: Boolea
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(planLabel(plan.id), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold), modifier = Modifier.weight(1f))
+                Text(planLabel(plan.id), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold), modifier = Modifier.weight(1f))
                 if (current) app.deftly.core.designsystem.Badge(stringResource(R.string.plan_current))
             }
             if (plan.id != "free") {
@@ -262,5 +272,3 @@ private fun PlanCard(plan: Plan, price: String, yearly: Boolean, current: Boolea
     }
 }
 
-private fun sha256(text: String): String =
-    MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }.take(64)

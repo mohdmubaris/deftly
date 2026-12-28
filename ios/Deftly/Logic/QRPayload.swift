@@ -59,7 +59,7 @@ nonisolated enum QRPayloadBuilder {
         return "https://" + trimmed
     }
 
-    static func email(to address: String, subject: String = "", body: String = "") -> String {
+    static func email(to address: String, subject: String = "", body: String =") -> String {
         var components = URLComponents()
         components.scheme = "mailto"
         components.path = address.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -76,7 +76,7 @@ nonisolated enum QRPayloadBuilder {
     }
 
     /// vCard 3.0 for a contact QR.
-    static func vCard(name: String, phone: String = "", email: String = "", organization: String = "", url: String = "") -> String {
+    static func vCard(name: String, phone: String = "", email: String = "", organization: String = "", url: String =") -> String {
         func esc(_ v: String) -> String {
             v.replacingOccurrences(of: "\\", with: "\\\\")
                 .replacingOccurrences(of: ",", with: "\\,")
@@ -112,7 +112,7 @@ nonisolated enum ScannedPayload: Equatable, Sendable {
             return .wifi(wifi)
         }
         if upper.hasPrefix("BEGIN:VCARD") {
-            return .contact(vCard: text, name: vCardName(text) ?? "")
+            return .contact(vCard: text, name: vCardName(text) ??")
         }
         if upper.hasPrefix("MECARD:") {
             let name = meCardField("N", in: text) ?? ""
@@ -144,7 +144,7 @@ nonisolated enum ScannedPayload: Equatable, Sendable {
            ["http", "https"].contains(scheme), url.host != nil {
             return .url(url)
         }
-        if !text.contains(" "), text.contains("."), let url = URL(string: "https://" + text), url.host?.contains(".") == true,
+        if !text.contains(""), text.contains("."), let url = URL(string: "https://" + text), url.host?.contains(".") == true,
            text.range(of: "^[A-Za-z0-9.-]+\\.[A-Za-z]{2,}(/.*)?$", options: .regularExpression) != nil {
             return .url(url)
         }
@@ -249,6 +249,6 @@ nonisolated enum ScannedPayload: Equatable, Sendable {
                                       phone: meCardField("TEL", in: text) ?? "",
                                       email: meCardField("EMAIL", in: text) ?? "",
                                       organization: meCardField("ORG", in: text) ?? "",
-                                      url: meCardField("URL", in: text) ?? "")
+                                      url: meCardField("URL", in: text) ??")
     }
 }

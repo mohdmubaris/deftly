@@ -30,7 +30,9 @@ struct DeftlyApp: App {
                 .environment(profile)
                 .modelContainer(LibraryStore.shared.container)
                 .onOpenURL { url in
+                    if url.isFileURL { appState.openDocument(url); return }
                     if auth.handle(url: url) { return }
+                    if url.host() == "share-inbox" { appState.importShareInbox(); return }
                     appState.open(url: url)
                 }
         }

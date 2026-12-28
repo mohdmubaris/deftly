@@ -66,8 +66,8 @@ data class DeftlyColors(
     /** Soft accent-tinted shadow colour (never pure black). */
     val shadow: Color,
 ) {
-    /** DESIGN.md v2 signature gradient: accent → dark (accent mixed 50% with black), 135°. */
-    val gradient: List<Color> get() = listOf(accent, gradientDeep)
+    /** Design v3 is flat: "gradient" stays for API compatibility but is a single solid accent. */
+    val gradient: List<Color> get() = listOf(accent, accent)
 }
 
 val LocalDeftlyColors = staticCompositionLocalOf { deftlyColors(dark = false, accent = Color(BrandTokens.RED)) }
@@ -96,7 +96,7 @@ fun deftlyColors(dark: Boolean, accent: Color): DeftlyColors {
             line = Color(BrandTokens.Dark.LINE),
             glass = Color(BrandTokens.Dark.SURFACE).copy(alpha = glassAlpha),
             glassStroke = Color.White.copy(alpha = 0.08f),
-            shadow = accent.copy(alpha = 0.16f),
+            shadow = Color.Black.copy(alpha = 0.32f),
         )
     } else {
         DeftlyColors(
@@ -113,7 +113,7 @@ fun deftlyColors(dark: Boolean, accent: Color): DeftlyColors {
             line = Color(BrandTokens.Light.LINE),
             glass = Color(BrandTokens.Light.SURFACE).copy(alpha = glassAlpha),
             glassStroke = Color.White.copy(alpha = 0.65f),
-            shadow = accent.copy(alpha = 0.12f),
+            shadow = Color.Black.copy(alpha = 0.08f),
         )
     }
 }
@@ -169,19 +169,20 @@ val DeftlyShapes = Shapes(
 )
 
 object DeftlyRadius {
-    val chip = 10.dp
-    val control = 16.dp
-    val card = 24.dp
-    val sheet = 32.dp
+    /** Design v3: 6 tags · 10 controls · 16 cards · 20 panels/banners. */
+    val chip = 6.dp
+    val control = 10.dp
+    val card = 16.dp
+    val sheet = 20.dp
 }
 
 /** Material 3 type scale tuned to BRAND.md (Display 40/34 · Title 28 · Headline 22 · Body 16 · Caption 13 · Micro 11). */
 val DeftlyTypography: Typography = Typography().let { t ->
     t.copy(
-        displayLarge = t.displayLarge.copy(fontSize = 40.sp, lineHeight = 46.sp, letterSpacing = (-1.0).sp, fontWeight = FontWeight.Bold),
-        displayMedium = t.displayMedium.copy(fontSize = 34.sp, lineHeight = 40.sp, letterSpacing = (-0.8).sp, fontWeight = FontWeight.Bold),
-        displaySmall = t.displaySmall.copy(fontSize = 30.sp, lineHeight = 36.sp, letterSpacing = (-0.6).sp, fontWeight = FontWeight.Bold),
-        headlineLarge = t.headlineLarge.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.5).sp, fontWeight = FontWeight.Bold),
+        displayLarge = t.displayLarge.copy(fontSize = 40.sp, lineHeight = 46.sp, letterSpacing = (-1.0).sp, fontWeight = FontWeight.SemiBold),
+        displayMedium = t.displayMedium.copy(fontSize = 34.sp, lineHeight = 40.sp, letterSpacing = (-0.8).sp, fontWeight = FontWeight.SemiBold),
+        displaySmall = t.displaySmall.copy(fontSize = 30.sp, lineHeight = 36.sp, letterSpacing = (-0.6).sp, fontWeight = FontWeight.SemiBold),
+        headlineLarge = t.headlineLarge.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.5).sp, fontWeight = FontWeight.SemiBold),
         headlineMedium = t.headlineMedium.copy(fontSize = 24.sp, lineHeight = 30.sp, letterSpacing = (-0.3).sp, fontWeight = FontWeight.SemiBold),
         headlineSmall = t.headlineSmall.copy(fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = (-0.2).sp, fontWeight = FontWeight.SemiBold),
         titleLarge = t.titleLarge.copy(fontWeight = FontWeight.SemiBold),

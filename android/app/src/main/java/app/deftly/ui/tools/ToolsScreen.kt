@@ -97,5 +97,7 @@ fun ToolHost(toolId: String?, action: String?, onBack: () -> Unit) {
         ToolId.Compressor -> CompressorScreen(action, onBack)
         ToolId.Recorder -> RecorderScreen(action, onBack)
         ToolId.Converter -> ConverterScreen(action, onBack)
+        ToolId.Notes -> app.deftly.features.notes.NotesScreen(action, onBack)
+        ToolId.PdfEditor -> app.deftly.features.pdfeditor.PdfEditorScreen(action, onBack)
     }
 }

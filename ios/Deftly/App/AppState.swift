@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 enum AppTab: Hashable {
     case home, tools, library, more, search
@@ -32,6 +33,10 @@ final class AppState {
     /// Presets handed to a tool by a deep link (e.g. `?preset=whatsapp`); the tool consumes it.
     var toolPresets: [DeftlyTool: String] = [:]
     var toast: Toast?
+    /// Documents opened from Files / Share sheet, waiting for a tool to pick them up.
+    var pendingDocuments: [DeftlyTool: URL] = [:]
+    /// Files Deftly only previews (Word documents) — shown with Quick Look.
+    var previewURL: URL?
     /// Sign-in sheet (AI features prompt to sign in).
     var showSignIn = false
     /// Plans / paywall sheet.
@@ -61,6 +66,61 @@ final class AppState {
         return true
     }
 
+    /// Opens a dashboard `href`: "/tools/<slug>", "/pricing", "deftly://…" or an https URL.
+    func open(href: String) {
+        let trimmed = href.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return }
+        let lower = trimmed.lowercased()
+        if lower == "/pricing" || lower.hasPrefix("/pricing") || lower == "deftly://pricing" || lower == "deftly://plans" {
+            showPaywall = true
+            return
+        }
+        if trimmed.hasPrefix("/") {
+            let web = APIClient.shared.webURL(String(trimmed.dropFirst()))
+            if DeepLink(url: web) != nil { _ = open(url: web) } else { UIApplication.shared.open(web) }
+            return
+        }
+        guard let url = URL(string: trimmed) else { return }
+        if open(url: url) { return }
+        if url.scheme == "https" { UIApplication.shared.open(url) }
+    }
+
+    /// A file opened in Deftly ("Open in", Files, Share extension): PDFs → PDF Studio,
+    /// images → Converter, everything else → Quick Look preview.
+    func openDocument(_ url: URL) {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        guard let copy = try? TempFiles.importCopy(of: url) else { return }
+        let type = UTType(filenameExtension: copy.pathExtension) ?? .data
+        let tool: DeftlyTool?
+        if type.conforms(to: .pdf) { tool = .pdfEditor }
+        else if type.conforms(to: .image) { tool = .converter }
+        else if type.conforms(to: .movie) { tool = .compressor }
+        else { tool = nil }
+        guard let tool else {
+            previewURL = copy
+            return
+        }
+        pendingDocuments[tool] = copy
+        selectedTab = .tools
+        toolsPath = [.tool(tool)]
+    }
+
+    func takeDocument(for tool: DeftlyTool) -> URL? {
+        pendingDocuments.removeValue(forKey: tool)
+    }
+
+    /// Files the Share extension dropped into the App Group inbox.
+    func importShareInbox() {
+        guard let inbox = DeftlyShared.shareInboxURL,
+              let files = try? FileManager.default.contentsOfDirectory(at: inbox, includingPropertiesForKeys: nil),
+              !files.isEmpty else { return }
+        for file in files.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
+            openDocument(file)
+            try? FileManager.default.removeItem(at: file)
+        }
+    }
+
     func takePreset(for tool: DeftlyTool) -> String? {
         toolPresets.removeValue(forKey: tool)
     }
@@ -77,7 +137,7 @@ final class AppState {
         }
     }
 
-    /// 😅 friendly error toast.
+    /// friendly error toast.
     func showError(_ error: Error) {
         if error is CancellationError { return }
         if let apiError = error as? DeftlyAPIError, apiError.isUnauthorized {
@@ -85,17 +145,17 @@ final class AppState {
             return
         }
         if let apiError = error as? DeftlyAPIError, apiError.isRateLimited {
-            showToast(String(localized: "😅 You're out of AI credits for now."), symbol: "sparkle", isError: true)
+            showToast(String(localized: "You're out of AI credits for now."), symbol: "sparkle", isError: true)
             showPaywall = true
             return
         }
-        showToast("😅 " + error.localizedDescription, symbol: "exclamationmark.triangle.fill", isError: true)
+        showToast(error.localizedDescription, symbol: "exclamationmark.triangle.fill", isError: true)
     }
 
     /// Gate for AI actions: signed in + feature on. Returns false (and prompts) otherwise.
     func ensureAIAvailable(_ featureOn: Bool) -> Bool {
         guard featureOn else {
-            showToast(String(localized: "😅 This AI feature is switched off right now."), symbol: "sparkle", isError: true)
+            showToast(String(localized: "This AI feature is switched off right now."), symbol: "sparkle", isError: true)
             return false
         }
         guard AuthService.shared.isSignedIn else {

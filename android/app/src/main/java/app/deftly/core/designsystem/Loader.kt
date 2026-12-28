@@ -119,7 +119,7 @@ fun LensLoader(modifier: Modifier = Modifier, size: Dp = 56.dp, dColor: Color = 
         label = "twinkle",
     )
     val orbit = rememberLoopPhase(1300, still = 0.1f)
-    val arcBrush = remember(c.gradient) { Brush.sweepGradient(listOf(c.gradientDeep, c.accent, c.gradientDeep)) }
+    val arcBrush = remember(c.accent) { androidx.compose.ui.graphics.SolidColor(c.accent) }
     Canvas(modifier.size(size).semantics { contentDescription = "Loading" }) {
         val stroke = this.size.minDimension * 0.07f
         val inset = stroke / 2f
@@ -157,7 +157,7 @@ fun LoadingState(text: String? = null, modifier: Modifier = Modifier) {
 @Composable
 fun GradientProgressRing(progress: Float, modifier: Modifier = Modifier, size: Dp = 120.dp, strokeWidth: Dp = 10.dp) {
     val c = Deftly.colors
-    val brush = remember(c.gradient) { Brush.sweepGradient(listOf(c.accent, c.gradientDeep, c.accent)) }
+    val brush = remember(c.accent) { androidx.compose.ui.graphics.SolidColor(c.accent) }
     Canvas(modifier.size(size)) {
         val stroke = strokeWidth.toPx()
         val inset = stroke / 2f
