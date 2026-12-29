@@ -2,7 +2,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button, ButtonLink } from "@/components/ui/button";
-import { SellerNote } from "@/components/legal/seller-details";
 import { Progress } from "@/components/ui/progress";
 import { useAuth } from "@/lib/client/auth";
 import { billingStatus, openBillingPortal, startCheckout, type BillingStatus } from "@/lib/client/checkout";
@@ -114,7 +113,6 @@ export function SubscriptionSection({ credits }: { credits: Credits | null }) {
         </Button>
       )}
       <ReceiptList />
-      {(paid || status.billing.webCheckout) && <SellerNote className="mt-5 border-t border-line pt-5" />}
     </div>
   );
 }
