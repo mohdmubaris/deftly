@@ -204,7 +204,7 @@ struct FormFillView: View {
                 case .choice: type = "choice"
                 default: type = "text"
                 }
-                result.append(FormFieldDTO(name: name, label: annotation.toolTip ?? name, type: type,
+                result.append(FormFieldDTO(name: name, label: (annotation.value(forAnnotationKey: PDFAnnotationKey(rawValue: "/TU")) as? String) ?? name, type: type,
                                            options: annotation.choices))
                 current[name] = annotation.widgetStringValue ?? ""
             }
