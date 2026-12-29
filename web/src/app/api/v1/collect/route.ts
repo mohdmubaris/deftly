@@ -1,4 +1,3 @@
-import { after } from "next/server";
 import { collectSchema, countersFor, deltaFor } from "@/lib/server/analytics/aggregate";
 import { enqueue, flushSoon, hashSession } from "@/lib/server/analytics/collector";
 import { countryFrom, isBot, parseUserAgent } from "@/lib/server/analytics/ua";
@@ -26,10 +25,6 @@ export const POST = route(async (req) => {
   const now = new Date();
   const counters = countersFor(body.events, { country: countryFrom(req.headers), ua: parseUserAgent(ua ?? ""), platform: body.platform });
   enqueue(deltaFor(counters, hashSession(body.sid, now), now));
-  try {
-    after(() => flushSoon());
-  } catch {
-    void flushSoon(); // outside a Next request scope (unit tests)
-  }
+  await flushSoon();
   return new Response(null, { status: 204 });
 });

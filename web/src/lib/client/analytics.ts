@@ -9,7 +9,7 @@
  * Use from any feature:  track("tool_use", { tool: "qr", action: "download" })
  *                        track("ai_use", { feature: "pdf-chat" })
  */
-export type TrackEvent = "pageview" | "tool_open" | "tool_use" | "ai_use" | "signup";
+export type TrackEvent = "pageview" | "tool_open" | "tool_use" | "ai_use" | "signup" | "ping";
 export interface TrackProps {
   path?: string;
   ref?: string;
@@ -112,7 +112,7 @@ export function track(type: TrackEvent, props: TrackProps = {}) {
     });
     listen();
     if (queue.length >= 20) flushAnalytics();
-    else timer ??= setTimeout(flushAnalytics, 1500);
+    else timer ??= setTimeout(flushAnalytics, 500);
   } catch {
     /* analytics must never break the page */
   }

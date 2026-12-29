@@ -148,3 +148,18 @@ test("a message to everyone shows up in the website's bell", async ({ page }) =>
   await expect(item).toContainText("revoked");
   expect(await feed()).not.toContain(title);
 });
+
+test("visits show up in analytics without refreshing", async ({ page, browser }) => {
+  await devSignIn(page, OWNER, "/manage");
+  await page.getByTestId("admin-nav-analytics").click();
+  const views = page.getByTestId("analytics-pageviews");
+  await expect(views).toBeVisible();
+  const before = Number((await views.innerText()).replace(/\D/g, ""));
+  const visitor = await (await browser.newContext({ userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1" })).newPage();
+  for (const p of ["/", "/pricing", "/tools"]) {
+    await Promise.all([visitor.waitForRequest((r) => r.url().includes("/api/v1/collect")), visitor.goto(p)]);
+  }
+  await expect.poll(async () => Number((await views.innerText()).replace(/\D/g, "")), { timeout: 12_000 }).toBeGreaterThanOrEqual(before + 3);
+  await expect(page.getByTestId("analytics-active-now")).not.toHaveText("0");
+  await visitor.context().close();
+});

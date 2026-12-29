@@ -20,7 +20,7 @@ export function useAdminApi() {
 }
 
 /** Stop refreshing when nobody has touched the page for this long, so a forgotten tab costs nothing. */
-const IDLE_MS = 10 * 60_000;
+const IDLE_MS = 3 * 3600_000;
 
 /**
  * Runs `fn` now and every `ms` while the tab is visible and in use. Pauses when hidden or idle and catches up on return.

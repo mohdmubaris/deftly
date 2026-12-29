@@ -6,7 +6,7 @@ import type { ParsedUA } from "./ua";
  * Anonymous, cookieless usage statistics. Events are folded into counters straight away;
  * raw events, IP addresses, user ids and emails are never stored.
  */
-export const ANALYTICS_EVENTS = ["pageview", "tool_open", "tool_use", "ai_use", "signup"] as const;
+export const ANALYTICS_EVENTS = ["pageview", "tool_open", "tool_use", "ai_use", "signup", "ping"] as const;
 export type AnalyticsEventType = (typeof ANALYTICS_EVENTS)[number];
 
 const slug = z.string().regex(/^[a-z0-9][a-z0-9._-]{0,39}$/i);
@@ -133,7 +133,8 @@ export function deltaFor(counters: AnalyticsCounters, hashedSid: string, now: Da
   const t = now.getTime();
   const m = minuteKey(now);
   return {
-    buckets: [
+    // A "still here" ping only marks the session as active; it has nothing to count.
+    buckets: !Object.keys(counters).length ? [] : [
       { grain: "minute", key: m, counters, expireAt: t + RETENTION_MS.minute },
       { grain: "hour", key: hourKey(now), counters: totalsOnly(counters), expireAt: t + RETENTION_MS.hour },
       { grain: "day", key: dayKey(now), counters, expireAt: t + RETENTION_MS.day },

@@ -1,6 +1,6 @@
 "use client";
 import { Download, FileSpreadsheet, Radio, RefreshCw } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
@@ -123,10 +123,10 @@ function MiniList({ title, rows, empty }: { title: string; rows: Row[]; empty: s
   );
 }
 
-function Tile({ label, value, display }: { label: string; value: number; display?: string }) {
+function Tile({ label, value, display, testId }: { label: string; value: number; display?: string; testId?: string }) {
   return (
     <div className="card p-4">
-      <p className="text-2xl font-semibold tabular-nums tracking-tight text-ink">{display ?? nf.format(value)}</p>
+      <p className="text-2xl font-semibold tabular-nums tracking-tight text-ink" data-testid={testId}>{display ?? nf.format(value)}</p>
       <p className="text-sm text-ink-2">{label}</p>
     </div>
   );
@@ -291,15 +291,17 @@ export function AnalyticsSection() {
   const [exporting, setExporting] = useState<null | "csv" | "xlsx">(null);
 
   const query = useMemo(() => (range === "custom" ? `range=custom&from=${from}&to=${to}` : `range=${range}`), [range, from, to]);
-  const load = useCallback(() => {
-    setLoading(true);
+  const wanted = useRef(query);
+  const load = useCallback((quiet = false) => {
+    wanted.current = query;
+    if (!quiet) setLoading(true);
     call<Report>(`/api/admin/analytics?${query}`)
-      .then((r) => (setData(r), setError(null)))
-      .catch((e: Error) => setError(e.message))
+      .then((r) => wanted.current === query && (setData(r), setError(null))) // a slow answer for the previous range is dropped
+      .catch((e: Error) => wanted.current === query && setError(e.message))
       .finally(() => setLoading(false));
   }, [call, query]);
-  // Initial load + refresh: every 15 s for the last hour, every minute otherwise (paused while hidden).
-  useVisiblePolling(load, range === "60m" ? 15_000 : 60_000, query);
+  // Loads now and every 5 s while the page is open. Cheap: the server only re-reads the current minutes.
+  useVisiblePolling(() => load(true), 5_000, query);
 
   const exportAs = async (format: "csv" | "xlsx") => {
     setExporting(format);
@@ -344,7 +346,7 @@ export function AnalyticsSection() {
           </div>
         )}
         <div className="ms-auto flex flex-wrap gap-2">
-          <Button size="sm" variant="ghost" onClick={load} disabled={loading} aria-label="Refresh">
+          <Button size="sm" variant="ghost" onClick={() => load()} disabled={loading} aria-label="Refresh">
             {loading ? <LensLoader size={16} /> : <RefreshCw className="h-4 w-4" />}
           </Button>
           <Button size="sm" variant="secondary" onClick={() => exportAs("csv")} disabled={!!exporting} data-testid="analytics-export-csv">
@@ -366,7 +368,7 @@ export function AnalyticsSection() {
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Tile label="Visits" value={t!.visits} />
-            <Tile label="Pageviews" value={t!.pageviews} />
+            <Tile label="Pageviews" value={t!.pageviews} testId="analytics-pageviews" />
             <Tile label="Tool opens" value={t!.toolOpens} />
             <Tile label="Tool uses" value={t!.toolUses} />
             <Tile label="AI uses" value={t!.aiUses} />
