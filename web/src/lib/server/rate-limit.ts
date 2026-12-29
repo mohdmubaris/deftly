@@ -10,7 +10,11 @@ const hits = (g.__snapdeftRate ??= new Map());
 
 /** Google's own front-end proxies. Not rentable by Google Cloud customers, so callers can't pose as one. */
 const googleProxies = new BlockList();
-for (const [net, bits] of [["66.249.80.0", 20], ["74.125.0.0", 16], ["64.233.160.0", 19], ["72.14.192.0", 18], ["209.85.128.0", 17], ["216.239.32.0", 19]] as const) googleProxies.addSubnet(net, bits, "ipv4");
+const GOOGLE_V4 = [
+  ["64.233.160.0", 19], ["66.102.0.0", 20], ["66.249.64.0", 19], ["72.14.192.0", 18], ["74.125.0.0", 16], ["108.177.0.0", 17], ["142.250.0.0", 15],
+  ["172.217.0.0", 16], ["172.253.0.0", 16], ["173.194.0.0", 16], ["192.178.0.0", 15], ["209.85.128.0", 17], ["216.58.192.0", 19], ["216.239.32.0", 19],
+] as const;
+for (const [net, bits] of GOOGLE_V4) googleProxies.addSubnet(net, bits, "ipv4");
 googleProxies.addSubnet("2001:4860::", 32, "ipv6");
 const isGoogleProxy = (ip: string) => {
   const v = isIP(ip);

@@ -165,6 +165,7 @@ describe("client address", () => {
     // Through Firebase Hosting: skip the one Google proxy, but never further, so a made-up address can't win.
     expect(clientIp(r("6.6.6.6, 203.0.113.9, 66.249.93.225"))).toBe("203.0.113.9");
     expect(clientIp(r("6.6.6.6, 66.249.93.1, 66.249.93.225"))).toBe("66.249.93.1");
+    expect(clientIp(r("203.0.113.9,142.250.32.99"))).toBe("203.0.113.9");
     expect(clientIp(r("66.249.93.225"))).toBe("66.249.93.225");
     expect(clientIp(r("1.1.1.1, 203.0.113.9"))).toBe("203.0.113.9");
     expect(clientIp(r("203.0.113.9"))).toBe("203.0.113.9");
