@@ -36,7 +36,7 @@ nonisolated enum PDFProcessing {
         var texts: [String] = []
         for index in 0..<document.pageCount {
             guard let page = document.page(at: index) else { texts.append(""); continue }
-            let existing = (page.string ??").trimmingCharacters(in: .whitespacesAndNewlines)
+            let existing = (page.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
             if !existing.isEmpty || !ocrIfNeeded {
                 texts.append(existing)
                 continue

@@ -56,7 +56,7 @@ private struct NotesRoot: View {
                         context.insert(note)
                         editingNote = note
                     } else {
-                        let todo = TodoItem(title:")
+                        let todo = TodoItem(title: "")
                         context.insert(todo)
                         editingTodo = todo
                     }

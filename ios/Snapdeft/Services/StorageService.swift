@@ -38,7 +38,7 @@ final class StorageService {
     }
 
     private init() {
-        preferredLocation = StorageLocation(rawValue: UserDefaults.standard.string(forKey: PrefKey.storageLocation) ??") ?? .device
+        preferredLocation = StorageLocation(rawValue: UserDefaults.standard.string(forKey: PrefKey.storageLocation) ?? "") ?? .device
     }
 
     var iCloudAvailable: Bool { iCloudRoot != nil }

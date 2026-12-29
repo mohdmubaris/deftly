@@ -112,7 +112,7 @@ struct PDFChatView: View {
         input = ""
         messages.append(ChatMessage(role: "user", content: trimmed))
         let history = Array(messages.suffix(12))
-        messages.append(ChatMessage(role: "assistant", content:"))
+        messages.append(ChatMessage(role: "assistant", content: ""))
         let index = messages.count - 1
         streaming = true
         streamTask = Task {

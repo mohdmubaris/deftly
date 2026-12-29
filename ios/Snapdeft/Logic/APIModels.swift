@@ -196,9 +196,9 @@ nonisolated struct RemoteConfig: Codable, Equatable, Sendable {
         static func greeting(_ template: String, name: String?) -> String {
             let t = template.isEmpty ? Content().appGreeting : template
             if let name, !name.isEmpty { return t.replacingOccurrences(of: "{name}", with: name) }
-            var out = t.replacingOccurrences(of: ", {name}", with:")
-                .replacingOccurrences(of: " {name}", with:")
-                .replacingOccurrences(of: "{name}", with:")
+            var out = t.replacingOccurrences(of: ", {name}", with: "")
+                .replacingOccurrences(of: " {name}", with: "")
+                .replacingOccurrences(of: "{name}", with: "")
             while out.contains("") { out = out.replacingOccurrences(of: "  ", with: "") }
             return out.trimmingCharacters(in: .whitespaces)
         }
@@ -581,7 +581,7 @@ nonisolated enum Base64URL {
         data.base64EncodedString()
             .replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_")
-            .replacingOccurrences(of: "=", with:")
+            .replacingOccurrences(of: "=", with: "")
     }
 
     static func decode(_ string: String) -> Data? {

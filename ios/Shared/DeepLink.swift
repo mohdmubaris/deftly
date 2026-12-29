@@ -16,7 +16,7 @@ nonisolated enum DeepLink: Equatable, Sendable {
 
         if scheme == SnapdeftShared.urlScheme {
             // snapdeft://tool/scanner → host = "tool", path = "/scanner"
-            let host = (url.host ??").lowercased()
+            let host = (url.host ?? "").lowercased()
             let parts = url.path.split(separator: "/").map { String($0).lowercased() }
             switch host {
             case "tool", "tools":

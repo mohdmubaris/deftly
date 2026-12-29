@@ -164,7 +164,7 @@ struct RecordingDetailView: View {
                 Button { Task { await summarize() } } label: {
                     HStack { AILabel(title: "Summary & action items"); Spacer() }
                 }
-                .disabled((item.transcript ??").isEmpty)
+                .disabled((item.transcript ?? "").isEmpty)
             } header: {
                 Text("Transcript")
             } footer: {
@@ -193,7 +193,7 @@ struct RecordingDetailView: View {
                     } else {
                         ForEach(segments, id: \.self) { segment in
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("\(segment.speaker ??") · \(TimeFormat.clock(segment.start))")
+                                Text("\(segment.speaker ?? "") · \(TimeFormat.clock(segment.start))")
                                     .font(.caption.weight(.semibold)).foregroundStyle(theme.accentColor)
                                 Text(segment.text).font(.callout).textSelection(.enabled)
                             }
@@ -309,7 +309,7 @@ struct RecordingDetailView: View {
 
     private func export(_ ext: String) {
         let text = TranscriptExport.markdown(title: item.title, date: item.createdAt, summary: item.summary,
-                                             actions: summary?.actionItems?.map(\.task) ?? [], transcript: item.transcript ??")
+                                             actions: summary?.actionItems?.map(\.task) ?? [], transcript: item.transcript ?? "")
         let base = FileNaming.sanitize(item.title.isEmpty ? "Transcript" : item.title)
         let url = TempFiles.url(named: "\(base).\(ext)")
         do {

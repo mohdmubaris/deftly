@@ -12,7 +12,7 @@ env:
   - variable: NEXT_PUBLIC_SITE_URL
     value: https://snapdeft.com
   - variable: SUPER_ADMIN_EMAILS
-    value: mohdmubaris1@gmail.com
+    value: owner@example.com # set the real address in the hosting console, never here
     availability: [RUNTIME]
   - variable: SNAPDEFT_ENCRYPTION_KEY
     secret: snapdeft-encryption-key

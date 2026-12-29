@@ -67,7 +67,7 @@ Tab bar: **Home** · **Tools** · **Library** · **More** (+ search role tab on 
 
 ## Admin dashboard (web, `/manage` — deliberately unlinked; bookmark it)
 
-Access: only **super-admins** from server env `SUPER_ADMIN_EMAILS` (initially `mohdmubaris1@gmail.com`)
+Access: only **super-admins** from server env `SUPER_ADMIN_EMAILS`
 plus admins they add in the dashboard. Every request is verified server-side with the Firebase ID
 token; the email must be verified.
 

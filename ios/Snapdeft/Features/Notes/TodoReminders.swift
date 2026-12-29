@@ -16,7 +16,7 @@ enum TodoReminders {
     private static let todoPrefix = "snapdeft.todo."
 
     static var sound: ReminderSound {
-        get { ReminderSound(rawValue: UserDefaults.standard.string(forKey: soundKey) ??") ?? .chime }
+        get { ReminderSound(rawValue: UserDefaults.standard.string(forKey: soundKey) ?? "") ?? .chime }
         set { UserDefaults.standard.set(newValue.rawValue, forKey: soundKey) }
     }
 

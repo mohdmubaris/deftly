@@ -15,8 +15,8 @@ struct LibraryView: View {
             guard !search.isEmpty else { return true }
             return item.title.localizedCaseInsensitiveContains(search)
                 || item.note.localizedCaseInsensitiveContains(search)
-                || (item.payload ??").localizedCaseInsensitiveContains(search)
-                || (item.transcript ??").localizedCaseInsensitiveContains(search)
+                || (item.payload ?? "").localizedCaseInsensitiveContains(search)
+                || (item.transcript ?? "").localizedCaseInsensitiveContains(search)
         }
     }
 
@@ -185,7 +185,7 @@ struct SearchView: View {
         guard !query.isEmpty else { return [] }
         return items.filter {
             $0.title.localizedCaseInsensitiveContains(query) || $0.note.localizedCaseInsensitiveContains(query)
-                || ($0.payload ??").localizedCaseInsensitiveContains(query)
+                || ($0.payload ?? "").localizedCaseInsensitiveContains(query)
         }
     }
 

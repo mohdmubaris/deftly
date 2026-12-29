@@ -311,7 +311,7 @@ struct ScanResultSheet: View {
                 Button {
                     if let link = offer.url, let url = URL(string: link) { openURL(url) }
                 } label: {
-                    LabeledContent(offer.store, value: offer.price.map { String(format: "%.2f %@", $0, offer.currency ??") } ?? "—")
+                    LabeledContent(offer.store, value: offer.price.map { String(format: "%.2f %@", $0, offer.currency ?? "") } ?? "—")
                 }
             }
             ForEach(lookup.searchLinks ?? [], id: \.self) { link in
