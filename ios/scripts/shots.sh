@@ -17,12 +17,18 @@ one() { # device name, prefix, looks
     xcrun simctl ui "$id" appearance "$look"
     for place in home library settings tools/scanner tools/qr tools/background tools/compressor tools/recorder tools/converter tools/notes tools/pdf-editor; do
       xcrun simctl launch --terminate-running-process "$id" com.snapdeft -onboarded YES -shot "$place" >/dev/null
-      sleep 7
+      sleep 14
       xcrun simctl io "$id" screenshot "shots/$2-$look-${place#tools/}.png" >/dev/null 2>&1
+      xcrun simctl spawn "$id" launchctl list | grep -q com.snapdeft || echo "NOT RUNNING after opening: $place"
     done
   done
   xcrun simctl shutdown "$id"
 }
-one "Pro Max" iphone "light dark"
+one "Pro Max" iphone "light"
 one "iPad Pro 13" ipad "light"
 ls -la shots
+# Any crash, with the line it happened on.
+for f in ~/Library/Logs/DiagnosticReports/Snapdeft*; do
+  [ -f "$f" ] || continue
+  cp "$f" shots/; echo "CRASH: $f"
+done

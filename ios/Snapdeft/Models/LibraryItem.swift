@@ -133,7 +133,7 @@ final class LibraryStore {
 
     private init() {
         let schema = Schema([LibraryItem.self])
-        if AppPreferences.historySyncEnabled {
+        if AppPreferences.historySyncEnabled, FileManager.default.ubiquityIdentityToken != nil {
             let cloud = ModelConfiguration(schema: schema, cloudKitDatabase: .private(SnapdeftShared.iCloudContainerID))
             if let c = try? ModelContainer(for: schema, configurations: [cloud]) {
                 container = c

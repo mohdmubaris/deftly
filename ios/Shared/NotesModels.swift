@@ -86,13 +86,19 @@ nonisolated enum NotesStore {
 
     private static func makeContainer() -> ModelContainer {
         let schema = Schema([Note.self, TodoItem.self])
-        let group = ModelConfiguration.GroupContainer.identifier(SnapdeftShared.appGroupID)
-        if iCloudSyncEnabled {
-            let cloud = ModelConfiguration("Notes", schema: schema, groupContainer: group,
+        // SwiftData stops the app when the App Group or iCloud isn't in the app's signature (a build installed
+        // by hand), so the place is worked out here: the shared folder, or else the app's own.
+        let fm = FileManager.default
+        let folder = fm.containerURL(forSecurityApplicationGroupIdentifier: SnapdeftShared.appGroupID)?
+            .appending(path: "Library/Application Support", directoryHint: .isDirectory) ?? URL.applicationSupportDirectory
+        try? fm.createDirectory(at: folder, withIntermediateDirectories: true)
+        let file = folder.appending(path: "Notes.store")
+        if iCloudSyncEnabled, fm.ubiquityIdentityToken != nil {
+            let cloud = ModelConfiguration("Notes", schema: schema, url: file,
                                            cloudKitDatabase: .private(SnapdeftShared.iCloudContainerID))
             if let c = try? ModelContainer(for: schema, configurations: [cloud]) { return c }
         }
-        let local = ModelConfiguration("Notes", schema: schema, groupContainer: group, cloudKitDatabase: .none)
+        let local = ModelConfiguration("Notes", schema: schema, url: file, cloudKitDatabase: .none)
         if let c = try? ModelContainer(for: schema, configurations: [local]) { return c }
         let memory = ModelConfiguration("Notes", schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         return try! ModelContainer(for: schema, configurations: [memory])
