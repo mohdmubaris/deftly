@@ -80,3 +80,13 @@ test("the tools come before the banners", async ({ page }) => {
   const top = (sel: string) => page.locator(sel).first().evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
   expect(await top("#tools")).toBeLessThan(await top('[data-testid="promo-banners"]'));
 });
+
+test("the page doesn't zoom on phones", async ({ page }) => {
+  await page.goto("/sign-in");
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute("content", /maximum-scale=1.*user-scalable=no/);
+  if ((page.viewportSize()?.width ?? 1280) >= 768) return;
+  // iPhones zoom in when a text box is smaller than 16px
+  for (const id of ["auth-email", "auth-password", "newsletter-email"]) {
+    expect(await page.getByTestId(id).first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize)), id).toBeGreaterThanOrEqual(16);
+  }
+});

@@ -21,12 +21,24 @@ function AccentGuard() {
   return null;
 }
 
+/** iPhones ignore "no zoom" page settings for pinching, so the gesture is stopped here. */
+function NoPageZoom() {
+  useEffect(() => {
+    const stop = (e: Event) => e.preventDefault();
+    const events = ["gesturestart", "gesturechange"];
+    events.forEach((n) => document.addEventListener(n, stop, { passive: false }));
+    return () => events.forEach((n) => document.removeEventListener(n, stop));
+  }, []);
+  return null;
+}
+
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider>
       <ConfigProvider>
         <AuthProvider>
           <AccentGuard />
+          <NoPageZoom />
           {children}
           <ThemedToaster />
         </AuthProvider>
