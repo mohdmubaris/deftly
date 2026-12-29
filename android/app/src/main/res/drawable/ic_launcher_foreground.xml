@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Logo v2 (DESIGN.md): white D + sparkles, scaled 78% about the centre (66dp safe zone). -->
+<!-- Logo v2 (DESIGN.md): white S + sparkles, scaled 64% about the centre (66dp safe zone). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -8,17 +8,16 @@
     <group
         android:pivotX="512"
         android:pivotY="512"
-        android:scaleX="0.78"
-        android:scaleY="0.78">
+        android:scaleX="0.64"
+        android:scaleY="0.64">
         <path
             android:fillColor="#FFFFFFFF"
-            android:fillType="evenOdd"
-            android:pathData="M322,272H502A240,240 0,0 1,502 752H322Q282,752 282,712V312Q282,272 322,272ZM418,392H502A120,120 0,0 1,502 632H418Q402,632 402,616V408Q402,392 418,392Z" />
+            android:pathData="M632 312H409A147 147 0 0 0 409 606H555A39 39 0 0 1 555 684H302Q274 684 274 712V764Q274 792 302 792H555A147 147 0 0 0 555 498H409A39 39 0 0 1 409 420H632Q660 420 660 392V340Q660 312 632 312Z" />
         <path
             android:fillColor="#FFFFFFFF"
-            android:pathData="M742,150Q762.2,241.8 854,262Q762.2,282.2 742,374Q721.8,282.2 630,262Q721.8,241.8 742,150Z" />
+            android:pathData="M772,104Q791.9,226.1 914,246Q791.9,265.9 772,388Q752.1,265.9 630,246Q752.1,226.1 772,104Z" />
         <path
             android:fillColor="#FFFFFFFF"
-            android:pathData="M858,340Q867.4,382.6 910,392Q867.4,401.4 858,444Q848.6,401.4 806,392Q848.6,382.6 858,340Z" />
+            android:pathData="M884,364Q891.8,412.2 940,420Q891.8,427.8 884,476Q876.2,427.8 828,420Q876.2,412.2 884,364Z" />
     </group>
 </vector>

@@ -1,51 +1,34 @@
 import SwiftUI
 
-/// The Snapdeft "D" (geometry from BRAND.md, 1024-unit canvas, even-odd fill).
-/// When `cropped` is true the shape fills its rect with just the mark's bounds
-/// (x 282…742, y 272…752); otherwise it uses the full icon canvas.
-nonisolated struct SnapdeftDShape: Shape {
-    var cropped: Bool = true
-
-    static let markBounds = CGRect(x: 282, y: 272, width: 460, height: 480)
-
+/// The Snapdeft "S" on the full 1024-unit icon canvas (geometry from BRAND.md).
+nonisolated struct SnapdeftSShape: Shape {
     func path(in rect: CGRect) -> Path {
-        let source = cropped ? Self.markBounds : CGRect(x: 0, y: 0, width: 1024, height: 1024)
-        let scale = min(rect.width / source.width, rect.height / source.height)
-        let dx = rect.midX - source.midX * scale
-        let dy = rect.midY - source.midY * scale
+        let scale = min(rect.width, rect.height) / 1024
+        let dx = rect.midX - 512 * scale
+        let dy = rect.midY - 512 * scale
         func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x * scale + dx, y: y * scale + dy) }
 
+        // `clockwise` follows SwiftUI's flipped axis: true draws counter-clockwise on screen.
         var path = Path()
-        // Outer D
-        path.move(to: p(322, 272))
-        path.addLine(to: p(502, 272))
-        path.addArc(center: p(502, 512), radius: 240 * scale,
-                    startAngle: .degrees(-90), endAngle: .degrees(90), clockwise: false)
-        path.addLine(to: p(322, 752))
-        path.addQuadCurve(to: p(282, 712), control: p(282, 752))
-        path.addLine(to: p(282, 312))
-        path.addQuadCurve(to: p(322, 272), control: p(282, 272))
-        path.closeSubpath()
-        // Counter
-        path.move(to: p(418, 392))
-        path.addLine(to: p(502, 392))
-        path.addArc(center: p(502, 512), radius: 120 * scale,
-                    startAngle: .degrees(-90), endAngle: .degrees(90), clockwise: false)
-        path.addLine(to: p(418, 632))
-        path.addQuadCurve(to: p(402, 616), control: p(402, 632))
-        path.addLine(to: p(402, 408))
-        path.addQuadCurve(to: p(418, 392), control: p(402, 392))
+        path.move(to: p(632, 312))
+        path.addLine(to: p(409, 312))
+        path.addArc(center: p(409, 459), radius: 147 * scale, startAngle: .degrees(-90), endAngle: .degrees(90), clockwise: true)
+        path.addLine(to: p(555, 606))
+        path.addArc(center: p(555, 645), radius: 39 * scale, startAngle: .degrees(-90), endAngle: .degrees(90), clockwise: false)
+        path.addLine(to: p(302, 684))
+        path.addQuadCurve(to: p(274, 712), control: p(274, 684))
+        path.addLine(to: p(274, 764))
+        path.addQuadCurve(to: p(302, 792), control: p(274, 792))
+        path.addLine(to: p(555, 792))
+        path.addArc(center: p(555, 645), radius: 147 * scale, startAngle: .degrees(90), endAngle: .degrees(-90), clockwise: true)
+        path.addLine(to: p(409, 498))
+        path.addArc(center: p(409, 459), radius: 39 * scale, startAngle: .degrees(90), endAngle: .degrees(-90), clockwise: false)
+        path.addLine(to: p(632, 420))
+        path.addQuadCurve(to: p(660, 392), control: p(660, 420))
+        path.addLine(to: p(660, 340))
+        path.addQuadCurve(to: p(632, 312), control: p(660, 312))
         path.closeSubpath()
         return path
-    }
-
-    /// Lens rect (circle cx=508 cy=512 r=64) in the same coordinate space as `path(in:)`.
-    func lensRect(in rect: CGRect) -> CGRect {
-        let source = cropped ? Self.markBounds : CGRect(x: 0, y: 0, width: 1024, height: 1024)
-        let scale = min(rect.width / source.width, rect.height / source.height)
-        let dx = rect.midX - source.midX * scale
-        let dy = rect.midY - source.midY * scale
-        return CGRect(x: (508 - 64) * scale + dx, y: (512 - 64) * scale + dy, width: 128 * scale, height: 128 * scale)
     }
 }
 
@@ -69,7 +52,7 @@ nonisolated struct SparkleShape: Shape {
     }
 }
 
-/// Logo v2 mark: white D with a big sparkle at its top-right and a smaller one beside it.
+/// Logo v2 mark: white S with a big sparkle at its top-right and a smaller one beside it.
 /// Drawn on the full 1024 canvas proportions so sparkles never clip.
 struct SnapdeftMark: View {
     var color: Color = .white
@@ -81,19 +64,19 @@ struct SnapdeftMark: View {
             let side = min(geo.size.width, geo.size.height)
             let u = side / 1024
             ZStack(alignment: .topLeading) {
-                SnapdeftDShape(cropped: false)
-                    .fill(color, style: FillStyle(eoFill: true))
+                SnapdeftSShape()
+                    .fill(color)
                     .frame(width: side, height: side)
                 SparkleShape()
                     .fill(color)
-                    .frame(width: 190 * u, height: 190 * u)
+                    .frame(width: 284 * u, height: 284 * u)
                     .scaleEffect(sparkleScale)
-                    .position(x: 742 * u, y: 268 * u)
+                    .position(x: 772 * u, y: 246 * u)
                 SparkleShape()
                     .fill(color)
-                    .frame(width: 92 * u, height: 92 * u)
+                    .frame(width: 112 * u, height: 112 * u)
                     .scaleEffect(sparkleScale)
-                    .position(x: 862 * u, y: 392 * u)
+                    .position(x: 884 * u, y: 420 * u)
             }
             .frame(width: side, height: side)
             .frame(maxWidth: .infinity, maxHeight: .infinity)

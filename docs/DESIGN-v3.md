@@ -28,7 +28,7 @@ Tool colours (flat solid tile, white line icon): scanner #c8283a, qr #2357d6, ba
 - Radius: 6 tags, 10 controls, 16 cards, 20 panels/banners.
 - Icons: one line set (lucide on web, SF Symbols on iOS, Material Symbols Rounded on Android), stroke ~1.75. No emoji in UI.
 - No gradients, glows, coloured shadows or blobs. Shadows neutral and small.
-- Logo: the same mark, flat — solid accent tile, white D + AI sparkle. No gradient, no animation.
+- Logo: the same mark, flat — solid accent tile, white S + AI sparkle. No gradient, no animation.
 - Desktop gutters: 5% of the viewport (`wrap` utility). Phones 20, tablets 32.
 
 ## Motion

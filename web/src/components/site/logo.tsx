@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils/cn";
 
-export const D_PATH = "M322 272H502A240 240 0 0 1 502 752H322Q282 752 282 712V312Q282 272 322 272ZM418 392H502A120 120 0 0 1 502 632H418Q402 632 402 616V408Q402 392 418 392Z";
+export const S_PATH = "M632 312H409A147 147 0 0 0 409 606H555A39 39 0 0 1 555 684H302Q274 684 274 712V764Q274 792 302 792H555A147 147 0 0 0 555 498H409A39 39 0 0 1 409 420H632Q660 420 660 392V340Q660 312 632 312Z";
 
 /** 4-point AI sparkle as an SVG path (concave star), centred on cx/cy with radius r. */
 export const sparklePath = (cx: number, cy: number, r: number, k = 0.14) => {
@@ -9,7 +9,7 @@ export const sparklePath = (cx: number, cy: number, r: number, k = 0.14) => {
 };
 
 /**
- * The Snapdeft mark, flat: one solid tile in the accent colour with the white D and AI sparkle.
+ * The Snapdeft mark, flat: one solid tile in the accent colour with the white S and AI sparkle.
  * `animated` makes the sparkles twinkle (off under Reduce Motion).
  * `themed` follows the user's chosen colour; otherwise the brand red.
  */
@@ -17,7 +17,7 @@ export function LogoMark({ size = 32, className, themed = true, animated = false
   return (
     <span aria-hidden className={cn("inline-block shrink-0 overflow-hidden rounded-[22.5%]", className)} style={{ width: size, height: size, background: themed ? "var(--accent)" : "#C8283A" }}>
       <svg viewBox="0 0 1024 1024" width={size} height={size} className="block">
-        <path fill="#FFFFFF" fillRule="evenodd" d={D_PATH} transform="translate(-28 40)" />
+        <path fill="#FFFFFF" d={S_PATH} />
         <g className={animated ? "logo-sparkle origin-[772px_246px] animate-twinkle" : undefined}>
           <path fill="#FFFFFF" d={sparklePath(772, 246, 142)} />
         </g>

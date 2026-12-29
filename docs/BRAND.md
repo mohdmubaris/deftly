@@ -9,32 +9,19 @@ file/video compressor, voice recorder with transcription, and image converter.
 
 ## Logo
 
-The mark is a bold geometric **"D"** with a white **lens** in its counter, on a black tile — it reads
-as a camera lens (scan), a record button (voice) and a "focus" dot at the same time. Flat, three
-colours (black, red, white), legible at 16 px.
+The mark is a bold geometric white **"S"** with a 4-point sparkle at its top right and a smaller one
+beside it, on a flat red tile (`#C8283A`). In-app the tile follows the user's chosen colour; store icons use brand red.
 
-| File | Use |
-|---|---|
-| `brand/snapdeft-icon.svg` | Rounded black tile, red D, white lens — website, docs, social |
-| `brand/snapdeft-icon-square.svg` | Full-bleed square — iOS AppIcon source (iOS applies its own mask) |
-| `brand/snapdeft-icon-dark.svg` | Dark-appearance app icon (pure black, brighter red #FF3B52) |
-| `brand/snapdeft-icon-red.svg` | Alternate: red tile, white D, black lens (marketing only) |
-| `brand/snapdeft-mark-red.svg` / `-white.svg` / `-mono.svg` | Mark only (transparent) |
-| `brand/exports/*.png` | Rasters for App Store, Play Store, favicons, adaptive icon, OG image |
+Sources are `brand/*.svg`, rasters are `brand/exports/*.png`; both come from `brand/scripts/export.mjs`.
 
-Geometry (1024-unit canvas, `fill-rule="evenodd"`):
+Geometry (1024-unit canvas):
 
 ```
-D:    M322 272H502A240 240 0 0 1 502 752H322Q282 752 282 712V312Q282 272 322 272Z
-      M418 392H502A120 120 0 0 1 502 632H418Q402 632 402 616V408Q402 392 418 392Z
-Lens: circle cx=508 cy=512 r=64
+S:        M632 312H409A147 147 0 0 0 409 606H555A39 39 0 0 1 555 684H302Q274 684 274 712V764Q274 792 302 792H555A147 147 0 0 0 555 498H409A39 39 0 0 1 409 420H632Q660 420 660 392V340Q660 312 632 312Z
+Sparkles: centre 772,246 radius 142 · centre 884,420 radius 56 (85% opacity)
 ```
 
-Android adaptive icon: background `#0B0B0C`, foreground = red D (#E5243B) + white lens scaled to 78%
-around the centre (fits the 66 dp safe zone); monochrome layer = mark in a single colour.
-In-app, the D follows the user's chosen colour; store icons always use brand red.
-
-Clear space = the lens diameter on every side.
+Android launcher layers scale the mark to 64% around the centre (66 dp safe zone).
 
 ## Colour — red & black
 
@@ -103,7 +90,7 @@ Scale (pt/sp): Display 40/34 · Title 28 · Headline 22 · Body 17 (iOS) / 16 ·
 - Springs everywhere (iOS `.smooth`/`.bouncy`, Compose `spring(dampingRatio = 0.8f)`, web `motion` springs).
 - Durations: micro 120 ms · standard 220 ms · emphasised 380 ms. Respect Reduce Motion on all platforms.
 - **Loading:** the *Snapdeft lens loader* — the spark lens pulses (scale 0.82↔1.0) while a 270° arc
-  painted with the signature gradient orbits the D. Lists use a soft shimmer skeleton.
+  painted with the signature gradient orbits the S. Lists use a soft shimmer skeleton.
 - **Loops (keep them slow and calm):** dark-red/red/light-red "aurora" blobs drifting (20 s), the
   signature gradient panning across primary buttons and headline text (8 s), a conic gradient ring
   rotating around hero devices/cards (14 s), ripple rings on "live" dots, glow pulse on the main CTA,

@@ -34,8 +34,8 @@ Every AI feature shows a **4-point sparkle star** next to its label (SF Symbol `
 with "AI" in the red gradient. Free features show nothing extra. Users should be able to tell at a glance what uses AI.
 
 ## Logo v2
-Rounded-square tile with the red → dark-red gradient (top-left to bottom-right), a white "D" (same D path as v1),
-and a **white 4-point sparkle star** at the top-right of the D (the AI hint), with a smaller sparkle beside it.
+Rounded-square tile with the red → dark-red gradient (top-left to bottom-right), a white "S" (path in BRAND.md),
+and a **white 4-point sparkle star** at the top-right of the S (the AI hint), with a smaller sparkle beside it.
 The lens dot is gone. Files: `brand/snapdeft-icon.svg` and the PNG exports. Its proportions are set in `brand/scripts/export.mjs`.
 
 ## Splash screens

@@ -65,8 +65,7 @@ export function toSvg(m: Matrix, o: RenderOptions): string {
   );
 }
 
-/** The Snapdeft mark, drawn in a unit box (black tile, red D, white lens). */
+/** The Snapdeft mark in a unit box: red tile, white S and sparkles. */
 export const SNAPDEFT_MARK_SVG =
-  `<g transform="scale(${1 / 1024})"><rect width="1024" height="1024" rx="230" fill="#0B0B0C"/>` +
-  `<path fill="#E5243B" fill-rule="evenodd" d="M322 272H502A240 240 0 0 1 502 752H322Q282 752 282 712V312Q282 272 322 272ZM418 392H502A120 120 0 0 1 502 632H418Q402 632 402 616V408Q402 392 418 392Z"/>` +
-  `<circle cx="508" cy="512" r="64" fill="#FFFFFF"/></g>`;
+  `<g transform="scale(${1 / 1024})"><rect width="1024" height="1024" rx="230" fill="#C8283A"/>` +
+  `<path fill="#FFFFFF" d="M632 312H409A147 147 0 0 0 409 606H555A39 39 0 0 1 555 684H302Q274 684 274 712V764Q274 792 302 792H555A147 147 0 0 0 555 498H409A39 39 0 0 1 409 420H632Q660 420 660 392V340Q660 312 632 312ZM772 104Q791.9 226.1 914 246Q791.9 265.9 772 388Q752.1 265.9 630 246Q752.1 226.1 772 104ZM884 364Q891.8 412.2 940 420Q891.8 427.8 884 476Q876.2 427.8 828 420Q876.2 412.2 884 364Z"/></g>`;

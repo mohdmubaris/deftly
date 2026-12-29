@@ -3,12 +3,11 @@
 import sharp from 'sharp';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
-// Brand: red → dark red gradient, black, white. No light red.
+// Flat brand tile #C8283A, as in the website header; black, white.
 export const RED = '#E5243B', RED_DEEP = '#7A0A16', BLACK = '#0B0B0C', PAPER = '#F8F5F4', WHITE = '#FFFFFF';
-// 1024-unit geometry. The "D" spans x 282–742, y 272–752 and is shifted (-28, +40) to make room for the sparkle.
-export const D_PATH =
-  'M322 272H502A240 240 0 0 1 502 752H322Q282 752 282 712V312Q282 272 322 272Z' +
-  'M418 392H502A120 120 0 0 1 502 632H418Q402 632 402 616V408Q402 392 418 392Z';
+// 1024-unit geometry. The "S" spans x 262–702, y 312–792, leaving room for the sparkle at the top right.
+export const S_PATH =
+  'M632 312H409A147 147 0 0 0 409 606H555A39 39 0 0 1 555 684H302Q274 684 274 712V764Q274 792 302 792H555A147 147 0 0 0 555 498H409A39 39 0 0 1 409 420H632Q660 420 660 392V340Q660 312 632 312Z';
 export const SPARKLES = [{ cx: 772, cy: 246, r: 142, o: 1 }, { cx: 884, cy: 420, r: 56, o: 0.85 }];
 const sparkle = (cx, cy, r, k = 0.14) => {
   const q = r * k;
@@ -16,9 +15,9 @@ const sparkle = (cx, cy, r, k = 0.14) => {
 };
 const GRAD = `<defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${RED}"/><stop offset="1" stop-color="${RED_DEEP}"/></linearGradient></defs>`;
 const mark = (fg = WHITE) =>
-  `<path fill="${fg}" fill-rule="evenodd" d="${D_PATH}" transform="translate(-28 40)"/>` +
+  `<path fill="${fg}" d="${S_PATH}"/>` +
   SPARKLES.map((s) => `<path fill="${fg}" fill-opacity="${s.o}" d="${sparkle(s.cx, s.cy, s.r)}"/>`).join('');
-const svg = (inner, { bg = 'url(#t)', rx = 0, size = 1024 } = {}) =>
+const svg = (inner, { bg = '#C8283A', rx = 0, size = 1024 } = {}) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="${size}" height="${size}">${GRAD}` +
   (bg ? `<rect width="1024" height="1024" rx="${rx}" fill="${bg}"/>` : '') + inner + `</svg>`;
 
@@ -46,14 +45,14 @@ await Promise.all([
   png(files['snapdeft-icon-square.svg'], 180, 'apple-touch-icon-180.png'),
   png(files['snapdeft-icon.svg'], 48, 'favicon-48.png'),
   png(files['snapdeft-icon.svg'], 32, 'favicon-32.png'),
-  // Android adaptive foreground (mark inside the 66dp safe zone); background = the red gradient
-  png(svg(`<g transform="translate(512 512) scale(0.7) translate(-512 -512)">${mark()}</g>`, { bg: null }), 432, 'android-adaptive-foreground-432.png'),
+  // Android adaptive foreground (mark inside the 66dp safe zone); background = flat brand red
+  png(svg(`<g transform="translate(512 512) scale(0.64) translate(-512 -512)">${mark()}</g>`, { bg: null }), 432, 'android-adaptive-foreground-432.png'),
   png(svg('', {}), 432, 'android-adaptive-background-432.png'),
   // Splash artwork (white mark, transparent) for iOS launch screen / Android splash
   png(svg(mark(), { bg: null }), 512, 'splash-mark-512.png'),
 ]);
 
-const tile = (x, y, scale) => `<g transform="translate(${x} ${y}) scale(${scale})"><rect width="1024" height="1024" rx="230" fill="url(#t)"/>${mark()}</g>`;
+const tile = (x, y, scale) => `<g transform="translate(${x} ${y}) scale(${scale})"><rect width="1024" height="1024" rx="230" fill="#C8283A"/>${mark()}</g>`;
 const lockup = (w, h, scale, textSize, bg, fg) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${GRAD}` +
   `<rect width="${w}" height="${h}" fill="${bg}"/>${tile(h * 0.18, (h - 1024 * scale) / 2, scale)}` +

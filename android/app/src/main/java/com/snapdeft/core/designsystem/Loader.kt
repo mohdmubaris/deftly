@@ -22,7 +22,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -35,24 +34,21 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/** Logo geometry (BRAND.md D path, DESIGN.md v2 sparkles) on a 1024-unit canvas. */
+/** Logo geometry (BRAND.md S path, DESIGN.md v2 sparkles) on a 1024-unit canvas. */
 object LogoGeometry {
     const val CANVAS = 1024f
-    const val D_PATH =
-        "M322 272H502A240 240 0 0 1 502 752H322Q282 752 282 712V312Q282 272 322 272Z" +
-            "M418 392H502A120 120 0 0 1 502 632H418Q402 632 402 616V408Q402 392 418 392Z"
+    const val S_PATH =
+        "M632 312H409A147 147 0 0 0 409 606H555A39 39 0 0 1 555 684H302Q274 684 274 712V764Q274 792 302 792H555A147 147 0 0 0 555 498H409A39 39 0 0 1 409 420H632Q660 420 660 392V340Q660 312 632 312Z"
 
-    /** Big 4-point sparkle at the D's top-right, and a smaller one beside it. */
-    val SPARKLE_BIG = Triple(742f, 262f, 112f)
-    val SPARKLE_SMALL = Triple(858f, 392f, 52f)
+    /** Big 4-point sparkle at the S's top-right, and a smaller one beside it. */
+    val SPARKLE_BIG = Triple(772f, 246f, 142f)
+    val SPARKLE_SMALL = Triple(884f, 420f, 56f)
 
-    val dPath: Path by lazy {
-        PathParser().parsePathString(D_PATH).toPath().apply { fillType = PathFillType.EvenOdd }
-    }
+    val sPath: Path by lazy { PathParser().parsePathString(S_PATH).toPath() }
 
     /** A 4-point star (concave sides) centred at (cx, cy) with outer radius r. */
     fun sparkle(cx: Float, cy: Float, r: Float): Path = Path().apply {
-        val k = r * 0.18f
+        val k = r * 0.14f
         moveTo(cx, cy - r)
         quadraticTo(cx + k, cy - k, cx + r, cy)
         quadraticTo(cx + k, cy + k, cx, cy + r)
@@ -63,7 +59,7 @@ object LogoGeometry {
 }
 
 /**
- * Draws the v2 mark (white D + sparkles) fitted into the DrawScope. [twinkle] scales the sparkles
+ * Draws the v2 mark (white S + sparkles) fitted into the DrawScope. [twinkle] scales the sparkles
  * (loader / splash); [markScale] scales the whole mark.
  */
 fun DrawScope.drawSnapdeftMark(color: Color, twinkle: Float = 1f, padding: Float = 0f, markScale: Float = 1f) {
@@ -73,7 +69,7 @@ fun DrawScope.drawSnapdeftMark(color: Color, twinkle: Float = 1f, padding: Float
     val top = (size.height - LogoGeometry.CANVAS * k) / 2f
     translate(left, top) {
         scale(k, k, pivot = Offset.Zero) {
-            drawPath(LogoGeometry.dPath, color)
+            drawPath(LogoGeometry.sPath, color)
             val (bx, by, br) = LogoGeometry.SPARKLE_BIG
             val (sx, sy, sr) = LogoGeometry.SPARKLE_SMALL
             drawPath(LogoGeometry.sparkle(bx, by, br * twinkle), color)
@@ -82,7 +78,7 @@ fun DrawScope.drawSnapdeftMark(color: Color, twinkle: Float = 1f, padding: Float
     }
 }
 
-/** The Snapdeft logo v2: red → dark-red gradient tile, white D, white sparkles. */
+/** The Snapdeft logo v2: red → dark-red gradient tile, white S, white sparkles. */
 @Composable
 fun SnapdeftLogo(
     modifier: Modifier = Modifier,
@@ -106,7 +102,7 @@ fun SnapdeftLogo(
 
 /**
  * The Snapdeft loader: the mark's sparkles twinkle while an arc painted with the signature gradient
- * orbits the D.
+ * orbits the S.
  */
 @Composable
 fun LensLoader(modifier: Modifier = Modifier, size: Dp = 56.dp, dColor: Color = Snapdeft.colors.accent) {
