@@ -47,7 +47,7 @@ export function Sheet({ open, onClose, title, children, wide, testId }: { open: 
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 40 }}
             transition={{ type: "spring", stiffness: 420, damping: 36 }}
             className={cn(
-              "relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[28px] border border-line bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-lg sm:rounded-[20px] sm:p-6",
+              "relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[28px] glass p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:rounded-[28px] sm:p-6",
               wide ? "sm:max-w-2xl" : "sm:max-w-lg",
             )}
           >

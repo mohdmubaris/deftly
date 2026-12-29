@@ -219,7 +219,7 @@ export function SettingsEditor({ view, owner }: { view: View; owner: boolean }) 
         </>
       )}
       {dirty && (
-        <div className="glass fixed inset-x-3 bottom-4 z-40 mx-auto flex max-w-xl animate-rise items-center justify-between gap-3 rounded-full border border-line px-4 py-2.5 sm:inset-x-auto sm:start-1/2 sm:w-[520px] sm:-translate-x-1/2 rtl:sm:translate-x-1/2">
+        <div className="glass fixed inset-x-3 bottom-4 z-40 mx-auto flex max-w-xl animate-rise items-center justify-between gap-3 rounded-full px-4 py-2.5 sm:inset-x-auto sm:start-1/2 sm:w-[520px] sm:-translate-x-1/2 rtl:sm:translate-x-1/2">
           <span className="text-sm font-medium text-ink">You have unsaved changes</span>
           <div className="flex gap-2">
             <Button size="sm" variant="ghost" onClick={() => setDraft(structuredClone(data.settings))}>

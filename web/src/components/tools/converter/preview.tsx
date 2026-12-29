@@ -28,7 +28,7 @@ export interface PreviewData {
 export function LivePreview({ data, busy, crop, cropping, onCrop }: { data: PreviewData | null; busy: boolean; crop: CropSpec; cropping: boolean; onCrop: (c: CropSpec) => void }) {
   if (!data) {
     return (
-      <div className="grid aspect-[4/3] place-items-center rounded-[12px] border border-dashed border-line bg-surface-2 p-6 text-center text-sm text-ink-3">
+      <div className="grid aspect-[4/3] place-items-center rounded-[18px] border border-dashed border-line bg-surface-2 p-6 text-center text-sm text-ink-3">
         {busy ? "Getting the preview ready…" : "Your first image shows up here with every edit applied, live."}
       </div>
     );
@@ -61,7 +61,7 @@ export function LivePreview({ data, busy, crop, cropping, onCrop }: { data: Prev
 
 function Panel({ src, label, busy }: { src: string; label: string; busy?: boolean }) {
   return (
-    <figure className="relative grid aspect-square place-items-center overflow-hidden rounded-[12px] border border-line bg-surface-2 p-2">
+    <figure className="relative grid aspect-square place-items-center overflow-hidden rounded-[18px] border border-line bg-surface-2 p-2">
       {/* eslint-disable-next-line @next/next/no-img-element -- local preview */}
       <img src={src} alt={label} className={cn("max-h-full max-w-full rounded-lg object-contain", busy && "opacity-60")} />
       <figcaption className="absolute start-2 top-2 rounded-full bg-surface/90 px-2 py-0.5 text-[11px] font-semibold text-ink">{label}</figcaption>
@@ -72,7 +72,7 @@ function Panel({ src, label, busy }: { src: string; label: string; busy?: boolea
 function Compare({ before, after, ratio, busy }: { before: string; after: string; ratio: number; busy: boolean }) {
   const [pos, setPos] = useState(50);
   return (
-    <div className="relative overflow-hidden rounded-[12px] border border-line bg-surface-2" style={{ aspectRatio: String(Math.max(0.4, Math.min(2.5, ratio))) }}>
+    <div className="relative overflow-hidden rounded-[18px] border border-line bg-surface-2" style={{ aspectRatio: String(Math.max(0.4, Math.min(2.5, ratio))) }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- local preview */}
       <img src={before} alt="Before" className="absolute inset-0 h-full w-full object-contain" />
       {/* eslint-disable-next-line @next/next/no-img-element -- local preview */}
@@ -169,7 +169,7 @@ function CropEditor({ src, w, h, crop, onCrop }: { src: string; w: number; h: nu
   const corner = "absolute h-5 w-5 rounded-full border-2 border-surface bg-accent shadow touch-none";
 
   return (
-    <div className="rounded-[12px] border border-line bg-surface-2 p-3">
+    <div className="rounded-[18px] border border-line bg-surface-2 p-3">
       <div ref={box} className="relative mx-auto w-full touch-none select-none" style={{ aspectRatio: `${w} / ${h}`, maxHeight: 480, maxWidth: `${(480 * w) / h}px` }} onPointerMove={move} onPointerUp={end} onPointerCancel={end}>
         {/* eslint-disable-next-line @next/next/no-img-element -- local preview */}
         <img src={src} alt="Crop preview" className="absolute inset-0 h-full w-full rounded-lg" draggable={false} />

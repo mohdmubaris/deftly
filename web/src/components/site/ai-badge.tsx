@@ -20,7 +20,7 @@ export function AiBadge({ className, credits, label = "AI", onAccent }: { classN
       title={credits ? `Uses ${credits} AI credit${credits === 1 ? "" : "s"}` : "Uses AI credits"}
       className={cn(
         onAccent ? "bg-white/15 text-white" : "bg-accent-tint text-accent",
-        "inline-flex items-center gap-1 rounded-[6px] px-1.5 py-0.5 align-middle text-xs font-medium",
+        "inline-flex items-center gap-1 rounded-[8px] px-1.5 py-0.5 align-middle text-xs font-medium",
         className,
       )}
     >

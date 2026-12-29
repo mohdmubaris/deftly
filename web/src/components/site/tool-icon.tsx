@@ -30,7 +30,7 @@ export const TOOL_COLORS: Record<ToolId, string> = {
 
 /** Flat tool icon: solid colour tile, white line icon. */
 export function ToolIcon({ id, size = "md", className }: { id: ToolId; hue?: string; size?: "sm" | "md" | "lg"; className?: string }) {
-  const box = { sm: "h-8 w-8 rounded-[8px]", md: "h-11 w-11 rounded-[11px]", lg: "h-14 w-14 rounded-[10px]" }[size];
+  const box = { sm: "h-8 w-8 rounded-[10px]", md: "h-11 w-11 rounded-[14px]", lg: "h-14 w-14 rounded-[18px]" }[size];
   const icon = { sm: "h-4 w-4", md: "h-[22px] w-[22px]", lg: "h-7 w-7" }[size];
   const Icon = TOOL_ICONS[id] ?? ScanText;
   return (
@@ -43,7 +43,7 @@ export function ToolIcon({ id, size = "md", className }: { id: ToolId; hue?: str
 /** Feature icon used in content lists: accent-tinted tile with the icon in the accent colour. */
 export function FeatureIcon({ icon: Icon, className }: { icon: LucideIcon; className?: string }) {
   return (
-    <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-accent-tint text-accent", className)} aria-hidden>
+    <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-[14px] bg-accent-tint text-accent", className)} aria-hidden>
       <Icon className="h-5 w-5" strokeWidth={1.75} />
     </span>
   );

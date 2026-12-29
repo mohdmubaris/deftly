@@ -213,8 +213,8 @@ export function OcrTool() {
   const n = countOf(source);
   return (
     <div className="space-y-5">
-      <div className="flex items-center gap-3 rounded-[12px] border border-line bg-surface p-3">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[10px] bg-accent/10 text-accent">
+      <div className="flex items-center gap-3 rounded-[18px] border border-line bg-surface p-3">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-accent/10 text-accent">
           {source.kind === "pdf" ? <FileText className="h-5 w-5" /> : <ImageIcon className="h-5 w-5" />}
         </span>
         <div className="min-w-0 flex-1">

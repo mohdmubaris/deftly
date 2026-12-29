@@ -233,7 +233,7 @@ export function BrushEditor({
     <div className="space-y-3" data-testid="bg-brush">
       <div
         ref={boxRef}
-        className={cn("relative mx-auto touch-none select-none overflow-hidden rounded-[20px] border border-line", tool === "pan" ? "cursor-grab" : "cursor-none")}
+        className={cn("relative mx-auto touch-none select-none overflow-hidden rounded-[28px] border border-line", tool === "pan" ? "cursor-grab" : "cursor-none")}
         style={{ aspectRatio: `${ratio}`, width: `min(100%, calc(60vh * ${ratio.toFixed(4)}))`, ...CHECKER_STYLE }}
         onPointerDown={onDown}
         onPointerMove={onMove}

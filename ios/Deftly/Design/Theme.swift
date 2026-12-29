@@ -19,14 +19,14 @@ nonisolated enum Palette {
     static let black = Color(hex: 0x1C1A17)
 }
 
-/// Corner radii (BRAND.md): chips 10 · controls 16 · cards 24 · sheets 32.
+/// Corner radii (BRAND.md): chips 10 · controls 14 · cards 24 · sheets 28.
 nonisolated enum Radius {
     static let tag: CGFloat = 6
     static let chip: CGFloat = 10
-    static let control: CGFloat = 10
-    static let card: CGFloat = 16
-    static let banner: CGFloat = 20
-    static let sheet: CGFloat = 20
+    static let control: CGFloat = 14
+    static let card: CGFloat = 24
+    static let banner: CGFloat = 28
+    static let sheet: CGFloat = 28
 }
 
 /// Live theme (accent preset / custom colour / appearance), persisted in the App Group so

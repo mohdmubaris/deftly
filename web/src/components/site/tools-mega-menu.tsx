@@ -56,8 +56,12 @@ export function ToolsMegaMenu() {
         type="button"
         aria-expanded={open}
         aria-controls="tools-mega-menu"
-        onClick={() => setOpen((v) => !v)}
-        className={cn("flex items-center gap-1 rounded-[8px] px-3 py-1.5 text-sm transition-colors", active || open ? "bg-surface-2 text-ink" : "text-ink-2 hover:text-ink")}
+        onClick={(e) => {
+          // Hovering already opened it, so a mouse click must not close it again. Touch and keyboard toggle.
+          const mouse = (e.nativeEvent as PointerEvent).pointerType === "mouse";
+          setOpen((v) => mouse || !v);
+        }}
+        className={cn("flex items-center gap-1 rounded-[12px] px-3 py-1.5 text-sm transition-colors", active || open ? "bg-surface-2 text-ink" : "text-ink-2 hover:text-ink")}
         data-testid="tools-menu"
       >
         Tools
@@ -74,7 +78,7 @@ export function ToolsMegaMenu() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
             transition={{ duration: 0.22, ease: EASE }}
-            className="absolute inset-x-0 top-[calc(100%+8px)] z-50 overflow-hidden rounded-[16px] bg-surface shadow-[0_0_0_1px_var(--line),0_24px_48px_-16px_rgb(0_0_0/0.18)]"
+            className="absolute inset-x-0 top-[calc(100%+8px)] z-50 overflow-hidden glass rounded-[24px]"
           >
             <div className="grid lg:grid-cols-[1fr_280px]">
               <motion.ul
@@ -87,9 +91,9 @@ export function ToolsMegaMenu() {
                   const Icon = TOOL_ICONS[t.id];
                   return (
                     <motion.li key={t.id} variants={{ hidden: { opacity: 0, y: reduce ? 0 : 6 }, show: { opacity: 1, y: 0, transition: { duration: 0.28, ease: EASE } } }}>
-                      <Link href={`/tools/${t.slug}`} className="group flex h-full gap-3 rounded-[12px] p-3 transition-colors hover:bg-surface-2" data-testid={`mega-${t.id}`}>
+                      <Link href={`/tools/${t.slug}`} className="group flex h-full gap-3 rounded-[18px] p-3 transition-colors hover:bg-surface-2" data-testid={`mega-${t.id}`}>
                         <span
-                          className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] text-white transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:-rotate-6"
+                          className="grid h-10 w-10 shrink-0 place-items-center rounded-[14px] text-white transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:-rotate-6"
                           style={{ background: TOOL_COLORS[t.id] }}
                         >
                           <Icon className="h-5 w-5" strokeWidth={1.75} />
@@ -107,7 +111,7 @@ export function ToolsMegaMenu() {
                 })}
               </motion.ul>
 
-              <div className="hidden border-s border-line bg-paper p-5 lg:block">
+              <div className="hidden border-s border-line p-5 lg:block">
                 <p className="text-[13px] text-ink-3">Popular conversions</p>
                 <ul className="mt-2 grid grid-cols-2 gap-x-3">
                   {POPULAR.map(([slug, label]) => (
@@ -118,8 +122,8 @@ export function ToolsMegaMenu() {
                     </li>
                   ))}
                 </ul>
-                <Link href="/download" className="group mt-5 flex items-center gap-3 rounded-[12px] border border-line bg-surface p-3 transition-colors hover:border-line-strong">
-                  <span className="relative grid h-12 w-9 shrink-0 place-items-center overflow-hidden rounded-[8px] bg-ink text-paper">
+                <Link href="/download" className="group mt-5 flex items-center gap-3 rounded-[18px] border border-line bg-surface p-3 transition-colors hover:border-line-strong">
+                  <span className="relative grid h-12 w-9 shrink-0 place-items-center overflow-hidden rounded-[10px] bg-ink text-paper">
                     <Smartphone className="h-4 w-4" strokeWidth={1.75} />
                     <span className="anim-scan absolute inset-x-0 top-0 h-px bg-accent [--scan-h:46px]" aria-hidden />
                   </span>

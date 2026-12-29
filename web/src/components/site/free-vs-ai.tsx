@@ -24,7 +24,7 @@ const AI = [
 export function FreeVsAi() {
   return (
     <section className="wrap pb-20 sm:pb-24" aria-labelledby="free-vs-ai">
-      <div className="grid overflow-hidden rounded-[20px] border border-line bg-surface lg:grid-cols-[1.3fr_1fr]">
+      <div className="grid overflow-hidden rounded-[28px] border border-line bg-surface lg:grid-cols-[1.3fr_1fr]">
         <div className="p-6 sm:p-10">
           <p className="text-sm text-ink-2">Free, unlimited</p>
           <h2 id="free-vs-ai" className="mt-2 text-[28px] font-medium leading-tight tracking-[-0.02em] text-ink sm:text-[32px]">

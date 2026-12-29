@@ -94,7 +94,7 @@ export function TrimPanel({ blob, url, onTrimmed }: { blob: Blob; url: string; o
 
   return (
     <details
-      className="mt-4 rounded-[12px] border border-line p-4"
+      className="mt-4 rounded-[18px] border border-line p-4"
       open={open}
       onToggle={(e) => {
         const isOpen = e.currentTarget.open;

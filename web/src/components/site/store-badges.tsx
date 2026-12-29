@@ -28,7 +28,7 @@ function Badge({ href, top, bottom, icon, testId }: { href: string | null; top: 
       </span>
     </>
   );
-  const cls = "inline-flex h-12 items-center gap-2.5 rounded-[10px] bg-ink px-4 text-paper transition-opacity duration-150 hover:opacity-90";
+  const cls = "inline-flex h-12 items-center gap-2.5 rounded-[14px] bg-ink px-4 text-paper transition-opacity duration-150 hover:opacity-90";
   return href ? (
     <a href={href} target="_blank" rel="noopener noreferrer" className={cls} data-testid={testId}>
       {inner}
@@ -53,7 +53,7 @@ export function StoreBadges({ className, showPc = true }: { className?: string; 
 
 export function PcSoonBadge({ className }: { className?: string }) {
   return (
-    <span data-testid="badge-pc" className={cn("inline-flex h-12 items-center gap-2.5 rounded-[10px] border border-line-strong px-4 text-ink", className)}>
+    <span data-testid="badge-pc" className={cn("inline-flex h-12 items-center gap-2.5 rounded-[14px] border border-line-strong px-4 text-ink", className)}>
       <Monitor className="h-5 w-5 opacity-70" strokeWidth={1.5} />
       <span className="text-start leading-tight">
         <span className="block text-[11px] opacity-70">Launching soon</span>

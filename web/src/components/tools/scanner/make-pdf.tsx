@@ -150,7 +150,7 @@ export function MakePdf() {
             data-testid="makepdf-item"
             {...itemProps(i)}
             className={cn(
-              "group relative flex cursor-grab flex-col overflow-hidden rounded-[12px] border bg-surface transition active:cursor-grabbing",
+              "group relative flex cursor-grab flex-col overflow-hidden rounded-[18px] border bg-surface transition active:cursor-grabbing",
               dragging === i ? "opacity-40" : "",
               over === i && dragging !== i ? "border-accent ring-4 ring-accent/15" : "border-line",
             )}

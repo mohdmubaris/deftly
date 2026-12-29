@@ -12,7 +12,7 @@ const tones = {
 
 export function Badge({ tone = "accent", className, children }: { tone?: keyof typeof tones; className?: string; children: ReactNode }) {
   return (
-    <span className={cn("inline-flex items-center gap-1 rounded-[6px] px-2 py-0.5 text-xs font-medium", tones[tone], className)}>
+    <span className={cn("inline-flex items-center gap-1 rounded-[8px] px-2 py-0.5 text-xs font-medium", tones[tone], className)}>
       {children}
     </span>
   );

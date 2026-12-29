@@ -143,7 +143,7 @@ export function HistoryTab() {
       ) : (
         <ul className="space-y-2" data-testid="qr-history-list">
           {rows.map(({ rec, kind }) => (
-            <li key={rec.id} className="rounded-[12px] border border-line bg-surface p-4" data-testid="qr-history-item">
+            <li key={rec.id} className="rounded-[18px] border border-line bg-surface p-4" data-testid="qr-history-item">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-1.5">

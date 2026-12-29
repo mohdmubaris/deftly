@@ -42,7 +42,7 @@ function Gate({ title, text, children }: { title: string; text: string; children
   return (
     <div className="grid min-h-dvh place-items-center px-5">
       <div className="card w-full max-w-md p-8 text-center" data-testid="admin-gate">
-        <span className="mx-auto grid h-11 w-11 place-items-center rounded-[10px] bg-accent-tint text-accent">
+        <span className="mx-auto grid h-11 w-11 place-items-center rounded-[14px] bg-accent-tint text-accent">
           <Lock className="h-5 w-5" strokeWidth={1.75} />
         </span>
         <h1 className="mt-4 text-xl font-medium text-ink">{title}</h1>
@@ -123,7 +123,7 @@ export function AdminApp() {
                 data-testid={`admin-nav-${s.id}`}
                 aria-current={current.id === s.id ? "page" : undefined}
                 className={cn(
-                  "flex h-9 shrink-0 items-center gap-2.5 rounded-[8px] px-3 text-sm transition-colors",
+                  "flex h-9 shrink-0 items-center gap-2.5 rounded-[12px] px-3 text-sm transition-colors",
                   current.id === s.id ? "bg-surface-2 text-ink" : "text-ink-2 hover:text-ink",
                 )}
               >
@@ -132,7 +132,7 @@ export function AdminApp() {
             ))}
           </nav>
           <div className="relative mt-auto hidden space-y-2 pt-6 lg:block">
-            <Link href="/" className="flex items-center gap-2 rounded-[8px] px-3 py-2 text-sm text-ink-3 transition-colors hover:text-ink">
+            <Link href="/" className="flex items-center gap-2 rounded-[12px] px-3 py-2 text-sm text-ink-3 transition-colors hover:text-ink">
               <ChevronLeft className="h-4 w-4" /> Back to site
             </Link>
           </div>

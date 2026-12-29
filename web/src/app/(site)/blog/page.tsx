@@ -22,7 +22,7 @@ export default function BlogPage() {
       <h1 className="max-w-3xl text-balance text-4xl font-medium leading-[1.1] tracking-[-0.025em] text-ink sm:text-[52px]">Get any file into the shape you need</h1>
       <nav aria-label="Topics" className="no-scrollbar -mx-5 mt-7 flex gap-1.5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
         {categories.map((c) => (
-          <a key={c.id} href={`#${c.id}`} className="shrink-0 rounded-[8px] border border-line bg-surface px-3 py-1.5 text-sm text-ink-2 transition-colors hover:border-line-strong hover:text-ink">
+          <a key={c.id} href={`#${c.id}`} className="shrink-0 rounded-[12px] border border-line bg-surface px-3 py-1.5 text-sm text-ink-2 transition-colors hover:border-line-strong hover:text-ink">
             {c.label}
           </a>
         ))}

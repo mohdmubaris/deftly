@@ -293,7 +293,7 @@ function FieldControl({ field: f, value, by, onChange }: { field: Field; value: 
 
   if (f.type === "checkbox") {
     return (
-      <div className={cn("rounded-[12px] border border-line p-3", f.multiline && "sm:col-span-2")} data-testid="form-field" data-field-name={f.name}>
+      <div className={cn("rounded-[18px] border border-line p-3", f.multiline && "sm:col-span-2")} data-testid="form-field" data-field-name={f.name}>
         <Switch checked={value === true} onChange={onChange} label={f.label} disabled={f.readOnly} />
         {badge}
       </div>

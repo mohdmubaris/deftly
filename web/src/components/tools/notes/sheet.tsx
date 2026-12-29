@@ -42,7 +42,7 @@ export function Sheet({ open, onClose, title, children, className, style }: { op
             transition={{ type: "spring", stiffness: 420, damping: 36 }}
             onMouseDown={(e) => e.stopPropagation()}
             style={style}
-            className={cn("relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[20px] border border-line bg-surface p-5 shadow-lg sm:max-w-lg sm:rounded-[20px] sm:p-6", className)}
+            className={cn("relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[28px] glass p-5 sm:max-w-lg sm:rounded-[28px] sm:p-6", className)}
           >
             <button type="button" onClick={onClose} aria-label="Close" className="absolute end-4 top-4 grid h-9 w-9 place-items-center rounded-full text-ink-2 hover:bg-black/5 dark:hover:bg-white/10">
               <X className="h-5 w-5" />

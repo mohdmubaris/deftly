@@ -36,10 +36,10 @@ export function PlansPanel({ draft, set }: { draft: Settings; set: SetFn }) {
           </div>
         </div>
         <Field label="Free plan — perks (one per line)" htmlFor="pl-free">
-          <textarea id="pl-free" rows={4} className="w-full rounded-[10px] border border-line bg-surface p-3 text-sm text-ink" value={p.freePerks.join("\n")} onChange={(e) => set((s) => void (s.plans.freePerks = lines(e.target.value)))} />
+          <textarea id="pl-free" rows={4} className="w-full rounded-[14px] border border-line bg-surface p-3 text-sm text-ink" value={p.freePerks.join("\n")} onChange={(e) => set((s) => void (s.plans.freePerks = lines(e.target.value)))} />
         </Field>
         {(["plus", "pro"] as const).map((id) => (
-          <fieldset key={id} className="grid gap-4 rounded-[12px] border border-line p-4">
+          <fieldset key={id} className="grid gap-4 rounded-[18px] border border-line p-4">
             <legend className="px-1 text-sm font-medium text-ink">{p[id].name}</legend>
             <div className="grid gap-4 sm:grid-cols-4">
               <Field label="Name" htmlFor={`pl-${id}-n`}>
@@ -59,7 +59,7 @@ export function PlansPanel({ draft, set }: { draft: Settings; set: SetFn }) {
               <Input id={`pl-${id}-t`} value={p[id].tagline} onChange={(e) => set((s) => void (s.plans[id].tagline = e.target.value))} />
             </Field>
             <Field label="Perks (one per line)" htmlFor={`pl-${id}-p`}>
-              <textarea id={`pl-${id}-p`} rows={4} className="w-full rounded-[10px] border border-line bg-surface p-3 text-sm text-ink" value={p[id].perks.join("\n")} onChange={(e) => set((s) => void (s.plans[id].perks = lines(e.target.value)))} />
+              <textarea id={`pl-${id}-p`} rows={4} className="w-full rounded-[14px] border border-line bg-surface p-3 text-sm text-ink" value={p[id].perks.join("\n")} onChange={(e) => set((s) => void (s.plans[id].perks = lines(e.target.value)))} />
             </Field>
           </fieldset>
         ))}
@@ -83,7 +83,7 @@ export function PromosPanel({ draft, set }: { draft: Settings; set: SetFn }) {
     <Panel title="Promo banners" description="The swipeable cards on the home page and in the apps. Up to 8.">
       <div className="grid gap-4" data-testid="admin-promos">
         {promos.map((p, i) => (
-          <div key={i} className="grid gap-3 rounded-[12px] border border-line p-4">
+          <div key={i} className="grid gap-3 rounded-[18px] border border-line p-4">
             <div className="flex items-center gap-3">
               <Emoji3D name={p.emoji} size={40} />
               <Switch checked={p.enabled} onChange={(v) => set((s) => void (s.promos[i].enabled = v))} label={p.title || "Untitled banner"} />
@@ -168,7 +168,7 @@ export function ContentPanel({ draft, set }: { draft: Settings; set: SetFn }) {
           {text("heroHighlight", "Headline — red gradient part", 40)}
         </div>
         <Field label="Intro text" htmlFor="ct-sub">
-          <textarea id="ct-sub" rows={3} maxLength={280} className="w-full rounded-[10px] border border-line bg-surface p-3 text-sm text-ink" value={c.heroSubtitle} onChange={(e) => set((s) => void (s.content.heroSubtitle = e.target.value))} />
+          <textarea id="ct-sub" rows={3} maxLength={280} className="w-full rounded-[14px] border border-line bg-surface p-3 text-sm text-ink" value={c.heroSubtitle} onChange={(e) => set((s) => void (s.content.heroSubtitle = e.target.value))} />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
           {text("ctaPrimary", "Main button", 30)}
@@ -176,14 +176,14 @@ export function ContentPanel({ draft, set }: { draft: Settings; set: SetFn }) {
         </div>
         <p className="text-sm font-medium text-ink">Questions & answers</p>
         {c.faq.map((f, i) => (
-          <div key={i} className="grid gap-2 rounded-[12px] border border-line p-3">
+          <div key={i} className="grid gap-2 rounded-[18px] border border-line p-3">
             <div className="flex gap-2">
               <Input aria-label={`Question ${i + 1}`} maxLength={120} value={f.q} onChange={(e) => set((s) => void (s.content.faq[i].q = e.target.value))} />
               <Button size="sm" variant="ghost" className="text-danger" aria-label={`Delete question ${i + 1}`} onClick={() => set((s) => void s.content.faq.splice(i, 1))}>
                 <Trash className="h-4 w-4" />
               </Button>
             </div>
-            <textarea aria-label={`Answer ${i + 1}`} rows={3} maxLength={600} className="w-full rounded-[10px] border border-line bg-surface p-3 text-sm text-ink" value={f.a} onChange={(e) => set((s) => void (s.content.faq[i].a = e.target.value))} />
+            <textarea aria-label={`Answer ${i + 1}`} rows={3} maxLength={600} className="w-full rounded-[14px] border border-line bg-surface p-3 text-sm text-ink" value={f.a} onChange={(e) => set((s) => void (s.content.faq[i].a = e.target.value))} />
           </div>
         ))}
         {c.faq.length < 12 && (

@@ -4,7 +4,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Design v3 ("unslop"): quiet warm-paper neutrals, one accent used rarely, flat everywhere.
+ * Design v3 ("unslop"): quiet warm-paper neutrals, one accent used rarely, soft corners, glass only on floating layers.
  * World: a work desk — paper, a scanner bed, a phone. Signature: mono "before → after" size readouts.
  */
 :root {
@@ -30,8 +30,12 @@
   --success: #16843f;
   --warning: #9a6700;
   --danger: #c8283a;
-  --glass: var(--surface);
+  /* Glass is only for things that float over content. The backdrop is dimmed/lifted so text keeps ≥ 4.5:1. */
+  --glass: rgb(255 255 255 / 0.86);
   --glass-line: var(--line);
+  --glass-edge: rgb(255 255 255 / 0.8);
+  --glass-filter: blur(20px) saturate(1.5) brightness(1.08);
+  --glass-shadow: 0 16px 40px -12px rgb(28 26 23 / 0.16);
   --shadow-tint: rgb(0 0 0 / 0.06);
   --grad-accent: none;
   color-scheme: light;
@@ -51,8 +55,11 @@
   --success: #4cc38a;
   --warning: #e0a43a;
   --danger: #e5484d;
-  --glass: var(--surface);
-  --glass-line: var(--line);
+  --glass: rgb(32 30 28 / 0.74);
+  --glass-line: rgb(238 234 228 / 0.1);
+  --glass-edge: rgb(255 255 255 / 0.07);
+  --glass-filter: blur(20px) saturate(1.4) brightness(0.55);
+  --glass-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.5);
   --shadow-tint: rgb(0 0 0 / 0.4);
   color-scheme: dark;
 }
@@ -90,10 +97,12 @@
   --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --radius-chip: 6px;
-  --radius-control: 10px;
-  --radius-card: 16px;
-  --radius-sheet: 20px;
+  --radius-chip: 8px;
+  --radius-control: 14px;
+  --radius-card: 24px;
+  --radius-sheet: 28px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
   /* v3 caps weights at 600 so every older "font-bold/extrabold" call site reads calm */
   --font-weight-bold: 600;
   --font-weight-extrabold: 600;
@@ -168,14 +177,34 @@ body {
 }
 ::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 @layer components {
-  /* v3: no glass, no glow — solid surface + hairline + small neutral shadow */
-  .glass {
-    background: var(--surface);
-    box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgb(0 0 0 / 0.06);
+  /* Bar with menus inside it: the glass sits on ::before, because a backdrop-filter on the bar
+     itself would stop the menus nested in it from blurring the page. */
+  .glass-bar { isolation: isolate; }
+  .glass-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    box-shadow: 0 0 0 1px var(--glass-line), inset 0 1px 0 var(--glass-edge);
   }
+  .glass-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    border-radius: inherit;
+    box-shadow: var(--glass-shadow);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .glass-bar.is-raised::after { opacity: 1; }
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -186,7 +215,7 @@ body {
     background: linear-gradient(90deg, var(--surface-2) 25%, color-mix(in oklab, var(--surface-2) 60%, var(--surface)) 50%, var(--surface-2) 75%);
     background-size: 200% 100%;
     animation: var(--animate-shimmer);
-    border-radius: 8px;
+    border-radius: 12px;
   }
   /* Legacy names kept so older screens stay flat: solid accent, no gradients */
   .bg-grad, .bg-grad-animated { background-color: var(--accent); background-image: none; }
@@ -215,8 +244,8 @@ body {
   .article li + li { margin-top: 0.45em; }
   .article li::marker { color: var(--ink-3); }
   .article code { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface-2); border-radius: 4px; padding: 0.1em 0.35em; }
-  .article blockquote { background: var(--surface-2); border-radius: 12px; padding: 16px 20px; font-size: 16px; }
-  .article .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .article blockquote { background: var(--surface-2); border-radius: 18px; padding: 16px 20px; font-size: 16px; }
+  .article .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; }
   .article table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
   .article th, .article td { padding: 10px 14px; text-align: start; vertical-align: top; min-width: 120px; }
   .article th { color: var(--ink); font-weight: 500; background: var(--surface-2); }
@@ -233,6 +262,22 @@ body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Frosted layer for menus, dialogs, sheets and floating bars */
+@utility glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: 0 0 0 1px var(--glass-line), inset 0 1px 0 var(--glass-edge), var(--glass-shadow);
+}
+
+/* Solid instead of glass when the person asks for less transparency or the browser can't blur */
+@media (prefers-reduced-transparency: reduce) {
+  :root, .dark { --glass: var(--surface); --glass-filter: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root, .dark { --glass: var(--surface); }
 }
 
 @utility no-scrollbar {

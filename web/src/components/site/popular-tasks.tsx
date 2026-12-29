@@ -41,7 +41,7 @@ export function PopularTasks() {
           <ul className="reveal-children mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {CONVERT.map(([slug, label]) => (
               <li key={slug}>
-                <Link href={`/convert/${slug}`} className="group flex h-10 items-center justify-between rounded-[10px] border border-line bg-surface px-3 text-sm text-ink transition-colors hover:border-line-strong">
+                <Link href={`/convert/${slug}`} className="group flex h-10 items-center justify-between rounded-[14px] border border-line bg-surface px-3 text-sm text-ink transition-colors hover:border-line-strong">
                   {label}
                   <ArrowRight className="h-3.5 w-3.5 text-ink-3 transition-transform duration-150 group-hover:translate-x-0.5 rtl:-scale-x-100" strokeWidth={1.75} />
                 </Link>

@@ -58,7 +58,7 @@ export function Panel({ title, description, actions, children }: { title: string
 
 export function ErrorNote({ error }: { error: string | null }) {
   if (!error) return null;
-  return <p className="rounded-[12px] bg-danger/10 p-4 text-sm text-danger">{error}</p>;
+  return <p className="rounded-[18px] bg-danger/10 p-4 text-sm text-danger">{error}</p>;
 }
 
 export const when = (iso: string | null | undefined) => (iso ? new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)) : "—");

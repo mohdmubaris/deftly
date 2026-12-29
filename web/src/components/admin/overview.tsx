@@ -47,7 +47,7 @@ export function Overview({ me, go }: { me: AdminMe; go: (s: string) => void }) {
             <Stat icon={<ShieldCheck className="h-6 w-6" />} label="Extra admins" value={data.admins} />
           </>
         ) : (
-          [0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="skeleton h-36 rounded-[16px]" />)
+          [0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="skeleton h-36 rounded-[24px]" />)
         )}
       </div>
       {warnings.length > 0 && (

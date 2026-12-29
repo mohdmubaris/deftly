@@ -256,7 +256,7 @@ function AddTodo({ listId, view }: { listId: string; view: TodoView }) {
   };
   return (
     <form
-      className="flex flex-col gap-2 rounded-[16px] border border-line bg-surface p-2 shadow-sm sm:flex-row sm:items-center"
+      className="flex flex-col gap-2 rounded-[24px] border border-line bg-surface p-2 shadow-sm sm:flex-row sm:items-center"
       onSubmit={(e) => {
         e.preventDefault();
         void add();
@@ -292,7 +292,7 @@ function TodoRow({ todo: t, now, open, onOpen, onToggle, lists, showList, handle
   const list = lists.find((l) => l.id === t.listId);
   const subDone = t.subtasks.filter((s) => s.done).length;
   return (
-    <div className={cn("rounded-[16px] border border-line bg-surface transition-shadow", open && "shadow-[0_16px_40px_-24px_rgb(0_0_0/0.45)]")}>
+    <div className={cn("rounded-[24px] border border-line bg-surface transition-shadow", open && "shadow-[0_16px_40px_-24px_rgb(0_0_0/0.45)]")}>
       <div className="flex items-center gap-2 p-2.5 ps-3">
         {handle}
         <button
@@ -378,7 +378,7 @@ function TodoDetails({ todo, lists }: { todo: Todo; lists: TodoList[] }) {
               type={todo.allDay ? "date" : "datetime-local"}
               value={todo.allDay ? toLocalInput(todo.due).slice(0, 10) : toLocalInput(todo.due)}
               onChange={(e) => save({ due: e.target.value ? fromLocalInput(e.target.value) : null })}
-              className="h-11 min-w-0 flex-1 rounded-[10px] border border-line bg-surface px-3 text-sm text-ink outline-none focus:border-accent"
+              className="h-11 min-w-0 flex-1 rounded-[14px] border border-line bg-surface px-3 text-sm text-ink outline-none focus:border-accent"
               aria-label="Due"
             />
             <label className="flex items-center gap-1.5 text-sm text-ink-2">
@@ -391,7 +391,7 @@ function TodoDetails({ todo, lists }: { todo: Todo; lists: TodoList[] }) {
             <Bell className="h-4 w-4" /> Reminder
           </p>
           <div className="flex items-center gap-2">
-            <input type="datetime-local" value={toLocalInput(todo.remindAt)} onChange={(e) => setReminder(e.target.value ? fromLocalInput(e.target.value) : null)} className="h-11 min-w-0 flex-1 rounded-[10px] border border-line bg-surface px-3 text-sm text-ink outline-none focus:border-accent" aria-label="Reminder time" />
+            <input type="datetime-local" value={toLocalInput(todo.remindAt)} onChange={(e) => setReminder(e.target.value ? fromLocalInput(e.target.value) : null)} className="h-11 min-w-0 flex-1 rounded-[14px] border border-line bg-surface px-3 text-sm text-ink outline-none focus:border-accent" aria-label="Reminder time" />
             {todo.remindAt ? (
               <button type="button" aria-label="Remove reminder" onClick={() => setReminder(null)} className="grid h-10 w-10 place-items-center rounded-full text-ink-2 hover:bg-surface-2">
                 <BellOff className="h-4 w-4" />

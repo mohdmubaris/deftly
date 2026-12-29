@@ -18,7 +18,7 @@ export function LegalPage({ title, intro, toc, children }: { title: string; intr
         <p className="text-sm font-medium text-accent">Legal</p>
         <h1 className="mt-2 text-4xl font-medium tracking-[-0.02em] text-ink">{title}</h1>
         <p className="mt-2 text-sm text-ink-3">Last updated: {site.legalUpdated}</p>
-        <div className="mt-6 rounded-[16px] border border-line bg-surface p-5">{intro}</div>
+        <div className="mt-6 rounded-[24px] border border-line bg-surface p-5">{intro}</div>
         {children}
       </article>
     </div>

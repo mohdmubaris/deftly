@@ -26,7 +26,7 @@ function Preview({ file, onClose }: { file: LocalFile; onClose: () => void }) {
   const t = file.type;
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" onClick={onClose} role="dialog" aria-label={file.name}>
-      <div className="glass relative max-h-[90vh] w-full max-w-3xl overflow-auto rounded-[16px] border border-line p-4" onClick={(e) => e.stopPropagation()}>
+      <div className="glass relative max-h-[90vh] w-full max-w-3xl overflow-auto rounded-[24px] p-4" onClick={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-center justify-between gap-3">
           <p className="truncate font-semibold text-ink">{file.name}</p>
           <button type="button" onClick={onClose} className="rounded-full p-2 hover:bg-surface-2" aria-label="Close preview">
@@ -36,13 +36,13 @@ function Preview({ file, onClose }: { file: LocalFile; onClose: () => void }) {
         {url &&
           (t.startsWith("image/") ? (
             // eslint-disable-next-line @next/next/no-img-element -- local blob preview
-            <img src={url} alt={file.name} className="mx-auto max-h-[70vh] rounded-[12px] bg-[repeating-conic-gradient(var(--surface-2)_0_25%,transparent_0_50%)] bg-[length:20px_20px]" />
+            <img src={url} alt={file.name} className="mx-auto max-h-[70vh] rounded-[18px] bg-[repeating-conic-gradient(var(--surface-2)_0_25%,transparent_0_50%)] bg-[length:20px_20px]" />
           ) : t.startsWith("video/") ? (
-            <video src={url} controls className="w-full rounded-[12px]" />
+            <video src={url} controls className="w-full rounded-[18px]" />
           ) : t.startsWith("audio/") ? (
             <audio src={url} controls className="w-full" />
           ) : t === "application/pdf" ? (
-            <iframe src={url} title={file.name} className="h-[70vh] w-full rounded-[12px] bg-white" />
+            <iframe src={url} title={file.name} className="h-[70vh] w-full rounded-[18px] bg-white" />
           ) : t.startsWith("text/") ? (
             <TextPreview blob={file.blob} />
           ) : (
@@ -61,7 +61,7 @@ function Preview({ file, onClose }: { file: LocalFile; onClose: () => void }) {
 function TextPreview({ blob }: { blob: Blob }) {
   const [text, setText] = useState("");
   useEffect(() => void blob.text().then(setText), [blob]);
-  return <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap rounded-[12px] bg-surface-2 p-4 text-sm text-ink">{text}</pre>;
+  return <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap rounded-[18px] bg-surface-2 p-4 text-sm text-ink">{text}</pre>;
 }
 
 export function LibraryView() {
@@ -135,7 +135,7 @@ export function LibraryView() {
         )}
       </div>
 
-      {error && <p className="mt-4 rounded-[12px] bg-warning/12 p-4 text-sm text-warning">{error}</p>}
+      {error && <p className="mt-4 rounded-[18px] bg-warning/12 p-4 text-sm text-warning">{error}</p>}
 
       {tab === "files" ? (
         files === null ? (
@@ -225,7 +225,7 @@ function CodeRow({ code }: { code: CodeRecord }) {
 function Empty({ title, text, href = "/tools", cta = "Open a tool" }: { title: string; text: string; href?: string; cta?: string }) {
   return (
     <div className="card mt-6 flex flex-col items-center p-10 text-center" data-testid="library-empty">
-      <span className="bg-accent grid h-14 w-14 animate-float place-items-center rounded-[12px] text-accent-ink">
+      <span className="bg-accent grid h-14 w-14 animate-float place-items-center rounded-[18px] text-accent-ink">
         <FolderOpen className="h-7 w-7" />
       </span>
       <p className="mt-4 text-lg font-semibold text-ink">{title}</p>

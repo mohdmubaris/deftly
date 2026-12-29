@@ -60,7 +60,7 @@ export default async function PostPage({ params }: Props) {
           <time dateTime={post.published}>{postDate(post.published)}</time> · {readingMinutes(post)} min read
         </p>
       </header>
-      <PostCover post={post} size="lg" className="mt-8 rounded-[20px]" />
+      <PostCover post={post} size="lg" className="mt-8 rounded-[28px]" />
       <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px] xl:gap-20">
         <div className="max-w-[720px]">
           <Article blocks={blocks} />

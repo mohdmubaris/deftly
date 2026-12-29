@@ -42,11 +42,11 @@ function Actions({ parsed, raw }: { parsed: Parsed; raw: string }) {
     case "url":
       return (
         <div className="space-y-3">
-          <p className="break-all rounded-[12px] bg-surface-2 p-3 font-mono text-sm text-ink" dir="ltr" data-testid="qr-result-url">
+          <p className="break-all rounded-[18px] bg-surface-2 p-3 font-mono text-sm text-ink" dir="ltr" data-testid="qr-result-url">
             {parsed.url}
           </p>
           {!parsed.secure && (
-            <p className="flex items-start gap-2 rounded-[12px] bg-warning/12 p-3 text-sm text-warning" role="alert">
+            <p className="flex items-start gap-2 rounded-[18px] bg-warning/12 p-3 text-sm text-warning" role="alert">
               <TriangleExclamationPoint className="mt-0.5 h-4 w-4 shrink-0" />
               This link isn&apos;t secure (no https). Only open it if you trust where the code came from.
             </p>
@@ -60,7 +60,7 @@ function Actions({ parsed, raw }: { parsed: Parsed; raw: string }) {
       const w = parsed.wifi;
       return (
         <div className="space-y-3">
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-[12px] bg-surface-2 p-4 text-sm">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-[18px] bg-surface-2 p-4 text-sm">
             <dt className="text-ink-2">Network</dt>
             <dd className="break-all font-semibold text-ink" data-testid="qr-wifi-ssid">{w.ssid}</dd>
             <dt className="text-ink-2">Security</dt>
@@ -92,7 +92,7 @@ function Actions({ parsed, raw }: { parsed: Parsed; raw: string }) {
       const vcf = /^BEGIN:VCARD/i.test(raw.trim()) ? raw : buildVCard({ firstName: c.name, lastName: "", org: c.org, phone: c.phones[0], email: c.emails[0], url: c.url });
       return (
         <div className="space-y-3">
-          <div className="rounded-[12px] bg-surface-2 p-4 text-sm">
+          <div className="rounded-[18px] bg-surface-2 p-4 text-sm">
             <p className="font-semibold text-ink">{c.name}</p>
             {c.org && <p className="text-ink-2">{c.org}</p>}
             {c.phones.map((p) => (
@@ -115,7 +115,7 @@ function Actions({ parsed, raw }: { parsed: Parsed; raw: string }) {
       const qs = q.toString().replace(/\+/g, "%20");
       return (
         <div className="space-y-3">
-          <p className="break-all rounded-[12px] bg-surface-2 p-3 text-sm text-ink">
+          <p className="break-all rounded-[18px] bg-surface-2 p-3 text-sm text-ink">
             <strong>{parsed.to}</strong>
             {parsed.subject && <span className="block text-ink-2">Subject: {parsed.subject}</span>}
           </p>
@@ -134,7 +134,7 @@ function Actions({ parsed, raw }: { parsed: Parsed; raw: string }) {
     case "sms":
       return (
         <div className="space-y-3">
-          {parsed.message && <p className="rounded-[12px] bg-surface-2 p-3 text-sm text-ink">{parsed.message}</p>}
+          {parsed.message && <p className="rounded-[18px] bg-surface-2 p-3 text-sm text-ink">{parsed.message}</p>}
           <a href={`sms:${parsed.number}${parsed.message ? `?body=${encodeURIComponent(parsed.message)}` : ""}`} className={buttonClass("primary", "md")} data-testid="qr-sms">
             <MessageSquare className="h-4 w-4" /> Text <span dir="ltr">{parsed.number}</span>
           </a>
@@ -143,7 +143,7 @@ function Actions({ parsed, raw }: { parsed: Parsed; raw: string }) {
     case "product":
       return <PriceCheck code={parsed.code} />;
     default:
-      return <p className="whitespace-pre-wrap break-words rounded-[12px] bg-surface-2 p-3 text-sm text-ink" dir="auto">{parsed.text}</p>;
+      return <p className="whitespace-pre-wrap break-words rounded-[18px] bg-surface-2 p-3 text-sm text-ink" dir="auto">{parsed.text}</p>;
   }
 }
 
@@ -175,10 +175,10 @@ function PriceCheck({ code }: { code: string }) {
         {data && (
           <div className="space-y-3" data-testid="qr-price-result">
             {data.product ? (
-              <div className="flex gap-3 rounded-[12px] bg-surface-2 p-3">
+              <div className="flex gap-3 rounded-[18px] bg-surface-2 p-3">
                 {data.product.imageUrl && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={data.product.imageUrl} alt="" className="h-16 w-16 shrink-0 rounded-[10px] bg-surface object-contain" referrerPolicy="no-referrer" />
+                  <img src={data.product.imageUrl} alt="" className="h-16 w-16 shrink-0 rounded-[14px] bg-surface object-contain" referrerPolicy="no-referrer" />
                 )}
                 <div className="min-w-0">
                   <p className="font-semibold text-ink" dir="auto">{data.product.name}</p>
@@ -190,7 +190,7 @@ function PriceCheck({ code }: { code: string }) {
               <p className="text-sm text-ink-2">We couldn&apos;t find this product&apos;s details 🤔 — try the store searches below.</p>
             )}
             {data.offers.length > 0 && (
-              <ul className="divide-y divide-line rounded-[12px] border border-line">
+              <ul className="divide-y divide-line rounded-[18px] border border-line">
                 {data.offers.map((o, i) => (
                   <li key={`${o.store}-${i}`}>
                     <a href={o.url} target="_blank" rel="noopener noreferrer nofollow" className="flex items-center justify-between gap-3 p-3 text-sm hover:bg-surface-2">

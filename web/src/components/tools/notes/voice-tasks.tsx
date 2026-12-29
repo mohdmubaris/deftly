@@ -260,7 +260,7 @@ function RecordCard({ onTranscribed, setBusy }: { onTranscribed: (text: string) 
         </h2>
         <p className="text-sm text-ink-2">We transcribe it and pick out the to-dos, with due dates and priorities</p>
       </div>
-      <div className="h-16 rounded-[10px] bg-surface-2 px-3">
+      <div className="h-16 rounded-[14px] bg-surface-2 px-3">
         <Waveform analyser={rec.analyser} running={rec.phase === "recording"} className="h-full w-full" />
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -356,7 +356,7 @@ function ReviewScreen({ review, setReview, lists, onDone }: { review: Review; se
       <ul className="space-y-2">
         <AnimatePresence initial={false}>
           {items.map((i) => (
-            <motion.li key={i.key} layout={!reduce} exit={{ opacity: 0, x: reduce ? 0 : 24 }} className={cn("rounded-[16px] border border-line bg-surface p-3 transition-opacity", !i.include && "opacity-60")}>
+            <motion.li key={i.key} layout={!reduce} exit={{ opacity: 0, x: reduce ? 0 : 24 }} className={cn("rounded-[24px] border border-line bg-surface p-3 transition-opacity", !i.include && "opacity-60")}>
               <div className="flex items-start gap-2.5">
                 <button
                   type="button"
@@ -367,20 +367,20 @@ function ReviewScreen({ review, setReview, lists, onDone }: { review: Review; se
                     haptic("tick");
                     upd(i.key, { include: !i.include });
                   }}
-                  className={cn("mt-2.5 grid h-5 w-5 shrink-0 place-items-center rounded-[6px] border", i.include ? "border-accent bg-accent text-accent-ink" : "border-ink-3")}
+                  className={cn("mt-2.5 grid h-5 w-5 shrink-0 place-items-center rounded-[8px] border", i.include ? "border-accent bg-accent text-accent-ink" : "border-ink-3")}
                 >
                   {i.include && <Check className="h-3.5 w-3.5" strokeWidth={2.5} />}
                 </button>
                 <div className="min-w-0 flex-1 space-y-2">
-                  <input value={i.title} onChange={(e) => upd(i.key, { title: e.target.value })} aria-label="To-do" className="h-10 w-full rounded-[10px] bg-transparent px-1 text-[15px] font-medium text-ink outline-none focus:bg-surface-2" maxLength={300} />
-                  {i.notes && <input value={i.notes} onChange={(e) => upd(i.key, { notes: e.target.value })} aria-label="Notes" className="h-8 w-full rounded-[10px] bg-transparent px-1 text-sm text-ink-2 outline-none focus:bg-surface-2" maxLength={1000} />}
+                  <input value={i.title} onChange={(e) => upd(i.key, { title: e.target.value })} aria-label="To-do" className="h-10 w-full rounded-[14px] bg-transparent px-1 text-[15px] font-medium text-ink outline-none focus:bg-surface-2" maxLength={300} />
+                  {i.notes && <input value={i.notes} onChange={(e) => upd(i.key, { notes: e.target.value })} aria-label="Notes" className="h-8 w-full rounded-[14px] bg-transparent px-1 text-sm text-ink-2 outline-none focus:bg-surface-2" maxLength={1000} />}
                   <div className="flex flex-wrap items-center gap-2">
                     <input
                       type={i.due && !i.due.includes("T") ? "date" : "datetime-local"}
                       value={i.due}
                       onChange={(e) => upd(i.key, { due: e.target.value })}
                       aria-label="Due"
-                      className="h-9 rounded-[10px] border border-line bg-surface-2 px-3 text-sm text-ink outline-none focus:border-accent"
+                      className="h-9 rounded-[14px] border border-line bg-surface-2 px-3 text-sm text-ink outline-none focus:border-accent"
                     />
                     <Select value={i.priority} onChange={(e) => upd(i.key, { priority: e.target.value as Priority })} aria-label="Priority" className="h-9 w-36 text-sm">
                       <option value="none">No priority</option>

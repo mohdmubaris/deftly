@@ -57,7 +57,7 @@ const Thumb = memo(function Thumb({ pageRef, src, number, active, onClick, root,
       aria-label={`Go to page ${number}`}
       aria-current={active ? "page" : undefined}
       data-testid="studio-thumb"
-      className={cn("group flex shrink-0 flex-col items-center gap-1 rounded-[12px] p-1.5 transition", active ? "bg-accent/10" : "hover:bg-surface-2")}
+      className={cn("group flex shrink-0 flex-col items-center gap-1 rounded-[18px] p-1.5 transition", active ? "bg-accent/10" : "hover:bg-surface-2")}
     >
       <span className={cn("relative block w-[72px] overflow-hidden rounded-lg bg-white ring-1 transition lg:w-[96px]", active ? "ring-2 ring-accent" : "ring-line")} style={{ aspectRatio: `${d.w} / ${d.h}` }}>
         <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden />
@@ -130,7 +130,7 @@ export interface PageActions {
 
 function Section({ title, children, hint }: { title: string; children: React.ReactNode; hint?: React.ReactNode }) {
   return (
-    <section className="space-y-2.5 rounded-[12px] border border-line bg-surface p-4">
+    <section className="space-y-2.5 rounded-[18px] border border-line bg-surface p-4">
       <h3 className="text-sm font-semibold text-ink">{title}</h3>
       {hint && <p className="text-xs text-ink-2">{hint}</p>}
       {children}
@@ -229,7 +229,7 @@ function IconAction({ label, onClick, icon, danger, disabled }: { label: string;
       }}
       disabled={disabled}
       className={cn(
-        "flex min-h-16 flex-col items-center justify-center gap-1 rounded-[12px] border border-line bg-surface-2 text-[11px] font-semibold transition hover:border-accent/50 disabled:opacity-40",
+        "flex min-h-16 flex-col items-center justify-center gap-1 rounded-[18px] border border-line bg-surface-2 text-[11px] font-semibold transition hover:border-accent/50 disabled:opacity-40",
         danger ? "text-danger" : "text-ink",
       )}
     >
@@ -256,7 +256,7 @@ export function FormsPanel({
 }) {
   if (!fields.length) {
     return (
-      <div className="rounded-[12px] border border-line bg-surface p-5 text-center" data-testid="studio-forms-empty">
+      <div className="rounded-[18px] border border-line bg-surface p-5 text-center" data-testid="studio-forms-empty">
         <p className="font-semibold text-ink">No fillable fields here</p>
         <p className="mt-1 text-sm text-ink-2">This PDF has no form fields. Use the Text tool to type anywhere on the page instead.</p>
       </div>
@@ -264,10 +264,10 @@ export function FormsPanel({
   }
   return (
     <div className="space-y-3" data-testid="studio-forms-panel">
-      <div className="rounded-[12px] border border-line bg-surface p-4">
+      <div className="rounded-[18px] border border-line bg-surface p-4">
         <Switch checked={flatten} onChange={onFlatten} label="Flatten when saving" description="Locks the answers into the page so they can't be changed." />
       </div>
-      <div className="space-y-3 rounded-[12px] border border-line bg-surface p-4">
+      <div className="space-y-3 rounded-[18px] border border-line bg-surface p-4">
         {fields.map((f) => {
           const id = `ff-${f.name}`;
           const v = values[f.name];
@@ -428,7 +428,7 @@ function AiInner({ docName, getDocText, getPageText, pageNumber }: { docName: st
         {turns.map((t) => (
           <div key={t.id} className="space-y-1.5">
             <p className="text-xs font-semibold text-ink-3">{t.kind === "summary" ? "Summary" : t.kind === "translate" ? `Translation · ${t.q}` : t.q}</p>
-            <div className={cn("whitespace-pre-wrap rounded-[20px] border px-4 py-3 text-sm leading-relaxed", t.error ? "border-danger/30 text-danger" : "border-line bg-surface-2 text-ink")} dir="auto">
+            <div className={cn("whitespace-pre-wrap rounded-[28px] border px-4 py-3 text-sm leading-relaxed", t.error ? "border-danger/30 text-danger" : "border-line bg-surface-2 text-ink")} dir="auto">
               {t.a || <LensLoader size={22} label="Thinking" />}
             </div>
             {t.a && !t.error && (
@@ -439,7 +439,7 @@ function AiInner({ docName, getDocText, getPageText, pageNumber }: { docName: st
           </div>
         ))}
         {!turns.length && (
-          <p className="rounded-[20px] bg-surface-2 px-4 py-3 text-sm text-ink-2">
+          <p className="rounded-[28px] bg-surface-2 px-4 py-3 text-sm text-ink-2">
             <MessageSquareText className="me-1 inline h-4 w-4" /> Ask anything about this PDF. Only its text is sent to answer you — the file itself stays on your device and nothing is stored.
           </p>
         )}
@@ -485,7 +485,7 @@ export function SendPanel({ onDownload, onShare, onEmail, onKeep, busy, canShare
           <HardDrive className="h-4 w-4" /> Keep in this browser
         </Button>
       </div>
-      <div className="space-y-1.5 rounded-[12px] border border-line bg-surface p-4 text-sm text-ink-2">
+      <div className="space-y-1.5 rounded-[18px] border border-line bg-surface p-4 text-sm text-ink-2">
         <p className="font-semibold text-ink">Your file stays yours</p>
         <p>Everything happens on this device — the PDF is never uploaded to Deftly.</p>
         <p>Share sends it straight to WhatsApp, Mail, AirDrop, Nearby Share or another app. Email opens your mail app; attach the file you just saved.</p>

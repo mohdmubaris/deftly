@@ -98,18 +98,18 @@ export function AuthForm({ mode }: { mode: Mode }) {
   return (
     <div className="mx-auto w-full max-w-md animate-rise">
       <div>
-        <div className="rounded-[20px] border border-line bg-surface p-6 sm:p-8">
+        <div className="rounded-[28px] border border-line bg-surface p-6 sm:p-8">
           <LogoMark size={44} animated />
           <h1 className="mt-5 text-2xl font-medium tracking-[-0.02em] text-ink">{t.title}</h1>
           <p className="mt-1 text-ink-2">{t.sub}</p>
 
           {!auth.configured && !auth.devMode && (
-            <p className="mt-6 rounded-[12px] bg-warning/12 p-4 text-sm text-warning" data-testid="auth-not-configured">
+            <p className="mt-6 rounded-[18px] bg-warning/12 p-4 text-sm text-warning" data-testid="auth-not-configured">
               Sign-in isn&apos;t set up on this site yet. All on-device tools still work without an account.
             </p>
           )}
           {auth.devMode && (
-            <p className="mt-6 rounded-[10px] border border-line bg-surface-2 p-4 text-sm text-ink-2" data-testid="dev-auth-note">
+            <p className="mt-6 rounded-[14px] border border-line bg-surface-2 p-4 text-sm text-ink-2" data-testid="dev-auth-note">
               <strong className="font-medium text-ink">Local test accounts.</strong> Firebase isn&apos;t connected yet, so accounts are kept on this computer only. A password is still required.
             </p>
           )}
@@ -144,7 +144,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
           )}
 
           {sent ? (
-            <div className="mt-6 rounded-[12px] bg-success/12 p-4 text-sm text-success" role="status">
+            <div className="mt-6 rounded-[18px] bg-success/12 p-4 text-sm text-success" role="status">
               <Mail className="mb-1 h-5 w-5" /> If an account exists for {email}, a reset link is on its way. Check your inbox and spam folder.
             </div>
           ) : (
@@ -176,7 +176,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                   </Field>
                 )}
                 {error && (
-                  <p className="rounded-[10px] bg-danger/10 px-3 py-2 text-sm text-danger" role="alert" data-testid="auth-error">
+                  <p className="rounded-[14px] bg-danger/10 px-3 py-2 text-sm text-danger" role="alert" data-testid="auth-error">
                     {error}
                   </p>
                 )}

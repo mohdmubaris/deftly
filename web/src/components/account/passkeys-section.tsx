@@ -64,11 +64,11 @@ export function PasskeysSection() {
           <div className="skeleton h-14" />
         </div>
       ) : keys.length > 0 ? (
-        <ul className="mt-4 divide-y divide-line rounded-[12px] border border-line">
+        <ul className="mt-4 divide-y divide-line rounded-[18px] border border-line">
           <AnimatePresence initial={false}>
             {keys.map((k) => (
               <motion.li key={k.id} layout initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex items-center gap-3 px-4 py-3">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-accent-tint text-accent">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[12px] bg-accent-tint text-accent">
                   <Fingerprint className="h-[18px] w-[18px]" strokeWidth={1.75} />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -86,7 +86,7 @@ export function PasskeysSection() {
           </AnimatePresence>
         </ul>
       ) : (
-        <p className="mt-4 rounded-[12px] border border-dashed border-line px-4 py-3 text-sm text-ink-3">No passkeys yet</p>
+        <p className="mt-4 rounded-[18px] border border-dashed border-line px-4 py-3 text-sm text-ink-3">No passkeys yet</p>
       )}
       <Button variant="secondary" size="sm" className="mt-4" onClick={add} disabled={!supported || busy === "add"} data-testid="add-passkey">
         <Plus className="h-4 w-4" strokeWidth={1.75} /> {supported ? "Add a passkey on this device" : "This browser doesn't support passkeys"}

@@ -32,7 +32,7 @@ export function QuickAdd({ onAdded, compact }: { onAdded?: (n: Note) => void; co
     }
   };
   return (
-    <div className="rounded-[16px] border border-line p-3 shadow-sm transition-colors" style={{ background: NOTE_COLOR_VAR[color] }}>
+    <div className="rounded-[24px] border border-line p-3 shadow-sm transition-colors" style={{ background: NOTE_COLOR_VAR[color] }}>
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
@@ -70,7 +70,7 @@ function NoteCard({ note, onOpen, now }: { note: Note; onOpen: () => void; now: 
       initial={reduce ? false : { opacity: 0, y: 12, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
-      className="group relative mb-4 cursor-pointer break-inside-avoid rounded-[16px] border border-black/5 p-4 shadow-[0_8px_24px_-18px_rgb(0_0_0/0.4)] transition-shadow hover:shadow-[0_14px_34px_-18px_rgb(0_0_0/0.45)] dark:border-white/5"
+      className="group relative mb-4 cursor-pointer break-inside-avoid rounded-[24px] border border-black/5 p-4 shadow-[0_8px_24px_-18px_rgb(0_0_0/0.4)] transition-shadow hover:shadow-[0_14px_34px_-18px_rgb(0_0_0/0.45)] dark:border-white/5"
       style={{ background: NOTE_COLOR_VAR[note.color] }}
       onClick={trashed ? undefined : onOpen}
       onKeyDown={(e) => !trashed && (e.key === "Enter" || e.key === " ") && e.target === e.currentTarget && (e.preventDefault(), onOpen())}
@@ -96,7 +96,7 @@ function NoteCard({ note, onOpen, now }: { note: Note; onOpen: () => void; now: 
                 }}
                 className="flex items-start gap-2 text-start text-[14px] text-ink-2"
               >
-                <span className={cn("mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-[5px] border", c.done ? "border-accent bg-accent text-accent-ink" : "border-ink-3")}>{c.done && <Check className="h-3 w-3" />}</span>
+                <span className={cn("mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-[6px] border", c.done ? "border-accent bg-accent text-accent-ink" : "border-ink-3")}>{c.done && <Check className="h-3 w-3" />}</span>
                 <span className={cn(c.done && "text-ink-3 line-through")}>{c.text}</span>
               </button>
             </li>
@@ -246,7 +246,7 @@ export function NotesBoard({ notes }: { notes: Note[] }) {
       )}
 
       {shelf === "trashed" && counts.trashed > 0 && (
-        <div className="flex items-center justify-between gap-3 rounded-[20px] bg-surface-2 px-4 py-3 text-sm text-ink-2">
+        <div className="flex items-center justify-between gap-3 rounded-[28px] bg-surface-2 px-4 py-3 text-sm text-ink-2">
           <span>Notes in the trash are deleted for good after 30 days.</span>
           <Button
             size="sm"

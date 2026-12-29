@@ -171,7 +171,7 @@ function Working({ label, hint, onCancel }: { label: string; hint: string; onCan
 
 function ConfirmBar({ text, confirmLabel, cancelLabel, onConfirm, onCancel, testId }: { text: ReactNode; confirmLabel: string; cancelLabel: string; onConfirm: () => void; onCancel: () => void; testId: string }) {
   return (
-    <div role="alertdialog" aria-label={confirmLabel} className="mt-5 flex flex-col items-center gap-3 rounded-[12px] border border-danger/30 bg-danger/8 p-4 text-center sm:flex-row sm:text-start">
+    <div role="alertdialog" aria-label={confirmLabel} className="mt-5 flex flex-col items-center gap-3 rounded-[18px] border border-danger/30 bg-danger/8 p-4 text-center sm:flex-row sm:text-start">
       <TriangleExclamationPoint aria-hidden className="h-5 w-5 shrink-0 text-danger" />
       <p className="flex-1 text-sm text-ink">{text}</p>
       <div className="flex gap-2">
@@ -570,7 +570,7 @@ export function RecorderTool() {
             />
           ) : (
             <div className="mt-5">
-              <div className="rounded-[20px] bg-surface-2/60 px-3 py-2">
+              <div className="rounded-[28px] bg-surface-2/60 px-3 py-2">
                 <Waveform analyser={rec.analyser} running={rec.phase === "recording"} />
               </div>
 
@@ -824,7 +824,7 @@ export function RecorderTool() {
                   <div className="space-y-5">
                     {transcript && <TranscriptView transcript={transcript} names={names} onRename={(label, name) => setNames((n) => renameSpeaker(n, label, name))} onSeek={seek} currentTime={currentTime} />}
                     {transcript ? (
-                      <details className="group rounded-[12px] border border-line p-4">
+                      <details className="group rounded-[18px] border border-line p-4">
                         <summary className="cursor-pointer text-sm font-semibold text-ink-2 hover:text-ink">Transcribe again with different options</summary>
                         <div className="mt-4">
                           <TranscribeForm
@@ -850,7 +850,7 @@ export function RecorderTool() {
             ) : (
               <SignInGate enabled={config.features.summaries} what="AI summaries">
                 {!transcript ? (
-                  <div className="rounded-[12px] bg-surface-2 p-6 text-center">
+                  <div className="rounded-[18px] bg-surface-2 p-6 text-center">
                     <p className="font-semibold text-ink">📝 Transcribe first</p>
                     <p className="mt-1 text-sm text-ink-2">The summary and action items are made from the transcript.</p>
                     <Button className="mt-4" size="sm" variant="secondary" onClick={() => setAiTab("transcript")}>
@@ -939,12 +939,12 @@ function TranscribeForm({
             <option value="ar">Arabic — العربية</option>
           </SelectBox>
         </Field>
-        <div className="rounded-[10px] border border-line px-3.5 py-3 sm:self-end" data-testid="rec-diarize">
+        <div className="rounded-[14px] border border-line px-3.5 py-3 sm:self-end" data-testid="rec-diarize">
           <Switch checked={diarize} onChange={setDiarize} label="Speaker labels" description="Tell voices apart (Speaker 1, Speaker 2…)" />
         </div>
       </div>
       {tooBig && (
-        <p className="flex items-start gap-2 rounded-[12px] bg-warning/12 p-3 text-sm text-ink" role="alert">
+        <p className="flex items-start gap-2 rounded-[18px] bg-warning/12 p-3 text-sm text-ink" role="alert">
           <TriangleExclamationPoint className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
           This recording is {formatBytes(size)}. Transcription accepts up to {maxMb} MB — record or upload a shorter clip.
         </p>

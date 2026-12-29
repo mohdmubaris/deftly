@@ -94,7 +94,7 @@ export function NotesSettingsPanel() {
         <div className={cn("space-y-4", !s.daily.enabled && "pointer-events-none opacity-50")}>
           <label className="flex items-center justify-between gap-4">
             <span className="text-[15px] font-medium text-ink">Time</span>
-            <input type="time" value={s.daily.time} onChange={(e) => e.target.value && updateDaily({ time: e.target.value })} className="h-11 rounded-[10px] border border-line bg-surface px-3 text-ink outline-none focus:border-accent" aria-label="Reminder time" />
+            <input type="time" value={s.daily.time} onChange={(e) => e.target.value && updateDaily({ time: e.target.value })} className="h-11 rounded-[14px] border border-line bg-surface px-3 text-ink outline-none focus:border-accent" aria-label="Reminder time" />
           </label>
           <div className="flex items-center justify-between gap-4">
             <span className="text-[15px] font-medium text-ink">Days</span>
@@ -137,7 +137,7 @@ export function NotesSettingsPanel() {
                 update({ tone: t.id });
                 playTone(t.id, s.volume);
               }}
-              className={cn("flex items-center gap-2 rounded-[10px] border px-3 py-3 text-start text-sm font-semibold transition-colors", s.tone === t.id ? "border-accent bg-accent/10 text-ink" : "border-line bg-surface text-ink-2 hover:text-ink")}
+              className={cn("flex items-center gap-2 rounded-[14px] border px-3 py-3 text-start text-sm font-semibold transition-colors", s.tone === t.id ? "border-accent bg-accent/10 text-ink" : "border-line bg-surface text-ink-2 hover:text-ink")}
             >
               {t.name}
             </button>
@@ -177,7 +177,7 @@ export function NotesSettingsPanel() {
             />
           </>
         )}
-        <div className="rounded-[10px] bg-surface-2 p-4 text-sm leading-relaxed text-ink-2">
+        <div className="rounded-[14px] bg-surface-2 p-4 text-sm leading-relaxed text-ink-2">
           <p className="font-semibold text-ink">How reminders work on the web</p>
           <p className="mt-1">
             Websites can only remind you while Deftly is open in a tab or installed as an app. If a reminder was missed while it was closed, you&apos;ll see it next time you open Deftly.

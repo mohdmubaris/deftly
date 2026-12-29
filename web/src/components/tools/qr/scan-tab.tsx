@@ -151,11 +151,11 @@ export function ScanTab() {
   const live = cam === "live";
   return (
     <div className="space-y-5">
-      <div className="relative mx-auto aspect-[4/3] w-full max-w-2xl overflow-hidden rounded-[16px] border border-line bg-surface-2" data-testid="qr-camera">
+      <div className="relative mx-auto aspect-[4/3] w-full max-w-2xl overflow-hidden rounded-[24px] border border-line bg-surface-2" data-testid="qr-camera">
         <video ref={video} playsInline muted className={live ? "h-full w-full object-cover" : "hidden"} aria-label="Camera preview" />
         {live && (
           <>
-            <div aria-hidden className="pointer-events-none absolute inset-[12%] rounded-[16px] border-2 border-accent-soft/80" />
+            <div aria-hidden className="pointer-events-none absolute inset-[12%] rounded-[24px] border-2 border-accent-soft/80" />
             <div aria-hidden className="pointer-events-none absolute inset-x-[12%] h-0.5 animate-beam rounded-full bg-danger shadow-[0_0_18px_4px_var(--danger)]" />
             <div className="absolute inset-x-0 bottom-3 flex justify-center gap-2">
               {torch !== null && (

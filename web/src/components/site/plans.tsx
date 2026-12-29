@@ -87,7 +87,7 @@ export function Plans({ compact }: { compact?: boolean }) {
 
   return (
     <div>
-      <div className="mb-6 flex w-fit items-center gap-0.5 rounded-[10px] border border-line bg-surface-2 p-0.5" role="group" aria-label="Billing period">
+      <div className="mb-6 flex w-fit items-center gap-0.5 rounded-[14px] border border-line bg-surface-2 p-0.5" role="group" aria-label="Billing period">
         {[
           { v: false, l: "Monthly" },
           { v: true, l: "Yearly" },
@@ -97,7 +97,7 @@ export function Plans({ compact }: { compact?: boolean }) {
             type="button"
             aria-pressed={yearly === o.v}
             onClick={() => setYearly(o.v)}
-            className={cn("rounded-[8px] px-3 py-1.5 text-sm transition-colors", yearly === o.v ? "bg-surface text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06)]" : "text-ink-2 hover:text-ink")}
+            className={cn("rounded-[12px] px-3 py-1.5 text-sm transition-colors", yearly === o.v ? "bg-surface text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06)]" : "text-ink-2 hover:text-ink")}
           >
             {o.l}
           </button>
@@ -108,7 +108,7 @@ export function Plans({ compact }: { compact?: boolean }) {
           <div
             key={c.id}
             data-testid={`plan-${c.id}`}
-            className={cn("relative flex flex-col rounded-[16px] p-6", c.tone)}
+            className={cn("relative flex flex-col rounded-[24px] p-6", c.tone)}
           >
             <div className="flex items-center justify-between">
               <h3 className="text-base font-medium text-ink">{c.name}</h3>

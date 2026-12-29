@@ -17,7 +17,7 @@ export function BannerArt({ emoji, inverted }: { emoji: EmojiName; inverted?: bo
   const kind = KIND[emoji] ?? "doc";
   const sheet = inverted ? "bg-white/95 text-[#1c1a17]" : "bg-surface text-ink border border-line";
   const line = inverted ? "bg-[#1c1a17]/12" : "bg-line-strong";
-  const card = `relative w-full max-w-[300px] rounded-[12px] p-4 shadow-[0_12px_28px_rgb(0_0_0/0.10)] ${sheet}`;
+  const card = `relative w-full max-w-[300px] rounded-[18px] p-4 shadow-[0_12px_28px_rgb(0_0_0/0.10)] ${sheet}`;
 
   if (kind === "doc")
     return (
@@ -26,7 +26,7 @@ export function BannerArt({ emoji, inverted }: { emoji: EmojiName; inverted?: bo
         <div className="mt-3 space-y-1.5" aria-hidden>
           {[90, 76, 84, 60].map((w, i) => <div key={i} className={`h-1.5 rounded-full ${line}`} style={{ width: `${w}%` }} />)}
         </div>
-        <div className="mt-4 rounded-[8px] bg-[#1c1a17]/5 p-2.5 text-[13px] leading-5">
+        <div className="mt-4 rounded-[12px] bg-[#1c1a17]/5 p-2.5 text-[13px] leading-5">
           <span className="flex items-center gap-1 text-xs opacity-60"><Sparkle className="h-3 w-3" /> Answer</span>
           Total due is AED 1,284.50, payable by 30 Dec
         </div>
@@ -60,14 +60,14 @@ export function BannerArt({ emoji, inverted }: { emoji: EmojiName; inverted?: bo
     return (
       <div className={`${card} !p-3`}>
         <div
-          className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-[8px]"
+          className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-[12px]"
           style={{ backgroundColor: "#fff", backgroundImage: "conic-gradient(#ebe7e1 25%, transparent 0 50%, #ebe7e1 0 75%, transparent 0)", backgroundSize: "16px 16px" }}
           aria-hidden
         >
           <div className="absolute bottom-[18%] h-2 w-24 rounded-[50%] bg-black/15 blur-[3px]" />
           <div className="relative flex animate-float flex-col items-center [animation-duration:5s]">
-            <div className="h-5 w-6 rounded-t-[4px] bg-[#3f3a33]" />
-            <div className="h-20 w-16 rounded-[10px] bg-[#c8283a]" />
+            <div className="h-5 w-6 rounded-t-[6px] bg-[#3f3a33]" />
+            <div className="h-20 w-16 rounded-[14px] bg-[#c8283a]" />
           </div>
         </div>
         <p className="readout mt-2 !text-inherit opacity-60">bottle.jpg → bottle.png</p>
@@ -91,7 +91,7 @@ export function BannerArt({ emoji, inverted }: { emoji: EmojiName; inverted?: bo
       <ul className="mt-3 space-y-2 text-[13px]">
         {["Send the deck to Sara", "Book venue for 14 Jan", "Review Q4 budget"].map((t) => (
           <li key={t} className="flex items-center gap-2">
-            <span className={`h-3.5 w-3.5 shrink-0 rounded-[4px] border ${inverted ? "border-[#1c1a17]/30" : "border-line-strong"}`} />
+            <span className={`h-3.5 w-3.5 shrink-0 rounded-[6px] border ${inverted ? "border-[#1c1a17]/30" : "border-line-strong"}`} />
             {t}
           </li>
         ))}

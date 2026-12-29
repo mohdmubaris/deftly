@@ -40,7 +40,7 @@ export default async function ConvertPage({ params }: Props) {
           </p>
         </div>
         <div>
-          <div aria-hidden className="mb-4 flex items-center justify-between rounded-[16px] border border-line bg-surface-2 px-6 py-7 font-mono text-2xl sm:px-10 sm:text-3xl">
+          <div aria-hidden className="mb-4 flex items-center justify-between rounded-[24px] border border-line bg-surface-2 px-6 py-7 font-mono text-2xl sm:px-10 sm:text-3xl">
             <span className="text-ink-3">.{p.from.toLowerCase()}</span>
             <ArrowRight className="h-6 w-6 text-accent" strokeWidth={1.75} />
             <span className="text-ink">.{p.to.toLowerCase()}</span>

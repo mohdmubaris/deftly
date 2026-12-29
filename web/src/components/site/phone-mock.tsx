@@ -17,8 +17,8 @@ export function PhoneMock() {
             <div className="relative px-5 pt-16 text-white">
               <p className="text-sm opacity-85">Good evening</p>
               <p className="text-2xl font-medium tracking-tight">What are we doing today?</p>
-              <div className="mt-4 flex items-center gap-3 rounded-[16px] bg-black/25 p-3 backdrop-blur-md">
-                <span className="grid h-11 w-11 place-items-center rounded-[12px] bg-white text-accent">
+              <div className="mt-4 flex items-center gap-3 rounded-[24px] bg-black/25 p-3 backdrop-blur-md">
+                <span className="grid h-11 w-11 place-items-center rounded-[18px] bg-white text-accent">
                   <ToolIcon id="scanner" size="sm" />
                 </span>
                 <span>
@@ -29,7 +29,7 @@ export function PhoneMock() {
             </div>
             <div className="relative mt-6 grid grid-cols-3 gap-3 px-5">
               {TOOLS.map((t) => (
-                <div key={t.id} className="flex flex-col items-center gap-1.5 rounded-[12px] bg-surface p-2.5 shadow-sm ring-1 ring-line">
+                <div key={t.id} className="flex flex-col items-center gap-1.5 rounded-[18px] bg-surface p-2.5 shadow-sm ring-1 ring-line">
                   <ToolIcon id={t.id} size="sm" />
                   <span className="text-center text-[10px] font-semibold leading-tight text-ink">{t.name.replace(" & ", " & ")}</span>
                 </div>
@@ -39,7 +39,7 @@ export function PhoneMock() {
               <div className="skeleton h-10" />
               <div className="skeleton h-10 opacity-70" />
             </div>
-            <div className="glass absolute inset-x-4 bottom-4 flex items-center justify-around rounded-full border border-line py-2.5">
+            <div className="glass absolute inset-x-4 bottom-4 flex items-center justify-around rounded-full py-2.5">
               {[House, LayoutGrid, Library, Settings].map((Icon, i) => (
                 <span key={i} className={i === 0 ? "rounded-full bg-accent/15 p-2 text-accent" : "p-2 text-ink-3"}>
                   <Icon className="h-5 w-5" />

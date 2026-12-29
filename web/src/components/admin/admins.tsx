@@ -57,7 +57,7 @@ export function AdminsSection({ role }: { role: Role }) {
           </Button>
         </form>
       ) : (
-        <p className="mb-5 rounded-[12px] bg-surface-2 p-3 text-sm text-ink-2">Only owners can change who has access.</p>
+        <p className="mb-5 rounded-[18px] bg-surface-2 p-3 text-sm text-ink-2">Only owners can change who has access.</p>
       )}
       <ul className="divide-y divide-line" data-testid="admin-list">
         {(data?.admins ?? []).map((a) => (

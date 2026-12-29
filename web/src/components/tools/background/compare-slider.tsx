@@ -37,7 +37,7 @@ export function CompareSlider({ before, after, width, height, checker }: { befor
       onPointerMove={onMove}
       onPointerUp={onUp}
       onPointerCancel={onUp}
-      className="relative mx-auto cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[20px] border border-line"
+      className="relative mx-auto cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[28px] border border-line"
       style={{ aspectRatio: `${width} / ${height}`, width: `min(100%, calc(60vh * ${(width / height).toFixed(4)}))`, ...(checker ? CHECKER_STYLE : {}) }}
       data-testid="bg-compare"
     >

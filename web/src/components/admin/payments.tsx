@@ -41,7 +41,7 @@ const SLOTS: { id: PriceSlot; label: string }[] = [
 
 function Endpoint({ label, url }: { label: string; url: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-[10px] bg-surface-2 px-3 py-2">
+    <div className="flex items-center gap-3 rounded-[14px] bg-surface-2 px-3 py-2">
       <div className="min-w-0 flex-1">
         <p className="text-xs text-ink-3">{label}</p>
         <p className="truncate font-mono text-[13px] text-ink">{url}</p>
@@ -234,7 +234,7 @@ function Editor({ data, onSaved }: { data: View; onSaved: (v: View) => void }) {
       </Panel>
 
       {dirty && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface px-5 py-3">
+        <div className="glass fixed inset-x-0 bottom-0 z-40 px-5 py-3">
           <div className="mx-auto flex max-w-6xl items-center justify-end gap-2">
             <p className="me-auto text-sm text-ink-2">Unsaved changes</p>
             <Button size="sm" variant="ghost" onClick={() => setC(data.config)}>Discard</Button>

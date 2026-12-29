@@ -19,7 +19,7 @@ export default function ConvertIndex() {
         <ul className="reveal-children mt-10 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
           {CONVERT_PAIRS.map((p) => (
             <li key={p.slug}>
-              <Link href={`/convert/${p.slug}`} className="group flex items-center gap-3 rounded-[12px] border border-line bg-surface px-4 py-3.5 transition-colors hover:border-line-strong">
+              <Link href={`/convert/${p.slug}`} className="group flex items-center gap-3 rounded-[18px] border border-line bg-surface px-4 py-3.5 transition-colors hover:border-line-strong">
                 <span className="font-mono text-[15px] text-ink-3">{p.from}</span>
                 <ArrowRight className="h-4 w-4 text-accent transition-transform duration-150 group-hover:translate-x-0.5 rtl:-scale-x-100" strokeWidth={1.75} />
                 <span className="font-mono text-[15px] text-ink">{p.to}</span>

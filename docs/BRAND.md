@@ -90,7 +90,7 @@ Scale (pt/sp): Display 40/34 · Title 28 · Headline 22 · Body 17 (iOS) / 16 ·
 
 ## Shape, depth, glass
 
-- Radii: 10 (chips) · 16 (controls) · 24 (cards) · 32 (sheets) · full (pills). iOS uses continuous corners.
+- Radii: 8 (chips) · 14 (controls) · 18 (rows) · 24 (cards) · 28 (sheets) · full (pills). iOS uses continuous corners.
 - Glass is an accent, not a theme: use it for floating chrome only — nav bars, tab bar, floating
   action buttons, the tool picker sheet, Dynamic Island-like progress pills. Content cards stay solid.
   - iOS 26+: Liquid Glass (`.glassEffect`, `GlassEffectContainer`, `.buttonStyle(.glass)`).

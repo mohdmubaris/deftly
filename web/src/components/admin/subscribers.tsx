@@ -55,7 +55,7 @@ export function SubscribersSection() {
     >
       <ErrorNote error={error} />
       {!data && !error && <div className="skeleton h-40" />}
-      {data && data.total === 0 && <p className="rounded-[12px] border border-dashed border-line p-6 text-center text-sm text-ink-3">No subscribers yet</p>}
+      {data && data.total === 0 && <p className="rounded-[18px] border border-dashed border-line p-6 text-center text-sm text-ink-3">No subscribers yet</p>}
       {data && data.total > 0 && (
         <>
           <Input placeholder="Search by email" aria-label="Search by email" value={q} onChange={(e) => setQ(e.target.value)} className="max-w-xs" />

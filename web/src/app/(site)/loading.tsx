@@ -15,7 +15,7 @@ export default function Loading() {
       <div className="skeleton mt-4 h-5 w-1/2 max-w-md" />
       <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {Array.from({ length: 8 }, (_, i) => (
-          <div key={i} className="skeleton h-40 !rounded-[16px]" />
+          <div key={i} className="skeleton h-40 !rounded-[24px]" />
         ))}
       </div>
     </div>

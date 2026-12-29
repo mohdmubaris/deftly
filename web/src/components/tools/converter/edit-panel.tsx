@@ -83,7 +83,7 @@ export function FormatPicker({ s, set, hasPdfInput }: { s: ConvertSettings; set:
                 set({ format: f });
               }}
               className={cn(
-                "rounded-[12px] border p-3 text-start transition",
+                "rounded-[18px] border p-3 text-start transition",
                 active ? "border-transparent bg-accent/10 ring-2 ring-accent" : "border-line bg-surface hover:border-accent/50",
               )}
             >
@@ -122,7 +122,7 @@ export function FormatPicker({ s, set, hasPdfInput }: { s: ConvertSettings; set:
                 type="color"
                 value={e.background}
                 onChange={(ev) => setEdit({ background: ev.target.value })}
-                className="h-11 w-14 cursor-pointer rounded-[10px] border border-line bg-surface p-1"
+                className="h-11 w-14 cursor-pointer rounded-[14px] border border-line bg-surface p-1"
                 data-testid="converter-bg"
               />
               <span className="font-mono text-xs text-ink-2">{e.background}</span>
@@ -157,7 +157,7 @@ export function FormatPicker({ s, set, hasPdfInput }: { s: ConvertSettings; set:
                   type="button"
                   aria-pressed={s.trace === t}
                   onClick={() => set({ trace: t })}
-                  className={cn("rounded-[12px] border p-2.5 text-start transition", s.trace === t ? "border-transparent bg-accent/10 ring-2 ring-accent" : "border-line bg-surface")}
+                  className={cn("rounded-[18px] border p-2.5 text-start transition", s.trace === t ? "border-transparent bg-accent/10 ring-2 ring-accent" : "border-line bg-surface")}
                 >
                   <span className="block text-sm font-semibold text-ink">{TRACE_PRESETS[t].label}</span>
                   <span className="block text-[11px] text-ink-2">{TRACE_PRESETS[t].hint}</span>
@@ -484,7 +484,7 @@ function ToolButton({ onClick, icon, label: text, active }: { onClick: () => voi
         onClick();
       }}
       className={cn(
-        "flex h-20 flex-col items-center justify-center gap-1.5 rounded-[12px] border text-xs font-semibold transition",
+        "flex h-20 flex-col items-center justify-center gap-1.5 rounded-[18px] border text-xs font-semibold transition",
         active ? "border-transparent bg-accent/10 text-ink ring-2 ring-accent" : "border-line bg-surface text-ink-2 hover:text-ink",
       )}
     >

@@ -212,15 +212,15 @@ export function CreateTab() {
           )}
           {error && <p className="text-sm text-danger" role="alert">{error}</p>}
 
-          <details className="rounded-[12px] border border-line p-4 [&_summary]:cursor-pointer">
+          <details className="rounded-[18px] border border-line p-4 [&_summary]:cursor-pointer">
             <summary className="text-sm font-semibold text-ink">Style: colours, size, logo</summary>
             <div className="mt-4 space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <Field label="Foreground" htmlFor="qr-fg">
-                  <input id="qr-fg" type="color" value={fg} onChange={(e) => setFg(e.target.value)} className="h-11 w-full cursor-pointer rounded-[10px] border border-line bg-surface p-1" data-testid="qr-fg" />
+                  <input id="qr-fg" type="color" value={fg} onChange={(e) => setFg(e.target.value)} className="h-11 w-full cursor-pointer rounded-[14px] border border-line bg-surface p-1" data-testid="qr-fg" />
                 </Field>
                 <Field label="Background" htmlFor="qr-bg">
-                  <input id="qr-bg" type="color" value={bg} onChange={(e) => setBg(e.target.value)} className="h-11 w-full cursor-pointer rounded-[10px] border border-line bg-surface p-1" data-testid="qr-bg" />
+                  <input id="qr-bg" type="color" value={bg} onChange={(e) => setBg(e.target.value)} className="h-11 w-full cursor-pointer rounded-[14px] border border-line bg-surface p-1" data-testid="qr-bg" />
                 </Field>
               </div>
               {warn && (
@@ -264,7 +264,7 @@ export function CreateTab() {
         </div>
 
         <div className="space-y-3">
-          <div className="grid aspect-square place-items-center overflow-hidden rounded-[16px] border border-line bg-surface-2 p-4" data-testid="qr-preview">
+          <div className="grid aspect-square place-items-center overflow-hidden rounded-[24px] border border-line bg-surface-2 p-4" data-testid="qr-preview">
             {svg ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={svgUrl(svg)} alt="QR code preview" className="h-full w-full object-contain [image-rendering:pixelated]" />

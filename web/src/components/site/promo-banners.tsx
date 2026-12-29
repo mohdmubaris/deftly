@@ -56,14 +56,14 @@ export function PromoBanners({ className }: { className?: string }) {
 
   return (
     <section aria-label="Highlights" aria-roledescription="carousel" className={cn("relative", className)} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={() => setPaused(true)}>
-      <div ref={track} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-5 [scroll-padding-inline:20px] sm:mx-8 sm:gap-4 sm:rounded-[20px] sm:px-0 sm:[scroll-padding-inline:0px] lg:mx-[5vw]" data-testid="promo-banners">
+      <div ref={track} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-5 [scroll-padding-inline:20px] sm:mx-8 sm:gap-4 sm:rounded-[28px] sm:px-0 sm:[scroll-padding-inline:0px] lg:mx-[5vw]" data-testid="promo-banners">
         {promos.map((p) => (
           <Link
             key={p.id}
             href={p.href}
             data-testid={`promo-${p.id}`}
             className={cn(
-              "group grid w-[86%] shrink-0 snap-start gap-6 overflow-hidden rounded-[20px] p-6 sm:w-full sm:grid-cols-[1fr_auto] sm:items-center sm:gap-10 sm:p-12",
+              "group grid w-[86%] shrink-0 snap-start gap-6 overflow-hidden rounded-[28px] p-6 sm:w-full sm:grid-cols-[1fr_auto] sm:items-center sm:gap-10 sm:p-12",
               TONE[p.tone],
             )}
           >
@@ -71,7 +71,7 @@ export function PromoBanners({ className }: { className?: string }) {
               <h3 className="text-[22px] font-medium leading-tight tracking-[-0.02em] sm:text-[36px] sm:leading-[1.1]">{p.title}</h3>
               {p.subtitle && <p className="mt-2 text-[15px] leading-6 opacity-75 sm:mt-3 sm:text-lg sm:leading-7">{p.subtitle}</p>}
               {p.cta && (
-                <span className={cn("mt-6 inline-flex h-10 items-center gap-1.5 rounded-[10px] px-4 text-sm font-medium transition-opacity group-hover:opacity-90", inverted(p.tone) ? "bg-white text-[#1c1a17]" : "bg-ink text-paper")}>
+                <span className={cn("mt-6 inline-flex h-10 items-center gap-1.5 rounded-[14px] px-4 text-sm font-medium transition-opacity group-hover:opacity-90", inverted(p.tone) ? "bg-white text-[#1c1a17]" : "bg-ink text-paper")}>
                   {p.cta} <ArrowRight className="h-4 w-4 rtl:-scale-x-100" strokeWidth={1.75} />
                 </span>
               )}
@@ -89,10 +89,10 @@ export function PromoBanners({ className }: { className?: string }) {
               <button key={p.id} type="button" aria-label={`Show ${p.title}`} aria-current={i === active} onClick={() => go(i)} className={cn("h-1.5 w-6 rounded-full transition-colors duration-150", i === active ? "bg-ink" : "bg-line-strong hover:bg-ink-3")} />
             ))}
           </div>
-          <button type="button" aria-label="Previous" onClick={() => go(active - 1)} className="absolute bottom-0 start-8 lg:start-[5vw] hidden h-7 w-7 place-items-center rounded-[8px] text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink sm:grid">
+          <button type="button" aria-label="Previous" onClick={() => go(active - 1)} className="absolute bottom-0 start-8 lg:start-[5vw] hidden h-7 w-7 place-items-center rounded-[12px] text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink sm:grid">
             <ChevronLeft className="h-4 w-4 rtl:-scale-x-100" strokeWidth={1.5} />
           </button>
-          <button type="button" aria-label="Next" onClick={() => go(active + 1)} className="absolute bottom-0 start-16 lg:start-[calc(5vw+32px)] hidden h-7 w-7 place-items-center rounded-[8px] text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink sm:grid">
+          <button type="button" aria-label="Next" onClick={() => go(active + 1)} className="absolute bottom-0 start-16 lg:start-[calc(5vw+32px)] hidden h-7 w-7 place-items-center rounded-[12px] text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink sm:grid">
             <ChevronRight className="h-4 w-4 rtl:-scale-x-100" strokeWidth={1.5} />
           </button>
         </>

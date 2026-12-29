@@ -76,7 +76,7 @@ export function MarkdownView({ source, className, onToggleTask, clamp }: { sourc
                 }}
                 className="flex w-full items-start gap-2 text-start disabled:cursor-default"
               >
-                <span className={cn("mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-[5px] border", b.done ? "border-accent bg-accent text-accent-ink" : "border-ink-3")}>{b.done && <Check className="h-3 w-3" />}</span>
+                <span className={cn("mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-[6px] border", b.done ? "border-accent bg-accent text-accent-ink" : "border-ink-3")}>{b.done && <Check className="h-3 w-3" />}</span>
                 <span className={cn(b.done && "text-ink-3 line-through")}>{renderInline(b.c)}</span>
               </button>
             );

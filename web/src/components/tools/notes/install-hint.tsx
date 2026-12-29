@@ -35,7 +35,7 @@ export function InstallHint() {
     setState("hidden");
   };
   return (
-    <div className="relative flex items-start gap-3 rounded-[16px] border border-line bg-surface-2 p-4 pe-12">
+    <div className="relative flex items-start gap-3 rounded-[24px] border border-line bg-surface-2 p-4 pe-12">
       <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
       <div className="text-sm text-ink-2">
         <p className="font-semibold text-ink">Pin Deftly to your home screen</p>

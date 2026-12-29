@@ -242,7 +242,7 @@ function TimeSeries({ series, grain }: { series: Point[]; grain: Report["range"]
         </svg>
         {hp && hover !== null && (
           <div
-            className="pointer-events-none absolute top-2 z-10 rounded-[10px] border border-line bg-surface px-3 py-2 text-xs shadow-lg"
+            className="pointer-events-none absolute top-2 z-10 rounded-[14px] border border-line bg-surface px-3 py-2 text-xs shadow-lg"
             style={{ left: `${(x(hover) / W) * 100}%`, transform: `translateX(${hover > series.length / 2 ? "-105%" : "5%"})` }}
           >
             <p className="font-semibold text-ink">{fmtTick(hp.t, grain)}</p>
@@ -286,7 +286,7 @@ function BarList({ rows, label = (k) => k, empty = "No data yet", unit, format =
     <ul className="space-y-1.5">
       {rows.slice(0, 10).map((r) => (
         <li key={r.key} className="group relative" title={`${label(r.key)}: ${format(r.count)} ${unit}`.trim()}>
-          <div className="absolute inset-y-0 start-0 rounded-[4px] bg-accent/12 transition-colors group-hover:bg-accent/20" style={{ width: `${(r.count / max) * 100}%` }} />
+          <div className="absolute inset-y-0 start-0 rounded-[6px] bg-accent/12 transition-colors group-hover:bg-accent/20" style={{ width: `${(r.count / max) * 100}%` }} />
           <div className="relative flex items-center justify-between gap-3 px-2 py-1.5 text-sm">
             <span className="truncate text-ink">{label(r.key)}</span>
             <span className="shrink-0 tabular-nums text-ink-2">{format(r.count)}</span>
@@ -386,7 +386,7 @@ export function AnalyticsSection() {
       {!data ? (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-            <div key={i} className="skeleton h-20 rounded-[12px]" />
+            <div key={i} className="skeleton h-20 rounded-[18px]" />
           ))}
         </div>
       ) : (

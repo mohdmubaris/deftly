@@ -52,7 +52,7 @@ function IntegrationCard({ it, onChange }: { it: IntegrationView; onChange: () =
   return (
     <div className="card p-5" data-testid={`integration-${it.id}`}>
       <div className="flex flex-wrap items-start gap-3">
-        <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-[12px] ${it.configured ? "bg-accent text-accent-ink" : "bg-surface-2 text-ink-3"}`}>
+        <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-[18px] ${it.configured ? "bg-accent text-accent-ink" : "bg-surface-2 text-ink-3"}`}>
           <Plug className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
@@ -227,7 +227,7 @@ export function IntegrationsSection() {
       >
         <ErrorNote error={error} />
         {!data ? (
-          <div className="grid gap-3 lg:grid-cols-2">{[0, 1, 2, 3].map((i) => <div key={i} className="skeleton h-40 rounded-[16px]" />)}</div>
+          <div className="grid gap-3 lg:grid-cols-2">{[0, 1, 2, 3].map((i) => <div key={i} className="skeleton h-40 rounded-[24px]" />)}</div>
         ) : (
           <div className="grid gap-3 lg:grid-cols-2">
             {data.integrations.map((it) => (

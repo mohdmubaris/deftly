@@ -54,7 +54,7 @@ export function SummaryView({ summary, names, done, onToggle }: { summary: Summa
               const checked = Boolean(done[i]);
               return (
                 <li key={i}>
-                  <label className={cn("flex cursor-pointer items-start gap-3 rounded-[12px] border border-line p-3 transition-colors hover:bg-surface-2", checked && "bg-surface-2")}>
+                  <label className={cn("flex cursor-pointer items-start gap-3 rounded-[18px] border border-line p-3 transition-colors hover:bg-surface-2", checked && "bg-surface-2")}>
                     <input type="checkbox" className="peer sr-only" checked={checked} onChange={() => onToggle(i)} data-testid="rec-action-check" />
                     <span
                       aria-hidden

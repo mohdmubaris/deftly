@@ -161,19 +161,19 @@ fun SchemeColors.toColorScheme(dark: Boolean): ColorScheme {
 
 /** Radii: 10 chips · 16 controls · 24 cards · 32 sheets · full pills. */
 val DeftlyShapes = Shapes(
-    extraSmall = RoundedCornerShape(10.dp),
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(24.dp),
+    extraSmall = RoundedCornerShape(14.dp),
+    small = RoundedCornerShape(14.dp),
+    medium = RoundedCornerShape(24.dp),
+    large = RoundedCornerShape(28.dp),
     extraLarge = RoundedCornerShape(32.dp),
 )
 
 object DeftlyRadius {
-    /** Design v3: 6 tags · 10 controls · 16 cards · 20 panels/banners. */
-    val chip = 6.dp
-    val control = 10.dp
-    val card = 16.dp
-    val sheet = 20.dp
+    /** Design v3: 8 tags · 14 controls · 24 cards · 28 panels/banners. */
+    val chip = 8.dp
+    val control = 14.dp
+    val card = 24.dp
+    val sheet = 28.dp
 }
 
 /** Material 3 type scale tuned to BRAND.md (Display 40/34 · Title 28 · Headline 22 · Body 16 · Caption 13 · Micro 11). */

@@ -33,7 +33,7 @@ export function NotesGlobal() {
         aria-label="Quick note"
         title="Quick note (also in Ctrl/⌘ K)"
         data-testid="quick-note-fab"
-        className="fixed bottom-5 end-5 z-[55] grid h-12 w-12 place-items-center rounded-full border border-line bg-surface text-ink shadow-md transition-transform duration-150 hover:-translate-y-0.5 active:scale-95 print:hidden"
+        className="fixed bottom-5 end-5 z-[55] grid h-12 w-12 place-items-center glass rounded-full text-ink transition-transform duration-150 hover:-translate-y-0.5 active:scale-95 print:hidden"
       >
         <NotebookPen className="h-5 w-5" strokeWidth={1.75} />
       </button>

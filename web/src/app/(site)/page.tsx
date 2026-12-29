@@ -79,7 +79,7 @@ export default function HomePage() {
         <div className="wrap grid gap-12 py-20 sm:py-24 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <SectionTitle className="reveal" eyebrow="Privacy" title="Your files stay with you" subtitle="Deftly never keeps a copy of your files. You choose where they live, and only you can see them." />
-            <p className="readout mt-8 inline-flex items-center gap-2 rounded-[8px] border border-line bg-paper px-3 py-2">
+            <p className="readout mt-8 inline-flex items-center gap-2 rounded-[12px] border border-line bg-paper px-3 py-2">
               <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden /> Files stored on Deftly servers: 0
             </p>
           </div>
@@ -108,7 +108,7 @@ export default function HomePage() {
             <FeatureIcon icon={MonitorSmartphone} />
             <h3 className="mt-4 text-base font-medium text-ink">Dynamic Island and Live Activities</h3>
             <p className="mt-1 max-w-md text-sm leading-6 text-ink-2">Follow a recording timer, a compression or a scan from the Lock Screen and the Dynamic Island.</p>
-            <div className="mt-6 grid place-items-center rounded-[12px] bg-surface-2 py-8">
+            <div className="mt-6 grid place-items-center rounded-[18px] bg-surface-2 py-8">
               <IslandDemo />
             </div>
           </div>
@@ -145,7 +145,7 @@ export default function HomePage() {
 
       {/* Platforms */}
       <section className="wrap ">
-        <div className="flex flex-col items-start justify-between gap-8 rounded-[20px] border border-line bg-surface px-6 py-12 text-ink sm:px-12 lg:flex-row lg:items-center">
+        <div className="flex flex-col items-start justify-between gap-8 rounded-[28px] border border-line bg-surface px-6 py-12 text-ink sm:px-12 lg:flex-row lg:items-center">
           <div>
             <h2 className="text-[28px] font-medium leading-tight tracking-[-0.02em] sm:text-4xl">Take Deftly with you</h2>
             <p className="mt-3 max-w-lg text-[17px] leading-7 text-ink-2">Free on iPhone, Android and the web. A desktop app for Windows and Mac is coming.</p>

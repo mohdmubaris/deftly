@@ -741,7 +741,7 @@ export function BackgroundTool() {
                     aria-current={active ? "true" : undefined}
                     data-testid="bg-item"
                     data-status={i.status}
-                    className={cn("relative block h-20 w-20 overflow-hidden rounded-[10px] border transition-colors", active ? "border-accent ring-2 ring-accent/30" : "border-line hover:border-ink-3")}
+                    className={cn("relative block h-20 w-20 overflow-hidden rounded-[14px] border transition-colors", active ? "border-accent ring-2 ring-accent/30" : "border-line hover:border-ink-3")}
                     style={i.thumbUrl ? CHECKER_STYLE : undefined}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -870,12 +870,12 @@ export function BackgroundTool() {
                     onClick={onPick}
                     aria-label="Tap the subject you want to keep (Enter picks the centre)"
                     data-testid="bg-pick-area"
-                    className="relative mx-auto block cursor-crosshair overflow-hidden rounded-[16px] border-2 border-accent"
+                    className="relative mx-auto block cursor-crosshair overflow-hidden rounded-[24px] border-2 border-accent"
                     style={{ aspectRatio: `${workAspect}`, width: `min(100%, calc(60vh * ${workAspect.toFixed(4)}))` }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={selected.srcUrl} alt={`Original: ${selected.name}`} className="h-full w-full object-contain" draggable={false} />
-                    <span className="pointer-events-none absolute inset-x-0 top-3 mx-auto w-fit rounded-[10px] bg-surface px-3 py-1.5 text-sm font-medium text-ink shadow-sm">Tap the thing you want to keep</span>
+                    <span className="pointer-events-none absolute inset-x-0 top-3 mx-auto w-fit rounded-[14px] bg-surface px-3 py-1.5 text-sm font-medium text-ink shadow-sm">Tap the thing you want to keep</span>
                   </button>
                   <div className="flex justify-center">
                     <Button size="sm" variant="ghost" onClick={() => setPicking(false)}>
@@ -886,7 +886,7 @@ export function BackgroundTool() {
               ) : showPreview ? (
                 <CompareSlider before={preview.before} after={preview.after} width={preview.w} height={preview.h} checker={transparentLook} />
               ) : selected.status === "error" ? (
-                <div className="grid min-h-64 place-items-center rounded-[16px] border border-line bg-surface-2 p-6 text-center" role="alert" data-testid="bg-error">
+                <div className="grid min-h-64 place-items-center rounded-[24px] border border-line bg-surface-2 p-6 text-center" role="alert" data-testid="bg-error">
                   <div className="space-y-3">
                     <TriangleExclamationPoint className="mx-auto h-7 w-7 text-danger" />
                     <p className="max-w-sm text-sm text-ink">{selected.error}</p>
@@ -910,11 +910,11 @@ export function BackgroundTool() {
                   </div>
                 </div>
               ) : (
-                <div className="relative mx-auto overflow-hidden rounded-[16px] border border-line" style={{ aspectRatio: `${workAspect}`, width: `min(100%, calc(60vh * ${workAspect.toFixed(4)}))`, minHeight: 200 }}>
+                <div className="relative mx-auto overflow-hidden rounded-[24px] border border-line" style={{ aspectRatio: `${workAspect}`, width: `min(100%, calc(60vh * ${workAspect.toFixed(4)}))`, minHeight: 200 }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={selected.srcUrl} alt={`Original: ${selected.name}`} className={cn("h-full w-full object-contain", selected.status !== "idle" && "opacity-60")} />
                   <div className="absolute inset-0 grid place-items-center p-4">
-                    <div className="flex w-full max-w-xs flex-col items-center gap-2 rounded-[16px] border border-line bg-surface px-5 py-4 text-center shadow-sm" aria-live="polite">
+                    <div className="flex w-full max-w-xs flex-col items-center gap-2 rounded-[24px] border border-line bg-surface px-5 py-4 text-center shadow-sm" aria-live="polite">
                       {selected.status === "idle" ? (
                         <p className="text-sm text-ink">Ready when you are. Press Remove background to start</p>
                       ) : (
@@ -965,7 +965,7 @@ export function BackgroundTool() {
             <div
               className={cn(
                 "space-y-5",
-                "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:overflow-y-auto max-lg:rounded-t-[20px] max-lg:border-t max-lg:border-line max-lg:bg-surface max-lg:px-4 max-lg:pb-[max(1rem,env(safe-area-inset-bottom))] max-lg:pt-2 max-lg:shadow-[0_-4px_16px_rgb(0_0_0/0.08)]",
+                "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:overflow-y-auto max-lg:rounded-t-[28px] max-lg:glass max-lg:px-4 max-lg:pb-[max(1rem,env(safe-area-inset-bottom))] max-lg:pt-2",
                 sheetOpen ? "max-lg:max-h-[58vh]" : "max-lg:max-h-[9.5rem]",
                 (selected.status !== "done" || refining) && "pointer-events-none opacity-50 max-lg:hidden",
               )}
@@ -1198,9 +1198,9 @@ export function BackgroundTool() {
 
 function ColourSwatch({ label, value, active, testId, onChange }: { label: string; value: string; active: boolean; testId: string; onChange: (v: string) => void }) {
   return (
-    <label className="flex w-[68px] shrink-0 cursor-pointer flex-col items-center gap-1.5 rounded-[10px] p-1 text-center">
+    <label className="flex w-[68px] shrink-0 cursor-pointer flex-col items-center gap-1.5 rounded-[14px] p-1 text-center">
       <span
-        className={cn("relative grid h-14 w-14 place-items-center overflow-hidden rounded-[10px] border border-line focus-within:ring-2 focus-within:ring-accent/60", active && "ring-2 ring-accent ring-offset-2 ring-offset-surface")}
+        className={cn("relative grid h-14 w-14 place-items-center overflow-hidden rounded-[14px] border border-line focus-within:ring-2 focus-within:ring-accent/60", active && "ring-2 ring-accent ring-offset-2 ring-offset-surface")}
         style={{ background: value }}
       >
         <Pipette className="h-4 w-4 rounded-full bg-surface p-0.5 text-ink" />
@@ -1222,7 +1222,7 @@ function NumberBox({ label, value, onChange }: { label: string; value: number; o
         max={MAX_SIDE}
         value={value}
         onChange={(e) => onChange(Math.max(16, Math.min(MAX_SIDE, Number(e.target.value) || 16)))}
-        className="h-10 w-28 rounded-[10px] border border-line bg-surface px-3 font-mono text-sm tabular-nums text-ink"
+        className="h-10 w-28 rounded-[14px] border border-line bg-surface px-3 font-mono text-sm tabular-nums text-ink"
       />
     </label>
   );
@@ -1254,8 +1254,8 @@ function AiModePanel({
   if (!enabled) return <Notice icon={<Lock className="h-4 w-4" />}>The AI remover isn&apos;t switched on right now. The free on-device remover works as usual.</Notice>;
   if (!signedIn || plan === "free") {
     return (
-      <div className="flex flex-col gap-3 rounded-[16px] border border-line bg-surface-2 p-4 sm:flex-row sm:items-center" data-testid="bg-ai-upsell">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-accent text-accent-ink">
+      <div className="flex flex-col gap-3 rounded-[24px] border border-line bg-surface-2 p-4 sm:flex-row sm:items-center" data-testid="bg-ai-upsell">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[14px] bg-accent text-accent-ink">
           <Sparkle className="h-5 w-5" />
         </span>
         <p className="min-w-0 flex-1 text-sm text-ink">AI remover is part of Deftly Plus — $1.99/mo. The free on-device remover is right here.</p>
@@ -1296,7 +1296,7 @@ function AiModePanel({
 
 function Notice({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
-    <p className="flex items-start gap-2 rounded-[10px] bg-surface-2 p-3 text-sm text-ink-2">
+    <p className="flex items-start gap-2 rounded-[14px] bg-surface-2 p-3 text-sm text-ink-2">
       <span className="mt-0.5 shrink-0 text-ink-3">{icon}</span>
       <span>{children}</span>
     </p>
