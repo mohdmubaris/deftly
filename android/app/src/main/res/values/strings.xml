@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Deftly</string>
-    <string name="tagline">Everyday tools, done deftly.</string>
+    <string name="app_name" translatable="false">Snapdeft</string>
+    <string name="tagline">Everyday tools, done in a snap.</string>
     <string name="promise">Your files stay yours.</string>
 
     <!-- Common actions -->
@@ -76,8 +76,8 @@
     <string name="home_recents_empty">Files you make show up here. They stay on this device.</string>
     <string name="home_tip_title">Tip of the day</string>
     <string-array name="home_tips">
-        <item>Long-press the Deftly icon for quick shortcuts.</item>
-        <item>Share a photo to Deftly to remove its background in one tap.</item>
+        <item>Long-press the Snapdeft icon for quick shortcuts.</item>
+        <item>Share a photo to Snapdeft to remove its background in one tap.</item>
         <item>“Fit under 16 MB” makes videos small enough for WhatsApp.</item>
         <item>Add notes to scanned codes so you can find them later.</item>
         <item>Pick any colour you like in More › Appearance.</item>
@@ -98,7 +98,7 @@
     <string name="filter_codes">Codes</string>
     <string name="library_search_hint">Search files and notes</string>
     <string name="library_empty_title">Nothing here yet</string>
-    <string name="library_empty_body">Everything you save with Deftly is listed here, on this device only.</string>
+    <string name="library_empty_body">Everything you save with Snapdeft is listed here, on this device only.</string>
     <string name="library_no_results">No matches for “%1$s”</string>
     <string name="library_note_title">Note</string>
     <string name="library_note_hint">Add a note</string>
@@ -108,7 +108,7 @@
     <string name="library_delete_code_body">This code will be removed from your history.</string>
     <string name="library_deleted">Deleted</string>
     <string name="library_removed_kept">Removed from Library. The file itself stays in %1$s.</string>
-    <string name="library_missing">This file was moved or deleted outside Deftly.</string>
+    <string name="library_missing">This file was moved or deleted outside Snapdeft.</string>
     <string name="library_location">Saved in %1$s</string>
     <string name="library_codes_empty">Codes you scan or create show up here.</string>
     <string name="library_chat_pdf">Chat with this PDF</string>
@@ -139,9 +139,9 @@
     <string name="account_current_password">Current password</string>
     <string name="account_new_password">New password</string>
     <string name="account_delete">Delete account</string>
-    <string name="account_delete_desc">Permanently delete your Deftly account</string>
+    <string name="account_delete_desc">Permanently delete your Snapdeft account</string>
     <string name="account_delete_title">Delete your account?</string>
-    <string name="account_delete_body">This permanently deletes your Deftly account, AI usage history and push registrations. Files on this device are not touched. This can\'t be undone.</string>
+    <string name="account_delete_body">This permanently deletes your Snapdeft account, AI usage history and push registrations. Files on this device are not touched. This can\'t be undone.</string>
     <string name="account_delete_type">Type DELETE to confirm</string>
     <string name="account_delete_confirm_word" translatable="false">DELETE</string>
     <string name="account_deleting">Deleting…</string>
@@ -234,36 +234,36 @@
     <string name="storage_title">Storage</string>
     <string name="storage_default_location">When I save a file</string>
     <string name="storage_ask">Ask every time</string>
-    <string name="storage_ask_desc">Choose Deftly, Gallery/Downloads or any folder</string>
-    <string name="storage_app">Keep in Deftly</string>
+    <string name="storage_ask_desc">Choose Snapdeft, Gallery/Downloads or any folder</string>
+    <string name="storage_app">Keep in Snapdeft</string>
     <string name="storage_app_desc">Private app storage, listed in Library</string>
     <string name="storage_shared">Gallery &amp; Downloads</string>
-    <string name="storage_shared_desc">Pictures, Movies, Music or Download › Deftly</string>
-    <string name="storage_used">Kept in Deftly: %1$s</string>
+    <string name="storage_shared_desc">Pictures, Movies, Music or Download › Snapdeft</string>
+    <string name="storage_used">Kept in Snapdeft: %1$s</string>
     <string name="storage_temp">Temporary files: %1$s</string>
     <string name="storage_clear_temp">Clear temporary files</string>
     <string name="storage_cleared">Temporary files cleared</string>
-    <string name="storage_note">Deftly never uploads your files. AI features send only what they need, only when you ask.</string>
+    <string name="storage_note">Snapdeft never uploads your files. AI features send only what they need, only when you ask.</string>
 
     <string name="settings_haptics">Haptics</string>
     <string name="settings_haptics_desc">Gentle vibrations on actions</string>
     <string name="settings_app_lock">App Lock</string>
     <string name="settings_app_lock_desc">Unlock with fingerprint, face or screen lock</string>
     <string name="app_lock_unavailable">Set up a screen lock on this device first</string>
-    <string name="lock_title">Deftly is locked</string>
+    <string name="lock_title">Snapdeft is locked</string>
     <string name="lock_unlock">Unlock</string>
-    <string name="lock_prompt_title">Unlock Deftly</string>
+    <string name="lock_prompt_title">Unlock Snapdeft</string>
     <string name="lock_prompt_subtitle">Confirm it\'s you</string>
     <string name="settings_notifications">Notifications</string>
     <string name="notif_tasks">Task finished</string>
     <string name="notif_tasks_desc">When compression, export or transcription finishes</string>
     <string name="notif_announcements">News &amp; tips</string>
-    <string name="notif_announcements_desc">Occasional announcements from Deftly (needs an account)</string>
-    <string name="notif_permission_off">Notifications are off for Deftly</string>
+    <string name="notif_announcements_desc">Occasional announcements from Snapdeft (needs an account)</string>
+    <string name="notif_permission_off">Notifications are off for Snapdeft</string>
     <string name="notif_allow">Allow notifications</string>
     <string name="notif_system">System notification settings</string>
     <string name="permission_notifications_title">Allow notifications?</string>
-    <string name="permission_notifications_body">Deftly lets you know when long tasks like compression or transcription finish. No spam.</string>
+    <string name="permission_notifications_body">Snapdeft lets you know when long tasks like compression or transcription finish. No spam.</string>
     <string name="settings_language">Language</string>
     <string name="language_system">System default</string>
     <string name="language_en" translatable="false">English</string>
@@ -271,14 +271,14 @@
     <string name="settings_privacy">Privacy Policy</string>
     <string name="settings_terms">Terms</string>
     <string name="settings_delete_data">Delete all data on this device</string>
-    <string name="settings_delete_data_desc">History, recordings and files kept in Deftly</string>
+    <string name="settings_delete_data_desc">History, recordings and files kept in Snapdeft</string>
     <string name="delete_data_title">Delete all data on this device?</string>
-    <string name="delete_data_body">This removes your Library, scan history, recordings and every file kept in Deftly, and resets settings. Copies saved to Gallery, Downloads or other folders are not touched.</string>
-    <string name="delete_data_done">All Deftly data on this device was deleted</string>
+    <string name="delete_data_body">This removes your Library, scan history, recordings and every file kept in Snapdeft, and resets settings. Copies saved to Gallery, Downloads or other folders are not touched.</string>
+    <string name="delete_data_done">All Snapdeft data on this device was deleted</string>
     <string name="settings_about">About</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_licences">Open-source licences</string>
-    <string name="about_privacy_promise">Deftly never stores your files on its servers. AI features send content for processing only.</string>
+    <string name="about_privacy_promise">Snapdeft never stores your files on its servers. AI features send content for processing only.</string>
     <string name="about_made_with">Made with Kotlin, Jetpack Compose and Material 3.</string>
     <string name="settings_profile">My details</string>
     <string name="settings_profile_desc">Used to auto-fill PDF forms. Stays on this device.</string>
@@ -293,7 +293,7 @@
     <string name="profile_company">Company</string>
     <string name="profile_job_title">Job title</string>
     <string name="profile_saved">Saved on this device</string>
-    <string name="profile_note">Only sent to Deftly when you tap “Auto-fill” on a PDF form, and never stored.</string>
+    <string name="profile_note">Only sent to Snapdeft when you tap “Auto-fill” on a PDF form, and never stored.</string>
 
     <!-- Errors -->
     <string name="error_network">You\'re offline. Check your connection and try again.</string>
@@ -307,7 +307,7 @@
     <string name="error_tool_disabled">This tool is switched off right now.</string>
     <string name="error_email_not_verified">Verify your email to use AI features.</string>
     <string name="error_provider">The AI service had a problem. Try again.</string>
-    <string name="error_maintenance">Deftly is under maintenance. Try again soon.</string>
+    <string name="error_maintenance">Snapdeft is under maintenance. Try again soon.</string>
     <string name="error_unavailable">This feature isn\'t available right now.</string>
     <string name="error_generic">Something went wrong. Try again.</string>
     <string name="error_too_big_for_device">That file is too big to process on this device.</string>
@@ -315,17 +315,17 @@
     <string name="error_cant_read_file">Couldn\'t open that file.</string>
 
     <!-- Permissions -->
-    <string name="permission_open_settings_body">Permission was turned off. You can allow it in Settings › Apps › Deftly › Permissions.</string>
+    <string name="permission_open_settings_body">Permission was turned off. You can allow it in Settings › Apps › Snapdeft › Permissions.</string>
     <string name="permission_storage_title">Allow saving to your folders?</string>
     <string name="permission_storage_body">Android 9 and older need storage access to save copies into Pictures, Movies or Download.</string>
     <string name="permission_camera_title">Allow the camera?</string>
-    <string name="permission_camera_body">Deftly uses the camera to scan codes live. Nothing is recorded or uploaded.</string>
+    <string name="permission_camera_body">Snapdeft uses the camera to scan codes live. Nothing is recorded or uploaded.</string>
     <string name="permission_mic_title">Allow the microphone?</string>
-    <string name="permission_mic_body">Deftly needs the microphone to record. Recordings stay on this device unless you choose to transcribe them.</string>
+    <string name="permission_mic_body">Snapdeft needs the microphone to record. Recordings stay on this device unless you choose to transcribe them.</string>
 
     <!-- Save to… -->
     <string name="save_to_title">Save to…</string>
-    <string name="save_keep_in_app">Keep in Deftly</string>
+    <string name="save_keep_in_app">Keep in Snapdeft</string>
     <string name="save_keep_in_app_desc">Private to this app · listed in Library</string>
     <string name="save_shared">Save to %1$s</string>
     <string name="save_shared_desc">Visible in Gallery, Files and other apps</string>
@@ -344,26 +344,26 @@
         <item quantity="other">%1$d files · %2$s</item>
     </plurals>
     <string name="size_saved_percent">−%1$d%%</string>
-    <string name="location_app_storage">Deftly (this device)</string>
-    <string name="location_pictures">Pictures › Deftly</string>
-    <string name="location_movies">Movies › Deftly</string>
-    <string name="location_music">Music › Deftly</string>
-    <string name="location_downloads">Downloads › Deftly</string>
+    <string name="location_app_storage">Snapdeft (this device)</string>
+    <string name="location_pictures">Pictures › Snapdeft</string>
+    <string name="location_movies">Movies › Snapdeft</string>
+    <string name="location_music">Music › Snapdeft</string>
+    <string name="location_downloads">Downloads › Snapdeft</string>
     <string name="location_custom">your folder (%1$s)</string>
     <string name="location_provider_device">this device</string>
     <string name="location_provider_downloads">Downloads</string>
 
     <!-- Notification channels -->
     <string name="channel_announcements">News &amp; tips</string>
-    <string name="channel_announcements_desc">Announcements from Deftly</string>
+    <string name="channel_announcements_desc">Announcements from Snapdeft</string>
     <string name="channel_tasks">Tasks</string>
     <string name="channel_tasks_desc">Progress and finished tasks</string>
 
     <!-- Onboarding -->
-    <string name="onb_1_title">Everyday tools, done deftly.</string>
+    <string name="onb_1_title">Everyday tools, done in a snap.</string>
     <string name="onb_1_body">Scan, compress, convert, record and cut out. Six tools in one calm app.</string>
     <string name="onb_2_title">Your files stay yours.</string>
-    <string name="onb_2_body">Everything runs on this device. Deftly never keeps your files on a server.</string>
+    <string name="onb_2_body">Everything runs on this device. Snapdeft never keeps your files on a server.</string>
     <string name="onb_3_title">Make it yours.</string>
     <string name="onb_3_body">AI features use AI credits (5 free a day). Everything else is free, forever.</string>
     <string name="onb_get_started">Get started</string>
@@ -371,12 +371,12 @@
     <string name="onb_page">Page %1$d of %2$d</string>
 
     <!-- Share target -->
-    <string name="share_title">Send to Deftly</string>
+    <string name="share_title">Send to Snapdeft</string>
     <plurals name="share_subtitle">
-        <item quantity="one">%d file. What should Deftly do?</item>
-        <item quantity="other">%d files. What should Deftly do?</item>
+        <item quantity="one">%d file. What should Snapdeft do?</item>
+        <item quantity="other">%d files. What should Snapdeft do?</item>
     </plurals>
-    <string name="share_unsupported">Deftly can\'t work with this kind of file.</string>
+    <string name="share_unsupported">Snapdeft can\'t work with this kind of file.</string>
     <string name="share_make_pdf">Make a PDF</string>
     <string name="share_remove_bg">Remove background</string>
     <string name="share_compress">Compress</string>
@@ -388,7 +388,7 @@
     <!-- Widgets & shortcuts -->
     <string name="widget_quick_scan_name">Quick scan</string>
     <string name="widget_quick_scan_desc">Scan a document or a QR code</string>
-    <string name="widget_tools_name">Deftly tools</string>
+    <string name="widget_tools_name">Snapdeft tools</string>
     <string name="widget_tools_desc">All six tools, one tap away</string>
     <string name="widget_scan">Scan</string>
     <string name="widget_qr">QR</string>
@@ -402,8 +402,8 @@
     <string name="shortcut_compress_long">Compress a video or photo</string>
 
     <!-- Banners -->
-    <string name="banner_maintenance">Deftly is under maintenance. AI features may be unavailable.</string>
-    <string name="banner_update">A newer version of Deftly is available.</string>
+    <string name="banner_maintenance">Snapdeft is under maintenance. AI features may be unavailable.</string>
+    <string name="banner_update">A newer version of Snapdeft is available.</string>
     <string name="action_learn_more">Learn more</string>
     <string name="ai_badge_cd">Uses AI</string>
     <string name="credits_label">AI credits</string>
@@ -436,13 +436,13 @@
     <string name="plan_feature_all_tools">All tools, unlimited on-device</string>
     <string name="permissions_title">Permissions</string>
     <string name="permissions_row_desc">Camera, microphone, photos, notifications</string>
-    <string name="perm_intro">Deftly asks only when a tool needs something, and tells you why first.</string>
+    <string name="perm_intro">Snapdeft asks only when a tool needs something, and tells you why first.</string>
     <string name="perm_camera">Camera</string>
     <string name="perm_camera_reason">To scan documents, QR codes and barcodes.</string>
     <string name="perm_mic">Microphone</string>
     <string name="perm_mic_reason">To record voice notes and meetings.</string>
     <string name="perm_photos">Photos</string>
-    <string name="perm_photos_reason">You pick photos with the private Android photo picker, so Deftly never sees the rest.</string>
+    <string name="perm_photos_reason">You pick photos with the private Android photo picker, so Snapdeft never sees the rest.</string>
     <string name="perm_notifications">Notifications</string>
     <string name="perm_notifications_reason">To show progress for long tasks and the occasional announcement.</string>
     <string name="perm_granted">Allowed</string>
@@ -452,7 +452,7 @@
     <string name="about_emoji_credit">3D emoji: Fluent Emoji by Microsoft, MIT licence.</string>
     <string name="about_oss_credit">Also built with AndroidX, Jetpack Compose, Firebase, ML Kit, CameraX, Media3, OkHttp, ZXing and PdfBox-Android.</string>
     <string name="appearance_colour_sign_in">Sign in to pick your own app colour</string>
-    <string name="auth_error_no_passkey">No passkey for Deftly on this device yet Sign in another way, then add one in More → Passkeys.</string>
+    <string name="auth_error_no_passkey">No passkey for Snapdeft on this device yet Sign in another way, then add one in More → Passkeys.</string>
     <string name="auth_continue_passkey">Sign in with a passkey</string>
     <string name="passkeys_title">Passkeys</string>
     <string name="passkeys_desc">Sign in with your fingerprint or face, no password</string>

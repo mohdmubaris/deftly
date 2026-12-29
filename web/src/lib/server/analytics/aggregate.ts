@@ -91,7 +91,7 @@ export function countersFor(events: CollectEvent[], ctx: CollectContext): Analyt
       inc(`country:${ctx.country}`);
       inc(`device:${ctx.platform === "web" ? ctx.ua.device : ctx.ua.device === "tablet" ? "tablet" : "mobile"}`);
       inc(`os:${ctx.ua.os}`);
-      inc(`browser:${ctx.platform === "web" ? ctx.ua.browser : "Deftly app"}`);
+      inc(`browser:${ctx.platform === "web" ? ctx.ua.browser : "Snapdeft app"}`);
       inc(`platform:${ctx.platform}`);
       inc(`ref:${e.ref ? e.ref.toLowerCase().replace(/^www\./, "") : "(direct)"}`);
       if (e.utm && (e.utm.source || e.utm.medium || e.utm.campaign)) inc(`utm:${clean(e.utm.source)}|${clean(e.utm.medium)}|${clean(e.utm.campaign)}`);

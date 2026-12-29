@@ -5,7 +5,7 @@ import WidgetKit
 
 /// Notes & To-dos live in SwiftData inside the App Group container (so widgets and their
 /// interactive intents can read/write), optionally syncing through the user's own iCloud
-/// (CloudKit private database). Never Deftly's server.
+/// (CloudKit private database). Never Snapdeft's server.
 @Model
 final class Note {
     var id: UUID = UUID()
@@ -78,7 +78,7 @@ nonisolated enum NotesStore {
     static let syncKey = "notes.iCloudSync"
 
     static var iCloudSyncEnabled: Bool {
-        DeftlyShared.defaults.bool(forKey: syncKey)
+        SnapdeftShared.defaults.bool(forKey: syncKey)
     }
 
     /// One container per process. Widgets/intents use the same configuration as the app.
@@ -86,10 +86,10 @@ nonisolated enum NotesStore {
 
     private static func makeContainer() -> ModelContainer {
         let schema = Schema([Note.self, TodoItem.self])
-        let group = ModelConfiguration.GroupContainer.identifier(DeftlyShared.appGroupID)
+        let group = ModelConfiguration.GroupContainer.identifier(SnapdeftShared.appGroupID)
         if iCloudSyncEnabled {
             let cloud = ModelConfiguration("Notes", schema: schema, groupContainer: group,
-                                           cloudKitDatabase: .private(DeftlyShared.iCloudContainerID))
+                                           cloudKitDatabase: .private(SnapdeftShared.iCloudContainerID))
             if let c = try? ModelContainer(for: schema, configurations: [cloud]) { return c }
         }
         let local = ModelConfiguration("Notes", schema: schema, groupContainer: group, cloudKitDatabase: .none)
@@ -117,8 +117,8 @@ nonisolated enum NotesStore {
     }
 
     static func reloadWidgets() {
-        WidgetCenter.shared.reloadTimelines(ofKind: "DeftlyTodayTodos")
-        WidgetCenter.shared.reloadTimelines(ofKind: "DeftlyNotes")
+        WidgetCenter.shared.reloadTimelines(ofKind: "SnapdeftTodayTodos")
+        WidgetCenter.shared.reloadTimelines(ofKind: "SnapdeftNotes")
     }
 }
 
@@ -143,7 +143,7 @@ nonisolated struct ToggleTodoIntent: AppIntent {
                     item.completedAt = item.done ? Date() : nil
                     try? context.save()
                     // Tell the app to resync reminders next time it runs.
-                    DeftlyShared.defaults.set(true, forKey: "notes.needsReminderSync")
+                    SnapdeftShared.defaults.set(true, forKey: "notes.needsReminderSync")
                 }
             }
             NotesStore.reloadWidgets()

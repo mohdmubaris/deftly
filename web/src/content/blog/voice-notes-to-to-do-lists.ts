@@ -39,11 +39,11 @@ Here's the difference in practice. Instead of "uh, need to sort the thing with t
 
 ## Turning a transcript into tasks with AI ✦
 
-In Deftly's [Notes & To-do](/tools/notes), you can just talk, and the **Voice → to-do ✦** feature turns what you said into a tidy list. It picks out separate tasks, gives each a short title, and fills in a due date when you mention one, understanding phrases like "tomorrow" or "Friday" relative to your own time zone. It also suggests a priority and keeps extra details as notes on the task, along with a short summary of what you said.
+In Snapdeft's [Notes & To-do](/tools/notes), you can just talk, and the **Voice → to-do ✦** feature turns what you said into a tidy list. It picks out separate tasks, gives each a short title, and fills in a due date when you mention one, understanding phrases like "tomorrow" or "Friday" relative to your own time zone. It also suggests a priority and keeps extra details as notes on the task, along with a short summary of what you said.
 
 A few things to know:
 
-- **Only the text you choose is sent.** Your words are sent securely to an AI provider to produce the list, and Deftly doesn't store them afterwards. Your notes and to-dos themselves stay on your device.
+- **Only the text you choose is sent.** Your words are sent securely to an AI provider to produce the list, and Snapdeft doesn't store them afterwards. Your notes and to-dos themselves stay on your device.
 - **It uses AI credits.** You get a few free every day, and the Plus and Pro plans include more. Everything else in Notes & To-do, from notes and lists to reminders, is free.
 - **Always review the result.** AI is good at this job but not perfect. It can misread a date, merge two tasks, or guess a priority you disagree with. Skim the list and fix anything before you rely on it.
 
@@ -111,8 +111,8 @@ Voice is the quickest way to catch tasks the moment they occur to you, and a lit
       a: "No, but clear sentences help. Start each task with a verb and mention who and when, such as \"Call the dentist tomorrow\". Pausing between tasks also makes them easier to separate.",
     },
     {
-      q: "Are my notes and to-dos uploaded to Deftly?",
-      a: "No. Notes and to-dos stay on your device. When you use Voice → to-do ✦, only the words you choose are sent securely to an AI provider to build the list, and Deftly doesn't store them afterwards.",
+      q: "Are my notes and to-dos uploaded to Snapdeft?",
+      a: "No. Notes and to-dos stay on your device. When you use Voice → to-do ✦, only the words you choose are sent securely to an AI provider to build the list, and Snapdeft doesn't store them afterwards.",
     },
     {
       q: "Should I use Notes & To-do or the Voice Recorder?",

@@ -30,7 +30,7 @@ export async function publicBilling(purchasesEnabled: boolean, cfg?: BillingConf
       ready && c.gateway === "paddle"
         ? { clientToken: c.mode === "live" ? c.paddle.clientTokenLive : c.paddle.clientTokenTest, environment: c.mode === "live" ? "production" : "sandbox" }
         : null,
-    creditPack: { enabled: c.creditPack.enabled, credits: c.creditPack.credits, price: c.creditPack.price, productId: "deftly.credits.100" },
+    creditPack: { enabled: c.creditPack.enabled, credits: c.creditPack.credits, price: c.creditPack.price, productId: "snapdeft.credits.100" },
   };
 }
 

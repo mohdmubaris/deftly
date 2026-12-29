@@ -188,7 +188,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
           <p className="mt-6 text-center text-sm text-ink-2">
             {mode === "sign-in" ? (
               <>
-                New to Deftly?{" "}
+                New to Snapdeft?{" "}
                 <Link href="/sign-up" className="font-semibold text-accent hover:underline">
                   Create an account
                 </Link>

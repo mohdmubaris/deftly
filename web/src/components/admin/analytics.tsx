@@ -334,7 +334,7 @@ export function AnalyticsSection() {
       const params = range === "custom" ? `from=${from}&to=${to}` : `range=${range}`;
       const blob = await call<Blob>(`/api/admin/analytics/export?${params}&format=${format}`);
       const stamp = range === "custom" ? `${from}-to-${to}` : `${range}-${today()}`;
-      downloadBlob(blob, `deftly-analytics-${stamp}.${format}`);
+      downloadBlob(blob, `snapdeft-analytics-${stamp}.${format}`);
       toast.success(`Exported ${format.toUpperCase()}`);
     } catch (e) {
       notifyError(e);

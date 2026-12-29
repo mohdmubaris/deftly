@@ -65,8 +65,8 @@ export function toSvg(m: Matrix, o: RenderOptions): string {
   );
 }
 
-/** The Deftly mark, drawn in a unit box (black tile, red D, white lens). */
-export const DEFTLY_MARK_SVG =
+/** The Snapdeft mark, drawn in a unit box (black tile, red D, white lens). */
+export const SNAPDEFT_MARK_SVG =
   `<g transform="scale(${1 / 1024})"><rect width="1024" height="1024" rx="230" fill="#0B0B0C"/>` +
   `<path fill="#E5243B" fill-rule="evenodd" d="M322 272H502A240 240 0 0 1 502 752H322Q282 752 282 712V312Q282 272 322 272ZM418 392H502A120 120 0 0 1 502 632H418Q402 632 402 616V408Q402 392 418 392Z"/>` +
   `<circle cx="508" cy="512" r="64" fill="#FFFFFF"/></g>`;

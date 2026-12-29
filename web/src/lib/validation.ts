@@ -81,7 +81,7 @@ export const notificationSchema = z.object({
   deeplink: z
     .string()
     .trim()
-    .regex(/^(deftly:\/\/[a-z0-9/_-]*|https:\/\/\S+)$/i, "Use a deftly:// link or an https:// URL")
+    .regex(/^(snapdeft:\/\/[a-z0-9/_-]*|https:\/\/\S+)$/i, "Use a snapdeft:// link or an https:// URL")
     .max(300)
     .nullable()
     .optional(),

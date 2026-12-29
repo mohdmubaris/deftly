@@ -66,7 +66,7 @@ If you need barcodes only inside your own business, for instance to label shelve
 
 ## 2D codes: QR and Data Matrix
 
-**QR codes** are the most familiar 2D format. They can hold links, plain text, contact cards and Wi-Fi details, and phones read them easily. Built-in error correction lets a QR code survive smudges or a small logo in the middle. You can create one for free with Deftly's [QR & Barcode tool](/tools/qr-barcode), and our guide to [Wi-Fi QR codes](/blog/wifi-qr-code-guide) explains one of the most popular uses.
+**QR codes** are the most familiar 2D format. They can hold links, plain text, contact cards and Wi-Fi details, and phones read them easily. Built-in error correction lets a QR code survive smudges or a small logo in the middle. You can create one for free with Snapdeft's [QR & Barcode tool](/tools/qr-barcode), and our guide to [Wi-Fi QR codes](/blog/wifi-qr-code-guide) explains one of the most popular uses.
 
 **Data Matrix** codes are square with a solid L-shaped border on two sides. They can be printed or etched very small, which is why they appear on circuit boards, surgical instruments and medicine packaging.
 
@@ -87,7 +87,7 @@ For barcodes used only in your own shop or warehouse, you don't need GS1 numbers
 
 You don't need a handheld scanner to read most barcodes. The scanner in the QR & Barcode tool uses your phone or laptop camera, or a photo or screenshot of a code, and recognizes QR codes, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Data Matrix and several other formats. It runs in your browser and keeps a history on your device, with notes you can add to each scan. There is a step-by-step walkthrough in [how to read a barcode online](/how-to/read-barcode-online).
 
-When the scanner recognizes a valid retail product number, you can also run **Price check ✦**, an optional AI feature that uses AI credits. Only the barcode number is sent for the lookup, and Deftly doesn't store it. Everything else in the tool is free.
+When the scanner recognizes a valid retail product number, you can also run **Price check ✦**, an optional AI feature that uses AI credits. Only the barcode number is sent for the lookup, and Snapdeft doesn't store it. Everything else in the tool is free.
 
 > Tip: if a linear barcode won't scan, hold the phone so the bars run across the screen, fill most of the frame with the code, and avoid glare from shiny packaging.
 
@@ -105,7 +105,7 @@ EAN-13 and UPC-A are two versions of the same idea: a retail product number that
     },
     {
       q: "Can my phone read product barcodes as well as QR codes?",
-      a: "Yes. Browser-based scanners like Deftly's read common product barcodes such as EAN-13 and UPC-A, plus Code 128, Code 39, Data Matrix and QR codes, using the camera or a photo of the code.",
+      a: "Yes. Browser-based scanners like Snapdeft's read common product barcodes such as EAN-13 and UPC-A, plus Code 128, Code 39, Data Matrix and QR codes, using the camera or a photo of the code.",
     },
   ],
 };

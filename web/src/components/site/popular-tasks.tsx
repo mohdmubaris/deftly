@@ -35,7 +35,7 @@ export function PopularTasks() {
             Free online file tools for everyday jobs
           </h2>
           <p className="mt-4 max-w-md text-[17px] leading-7 text-ink-2">
-            Deftly is a free PDF scanner, image converter, video compressor, background remover, QR code generator and voice recorder that works in
+            Snapdeft is a free PDF scanner, image converter, video compressor, background remover, QR code generator and voice recorder that works in
             your browser and on iPhone and Android. Files are processed on your device, so there is no upload queue and nothing to delete afterwards.
           </p>
         </div>

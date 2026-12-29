@@ -4,13 +4,13 @@ export type ReceiptSource = "stripe" | "paddle" | "appstore" | "play";
 
 /** One confirmed payment. Holds no name, email or card details. */
 export interface ReceiptRecord {
-  /** Receipt number, e.g. DFT-3F9A21C07B4E. */
+  /** Receipt number, e.g. SNP-3F9A21C07B4E. */
   id: string;
   uid: string;
   source: ReceiptSource;
   /** The payment provider's own reference. */
   transactionId: string;
-  /** e.g. "Deftly Plus" or "Deftly AI credits (100)". */
+  /** e.g. "Snapdeft Plus" or "Snapdeft AI credits (100)". */
   item: string;
   interval: "month" | "year" | null;
   periodStart: string | null;

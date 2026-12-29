@@ -60,7 +60,7 @@ One PDF per month is much easier to manage than hundreds of loose photos. Here's
 5. If you already have a PDF of some receipts, use **Merge** to add the new pages.
 6. If the file is large, use **Compress** before emailing it. Our guide on how to [reduce PDF size](/how-to/reduce-pdf-size) has more detail.
 
-Building the PDF happens on your phone or in your browser, so your receipts aren't stored on Deftly's servers. It's free and unlimited, and the optional AI ✦ features described below use AI credits.
+Building the PDF happens on your phone or in your browser, so your receipts aren't stored on Snapdeft's servers. It's free and unlimited, and the optional AI ✦ features described below use AI credits.
 
 If you prefer one file per receipt, for example for an expense app that wants individual uploads, the [JPG to PDF](/convert/jpg-to-pdf) converter turns a single photo into a single-page PDF.
 
@@ -89,7 +89,7 @@ Store the folders somewhere backed up, such as your cloud drive, and not only on
 
 A photo of a receipt is just an image; you can't search inside it or copy the total. Optical character recognition (OCR) reads the text so you can copy amounts into a spreadsheet or keep a text version alongside the scan.
 
-The Scan & PDF tool includes **Arabic/English OCR**. The standard mode reads English or Arabic text right in your browser, with language data downloaded once the first time. For tricky cases such as handwriting, tables or mixed Arabic and English, there's an AI ✦ reading option. That one uses AI credits (you get a few free every day, with more on the Plus and Pro plans) and sends only the page images you choose securely for reading; Deftly doesn't store them afterwards.
+The Scan & PDF tool includes **Arabic/English OCR**. The standard mode reads English or Arabic text right in your browser, with language data downloaded once the first time. For tricky cases such as handwriting, tables or mixed Arabic and English, there's an AI ✦ reading option. That one uses AI credits (you get a few free every day, with more on the Plus and Pro plans) and sends only the page images you choose securely for reading; Snapdeft doesn't store them afterwards.
 
 You can copy the recognized text or save it as a .txt file. A few tips:
 

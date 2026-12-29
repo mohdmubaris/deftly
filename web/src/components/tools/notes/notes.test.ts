@@ -161,7 +161,7 @@ describe("backup", () => {
     const r = parseBackup(JSON.stringify(b));
     expect(r.ok).toBe(true);
     expect(parseBackup("nope")).toMatchObject({ ok: false });
-    expect(parseBackup(JSON.stringify({ ...b, app: "other" }))).toMatchObject({ ok: false, error: expect.stringContaining("isn't a Deftly") });
+    expect(parseBackup(JSON.stringify({ ...b, app: "other" }))).toMatchObject({ ok: false, error: expect.stringContaining("isn't a Snapdeft") });
     expect(parseBackup(JSON.stringify({ ...b, notes: [{ id: "x" }] }))).toMatchObject({ ok: false });
   });
 
@@ -206,10 +206,10 @@ describe("markdown-lite", () => {
     expect(safeHref("data:text/html,<b>x</b>")).toBeNull();
     expect(safeHref("java\nscript:alert(1)")).toBeNull();
     expect(parseInline("[click](javascript:alert(1))")).toEqual([{ t: "text", v: "click" }]);
-    expect(parseInline("[site](https://deftly.app)")).toEqual([{ t: "a", href: "https://deftly.app/", c: [{ t: "text", v: "site" }] }]);
-    expect(parseInline("see https://deftly.app/x.")).toEqual([
+    expect(parseInline("[site](https://snapdeft.com)")).toEqual([{ t: "a", href: "https://snapdeft.com/", c: [{ t: "text", v: "site" }] }]);
+    expect(parseInline("see https://snapdeft.com/x.")).toEqual([
       { t: "text", v: "see " },
-      { t: "a", href: "https://deftly.app/x", c: [{ t: "text", v: "https://deftly.app/x" }] },
+      { t: "a", href: "https://snapdeft.com/x", c: [{ t: "text", v: "https://snapdeft.com/x" }] },
       { t: "text", v: "." },
     ]);
   });

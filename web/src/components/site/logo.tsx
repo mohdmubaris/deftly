@@ -9,7 +9,7 @@ export const sparklePath = (cx: number, cy: number, r: number, k = 0.14) => {
 };
 
 /**
- * The Deftly mark, flat: one solid tile in the accent colour with the white D and AI sparkle.
+ * The Snapdeft mark, flat: one solid tile in the accent colour with the white D and AI sparkle.
  * `animated` makes the sparkles twinkle (off under Reduce Motion).
  * `themed` follows the user's chosen colour; otherwise the brand red.
  */
@@ -33,7 +33,7 @@ export function Logo({ className, animated = true }: { className?: string; anima
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
       <LogoMark size={26} animated={animated} />
-      <span className="text-[17px] font-semibold tracking-[-0.02em] text-ink">deftly</span>
+      <span className="text-[17px] font-semibold tracking-[-0.02em] text-ink">snapdeft</span>
     </span>
   );
 }

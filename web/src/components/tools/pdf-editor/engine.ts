@@ -554,7 +554,7 @@ export async function exportPdf(state: DocState, sources: Map<string, Source>, o
     }
     opts.onProgress?.((i + 1) / pages.length);
   }
-  out.setProducer("Deftly PDF Studio");
+  out.setProducer("Snapdeft PDF Studio");
   out.setModificationDate(new Date());
   try {
     return await out.save({ useObjectStreams: true });

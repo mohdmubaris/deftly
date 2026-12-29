@@ -11,7 +11,7 @@ export async function getSettings(): Promise<Settings> {
   try {
     return normalizeSettings(await store.getSettings());
   } catch (e) {
-    console.error("[deftly] settings read failed, using defaults", e);
+    console.error("[snapdeft] settings read failed, using defaults", e);
     return DEFAULT_SETTINGS;
   }
 }
@@ -69,7 +69,7 @@ export async function getPublicConfig(): Promise<PublicConfig> {
 /** Guards an AI/tool endpoint: maintenance, tool switch and feature availability. */
 export async function requireFeature(feature: FeatureKey, tool: ToolId): Promise<Settings> {
   const s = await getSettings();
-  if (s.maintenance) throw new ApiError("maintenance", "Deftly is under maintenance. Please try again soon.");
+  if (s.maintenance) throw new ApiError("maintenance", "Snapdeft is under maintenance. Please try again soon.");
   if (!s.tools[tool].enabled) throw new ApiError("tool_disabled", "This tool is turned off right now.");
   if (!s.features[feature]) throw new ApiError("tool_disabled", "This feature is turned off right now.");
   const provider = providerForFeature(feature, s);

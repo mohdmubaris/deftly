@@ -54,7 +54,7 @@ For ordinary photos without transparency, neither format is ideal; JPG, WebP or 
 
 ## Tracing PNG to SVG: what to expect
 
-Converting a PNG to SVG is not like converting between two raster formats. The software has to *trace* the image, guessing where shapes begin and end and turning areas of color into paths. Deftly's [Image Converter](/tools/image-converter) includes this in its [PNG to SVG converter](/convert/png-to-svg), with presets such as **Logo**, which aims for a few flat colors and crisp edges.
+Converting a PNG to SVG is not like converting between two raster formats. The software has to *trace* the image, guessing where shapes begin and end and turning areas of color into paths. Snapdeft's [Image Converter](/tools/image-converter) includes this in its [PNG to SVG converter](/convert/png-to-svg), with presets such as **Logo**, which aims for a few flat colors and crisp edges.
 
 Tracing works well when:
 
@@ -83,7 +83,7 @@ With the [SVG to PNG converter](/convert/svg-to-png), you can resize on export b
 - **Favicons:** use the [PNG to ICO converter](/convert/png-to-ico), which can bundle several icon sizes from 16 to 256 pixels into one file
 - **Print:** work out the size from the print dimensions and the printer's recommended resolution
 
-Keep transparency on when exporting a logo to PNG so it sits cleanly on any background. Export several sizes from the SVG instead of scaling one PNG up and down. Like most Deftly tools, the converter is free and runs on your device; optional AI ✦ features are available elsewhere in the app.
+Keep transparency on when exporting a logo to PNG so it sits cleanly on any background. Export several sizes from the SVG instead of scaling one PNG up and down. Like most Snapdeft tools, the converter is free and runs on your device; optional AI ✦ features are available elsewhere in the app.
 
 ## A note on SVG security
 

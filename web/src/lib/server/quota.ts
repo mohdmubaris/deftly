@@ -70,7 +70,7 @@ export async function consumeAiQuota(user: AuthedUser, settings: Settings, credi
   const plan = await planFor(user.uid);
   const need = feature ? settings.plans.featureMinPlan[feature] : undefined;
   if (need && PLAN_RANK[plan] < PLAN_RANK[need]) {
-    throw new ApiError("forbidden", `This AI feature is part of Deftly ${settings.plans[need as "plus" | "pro"].name}. The free on-device version is still available.`);
+    throw new ApiError("forbidden", `This AI feature is part of Snapdeft ${settings.plans[need as "plus" | "pro"].name}. The free on-device version is still available.`);
   }
   const paid = plan !== "free";
   const limit = paid ? settings.plans[plan].creditsPerMonth : settings.limits.aiRequestsPerDay;

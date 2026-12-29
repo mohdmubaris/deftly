@@ -42,10 +42,10 @@ export function NotesSettingsPanel() {
   const doExport = async (share: boolean) => {
     try {
       const b = await exportBackup();
-      const name = `deftly-notes-${b.exportedAt.slice(0, 10)}.json`;
+      const name = `snapdeft-notes-${b.exportedAt.slice(0, 10)}.json`;
       const f = new File([JSON.stringify(b, null, 2)], name, { type: "application/json" });
       if (share && navigator.canShare?.({ files: [f] })) {
-        await navigator.share({ files: [f], title: "Deftly Notes backup" });
+        await navigator.share({ files: [f], title: "Snapdeft Notes backup" });
       } else {
         const url = URL.createObjectURL(f);
         const a = document.createElement("a");
@@ -156,7 +156,7 @@ export function NotesSettingsPanel() {
       <Card className="space-y-4">
         <h3 className="font-semibold text-ink">Notifications</h3>
         {perm === "unsupported" ? (
-          <p className="text-sm text-ink-2">This browser can&apos;t show notifications. Reminders still play your tone while Deftly is open.</p>
+          <p className="text-sm text-ink-2">This browser can&apos;t show notifications. Reminders still play your tone while Snapdeft is open.</p>
         ) : (
           <>
             <Switch
@@ -180,10 +180,10 @@ export function NotesSettingsPanel() {
         <div className="rounded-[14px] bg-surface-2 p-4 text-sm leading-relaxed text-ink-2">
           <p className="font-semibold text-ink">How reminders work on the web</p>
           <p className="mt-1">
-            Websites can only remind you while Deftly is open in a tab or installed as an app. If a reminder was missed while it was closed, you&apos;ll see it next time you open Deftly.
+            Websites can only remind you while Snapdeft is open in a tab or installed as an app. If a reminder was missed while it was closed, you&apos;ll see it next time you open Snapdeft.
             {triggersSupported() ? " Your browser can also schedule some reminders while closed." : ""}
           </p>
-          <p className="mt-2">The Deftly app on iPhone and Android delivers reminders even when it&apos;s closed.</p>
+          <p className="mt-2">The Snapdeft app on iPhone and Android delivers reminders even when it&apos;s closed.</p>
         </div>
       </Card>
 

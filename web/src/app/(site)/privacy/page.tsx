@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Deftly handles your data. Your files stay on your device, in your iCloud Drive or in your browser — never on our servers.",
+  description: "How Snapdeft handles your data. Your files stay on your device, in your iCloud Drive or in your browser — never on our servers.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -36,17 +36,17 @@ export default function PrivacyPage() {
       toc={TOC}
       intro={
         <p className="!text-ink">
-          <strong>Your files stay yours.</strong> Deftly never stores your documents, photos, videos, recordings, transcripts or scan history on our servers. On iPhone they are
+          <strong>Your files stay yours.</strong> Snapdeft never stores your documents, photos, videos, recordings, transcripts or scan history on our servers. On iPhone they are
           saved on your device or in <strong>your own iCloud Drive</strong>. On Android they are saved on your device or in a location you choose. On the website they are kept
           only in <strong>your browser</strong> if you turn that on — and <strong>clearing your browser&apos;s data deletes them</strong>.
         </p>
       }
     >
       <p>
-        This policy explains what information {legal.businessName} (&ldquo;Deftly&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) handles when you use the Deftly website at{" "}
-        {site.url.replace(/^https?:\/\//, "")}, the Deftly iPhone app and the Deftly Android app (together, the &ldquo;Service&rdquo;), and the choices you have. We are the
+        This policy explains what information {legal.businessName} (&ldquo;Snapdeft&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) handles when you use the Snapdeft website at{" "}
+        {site.url.replace(/^https?:\/\//, "")}, the Snapdeft iPhone app and the Snapdeft Android app (together, the &ldquo;Service&rdquo;), and the choices you have. We are the
         controller of the personal data described here. {legal.businessName} is a {legal.legalForm.toLowerCase()} owned by {legal.owner}, operating under {licenseFull} in
-        {" "}{legalAddress}. It provides and bills for Deftly.
+        {" "}{legalAddress}. It provides and bills for Snapdeft.
       </p>
 
       <h2 id="summary">1. The short version</h2>
@@ -62,7 +62,7 @@ export default function PrivacyPage() {
       <table>
         <thead>
           <tr>
-            <th>Where you use Deftly</th>
+            <th>Where you use Snapdeft</th>
             <th>Where your files go</th>
             <th>Who can access them</th>
           </tr>
@@ -71,10 +71,10 @@ export default function PrivacyPage() {
           <tr>
             <td>iPhone / iPad</td>
             <td>
-              On your device (Files › On My iPhone › Deftly), or in your iCloud Drive (iCloud Drive › Deftly) if you choose iCloud in Settings. You can also save to Photos or any
+              On your device (Files › On My iPhone › Snapdeft), or in your iCloud Drive (iCloud Drive › Snapdeft) if you choose iCloud in Settings. You can also save to Photos or any
               location with &ldquo;Save to Files&rdquo;.
             </td>
-            <td>You. Files in iCloud Drive are stored by Apple in your Apple Account under Apple&apos;s terms and privacy policy — Deftly has no access to them.</td>
+            <td>You. Files in iCloud Drive are stored by Apple in your Apple Account under Apple&apos;s terms and privacy policy — Snapdeft has no access to them.</td>
           </tr>
           <tr>
             <td>Android</td>
@@ -96,7 +96,7 @@ export default function PrivacyPage() {
       </table>
       <p>
         Scan history, QR/barcode history with notes, recordings, transcripts and your &ldquo;My details&rdquo; auto-fill profile are stored the same way — on your device, in your
-        iCloud (iPhone, if enabled), or in your browser. They are never uploaded to Deftly.
+        iCloud (iPhone, if enabled), or in your browser. They are never uploaded to Snapdeft.
       </p>
 
       <h2 id="collect">3. Information we collect</h2>
@@ -132,7 +132,7 @@ export default function PrivacyPage() {
         deliver the Service, prevent abuse and fix errors. Error logs never contain the contents of your files.
       </p>
       <h3>Administrator activity</h3>
-      <p>If you are an administrator of Deftly, actions you take in the admin dashboard are recorded in an audit log together with your email address.</p>
+      <p>If you are an administrator of Snapdeft, actions you take in the admin dashboard are recorded in an audit log together with your email address.</p>
       <h3>What we do not collect</h3>
       <p>We do not collect your files, scans, photos, recordings or transcripts; we do not use advertising IDs; we do not track you across other apps or websites; and we do not use cookies for advertising or analytics.</p>
 
@@ -292,7 +292,7 @@ export default function PrivacyPage() {
 
       <h2 id="children">14. Children</h2>
       <p>
-        Deftly is not directed to children under 13 (or the minimum age in your country), and they may not create an account. If you believe a child has given us personal data,
+        Snapdeft is not directed to children under 13 (or the minimum age in your country), and they may not create an account. If you believe a child has given us personal data,
         contact us and we will delete it.
       </p>
 

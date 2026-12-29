@@ -18,7 +18,7 @@ export function canShareFiles(files: File[]): boolean {
 }
 
 /** Opens the share sheet. Returns false when sharing isn't possible (caller can offer a download instead). */
-export async function shareFiles(files: File[], title = "From Deftly"): Promise<boolean> {
+export async function shareFiles(files: File[], title = "From Snapdeft"): Promise<boolean> {
   if (!canShareFiles(files)) {
     toast.message("Sharing isn't available here", { description: "Download instead — then send it from your Files app, or keep a copy in iCloud Drive or Google Drive." });
     return false;

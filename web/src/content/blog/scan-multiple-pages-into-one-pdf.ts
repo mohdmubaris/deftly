@@ -24,7 +24,7 @@ A few minutes of preparation saves retakes:
 
 ## Capture each page
 
-Open the [Scan & PDF tool](/tools/pdf-scanner) and go to the **Make PDF** tab. On a phone you can use the camera option to snap each page in turn, or add photos you have already taken from your gallery. The tool works in the browser and in the Deftly apps for iPhone and Android, and the pages are processed on your device rather than stored on Deftly's servers.
+Open the [Scan & PDF tool](/tools/pdf-scanner) and go to the **Make PDF** tab. On a phone you can use the camera option to snap each page in turn, or add photos you have already taken from your gallery. The tool works in the browser and in the Snapdeft apps for iPhone and Android, and the pages are processed on your device rather than stored on Snapdeft's servers.
 
 For each page:
 
@@ -47,7 +47,7 @@ For double-sided documents, a reliable approach is to capture all the fronts fir
 
 ## Crop and choose a page size
 
-Photos of paper include some of the table around it. Before adding pages, you can crop them in your phone's photo editor, or with the crop tool in Deftly's [Image Converter](/tools/image-converter), which offers free-form and fixed-ratio crops. A tight crop makes the finished PDF look much more like a real scan.
+Photos of paper include some of the table around it. Before adding pages, you can crop them in your phone's photo editor, or with the crop tool in Snapdeft's [Image Converter](/tools/image-converter), which offers free-form and fixed-ratio crops. A tight crop makes the finished PDF look much more like a real scan.
 
 When you create the PDF, choose a page size and margins:
 
@@ -81,7 +81,7 @@ A scanned PDF is a set of pictures of text. You can read it, but you cannot sear
 
 The **Read text** tab in the Scan & PDF tool can read English and Arabic text from a scanned PDF or photo directly in your browser. The first time, it downloads language data; after that, it runs on your device. You can then copy the text or save it as a .txt file.
 
-For difficult pages, such as low-contrast scans, mixed languages, or dense layouts, there is also an **AI ✦** option. It uses AI credits, of which you get a few free each day, with more on the Plus and Pro plans. Only the pages you choose are sent to an AI provider to read it, and Deftly does not store it. Everything else described here, from capture to merging, is free and unlimited. For more on OCR, see [how to extract text from an image](/how-to/extract-text-from-image).
+For difficult pages, such as low-contrast scans, mixed languages, or dense layouts, there is also an **AI ✦** option. It uses AI credits, of which you get a few free each day, with more on the Plus and Pro plans. Only the pages you choose are sent to an AI provider to read it, and Snapdeft does not store it. Everything else described here, from capture to merging, is free and unlimited. For more on OCR, see [how to extract text from an image](/how-to/extract-text-from-image).
 
 > Check OCR results against the original, especially numbers, dates and names. Even good OCR can misread a digit, and those are usually the details that matter most.
 
@@ -100,7 +100,7 @@ Scanning several pages into one PDF comes down to good light, steady captures, a
   faq: [
     {
       q: "Can I scan multiple pages into one PDF on my phone for free?",
-      a: "Yes. Deftly's Scan & PDF tool lets you capture or add several pages, reorder and rotate them, and save one PDF for free in the browser or the iPhone and Android apps. The pages are processed on your device.",
+      a: "Yes. Snapdeft's Scan & PDF tool lets you capture or add several pages, reorder and rotate them, and save one PDF for free in the browser or the iPhone and Android apps. The pages are processed on your device.",
     },
     {
       q: "Should I use A4 or Letter for scanned documents?",

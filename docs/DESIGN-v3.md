@@ -1,4 +1,4 @@
-# Deftly design v3 ("unslop")
+# Snapdeft design v3 ("unslop")
 
 Supersedes the pastel / 3D-emoji / gradient look of DESIGN.md v2 on the `unslop-ui` branch.
 Built with the *unslop* method by Damir Sokolovsky (@heydamir), CC BY 4.0.

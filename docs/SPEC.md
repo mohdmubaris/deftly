@@ -1,15 +1,15 @@
-# Deftly — Product Spec
+# Snapdeft — Product Spec
 
 One app, six everyday tools, zero file hoarding. Website + iOS + Android (+ PC "coming soon").
 
 ## Principles
 
 1. **Two taps to done.** Every tool opens straight into its main action (camera, picker or record button).
-2. **Your files stay yours.** Deftly never stores user files on its servers.
-   - iOS: files are saved **on the device** (Files › On My iPhone › Deftly) or in the user's **iCloud Drive › Deftly**. History metadata may sync through the user's own iCloud (CloudKit private database).
+2. **Your files stay yours.** Snapdeft never stores user files on its servers.
+   - iOS: files are saved **on the device** (Files › On My iPhone › Snapdeft) or in the user's **iCloud Drive › Snapdeft**. History metadata may sync through the user's own iCloud (CloudKit private database).
    - Android: files are saved **on the device** (app storage, Gallery/Downloads, or any folder the user picks with the system picker — including cloud providers they have installed).
    - Web: results can be kept **only in this browser's storage** (IndexedDB). Clearing browser/site data deletes them. Users can turn this off and just download.
-   - AI features (chat with PDF, enhanced OCR, transcription, summaries, AI backgrounds, price lookup, web background removal) send the needed content to the Deftly API, which forwards it to the configured AI provider **for processing only** and keeps nothing. Usage counters (number of requests per day) are the only thing recorded.
+   - AI features (chat with PDF, enhanced OCR, transcription, summaries, AI backgrounds, price lookup, web background removal) send the needed content to the Snapdeft API, which forwards it to the configured AI provider **for processing only** and keeps nothing. Usage counters (number of requests per day) are the only thing recorded.
 3. **Works without an account.** All on-device tools work signed-out. Signing in (Apple, Google, or email + password) unlocks AI features, device push registration and settings sync of theme. Account deletion is available in-app (App Store 5.1.1(v) / Play policy) and on the web at `/account/delete`.
 4. **Accessible to everyone.** Dynamic Type / font scale, VoiceOver/TalkBack labels, 44 pt targets, contrast ≥ 4.5:1, Reduce Motion, full **English + Arabic (RTL)**.
 
@@ -28,7 +28,7 @@ One app, six everyday tools, zero file hoarding. Website + iOS + Android (+ PC "
 - **Universal search / command palette** (⌘K on web; pull-down search on mobile) across tools and local history.
 - **Recents** strip on Home (local only).
 - **App Lock** with Face ID / Touch ID / device biometrics (mobile).
-- **Share into Deftly** (iOS Share Extension later; Android share target) — "Compress", "Remove background", "Make PDF".
+- **Share into Snapdeft** (iOS Share Extension later; Android share target) — "Compress", "Remove background", "Make PDF".
 - **Siri / Shortcuts / App Intents** (iOS) and **App Shortcuts** (Android long-press icon).
 - **Smart presets** remembered per tool; **offline** — every core tool works without internet.
 - **Action items → Reminders** (iOS EventKit) / Calendar intent (Android).
@@ -44,14 +44,14 @@ One app, six everyday tools, zero file hoarding. Website + iOS + Android (+ PC "
 | Push | APNs via Firebase Messaging; topics `all`, `ios` | FCM; topics `all`, `android`; channels `announcements`, `tasks` | (optional, later) |
 | Local notifications | Task finished, recording reminder | Task finished | — |
 | Haptics | Core Haptics / `sensoryFeedback` | `HapticFeedback` / `Vibrator` | `navigator.vibrate` where supported |
-| Storage | Documents (Files app) or iCloud Drive (ubiquity container `iCloud.app.deftly`); SwiftData history (+ optional CloudKit sync) | App storage + MediaStore + SAF export; Room history | IndexedDB (opt-in, clearable) |
+| Storage | Documents (Files app) or iCloud Drive (ubiquity container `iCloud.com.snapdeft`); SwiftData history (+ optional CloudKit sync) | App storage + MediaStore + SAF export; Room history | IndexedDB (opt-in, clearable) |
 | Theme | 9 preset colours + **custom colour** (ColorPicker), System/Light/Dark | 9 presets + **custom colour** (HSV picker) + Dynamic, System/Light/Dark | 9 presets + **custom colour** (`<input type=color>`), System/Light/Dark |
 | Admin | — | — | `/manage` (not linked from the site or apps) |
 
-Identifiers: iOS bundle `app.deftly`, widgets `app.deftly.widgets`, App Group `group.app.deftly`,
-iCloud container `iCloud.app.deftly`. Android applicationId `app.deftly`.
-Deep links: `deftly://tool/{id}`, `deftly://library`, `deftly://settings`, and universal/app links
-`https://deftly.app/tools/{slug}`. (`deftly.app` is a placeholder domain — set yours in config.)
+Identifiers: iOS bundle `com.snapdeft`, widgets `com.snapdeft.widgets`, App Group `group.com.snapdeft`,
+iCloud container `iCloud.com.snapdeft`. Android applicationId `com.snapdeft`.
+Deep links: `snapdeft://tool/{id}`, `snapdeft://library`, `snapdeft://settings`, and universal/app links
+`https://snapdeft.com/tools/{slug}`. (`snapdeft.com` is a placeholder domain — set yours in config.)
 
 ## Information architecture (mobile)
 

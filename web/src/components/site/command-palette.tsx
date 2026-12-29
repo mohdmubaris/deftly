@@ -54,10 +54,10 @@ export function CommandPalette() {
       setOpen(true);
     };
     window.addEventListener("keydown", onKey);
-    window.addEventListener("deftly:command", onOpen);
+    window.addEventListener("snapdeft:command", onOpen);
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("deftly:command", onOpen);
+      window.removeEventListener("snapdeft:command", onOpen);
     };
   }, []);
   useEffect(() => {
@@ -110,12 +110,12 @@ export function CommandPalette() {
                   }
                   if (e.key === "Enter" && results[active]) go(results[active].href);
                 }}
-                placeholder="Search tools — try “compress”, “wifi”, “sign”"
-                className="h-16 flex-1 bg-transparent text-lg text-ink outline-none placeholder:text-ink-3"
+                placeholder="Search tools and pages"
+                className="h-16 min-w-0 flex-1 bg-transparent text-lg text-ink placeholder:text-ink-3"
                 aria-label="Search tools and pages"
               />
             </div>
-            <ul className="max-h-[50vh] overflow-y-auto p-2">
+            <ul className="slim-scroll mb-3 me-1.5 max-h-[50vh] overflow-y-auto overscroll-contain px-2 pt-2">
               {results.length === 0 && <li className="px-4 py-8 text-center text-ink-2">No matches. Try another word.</li>}
               {results.map((r, i) => (
                 <li key={r.href}>

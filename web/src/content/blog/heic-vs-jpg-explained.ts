@@ -88,7 +88,7 @@ If you need transparency (for a logo or a cut-out), convert to PNG instead of JP
 
 Many converter websites upload your photos to a server to do the work. Personal photos can contain faces, documents and — in hidden metadata — the GPS location where they were taken, so it's worth choosing a tool that doesn't send them anywhere.
 
-Deftly's [Image Converter](/tools/image-converter) does the conversion on your device, in the browser, so your photos are never stored on Deftly's servers. Like most Deftly tools it is free, with optional AI ✦ features elsewhere in the app for the jobs that genuinely need them. Here is the workflow:
+Snapdeft's [Image Converter](/tools/image-converter) does the conversion on your device, in the browser, so your photos are never stored on Snapdeft's servers. Like most Snapdeft tools it is free, with optional AI ✦ features elsewhere in the app for the jobs that genuinely need them. Here is the workflow:
 
 1. Open the [HEIC to JPG converter](/convert/heic-to-jpg) or the full Image Converter.
 2. Drop in one photo or a whole batch of HEIC files.

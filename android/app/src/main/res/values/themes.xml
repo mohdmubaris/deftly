@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Deftly" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Theme.Snapdeft" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
-        <item name="colorPrimary">@color/deftly_red</item>
-        <item name="colorAccent">@color/deftly_red</item>
+        <item name="colorPrimary">@color/snapdeft_red</item>
+        <item name="colorAccent">@color/snapdeft_red</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
     <!-- SplashScreen API (design v3): flat accent background + the static white mark. -->
-    <style name="Theme.Deftly.Starting" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/deftly_red</item>
+    <style name="Theme.Snapdeft.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/snapdeft_red</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
-        <item name="postSplashScreenTheme">@style/Theme.Deftly</item>
+        <item name="postSplashScreenTheme">@style/Theme.Snapdeft</item>
     </style>
 </resources>

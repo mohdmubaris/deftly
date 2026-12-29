@@ -1,10 +1,10 @@
 import { site } from "./site";
 
 /**
- * The registered business behind Deftly. This is the only place on the website and server where these
+ * The registered business behind Snapdeft. This is the only place on the website and server where these
  * values are written: change them here and every page, checkout, receipt and search tag follows.
  * Not read from environment variables on purpose, so an old setting can't show the wrong operator.
- * The apps keep the same short line in android/…/values/legal.xml and ios/Deftly/Logic/LegalInfo.swift
+ * The apps keep the same short line in android/…/values/legal.xml and ios/Snapdeft/Logic/LegalInfo.swift
  * (test/unit/legal.test.ts checks that they match).
  */
 export const legal = {

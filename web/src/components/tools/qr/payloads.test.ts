@@ -8,13 +8,13 @@ describe("vCard", () => {
     expect(escapeVCard("a,b;c\\d\ne")).toBe("a\\,b\\;c\\\\d\\ne");
   });
   it("builds a 3.0 card and round-trips through the parser", () => {
-    const v = buildVCard({ firstName: "Sara", lastName: "Al Amiri", org: "Deftly, LLC", phone: "+971 50 123 4567", email: "sara@example.com" });
+    const v = buildVCard({ firstName: "Sara", lastName: "Al Amiri", org: "Snapdeft, LLC", phone: "+971 50 123 4567", email: "sara@example.com" });
     expect(v.startsWith("BEGIN:VCARD\r\nVERSION:3.0\r\n")).toBe(true);
     expect(v).toContain("N:Al Amiri;Sara;;;");
-    expect(v).toContain("ORG:Deftly\\, LLC");
+    expect(v).toContain("ORG:Snapdeft\\, LLC");
     const c = parseVCard(v);
     expect(c.name).toBe("Sara Al Amiri");
-    expect(c.org).toBe("Deftly, LLC");
+    expect(c.org).toBe("Snapdeft, LLC");
     expect(c.phones).toEqual(["+971 50 123 4567"]);
   });
   it("requires a name", () => {
@@ -24,7 +24,7 @@ describe("vCard", () => {
 
 describe("builders", () => {
   it("normalizes urls", () => {
-    expect(normalizeUrl("deftly.app")).toBe("https://deftly.app");
+    expect(normalizeUrl("snapdeft.com")).toBe("https://snapdeft.com");
     expect(normalizeUrl("http://x.y")).toBe("http://x.y");
   });
   it("builds email/phone/sms", () => {
@@ -36,7 +36,7 @@ describe("builders", () => {
 
 describe("parsePayload", () => {
   it("detects kinds", () => {
-    expect(parsePayload("https://deftly.app")).toEqual({ kind: "url", url: "https://deftly.app", secure: true });
+    expect(parsePayload("https://snapdeft.com")).toEqual({ kind: "url", url: "https://snapdeft.com", secure: true });
     expect(parsePayload("http://x.co").kind === "url" && (parsePayload("http://x.co") as { secure: boolean }).secure).toBe(false);
     expect(parsePayload("6291041500213")).toEqual({ kind: "product", code: "6291041500213" });
     expect(parsePayload("1234567890123").kind).toBe("text");

@@ -13,7 +13,7 @@ export class ApiClientError extends Error {
 
 type TokenGetter = (force?: boolean) => Promise<string | null>;
 
-/** Calls the Deftly API with the user's Firebase ID token and the documented error envelope. */
+/** Calls the Snapdeft API with the user's Firebase ID token and the documented error envelope. */
 export async function api<T = unknown>(
   path: string,
   opts: { method?: string; body?: unknown; form?: FormData; token?: TokenGetter; signal?: AbortSignal; raw?: boolean } = {},

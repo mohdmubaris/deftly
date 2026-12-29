@@ -52,7 +52,7 @@ function loadPaddle(token: string, environment: "sandbox" | "production"): Promi
   return paddle;
 }
 
-/** Opens Stripe's hosted page or the Paddle overlay. Card details never touch Deftly. */
+/** Opens Stripe's hosted page or the Paddle overlay. Card details never touch Snapdeft. */
 export async function startCheckout(item: CheckoutItem, token: TokenGetter): Promise<void> {
   const r = await api<{ gateway: "stripe"; url: string } | { gateway: "paddle"; transactionId: string; clientToken: string; environment: "sandbox" | "production"; successUrl: string }>("/api/v1/billing/checkout", { body: item, token });
   if (r.gateway === "stripe") {

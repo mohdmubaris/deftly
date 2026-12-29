@@ -51,7 +51,7 @@ If it matters, don't rely on the app. Remove the data yourself first.
 
 ## How to remove it
 
-Deftly's [Image Converter](/tools/image-converter) has a setting called "Remove hidden info", and it is on by default. Add your photos, keep the format you already have or pick another, and save. The new files hold the picture without the GPS position, camera details or dates. It happens in your browser, so you are not uploading the photo in order to protect it. There is a step-by-step version in [how to remove location from photos](/how-to/remove-location-from-photos).
+Snapdeft's [Image Converter](/tools/image-converter) has a setting called "Remove hidden info", and it is on by default. Add your photos, keep the format you already have or pick another, and save. The new files hold the picture without the GPS position, camera details or dates. It happens in your browser, so you are not uploading the photo in order to protect it. There is a step-by-step version in [how to remove location from photos](/how-to/remove-location-from-photos).
 
 You can also stop the problem at the source by turning off location for your camera app. On iPhone that is Settings, Privacy & Security, Location Services, Camera. On most Android phones it is a "Location tags" or "Save location" switch in the camera settings. You lose map albums, and old photos keep what they already have.
 

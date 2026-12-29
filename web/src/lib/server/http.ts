@@ -52,13 +52,13 @@ export const UNAVAILABLE = "This isn't available right now. Please try again lat
 export function errorResponse(err: unknown, admin = false): Response {
   if (err instanceof ApiError) {
     if (SETUP.has(err.code) && !admin) {
-      console.error("[deftly] not set up:", err.message);
+      console.error("[snapdeft] not set up:", err.message);
       return Response.json({ error: { code: err.code, message: UNAVAILABLE } }, { status: err.status, headers: err.headers });
     }
     return Response.json({ error: { code: err.code, message: err.message } }, { status: err.status, headers: err.headers });
   }
   unstable_rethrow(err); // Next.js control-flow signals (prerender bail-outs) are not errors
-  console.error("[deftly] unhandled API error", err);
+  console.error("[snapdeft] unhandled API error", err);
   return Response.json({ error: { code: "internal", message: "Something went wrong. Please try again." } }, { status: 500 });
 }
 

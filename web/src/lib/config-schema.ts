@@ -37,7 +37,7 @@ const promo = z.object({
   title: z.string().min(1).max(60),
   subtitle: z.string().max(100),
   cta: z.string().max(30),
-  href: z.string().regex(/^(\/[\w\-/#?=&.]*|https:\/\/\S+|deftly:\/\/\S*)$/, "Use /path, https:// or deftly://").max(300),
+  href: z.string().regex(/^(\/[\w\-/#?=&.]*|https:\/\/\S+|snapdeft:\/\/\S*)$/, "Use /path, https:// or snapdeft://").max(300),
   emoji: z.enum(EMOJI_NAMES as [EmojiName, ...EmojiName[]]),
   tone: z.enum(PROMO_TONES),
 });
@@ -152,7 +152,7 @@ export const DEFAULT_SETTINGS: Settings = {
   },
   promos: [
     { id: "chat-pdf", enabled: true, title: "Ask your PDF a question", subtitle: "Get the answer and the page it came from. Uses 1 AI credit", cta: "Open PDF tools", href: "/tools/pdf-scanner", emoji: "robot", tone: "dark" },
-    { id: "plus", enabled: true, title: "Deftly Plus, $1.99 a month", subtitle: "200 AI credits for PDF chat, voice to-dos and the AI background remover", cta: "See plans", href: "/pricing", emoji: "gem", tone: "lavender" },
+    { id: "plus", enabled: true, title: "Snapdeft Plus, $1.99 a month", subtitle: "200 AI credits for PDF chat, voice to-dos and the AI background remover", cta: "See plans", href: "/pricing", emoji: "gem", tone: "lavender" },
     { id: "whatsapp", enabled: true, title: "Shrink a video to fit WhatsApp", subtitle: "Compress to under 16 MB on your phone or in your browser. Free, nothing uploaded", cta: "Compress a video", href: "/tools/compressor", emoji: "rocket", tone: "mint" },
     { id: "cutout", enabled: true, title: "Product photos on a clean background", subtitle: "Cut out the subject on your device, then add a shadow and a white backdrop", cta: "Remove a background", href: "/tools/background-remover", emoji: "starstruck", tone: "peach" },
   ],
@@ -165,7 +165,7 @@ export const DEFAULT_SETTINGS: Settings = {
     ctaSecondary: "Get the app",
     appGreeting: "Hello, {name}",
     faq: [
-      { q: "Is Deftly free?", a: "Yes. Every tool that runs on your device is free with no limits, no watermark and no ads. AI features use AI credits: you get 3 free every day, or a big monthly allowance with Plus or Pro." },
+      { q: "Is Snapdeft free?", a: "Yes. Every tool that runs on your device is free with no limits, no watermark and no ads. AI features use AI credits: you get 3 free every day, or a big monthly allowance with Plus or Pro." },
       { q: "Do you keep my files?", a: "No. On iPhone your files are saved on your device or in your own iCloud Drive. On Android they're saved on your phone or wherever you choose. On the website they stay in this browser only if you switch that on — clear your browser data and they're gone." },
       { q: "Do I need an account?", a: "No. Every on-device tool works without signing in. An account (passkey, Apple, Google or email) is needed for AI features, so we can give you your free daily credits — and it unlocks your own colour theme." },
       { q: "What happens when I use an AI feature?", a: "Only the file or text you choose is sent securely to the AI provider to produce your result, and it's not stored by us afterwards. The result comes straight back to you." },

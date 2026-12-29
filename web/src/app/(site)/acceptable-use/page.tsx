@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Acceptable Use Policy",
   alternates: { canonical: "/acceptable-use" },
-  description: "What you may not do with Deftly: illegal or harmful content, scraping, bypassing limits, reselling access and misuse of the AI features.",
+  description: "What you may not do with Snapdeft: illegal or harmful content, scraping, bypassing limits, reselling access and misuse of the AI features.",
 };
 
 const TOC = [
@@ -20,9 +20,9 @@ const TOC = [
 
 export default function AcceptableUsePage() {
   return (
-    <LegalPage title="Acceptable Use Policy" toc={TOC} intro={<p className="!text-ink">Plain-language summary: use Deftly for your own files and lawful work. Don&apos;t harm people with it, and don&apos;t scrape, overload or resell it.</p>}>
+    <LegalPage title="Acceptable Use Policy" toc={TOC} intro={<p className="!text-ink">Plain-language summary: use Snapdeft for your own files and lawful work. Don&apos;t harm people with it, and don&apos;t scrape, overload or resell it.</p>}>
       <h2 id="content">1. Content</h2>
-      <p>Don&apos;t use Deftly to make, change or share anything that:</p>
+      <p>Don&apos;t use Snapdeft to make, change or share anything that:</p>
       <ul>
         <li>breaks the law, including UAE law and the law where you live;</li>
         <li>sexually exploits children, promotes violence or terrorism, or harasses or threatens anyone;</li>
@@ -38,7 +38,7 @@ export default function AcceptableUsePage() {
       </ul>
       <h2 id="service">3. The service and its API</h2>
       <ul>
-        <li>The API exists for the Deftly website and apps only. Don&apos;t call it from other software or scrape it.</li>
+        <li>The API exists for the Snapdeft website and apps only. Don&apos;t call it from other software or scrape it.</li>
         <li>Don&apos;t bypass sign-in, credits, rate limits or payments, or test stolen cards.</li>
         <li>Don&apos;t probe or attack our systems. If you find a security problem, tell us privately and give us time to fix it.</li>
       </ul>

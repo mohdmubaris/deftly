@@ -95,7 +95,7 @@ export function Thumbnails({
             onDragStart: (e: React.DragEvent) => {
               setDragFrom(i);
               e.dataTransfer.effectAllowed = "move";
-              e.dataTransfer.setData("text/x-deftly-page", String(i));
+              e.dataTransfer.setData("text/x-snapdeft-page", String(i));
             },
             onDragOver: (e: React.DragEvent) => {
               if (dragFrom !== null) e.preventDefault();
@@ -487,7 +487,7 @@ export function SendPanel({ onDownload, onShare, onEmail, onKeep, busy, canShare
       </div>
       <div className="space-y-1.5 rounded-[18px] border border-line bg-surface p-4 text-sm text-ink-2">
         <p className="font-semibold text-ink">Your file stays yours</p>
-        <p>Everything happens on this device — the PDF is never uploaded to Deftly.</p>
+        <p>Everything happens on this device — the PDF is never uploaded to Snapdeft.</p>
         <p>Share sends it straight to WhatsApp, Mail, AirDrop, Nearby Share or another app. Email opens your mail app; attach the file you just saved.</p>
         <p>Want a backup? Save it to iCloud Drive, Google Drive, OneDrive or any drive app.</p>
       </div>

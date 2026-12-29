@@ -80,7 +80,7 @@ On a website, the safest approach is to offer AVIF alongside a more widely suppo
 
 ## Converting to and from AVIF
 
-Deftly's [Image Converter](/tools/image-converter) can create and read AVIF in the browser. Images are processed on your device and never stored on Deftly's servers. The converter is free to use, with optional AI ✦ features available elsewhere in the app for other jobs.
+Snapdeft's [Image Converter](/tools/image-converter) can create and read AVIF in the browser. Images are processed on your device and never stored on Snapdeft's servers. The converter is free to use, with optional AI ✦ features available elsewhere in the app for other jobs.
 
 - To make AVIF versions of your website images, use [JPG to AVIF](/convert/jpg-to-avif) or, for graphics with transparency, [PNG to AVIF](/convert/png-to-avif). Start around the default quality and compare the result with the original at full size before lowering it further.
 - If you have received an AVIF that will not open in an app or upload form, use [AVIF to JPG](/convert/avif-to-jpg). If it has transparent areas, convert to PNG instead or choose a background color for the fill.
@@ -101,7 +101,7 @@ AVIF offers some of the smallest image files available today, along with transpa
     },
     {
       q: "How do I open an AVIF file that won't load in my app?",
-      a: "Convert it to JPG, or to PNG if it has transparency. Deftly's Image Converter does this in your browser without storing the file on a server.",
+      a: "Convert it to JPG, or to PNG if it has transparency. Snapdeft's Image Converter does this in your browser without storing the file on a server.",
     },
   ],
 };

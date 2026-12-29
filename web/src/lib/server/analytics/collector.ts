@@ -20,12 +20,12 @@ import {
  * FLUSH_MS, so busy buckets aren't written once per event (Firestore docs prefer ≤1 write/sec).
  */
 const FLUSH_MS = 2000;
-const g = globalThis as unknown as { __deftlyAnalytics?: { pending: AnalyticsDelta[]; lastFlush: number; flushing: Promise<void> | null } };
-const state = (g.__deftlyAnalytics ??= { pending: [], lastFlush: 0, flushing: null });
+const g = globalThis as unknown as { __snapdeftAnalytics?: { pending: AnalyticsDelta[]; lastFlush: number; flushing: Promise<void> | null } };
+const state = (g.__snapdeftAnalytics ??= { pending: [], lastFlush: 0, flushing: null });
 
 /** One-way hash of the anonymous session id, salted per day so ids can't be linked across days. */
 export function hashSession(sid: string, now = new Date()): string {
-  const salt = process.env.DEFTLY_ANALYTICS_SALT || env.encryptionKey || "deftly-dev-analytics";
+  const salt = process.env.SNAPDEFT_ANALYTICS_SALT || env.encryptionKey || "snapdeft-dev-analytics";
   return createHash("sha256").update(`${salt}|${dayKey(now)}|${sid}`).digest("base64url").slice(0, 16);
 }
 
@@ -42,7 +42,7 @@ export async function flushNow(): Promise<void> {
   state.lastFlush = Date.now();
   state.flushing = getStore()
     .addAnalytics(mergeDeltas(batch))
-    .catch((e) => console.error("[deftly] analytics flush failed", e instanceof Error ? e.message : e))
+    .catch((e) => console.error("[snapdeft] analytics flush failed", e instanceof Error ? e.message : e))
     .finally(() => {
       state.flushing = null;
     });

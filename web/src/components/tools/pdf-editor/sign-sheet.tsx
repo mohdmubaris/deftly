@@ -16,7 +16,7 @@ import { Sheet } from "./sheet";
 
 // ───────── Saved signatures: this device only (localStorage) ─────────
 
-const KEY = "deftly.pdfStudio.signatures";
+const KEY = "snapdeft.pdfStudio.signatures";
 const MAX_SAVED = 6;
 export interface SavedSignature {
   id: string;

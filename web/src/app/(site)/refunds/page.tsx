@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Refund and Cancellation Policy",
   alternates: { canonical: "/refunds" },
-  description: "How to cancel a Deftly plan, when a payment is refunded and how paid plans and AI credits are delivered online.",
+  description: "How to cancel a Snapdeft plan, when a payment is refunded and how paid plans and AI credits are delivered online.",
 };
 
 const TOC = [
@@ -36,20 +36,20 @@ export default function RefundsPage() {
     >
       <h2 id="seller">1. Who you pay</h2>
       <p>
-        Deftly plans and AI credits are sold and billed by {legal.businessName}, a {legal.legalForm.toLowerCase()} owned by {legal.owner} under {licenseFull}.
+        Snapdeft plans and AI credits are sold and billed by {legal.businessName}, a {legal.legalForm.toLowerCase()} owned by {legal.owner} under {licenseFull}.
       </p>
       <SellerRows className="mt-4 rounded-[24px] border border-line px-5" />
 
       <h2 id="delivery">2. Delivery</h2>
       <p>
-        Paid Deftly plans and AI credits are digital services. They are delivered online, to your Deftly account, immediately after your payment is confirmed. There is nothing to
+        Paid Snapdeft plans and AI credits are digital services. They are delivered online, to your Snapdeft account, immediately after your payment is confirmed. There is nothing to
         wait for and nothing to collect. If your plan or credits don&apos;t appear within a few minutes, refresh your <Link href="/account">Account</Link> page, then contact us.
       </p>
 
       <h2 id="cancel">3. Cancelling a plan</h2>
       <p>
         You can cancel at any time where you subscribed: your <Link href="/account">Account</Link> page for plans bought on this website, your Apple subscriptions, or Google Play.
-        Cancelling stops the next renewal. You keep the plan until the end of the period you already paid for. Deleting your Deftly account doesn&apos;t cancel a subscription
+        Cancelling stops the next renewal. You keep the plan until the end of the period you already paid for. Deleting your Snapdeft account doesn&apos;t cancel a subscription
         bought through Apple or Google, so cancel that first.
       </p>
 
@@ -75,7 +75,7 @@ export default function RefundsPage() {
 
       <h2 id="ask">6. How to ask</h2>
       <p>
-        Email {mail} from the address on your Deftly account with the receipt number (it starts with DFT) or the transaction ID. Both are on the receipt in your{" "}
+        Email {mail} from the address on your Snapdeft account with the receipt number (it starts with SNP) or the transaction ID. Both are on the receipt in your{" "}
         <Link href="/account">Account</Link>.
       </p>
 

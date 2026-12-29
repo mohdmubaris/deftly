@@ -93,7 +93,7 @@ export function useDragReorder(onMove: (from: number, to: number) => void) {
     onDragStart: (e: DragEvent) => {
       setDrag(i);
       e.dataTransfer.effectAllowed = "move";
-      e.dataTransfer.setData("text/x-deftly-index", String(i));
+      e.dataTransfer.setData("text/x-snapdeft-index", String(i));
     },
     onDragOver: (e: DragEvent) => {
       if (drag === null) return;

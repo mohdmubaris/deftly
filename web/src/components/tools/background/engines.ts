@@ -73,7 +73,7 @@ const readyModels = new Set<QualityId>();
 
 function getWorker(): Worker {
   if (worker) return worker;
-  const w = new Worker(new URL("./matte.worker.ts", import.meta.url), { type: "module", name: "deftly-matte" });
+  const w = new Worker(new URL("./matte.worker.ts", import.meta.url), { type: "module", name: "snapdeft-matte" });
   w.onmessage = (e: MessageEvent<WorkerReply>) => {
     const msg = e.data;
     const job = jobs.get(msg.job);

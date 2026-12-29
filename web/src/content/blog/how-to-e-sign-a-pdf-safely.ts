@@ -60,9 +60,9 @@ Most e-signing risks have nothing to do with the signature itself. They come fro
 6. **Check the returned copy.** If the other party sends back a countersigned version, compare it against your own copy page by page before filing it away.
 7. **Store the final version somewhere safe** and delete stray copies from your downloads folder and shared devices.
 
-## How to sign a PDF with Deftly
+## How to sign a PDF with Snapdeft
 
-Deftly offers two ways to sign, and both work in your browser so the file never touches Deftly's servers. Signing is free, like most of Deftly's tools, with optional AI ✦ features you can use if you choose.
+Snapdeft offers two ways to sign, and both work in your browser so the file never touches Snapdeft's servers. Signing is free, like most of Snapdeft's tools, with optional AI ✦ features you can use if you choose.
 
 **With PDF Studio** (best for reviewing, filling and signing in one place):
 
@@ -84,7 +84,7 @@ The quick version of these steps lives in our guide on [how to sign a PDF online
 
 ## A note on AI features and sensitive documents
 
-PDF Studio also has optional AI ✦ features such as summarizing a document or asking it questions, which can be helpful for long contracts. These use AI credits, and only the document or text you choose is sent securely to an AI provider to produce the answer; Deftly doesn't store it afterwards. Even so, for highly sensitive documents, you can simply skip the AI features — signing, filling and page tools all work without them. Our post on [keeping your files private with on-device processing](/blog/keep-your-files-private-on-device-processing) explains the difference in more detail.
+PDF Studio also has optional AI ✦ features such as summarizing a document or asking it questions, which can be helpful for long contracts. These use AI credits, and only the document or text you choose is sent securely to an AI provider to produce the answer; Snapdeft doesn't store it afterwards. Even so, for highly sensitive documents, you can simply skip the AI features — signing, filling and page tools all work without them. Our post on [keeping your files private with on-device processing](/blog/keep-your-files-private-on-device-processing) explains the difference in more detail.
 
 After signing, the file may be larger than the sender's email allows, especially if it includes scanned pages. Our [PDF compression explainer](/blog/pdf-compression-explained) shows how to shrink it without making text unreadable.
 
@@ -101,8 +101,8 @@ A drawn or typed e-signature is quick, widely accepted for everyday paperwork an
       a: "An electronic signature is any electronic mark of agreement, like a drawn or typed name. A digital signature uses a cryptographic certificate to confirm the signer and detect any changes made to the document after signing.",
     },
     {
-      q: "Does Deftly create certificate-based digital signatures?",
-      a: "No. Deftly places a drawn or typed signature image on the PDF in your browser, which is a simple electronic signature. If a document requires a certificate-based, advanced or qualified signature, use the signing service the sender specifies.",
+      q: "Does Snapdeft create certificate-based digital signatures?",
+      a: "No. Snapdeft places a drawn or typed signature image on the PDF in your browser, which is a simple electronic signature. If a document requires a certificate-based, advanced or qualified signature, use the signing service the sender specifies.",
     },
   ],
 };

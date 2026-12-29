@@ -10,7 +10,7 @@ import { useConfig } from "@/lib/client/config";
 import { ReceiptList } from "./receipts";
 
 const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
-const SOURCE = { admin: "Given by the Deftly team", appstore: "Paid through the App Store", play: "Paid through Google Play", stripe: "Paid on the website", paddle: "Paid on the website" } as const;
+const SOURCE = { admin: "Given by the Snapdeft team", appstore: "Paid through the App Store", play: "Paid through Google Play", stripe: "Paid on the website", paddle: "Paid on the website" } as const;
 
 export interface Credits {
   used: number;

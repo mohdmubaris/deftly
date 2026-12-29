@@ -262,7 +262,7 @@ export function NotesBoard({ notes }: { notes: Note[] }) {
 
       {shown.length === 0 ? (
         <EmptyState icon={shelf === "trashed" ? Trash2 : shelf === "archived" ? Archive : StickyNote} title={query || tag ? "No notes match" : shelf === "active" ? "Your notes live here" : shelf === "archived" ? "Nothing archived" : "Trash is empty"}>
-          {shelf === "active" && !query && !tag ? "Write one above, or press Ctrl/⌘ K anywhere on Deftly and choose “Quick note”" : "Try a different search or tag"}
+          {shelf === "active" && !query && !tag ? "Write one above, or press Ctrl/⌘ K anywhere on Snapdeft and choose “Quick note”" : "Try a different search or tag"}
         </EmptyState>
       ) : (
         <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">

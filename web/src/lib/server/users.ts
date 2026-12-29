@@ -100,8 +100,8 @@ class DevDirectory implements UserDirectory {
   }
 }
 
-const g = globalThis as unknown as { __deftlyDevDirectory?: DevDirectory };
-export const devDirectory = () => (g.__deftlyDevDirectory ??= new DevDirectory());
+const g = globalThis as unknown as { __snapdeftDevDirectory?: DevDirectory };
+export const devDirectory = () => (g.__snapdeftDevDirectory ??= new DevDirectory());
 
 export function userDirectory(): UserDirectory {
   return adminApp() ? new FirebaseDirectory() : devDirectory();

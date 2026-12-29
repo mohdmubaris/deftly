@@ -50,7 +50,7 @@ describe("settings & validation", () => {
     expect(addAdminSchema.safeParse({ email: "not-an-email" }).success).toBe(false);
     expect(saveIntegrationSchema.safeParse({ id: "Bad ID!" }).success).toBe(false);
     expect(notificationSchema.safeParse({ title: "Hi", body: "There", audience: "all", deeplink: "javascript:alert(1)" }).success).toBe(false);
-    expect(notificationSchema.safeParse({ title: "Hi", body: "There", audience: "ios", deeplink: "deftly://tool/qr" }).success).toBe(true);
+    expect(notificationSchema.safeParse({ title: "Hi", body: "There", audience: "ios", deeplink: "snapdeft://tool/qr" }).success).toBe(true);
   });
 });
 

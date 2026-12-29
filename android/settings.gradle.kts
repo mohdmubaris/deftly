@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Deftly"
+rootProject.name = "Snapdeft"
 include(":app")

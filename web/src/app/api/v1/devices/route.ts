@@ -9,7 +9,7 @@ export const POST = route(async (req) => {
   const body = parseWith(deviceSchema, await readJson(req, 20_000));
   const topics = ["all", body.platform];
   await getStore().putDevice({ ...body, uid: user.uid, updatedAt: new Date().toISOString() });
-  await subscribeToken(body.token, topics).catch((e) => console.error("[deftly] topic subscribe failed", e));
+  await subscribeToken(body.token, topics).catch((e) => console.error("[snapdeft] topic subscribe failed", e));
   return Response.json({ ok: true, topics });
 });
 

@@ -4,14 +4,14 @@ export const post: BlogPost = {
   slug: "daily-to-do-list-habit",
   title: "A Simple Daily To-Do List Habit That Actually Sticks",
   description:
-    "Capture everything, pick three priorities, time-box your day and review each evening. A low-effort planning routine, plus how to run it in Deftly Notes.",
+    "Capture everything, pick three priorities, time-box your day and review each evening. A low-effort planning routine, plus how to run it in Snapdeft Notes.",
   category: "productivity",
   tags: ["to-do list", "daily planning", "habits", "productivity", "reminders"],
   published: "2026-10-17",
   emoji: "notepad",
   cover: "/blog/daily-to-do-list-habit.webp",
   tools: ["notes"],
-  body: `Most to-do lists fail for the same reason: they turn into a long, guilt-inducing pile of everything you might ever do. You look at forty items, feel tired, and do whatever is loudest instead. A daily list works when it is small, chosen on purpose and reviewed every day. This article lays out a simple habit with five parts (capture, choose, time-box, review and remind) and shows how to run it in [Deftly Notes](/tools/notes) without adding another complicated system to your life.
+  body: `Most to-do lists fail for the same reason: they turn into a long, guilt-inducing pile of everything you might ever do. You look at forty items, feel tired, and do whatever is loudest instead. A daily list works when it is small, chosen on purpose and reviewed every day. This article lays out a simple habit with five parts (capture, choose, time-box, review and remind) and shows how to run it in [Snapdeft Notes](/tools/notes) without adding another complicated system to your life.
 
 ## Why a daily list beats a master list
 
@@ -30,7 +30,7 @@ Make capture as fast as possible:
 - Don't sort or prioritize while capturing; just get it down
 - Use your voice when typing is awkward
 
-In Deftly Notes, you can add a to-do in a few taps and organize to-dos into separate lists, each with its own name and emoji, such as Work, Home or Errands. If you'd rather talk than type, the **voice to-do** feature ✦ lets you speak a rambling list of things and turns it into separate to-dos, picking up due dates when you mention them ("call the dentist tomorrow morning"). For a fuller version of that routine, see [from voice notes to to-do lists](/blog/voice-notes-to-to-do-lists).
+In Snapdeft Notes, you can add a to-do in a few taps and organize to-dos into separate lists, each with its own name and emoji, such as Work, Home or Errands. If you'd rather talk than type, the **voice to-do** feature ✦ lets you speak a rambling list of things and turns it into separate to-dos, picking up due dates when you mention them ("call the dentist tomorrow morning"). For a fuller version of that routine, see [from voice notes to to-do lists](/blog/voice-notes-to-to-do-lists).
 
 ## Part 2: Choose three priorities
 
@@ -86,9 +86,9 @@ For individual tasks, add a reminder to a to-do so you are nudged at the right m
 
 One honest limitation: in a web browser, reminders can only appear while the site or installed web app is open, because browsers restrict background notifications. If you rely on reminders, the iPhone and Android apps are the more dependable option.
 
-## How Deftly Notes fits in
+## How Snapdeft Notes fits in
 
-Deftly Notes is free and unlimited because it runs on your device, and your notes and to-dos stay there rather than being stored on Deftly's servers. Optional AI features are marked with ✦; voice to-do is one of them and uses AI credits, with a few free each day and more on the Plus and Pro plans. When you use it, only the recording or text you choose is sent to an AI provider to extract the tasks, and Deftly doesn't store it.
+Snapdeft Notes is free and unlimited because it runs on your device, and your notes and to-dos stay there rather than being stored on Snapdeft's servers. Optional AI features are marked with ✦; voice to-do is one of them and uses AI credits, with a few free each day and more on the Plus and Pro plans. When you use it, only the recording or text you choose is sent to an AI provider to extract the tasks, and Snapdeft doesn't store it.
 
 Beyond to-dos, Notes also holds regular notes with colors, pinning and checklists, so meeting notes and shopping lists can live next to your tasks. If you capture tasks from meetings, our guide to [recording meeting notes](/how-to/record-meeting-notes) pairs well with this routine.
 
@@ -102,10 +102,10 @@ A daily to-do list habit doesn't need a special method or an expensive app. Capt
     },
     {
       q: "Do reminders work when the browser is closed?",
-      a: "Not reliably. On the web, reminders can only show while the Deftly site or installed web app is open, because browsers limit background notifications. The iPhone and Android apps are better if you depend on reminders.",
+      a: "Not reliably. On the web, reminders can only show while the Snapdeft site or installed web app is open, because browsers limit background notifications. The iPhone and Android apps are better if you depend on reminders.",
     },
     {
-      q: "Is Deftly Notes free?",
+      q: "Is Snapdeft Notes free?",
       a: "Yes. Notes and to-dos are free and unlimited and stay on your device. The optional voice to-do feature, marked with ✦, uses AI credits, with a few free each day and more on the Plus and Pro plans.",
     },
   ],

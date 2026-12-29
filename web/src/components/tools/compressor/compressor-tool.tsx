@@ -203,7 +203,7 @@ export function CompressorTool() {
   const downloadAll = async () => {
     try {
       const zip = await zipBlobs(files());
-      await deliverResult(zip, "Deftly compressed.zip", "compressor", { files: finished.length });
+      await deliverResult(zip, "Snapdeft compressed.zip", "compressor", { files: finished.length });
     } catch (e) {
       toast.error(friendlyError(e, "Couldn't make the zip"));
     }

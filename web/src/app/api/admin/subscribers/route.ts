@@ -16,7 +16,7 @@ export const GET = route(async (req) => {
   if (format !== "csv" && format !== "xlsx") throw new ApiError("invalid_request", "Use csv or xlsx.");
   const list = await store.listSubscribers(50_000);
   await audit(user.email, "newsletter.export", format, { count: list.length });
-  const name = `deftly-subscribers-${new Date().toISOString().slice(0, 10)}.${format}`;
+  const name = `snapdeft-subscribers-${new Date().toISOString().slice(0, 10)}.${format}`;
   const headers = { "Content-Disposition": `attachment; filename="${name}"`, "Cache-Control": "no-store" };
   if (format === "csv") return new Response(subscribersToCsv(list), { headers: { ...headers, "Content-Type": "text/csv; charset=utf-8" } });
   return new Response(new Uint8Array(await subscribersToXlsx(list)), {

@@ -62,7 +62,7 @@ export const TOOLS: ToolMeta[] = [
     name: "Compressor",
     short: "Shrink videos, photos & PDFs",
     description:
-      "Make big files small enough for WhatsApp and email. Pick “Fit under 16 MB”, drop in a batch and Deftly does the maths.",
+      "Make big files small enough for WhatsApp and email. Pick “Fit under 16 MB”, drop in a batch and Snapdeft does the maths.",
     highlights: ["Fit under 16 MB", "Email 25 MB", "Batch queue", "Video, image, PDF"],
     hue: "#8E0E20",
     emoji: "clamp",

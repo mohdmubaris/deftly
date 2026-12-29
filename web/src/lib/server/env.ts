@@ -10,8 +10,8 @@ export const env = {
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean),
   /** Local testing only: email + password accounts kept in .dev-data. Never active in production. */
-  devAuth: !isProd && process.env.DEFTLY_DEV_AUTH === "1",
-  encryptionKey: process.env.DEFTLY_ENCRYPTION_KEY ?? "",
+  devAuth: !isProd && process.env.SNAPDEFT_DEV_AUTH === "1",
+  encryptionKey: process.env.SNAPDEFT_ENCRYPTION_KEY ?? "",
   firebase: {
     serviceAccountB64: process.env.FIREBASE_SERVICE_ACCOUNT_BASE64 ?? "",
     projectId: process.env.FIREBASE_PROJECT_ID ?? "",

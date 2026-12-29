@@ -57,7 +57,7 @@ export function Plans({ compact }: { compact?: boolean }) {
       }
       return;
     }
-    toast(`Get ${p[id].name} in the Deftly app`, { description: "Subscriptions are handled by the App Store and Google Play, so you can manage or cancel them there." });
+    toast(`Get ${p[id].name} in the Snapdeft app`, { description: "Subscriptions are handled by the App Store and Google Play, so you can manage or cancel them there." });
   };
 
   const cards = [

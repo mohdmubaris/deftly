@@ -8,7 +8,7 @@ import { tasksRequestSchema } from "@/lib/notes-tasks";
 /** What the Android and iOS apps send. The same values are pinned in their own test suites. */
 describe("app contract", () => {
   it("derives the store account id the apps attach to purchases", () => {
-    expect(appAccountTokenFor("user_123")).toBe("aabb3757-de12-5e61-95e9-486c232feaf8");
+    expect(appAccountTokenFor("user_123")).toBe("35f8a7e8-c7c2-589c-a1c8-380fe07c53d0");
   });
   it("accepts the apps' usage events", () => {
     for (const platform of ["android", "ios"])

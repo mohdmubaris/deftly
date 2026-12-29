@@ -23,7 +23,7 @@ function mapError(e: unknown): never {
   if (e instanceof Anthropic.AuthenticationError) throw new ApiError("provider_not_configured", "The AI key was rejected. An admin needs to update it.");
   if (e instanceof Anthropic.BadRequestError) throw new ApiError("invalid_request", "The AI service couldn't process this request.");
   if (e instanceof Anthropic.APIError) {
-    console.error("[deftly] AI request failed", e.status ?? "network");
+    console.error("[snapdeft] AI request failed", e.status ?? "network");
     throw new ApiError("provider_error", "The AI service had a problem. Please try again.");
   }
   throw new ApiError("provider_error", "The AI service is unreachable right now.");
@@ -72,7 +72,7 @@ export async function structured<T>(
 
 // ───────────────────────────── Chat with PDF ─────────────────────────────
 
-const PDF_CHAT_SYSTEM = `You are Deftly's document assistant. Answer questions using only the document the user shared.
+const PDF_CHAT_SYSTEM = `You are Snapdeft's document assistant. Answer questions using only the document the user shared.
 - The document text is split into pages marked "[Page N]". Cite the pages you used, like "(p. 3)" or "(pp. 2–4)".
 - If the answer isn't in the document, say so plainly and suggest what to look for instead. Never invent facts, figures or dates.
 - Answer in the language of the user's question (Arabic or English, or whatever they used).
@@ -127,7 +127,7 @@ export async function streamPdfChat(settings: Settings, documentName: string, do
         }
         controller.close();
       } catch (e) {
-        console.error("[deftly] pdf-chat stream failed", e);
+        console.error("[snapdeft] pdf-chat stream failed", e);
         controller.enqueue(encoder.encode("\n\n⚠️ The answer was interrupted. Please try again."));
         controller.close();
       }

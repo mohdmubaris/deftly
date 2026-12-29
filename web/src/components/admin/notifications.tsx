@@ -62,8 +62,8 @@ export function NotificationsSection() {
                 <option value="android">Android only</option>
               </Select>
             </Field>
-            <Field label="Opens (optional)" htmlFor="n-link" hint="deftly://tool/qr or an https:// link">
-              <Input id="n-link" value={form.deeplink} onChange={(e) => setForm({ ...form, deeplink: e.target.value })} placeholder="deftly://tool/qr" />
+            <Field label="Opens (optional)" htmlFor="n-link" hint="snapdeft://tool/qr or an https:// link">
+              <Input id="n-link" value={form.deeplink} onChange={(e) => setForm({ ...form, deeplink: e.target.value })} placeholder="snapdeft://tool/qr" />
             </Field>
           </div>
           <Button type="submit" disabled={busy || !form.title || !form.body} className="justify-self-start" data-testid="push-send">

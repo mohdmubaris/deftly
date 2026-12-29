@@ -1,5 +1,5 @@
 # Firebase App Hosting (Cloud Run under the hood). Secrets live in Cloud Secret Manager:
-#   firebase apphosting:secrets:set deftly-encryption-key
+#   firebase apphosting:secrets:set snapdeft-encryption-key
 #   firebase apphosting:secrets:set firebase-service-account   (base64 of the service-account JSON)
 runConfig:
   minInstances: 0
@@ -10,12 +10,12 @@ runConfig:
 
 env:
   - variable: NEXT_PUBLIC_SITE_URL
-    value: https://deftly.app
+    value: https://snapdeft.com
   - variable: SUPER_ADMIN_EMAILS
     value: mohdmubaris1@gmail.com
     availability: [RUNTIME]
-  - variable: DEFTLY_ENCRYPTION_KEY
-    secret: deftly-encryption-key
+  - variable: SNAPDEFT_ENCRYPTION_KEY
+    secret: snapdeft-encryption-key
     availability: [RUNTIME]
   - variable: FIREBASE_SERVICE_ACCOUNT_BASE64
     secret: firebase-service-account

@@ -8,7 +8,7 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
-const DISMISS = "deftly.notes.installHint";
+const DISMISS = "snapdeft.notes.installHint";
 
 /** "Pin to home screen" hint: the install button where the browser offers one, instructions on iPhone. */
 export function InstallHint() {
@@ -38,11 +38,11 @@ export function InstallHint() {
     <div className="relative flex items-start gap-3 rounded-[24px] border border-line bg-surface-2 p-4 pe-12">
       <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
       <div className="text-sm text-ink-2">
-        <p className="font-semibold text-ink">Pin Deftly to your home screen</p>
+        <p className="font-semibold text-ink">Pin Snapdeft to your home screen</p>
         {state === "ios" ? (
           <p className="mt-0.5">In Safari, tap Share, then “Add to Home Screen”. Your notes open in one tap, like an app.</p>
         ) : evt ? (
-          <p className="mt-0.5">Install Deftly to open your notes and to-dos in one tap, in their own window.</p>
+          <p className="mt-0.5">Install Snapdeft to open your notes and to-dos in one tap, in their own window.</p>
         ) : (
           <p className="mt-0.5">Use your browser menu → “Install app” or “Add to Home screen” to open your notes in one tap.</p>
         )}

@@ -12,7 +12,7 @@ import { recordRevenue } from "./revenue";
 export async function stripeClient(mode: "test" | "live"): Promise<Stripe> {
   const key = await getSecret(SECRET_IDS.stripeSecret(mode));
   if (!key) throw new ApiError("provider_not_configured", "Payments aren't set up yet.");
-  return new Stripe(key, { maxNetworkRetries: 2, timeout: 20_000, appInfo: { name: "Deftly" } });
+  return new Stripe(key, { maxNetworkRetries: 2, timeout: 20_000, appInfo: { name: "Snapdeft" } });
 }
 
 /** Subscription period end: item-level on current API versions, top-level on older ones. */
@@ -96,7 +96,7 @@ export async function createStripeCheckout(opts: { uid: string; email: string | 
     customer,
     customer_update: { address: "auto", name: "auto" },
     custom_text: { submit: { message: sellerText } },
-    ...(subscription ? { subscription_data: { metadata: { uid: opts.uid } } } : { payment_intent_data: { metadata: { uid: opts.uid }, description: `Deftly AI credits (${opts.cfg.creditPack.credits}). ${DIGITAL_DELIVERY} Sold by ${legal.businessName}, ${licenseFull}` } }),
+    ...(subscription ? { subscription_data: { metadata: { uid: opts.uid } } } : { payment_intent_data: { metadata: { uid: opts.uid }, description: `Snapdeft AI credits (${opts.cfg.creditPack.credits}). ${DIGITAL_DELIVERY} Sold by ${legal.businessName}, ${licenseFull}` } }),
     metadata: { uid: opts.uid, slot: opts.slot },
     billing_address_collection: "auto",
     allow_promotion_codes: true,

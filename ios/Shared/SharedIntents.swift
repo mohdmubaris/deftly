@@ -2,18 +2,18 @@ import AppIntents
 import Foundation
 
 // Intents compiled into BOTH the app and the widget extension.
-// - `OpenDeftlyToolIntent` opens the app (openAppWhenRun) and hands over a deep link.
+// - `OpenSnapdeftToolIntent` opens the app (openAppWhenRun) and hands over a deep link.
 //   Used by Control Center controls, widgets and App Shortcuts.
 // - `StopRecordingIntent` is a LiveActivityIntent: the system runs it in the app process.
 
-/// App Intents–facing mirror of `DeftlyTool`.
-nonisolated enum DeftlyToolOption: String, AppEnum, CaseIterable {
+/// App Intents–facing mirror of `SnapdeftTool`.
+nonisolated enum SnapdeftToolOption: String, AppEnum, CaseIterable {
     case scanner, qr, background, compressor, recorder, converter, notes
     case pdfEditor = "pdf-editor"
 
-    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Deftly tool"
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Snapdeft tool"
 
-    static let caseDisplayRepresentations: [DeftlyToolOption: DisplayRepresentation] = [
+    static let caseDisplayRepresentations: [SnapdeftToolOption: DisplayRepresentation] = [
         .scanner: DisplayRepresentation(title: "Scan & PDF", image: .init(systemName: "doc.viewfinder")),
         .qr: DisplayRepresentation(title: "QR & Barcode", image: .init(systemName: "qrcode.viewfinder")),
         .background: DisplayRepresentation(title: "Background Remover", image: .init(systemName: "person.crop.rectangle")),
@@ -24,39 +24,39 @@ nonisolated enum DeftlyToolOption: String, AppEnum, CaseIterable {
         .pdfEditor: DisplayRepresentation(title: "PDF Studio", image: .init(systemName: "pencil.and.outline")),
     ]
 
-    var tool: DeftlyTool { DeftlyTool(rawValue: rawValue) ?? .scanner }
+    var tool: SnapdeftTool { SnapdeftTool(rawValue: rawValue) ?? .scanner }
 }
 
 /// Hands a deep link to the app: stored in the App Group (picked up when the app becomes
 /// active) and posted in-process (picked up immediately when the app is already running).
 nonisolated enum DeepLinkHandoff {
     static func send(_ url: URL) {
-        DeftlyShared.defaults.set(url.absoluteString, forKey: DeftlyShared.Keys.pendingDeepLink)
-        NotificationCenter.default.post(name: .deftlyOpenDeepLink, object: nil, userInfo: ["url": url.absoluteString])
+        SnapdeftShared.defaults.set(url.absoluteString, forKey: SnapdeftShared.Keys.pendingDeepLink)
+        NotificationCenter.default.post(name: .snapdeftOpenDeepLink, object: nil, userInfo: ["url": url.absoluteString])
     }
 
     /// Returns and clears the pending deep link, if any.
     static func takePending() -> URL? {
-        let defaults = DeftlyShared.defaults
-        guard let string = defaults.string(forKey: DeftlyShared.Keys.pendingDeepLink) else { return nil }
-        defaults.removeObject(forKey: DeftlyShared.Keys.pendingDeepLink)
+        let defaults = SnapdeftShared.defaults
+        guard let string = defaults.string(forKey: SnapdeftShared.Keys.pendingDeepLink) else { return nil }
+        defaults.removeObject(forKey: SnapdeftShared.Keys.pendingDeepLink)
         return URL(string: string)
     }
 }
 
-nonisolated struct OpenDeftlyToolIntent: AppIntent {
-    static let title: LocalizedStringResource = "Open Deftly tool"
+nonisolated struct OpenSnapdeftToolIntent: AppIntent {
+    static let title: LocalizedStringResource = "Open Snapdeft tool"
     static let openAppWhenRun: Bool = true
 
     @Parameter(title: "Tool")
-    var tool: DeftlyToolOption
+    var tool: SnapdeftToolOption
 
     @Parameter(title: "Preset")
     var preset: String?
 
     init() {}
 
-    init(tool: DeftlyToolOption, preset: String? = nil) {
+    init(tool: SnapdeftToolOption, preset: String? = nil) {
         self.tool = tool
         self.preset = preset
     }
@@ -76,7 +76,7 @@ nonisolated struct StopRecordingIntent: LiveActivityIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult {
-        NotificationCenter.default.post(name: .deftlyStopRecording, object: nil)
+        NotificationCenter.default.post(name: .snapdeftStopRecording, object: nil)
         return .result()
     }
 }

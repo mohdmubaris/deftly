@@ -213,8 +213,8 @@ export async function pdfPart(c: HTMLCanvasElement, quality: number): Promise<Pd
 export async function buildPdf(parts: PdfPart[], size: PageSize, marginMm: number, title?: string): Promise<Blob> {
   const { PDFDocument } = await loadPdfLib();
   const doc = await PDFDocument.create();
-  doc.setProducer("Deftly");
-  doc.setCreator("Deftly image converter");
+  doc.setProducer("Snapdeft");
+  doc.setCreator("Snapdeft image converter");
   if (title) doc.setTitle(title);
   for (const p of parts) {
     const img = p.kind === "png" ? await doc.embedPng(p.bytes) : await doc.embedJpg(p.bytes);

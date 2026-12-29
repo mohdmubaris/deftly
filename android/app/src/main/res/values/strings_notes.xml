@@ -8,7 +8,7 @@
     <string name="notes_as_checklist">Turn into a checklist</string>
     <string name="notes_as_text">Turn into text</string>
     <string name="notes_backup">Backup</string>
-    <string name="notes_backup_desc">Save a JSON copy of your notes and to-dos to Google Drive or any folder you choose. Deftly never uploads it.</string>
+    <string name="notes_backup_desc">Save a JSON copy of your notes and to-dos to Google Drive or any folder you choose. Snapdeft never uploads it.</string>
     <string name="notes_backup_done">Backup saved</string>
     <string name="notes_backup_export">Export</string>
     <string name="notes_backup_import">Restore</string>
@@ -36,7 +36,7 @@
     <string name="notes_new_todo">New to-do</string>
     <string name="notes_no_due">No due date</string>
     <string name="notes_no_results">No notes match your search</string>
-    <string name="notes_notif_rationale_body">Deftly uses notifications to remind you about to-dos at the time you set. Nothing else.</string>
+    <string name="notes_notif_rationale_body">Snapdeft uses notifications to remind you about to-dos at the time you set. Nothing else.</string>
     <string name="notes_notif_rationale_title">Allow reminders</string>
     <string name="notes_pin">Pin</string>
     <string name="notes_pinned">Pinned</string>
@@ -46,7 +46,7 @@
     <string name="notes_priority_medium">Medium</string>
     <string name="notes_remind_me">Remind me</string>
     <string name="notes_reminder_due">Due now</string>
-    <string name="notes_restore_failed">That file isn\'t a Deftly notes backup</string>
+    <string name="notes_restore_failed">That file isn\'t a Snapdeft notes backup</string>
     <string name="notes_search_hint">Search notes and tags</string>
     <string name="notes_section_done">Completed</string>
     <string name="notes_section_someday">Someday</string>
@@ -69,7 +69,7 @@
     <string name="notes_tomorrow">Tomorrow</string>
     <string name="notes_tone">Reminder sound</string>
     <string name="notes_tone_default">System default</string>
-    <string name="notes_tone_n">Deftly tone %1$d</string>
+    <string name="notes_tone_n">Snapdeft tone %1$d</string>
     <string name="notes_tone_preview">Play</string>
     <string name="notes_tone_system">Choose a phone sound</string>
     <string name="notes_unpin">Unpin</string>

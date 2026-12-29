@@ -33,7 +33,7 @@ On-device processing flips the model: instead of sending your file to the code, 
 
 Modern browsers make this practical. Technologies like **WebAssembly** let sites run fast, compiled code (the same kind of image and video libraries desktop apps use) right inside a browser tab. Built-in features such as the canvas and media APIs handle image decoding, resizing and re-encoding. The result is that tasks which once needed a server, like converting HEIC, compressing a video or building a PDF, can now happen entirely on your machine.
 
-That's how most Deftly tools work. The [Image Converter](/tools/image-converter), the [Compressor](/tools/compressor) and the core [Scan & PDF](/tools/pdf-scanner) features process files in your browser or in the iPhone and Android apps, so your files are never stored on Deftly's servers. Because the work happens on your hardware, these tools are free and unlimited. Very large files may take a little longer on an older phone, which is the honest trade-off.
+That's how most Snapdeft tools work. The [Image Converter](/tools/image-converter), the [Compressor](/tools/compressor) and the core [Scan & PDF](/tools/pdf-scanner) features process files in your browser or in the iPhone and Android apps, so your files are never stored on Snapdeft's servers. Because the work happens on your hardware, these tools are free and unlimited. Very large files may take a little longer on an older phone, which is the honest trade-off.
 
 ## How to check a site's claims yourself
 
@@ -70,9 +70,9 @@ Even when a file stays private during conversion, the file itself may reveal mor
 
 ## What about AI features?
 
-Some tasks genuinely need more computing power than a phone or browser offers: reading messy handwriting, summarizing a long document, or answering questions about a PDF. On Deftly these are marked with the ✦ sparkle and use AI credits. You get a few free every day, and the Plus and Pro plans include more, while the everyday tools stay free.
+Some tasks genuinely need more computing power than a phone or browser offers: reading messy handwriting, summarizing a long document, or answering questions about a PDF. On Snapdeft these are marked with the ✦ sparkle and use AI credits. You get a few free every day, and the Plus and Pro plans include more, while the everyday tools stay free.
 
-When you use an AI feature, only the file or text you choose for that action is sent securely to an AI provider to produce the result, and Deftly doesn't store it afterwards. That's a different privacy model from the on-device tools, and it's worth knowing which one you're using. Before using any AI service, with Deftly or anywhere else, ask the basic questions:
+When you use an AI feature, only the file or text you choose for that action is sent securely to an AI provider to produce the result, and Snapdeft doesn't store it afterwards. That's a different privacy model from the on-device tools, and it's worth knowing which one you're using. Before using any AI service, with Snapdeft or anywhere else, ask the basic questions:
 
 - What exactly is sent: the whole file, or one page?
 - Is it kept afterwards, and for how long?
@@ -108,11 +108,11 @@ Privacy doesn't have to mean giving up convenience. Choose tools that process fi
     },
     {
       q: "Does converting a photo remove its GPS location?",
-      a: "It depends on the tool. Deftly's Image Converter removes location and camera data automatically when it re-saves an image. Other tools may copy the metadata over, so check before sharing.",
+      a: "It depends on the tool. Snapdeft's Image Converter removes location and camera data automatically when it re-saves an image. Other tools may copy the metadata over, so check before sharing.",
     },
     {
-      q: "Are Deftly's AI features processed on my device?",
-      a: "No. AI features marked with the ✦ sparkle send only the file or text you choose to an AI provider to produce the result, and Deftly doesn't store it afterwards. The everyday tools, such as converting and compressing, run on your device.",
+      q: "Are Snapdeft's AI features processed on my device?",
+      a: "No. AI features marked with the ✦ sparkle send only the file or text you choose to an AI provider to produce the result, and Snapdeft doesn't store it afterwards. The everyday tools, such as converting and compressing, run on your device.",
     },
   ],
 };

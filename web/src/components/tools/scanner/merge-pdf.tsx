@@ -72,7 +72,7 @@ export function MergePdf() {
     try {
       const { PDFDocument } = await loadPdfLib();
       const out = await PDFDocument.create();
-      out.setProducer("Deftly");
+      out.setProducer("Snapdeft");
       for (let i = 0; i < usable.length; i++) {
         const it = usable[i];
         let src;

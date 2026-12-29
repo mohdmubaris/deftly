@@ -9,7 +9,7 @@ import { ApiError } from "./http";
  * Android app (Credential Manager, needs /.well-known/assetlinks.json).
  */
 export const CHALLENGE_TTL_MS = 5 * 60_000;
-export const RP_NAME = "Deftly";
+export const RP_NAME = "Snapdeft";
 
 const list = (v: string | undefined) => (v ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 const siteUrl = () => process.env.NEXT_PUBLIC_SITE_URL ?? "";
@@ -33,9 +33,9 @@ export const newChallengeKey = () => randomBytes(18).toString("base64url");
 /** Friendly default name for a new passkey from the browser/app user agent. */
 export function guessDeviceName(ua: string | null): string {
   const s = ua ?? "";
-  if (/DeftlyApp\/ios|iPhone/i.test(s)) return "iPhone";
+  if (/SnapdeftApp\/ios|iPhone/i.test(s)) return "iPhone";
   if (/iPad/i.test(s)) return "iPad";
-  if (/DeftlyApp\/android|Android/i.test(s)) return "Android";
+  if (/SnapdeftApp\/android|Android/i.test(s)) return "Android";
   if (/Windows/i.test(s)) return "Windows Hello";
   if (/Mac OS X|Macintosh/i.test(s)) return "Mac";
   return "Passkey";

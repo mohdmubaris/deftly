@@ -19,7 +19,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       "Turn iPhone HEIC photos into JPGs that open anywhere. Batch convert in your browser — nothing is uploaded, location data is removed, and it's free.",
     h1: "Convert HEIC to JPG",
     intro:
-      "iPhones save photos as **HEIC** to save space, but plenty of websites, Windows apps and older devices still can't open them. Deftly turns them into ordinary **JPGs** right in your browser, so your photos never leave your phone or computer.",
+      "iPhones save photos as **HEIC** to save space, but plenty of websites, Windows apps and older devices still can't open them. Snapdeft turns them into ordinary **JPGs** right in your browser, so your photos never leave your phone or computer.",
     why: [
       "Upload forms for jobs, visas and online shops often accept only JPG or PNG.",
       "Windows PCs and many Android apps can't preview HEIC without an extra codec.",
@@ -45,7 +45,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     faqs: [
       {
         q: "Are my photos uploaded anywhere?",
-        a: "No. Decoding and conversion happen inside your browser. The files are never uploaded to or stored on Deftly's servers.",
+        a: "No. Decoding and conversion happen inside your browser. The files are never uploaded to or stored on Snapdeft's servers.",
       },
       {
         q: "Will I lose quality converting HEIC to JPG?",
@@ -53,7 +53,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       },
       {
         q: "Does it work on Windows and Android?",
-        a: "Yes. Safari can open HEIC on its own; in other browsers Deftly loads a HEIC decoder on the fly. The first conversion may take a moment while the decoder downloads.",
+        a: "Yes. Safari can open HEIC on its own; in other browsers Snapdeft loads a HEIC decoder on the fly. The first conversion may take a moment while the decoder downloads.",
       },
       {
         q: "Is there a limit on how many photos I can convert?",
@@ -75,7 +75,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       "Save iPhone HEIC images as lossless PNG files for editing, design work or screenshots. Converts on your device, free, with no uploads and no sign-up.",
     h1: "HEIC to PNG, without losing detail",
     intro:
-      "When you plan to edit, annotate or re-save an iPhone photo several times, a lossless **PNG** is a safer starting point than a JPG. Deftly decodes the **HEIC** file and writes a PNG locally, so nothing is sent over the internet.",
+      "When you plan to edit, annotate or re-save an iPhone photo several times, a lossless **PNG** is a safer starting point than a JPG. Snapdeft decodes the **HEIC** file and writes a PNG locally, so nothing is sent over the internet.",
     why: [
       "PNG is lossless, so repeated edits and re-saves won't add compression artifacts.",
       "Design tools and documentation platforms that reject HEIC almost always accept PNG.",
@@ -108,7 +108,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       },
       {
         q: "Do my files leave my device?",
-        a: "No. The conversion runs entirely in your browser and the files are never uploaded or stored by Deftly.",
+        a: "No. The conversion runs entirely in your browser and the files are never uploaded or stored by Snapdeft.",
       },
     ],
     related: ["heic-to-jpg", "png-to-jpg", "png-to-pdf", "jpg-to-png"],
@@ -126,7 +126,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       "Convert PNG images to compact JPGs and pick the background color for transparent areas. Runs in your browser, free and unlimited, with nothing uploaded.",
     h1: "Turn PNG files into smaller JPGs",
     intro:
-      "PNGs are perfect for graphics but needlessly heavy for photos. Converting to **JPG** often cuts the file size by 70% or more, which helps with email limits and upload forms. Deftly lets you choose what color fills any **transparent areas**, all without uploading a thing.",
+      "PNGs are perfect for graphics but needlessly heavy for photos. Converting to **JPG** often cuts the file size by 70% or more, which helps with email limits and upload forms. Snapdeft lets you choose what color fills any **transparent areas**, all without uploading a thing.",
     why: [
       "Photo PNGs are huge, and many sites cap uploads at 1–5 MB.",
       "Some forms and older systems accept only JPG.",
@@ -177,7 +177,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       "Re-save JPG photos as PNG for editing, design tools or sites that require PNG. Free, unlimited and private — conversion happens on your phone or computer.",
     h1: "JPG to PNG converter",
     intro:
-      "Sometimes a site, app or print shop asks specifically for **PNG**, or you want a lossless copy to edit without adding more compression. Deftly re-saves your **JPG** as a PNG right in the browser.",
+      "Sometimes a site, app or print shop asks specifically for **PNG**, or you want a lossless copy to edit without adding more compression. Snapdeft re-saves your **JPG** as a PNG right in the browser.",
     why: [
       "Some marketplaces, app stores and design tools require PNG uploads.",
       "Editing a PNG and saving it repeatedly won't stack up new JPG artifacts.",
@@ -196,7 +196,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     tips: [
       "Converting to PNG doesn't restore detail the JPG already lost — it only stops further loss.",
       "Expect the PNG to be larger than the JPG, often several times larger for photos.",
-      "Converting alone won't make the background transparent. Use Deftly's background remover if you need a cut-out PNG.",
+      "Converting alone won't make the background transparent. Use Snapdeft's background remover if you need a cut-out PNG.",
     ],
     faqs: [
       {
@@ -209,7 +209,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       },
       {
         q: "Is my photo uploaded?",
-        a: "No. Everything runs in your browser; Deftly never receives or stores the file.",
+        a: "No. Everything runs in your browser; Snapdeft never receives or stores the file.",
       },
     ],
     related: ["png-to-jpg", "png-to-svg", "png-to-ico", "jpg-to-webp"],
@@ -327,7 +327,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       "Convert AVIF images to standard JPG so they open in older apps, editors and upload forms. Runs locally in a modern browser — free, private and unlimited.",
     h1: "Convert AVIF files to JPG",
     intro:
-      "**AVIF** is one of the most efficient image formats around, but plenty of desktop software, phones and websites still can't open it. Converting to **JPG** gives you a file that works everywhere, and Deftly does it without uploading anything.",
+      "**AVIF** is one of the most efficient image formats around, but plenty of desktop software, phones and websites still can't open it. Converting to **JPG** gives you a file that works everywhere, and Snapdeft does it without uploading anything.",
     why: [
       "Many image editors, document tools and upload forms don't accept AVIF yet.",
       "Older phones and operating systems may show AVIF files as unknown.",
@@ -350,7 +350,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     ],
     faqs: [
       {
-        q: "Why can't Deftly open my AVIF file?",
+        q: "Why can't Snapdeft open my AVIF file?",
         a: "AVIF decoding relies on your browser. Recent Chrome, Edge, Firefox and Safari support it; an outdated browser or operating system may not. Updating usually fixes it.",
       },
       {
@@ -359,7 +359,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       },
       {
         q: "Are my images uploaded?",
-        a: "No. The conversion runs in your browser and Deftly never stores or sees your files.",
+        a: "No. The conversion runs in your browser and Snapdeft never stores or sees your files.",
       },
     ],
     related: ["jpg-to-avif", "webp-to-jpg", "png-to-avif", "heic-to-jpg"],
@@ -377,7 +377,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       "Shrink JPG photos for faster websites by converting them to AVIF. The encoder runs right in your browser, so images stay private. Free with no limits.",
     h1: "JPG to AVIF for lighter, faster images",
     intro:
-      "If you run a website or blog, **AVIF** can deliver the same-looking photo at a fraction of the **JPG** size, which means faster pages. Deftly encodes AVIF on your device, so you don't need to install anything or upload your photos.",
+      "If you run a website or blog, **AVIF** can deliver the same-looking photo at a fraction of the **JPG** size, which means faster pages. Snapdeft encodes AVIF on your device, so you don't need to install anything or upload your photos.",
     why: [
       "Smaller images improve page speed, which matters for visitors and for Core Web Vitals.",
       "AVIF often holds up better than JPG at low bitrates, with fewer blocky artifacts.",
@@ -406,11 +406,11 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       },
       {
         q: "Why does AVIF conversion take longer?",
-        a: "AVIF compression is computationally intensive, and Deftly runs it on your own device rather than a server. Speed depends on image size and your processor.",
+        a: "AVIF compression is computationally intensive, and Snapdeft runs it on your own device rather than a server. Speed depends on image size and your processor.",
       },
       {
         q: "Is my photo uploaded to encode it?",
-        a: "No. The AVIF encoder runs inside your browser. Your files are never uploaded or stored by Deftly.",
+        a: "No. The AVIF encoder runs inside your browser. Your files are never uploaded or stored by Snapdeft.",
       },
     ],
     related: ["png-to-avif", "avif-to-jpg", "jpg-to-webp", "png-to-jpg"],
@@ -452,7 +452,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     faqs: [
       {
         q: "Does AVIF keep the transparent background?",
-        a: "Yes. AVIF supports alpha transparency, and Deftly keeps it when converting from PNG.",
+        a: "Yes. AVIF supports alpha transparency, and Snapdeft keeps it when converting from PNG.",
       },
       {
         q: "Is AVIF always smaller than PNG?",
@@ -478,7 +478,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       "Vectorize a PNG logo or icon into a scalable SVG with Logo, Illustration or Photo poster tracing. Runs privately in your browser, free and unlimited.",
     h1: "Convert PNG to SVG by tracing it",
     intro:
-      "An **SVG** can scale to any size without getting blurry, which makes it ideal for logos on signs, shirts and websites. Deftly **traces** your PNG into vector shapes in the browser — it works best on flat artwork, not photos.",
+      "An **SVG** can scale to any size without getting blurry, which makes it ideal for logos on signs, shirts and websites. Snapdeft **traces** your PNG into vector shapes in the browser — it works best on flat artwork, not photos.",
     why: [
       "Printers, sign makers and embroidery shops often ask for a vector logo.",
       "SVG stays perfectly sharp on high-resolution screens and at large sizes.",
@@ -515,7 +515,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       },
       {
         q: "Is my logo uploaded?",
-        a: "No. Tracing runs in your browser and the file is never sent to or stored on Deftly's servers.",
+        a: "No. Tracing runs in your browser and the file is never sent to or stored on Snapdeft's servers.",
       },
     ],
     related: ["svg-to-png", "png-to-ico", "jpg-to-png", "png-to-avif"],
@@ -532,7 +532,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       "Combine JPG photos into a single PDF, reorder and rotate pages, and choose A4 or Letter. Built in your browser, so documents stay private. Free and unlimited.",
     h1: "Turn JPG images into a PDF",
     intro:
-      "Need to send receipts, ID scans or a multi-page form as one file? Deftly's **Make PDF** tool puts your **JPG** photos into a single **PDF** in the order you choose, right in the browser.",
+      "Need to send receipts, ID scans or a multi-page form as one file? Snapdeft's **Make PDF** tool puts your **JPG** photos into a single **PDF** in the order you choose, right in the browser.",
     why: [
       "Many applications, schools and employers ask for documents as one PDF.",
       "A single PDF is easier to email and keeps pages in the right order.",
@@ -552,7 +552,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     tips: [
       "Choose A4 or Letter if the PDF will be printed; Fit to photo makes each page match the image's shape.",
       "Photograph documents in good, even light — or use the camera button to snap pages straight into the PDF.",
-      "If the PDF is too big to email, run it through Deftly's PDF compressor afterward.",
+      "If the PDF is too big to email, run it through Snapdeft's PDF compressor afterward.",
     ],
     faqs: [
       {
@@ -561,7 +561,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       },
       {
         q: "Will my photos be uploaded?",
-        a: "No. The PDF is assembled in your browser, and your images are never uploaded to or stored on Deftly's servers.",
+        a: "No. The PDF is assembled in your browser, and your images are never uploaded to or stored on Snapdeft's servers.",
       },
       {
         q: "Can I mix JPG, PNG and iPhone photos?",
@@ -582,7 +582,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       "Put PNG screenshots, charts or scans into one tidy PDF with your choice of page size and margins. Private, in-browser and free — no sign-up required.",
     h1: "PNG to PDF converter",
     intro:
-      "Screenshots of receipts, charts and chat threads are usually **PNG** files. Deftly collects them into a single **PDF** you can attach, print or archive, without the images ever leaving your device.",
+      "Screenshots of receipts, charts and chat threads are usually **PNG** files. Snapdeft collects them into a single **PDF** you can attach, print or archive, without the images ever leaving your device.",
     why: [
       "Bundle a series of screenshots into one file for a report, claim or support ticket.",
       "Print graphics on standard A4 or Letter pages with proper margins.",
@@ -606,7 +606,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     faqs: [
       {
         q: "Will the text in my screenshot stay sharp?",
-        a: "Screenshot text is part of the image, so it stays as sharp as the original PNG. It won't become selectable text; use Deftly's Read text (OCR) tool if you need that.",
+        a: "Screenshot text is part of the image, so it stays as sharp as the original PNG. It won't become selectable text; use Snapdeft's Read text (OCR) tool if you need that.",
       },
       {
         q: "Is there a page limit?",
@@ -614,7 +614,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       },
       {
         q: "Does it work offline-friendly and privately?",
-        a: "The PDF is built entirely in your browser. Nothing is uploaded or stored on Deftly's servers.",
+        a: "The PDF is built entirely in your browser. Nothing is uploaded or stored on Snapdeft's servers.",
       },
     ],
     related: ["jpg-to-pdf", "pdf-to-png", "png-to-jpg", "heic-to-png"],
@@ -632,7 +632,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       "Export PDF pages as JPG images at the resolution you choose, one file per page. Pages are rendered in your browser, so documents stay private. Free.",
     h1: "Convert PDF pages to JPG",
     intro:
-      "Need a page of a PDF as a picture — for a social post, a slide, or an app that only takes images? Deftly renders each **PDF** page and saves it as a **JPG**, entirely on your device.",
+      "Need a page of a PDF as a picture — for a social post, a slide, or an app that only takes images? Snapdeft renders each **PDF** page and saves it as a **JPG**, entirely on your device.",
     why: [
       "Post a flyer, menu or certificate on social media, which won't accept PDFs.",
       "Insert a page into a presentation or chat as an image.",
@@ -670,7 +670,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       },
       {
         q: "Is my PDF uploaded?",
-        a: "No. Pages are rendered in your browser and nothing is uploaded to or stored on Deftly's servers.",
+        a: "No. Pages are rendered in your browser and nothing is uploaded to or stored on Snapdeft's servers.",
       },
     ],
     related: ["pdf-to-png", "jpg-to-pdf", "png-to-jpg", "jpg-to-webp"],
@@ -688,7 +688,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       "Render PDF pages to sharp PNG images for slides, docs and design tools. Choose pages and DPI; everything happens in your browser. Free and unlimited.",
     h1: "PDF to PNG with sharp text and lines",
     intro:
-      "Diagrams, charts and text-heavy pages look best as **PNG**, which keeps edges crisp with no compression blur. Deftly renders the **PDF** pages you choose and saves them as PNGs without uploading your document.",
+      "Diagrams, charts and text-heavy pages look best as **PNG**, which keeps edges crisp with no compression blur. Snapdeft renders the **PDF** pages you choose and saves them as PNGs without uploading your document.",
     why: [
       "Lossless PNG keeps small text and thin lines crisp.",
       "Drop a chart or diagram from a report into slides or documentation.",
@@ -720,7 +720,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       },
       {
         q: "Do my files stay private?",
-        a: "Yes. The PDF is opened and rendered in your browser and never uploaded or stored by Deftly.",
+        a: "Yes. The PDF is opened and rendered in your browser and never uploaded or stored by Snapdeft.",
       },
     ],
     related: ["pdf-to-jpg", "png-to-pdf", "png-to-svg", "png-to-jpg"],
@@ -738,7 +738,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       "Turn SVG logos and icons into high-resolution PNG images with transparent backgrounds. Rendered locally in your browser — no uploads, no account, no limits.",
     h1: "SVG to PNG converter",
     intro:
-      "Many apps, social networks and email clients don't accept **SVG** files. Deftly renders your vector at a generous size and saves it as a **PNG** with its transparency intact, so it looks sharp wherever you paste it.",
+      "Many apps, social networks and email clients don't accept **SVG** files. Snapdeft renders your vector at a generous size and saves it as a **PNG** with its transparency intact, so it looks sharp wherever you paste it.",
     why: [
       "Social media, messaging apps and most email clients don't display SVG.",
       "Office documents and some presentation tools handle PNG more reliably.",
@@ -762,7 +762,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     faqs: [
       {
         q: "What size will my PNG be?",
-        a: "Deftly reads the SVG's width, height or viewBox and scales small drawings up to at least 1024 px on the long side. You can resize to an exact size before converting.",
+        a: "Snapdeft reads the SVG's width, height or viewBox and scales small drawings up to at least 1024 px on the long side. You can resize to an exact size before converting.",
       },
       {
         q: "Will the background stay transparent?",
@@ -770,7 +770,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       },
       {
         q: "Is my file uploaded?",
-        a: "No. The SVG is rendered in your browser and never sent to or stored on Deftly's servers.",
+        a: "No. The SVG is rendered in your browser and never sent to or stored on Snapdeft's servers.",
       },
     ],
     related: ["png-to-svg", "png-to-ico", "webp-to-png", "png-to-jpg"],
@@ -788,7 +788,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       "Create a multi-size .ico favicon or Windows icon from a PNG, with 16, 32, 48 and 256 px sizes in one file. Built in your browser, free and private.",
     h1: "Make an ICO favicon from a PNG",
     intro:
-      "A website **favicon** or Windows app icon needs an **ICO** file that holds several sizes at once. Deftly builds one from your **PNG**, keeping transparency and downscaling each size carefully so small icons stay crisp.",
+      "A website **favicon** or Windows app icon needs an **ICO** file that holds several sizes at once. Snapdeft builds one from your **PNG**, keeping transparency and downscaling each size carefully so small icons stay crisp.",
     why: [
       "Browsers still look for /favicon.ico on many sites and tools.",
       "Windows shortcuts and desktop apps use ICO icons.",
@@ -871,7 +871,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       },
       {
         q: "Is anything uploaded?",
-        a: "No. Conversion happens in your browser; Deftly never receives your photos.",
+        a: "No. Conversion happens in your browser; Snapdeft never receives your photos.",
       },
     ],
     related: ["webp-to-jpg", "jpg-to-avif", "png-to-jpg", "heic-to-jpg"],
@@ -889,7 +889,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       "Turn large TIFF scans and camera files into compact JPGs you can email or upload. Decoded right in your browser, so nothing is uploaded. Free and unlimited.",
     h1: "TIFF to JPG converter",
     intro:
-      "Scanners and professional workflows often produce **TIFF** files that are huge and that most browsers can't display. Converting to **JPG** makes them small enough to email and easy to open anywhere — and Deftly decodes TIFF itself, so it works even where your browser can't preview it.",
+      "Scanners and professional workflows often produce **TIFF** files that are huge and that most browsers can't display. Converting to **JPG** makes them small enough to email and easy to open anywhere — and Snapdeft decodes TIFF itself, so it works even where your browser can't preview it.",
     why: [
       "TIFF scans can be tens of megabytes, far too big for email.",
       "Most web browsers and many upload forms don't support TIFF.",
@@ -913,15 +913,15 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     faqs: [
       {
         q: "What happens with multi-page TIFF files?",
-        a: "Deftly converts the first page of a multi-page TIFF. Other pages are not included in the JPG.",
+        a: "Snapdeft converts the first page of a multi-page TIFF. Other pages are not included in the JPG.",
       },
       {
         q: "My browser can't open TIFF — will this still work?",
-        a: "Yes. Deftly decodes TIFF with its own built-in decoder, so it works in Chrome, Edge and Firefox as well as Safari.",
+        a: "Yes. Snapdeft decodes TIFF with its own built-in decoder, so it works in Chrome, Edge and Firefox as well as Safari.",
       },
       {
         q: "Are my scans private?",
-        a: "Yes. They're decoded and converted in your browser and never uploaded to or stored on Deftly's servers.",
+        a: "Yes. They're decoded and converted in your browser and never uploaded to or stored on Snapdeft's servers.",
       },
     ],
     related: ["jpg-to-pdf", "bmp-to-png", "png-to-jpg", "heic-to-jpg"],
@@ -939,7 +939,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       "Convert a GIF to a high-quality PNG still image, keeping transparency. Uses the first frame of animated GIFs. Free, private and done in your browser.",
     h1: "Convert GIF to PNG",
     intro:
-      "Old logos, icons and clip art often come as **GIFs**. Converting to **PNG** gives you a modern, lossless file that keeps transparency and is easier to edit. For animated GIFs, Deftly saves the **first frame** as a still image.",
+      "Old logos, icons and clip art often come as **GIFs**. Converting to **PNG** gives you a modern, lossless file that keeps transparency and is easier to edit. For animated GIFs, Snapdeft saves the **first frame** as a still image.",
     why: [
       "Edit an old GIF logo without being limited to a 256-color palette.",
       "Grab a still thumbnail from an animated GIF.",
@@ -1021,7 +1021,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
       },
       {
         q: "Is my file uploaded to convert it?",
-        a: "No. Everything happens in your browser, and Deftly never stores your files.",
+        a: "No. Everything happens in your browser, and Snapdeft never stores your files.",
       },
     ],
     related: ["tiff-to-jpg", "gif-to-png", "png-to-jpg", "jpg-to-png"],

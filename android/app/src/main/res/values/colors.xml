@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- docs/BRAND.md: red & black -->
-    <color name="deftly_red">#C8283A</color>
-    <color name="deftly_red_dark">#D63A4B</color>
-    <color name="deftly_red_deep">#8C1C29</color>
-    <color name="deftly_red_light">#E8A0A8</color>
-    <color name="deftly_black">#1C1A17</color>
-    <color name="deftly_white">#FFFFFF</color>
+    <color name="snapdeft_red">#C8283A</color>
+    <color name="snapdeft_red_dark">#D63A4B</color>
+    <color name="snapdeft_red_deep">#8C1C29</color>
+    <color name="snapdeft_red_light">#E8A0A8</color>
+    <color name="snapdeft_black">#1C1A17</color>
+    <color name="snapdeft_white">#FFFFFF</color>
     <color name="ic_launcher_background">#C8283A</color>
     <color name="window_background">#F7F5F1</color>
     <color name="widget_background">#FFFFFF</color>

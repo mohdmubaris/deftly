@@ -6,7 +6,7 @@ import { ToolIcon } from "@/components/site/tool-icon";
 import { USE_CASES } from "@/lib/seo/use-cases";
 
 export const metadata: Metadata = {
-  title: "Who uses Deftly: students, sellers, freelancers and more",
+  title: "Who uses Snapdeft: students, sellers, freelancers and more",
   description: "File tools picked for the job you do: students, teachers, small businesses, online sellers, freelancers and job seekers.",
   alternates: { canonical: "/for" },
 };

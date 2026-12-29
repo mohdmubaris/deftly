@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "The terms for using the Deftly website and apps.",
+  description: "The terms for using the Snapdeft website and apps.",
   alternates: { canonical: "/terms" },
 };
 
@@ -39,26 +39,26 @@ export default function TermsPage() {
       toc={TOC}
       intro={
         <p className="!text-ink">
-          Plain-language summary: use Deftly for lawful things, you own your files and you&apos;re responsible for keeping copies, AI results can be wrong so check them, and you can
-          stop using Deftly or delete your account at any time. The full terms below are what apply.
+          Plain-language summary: use Snapdeft for lawful things, you own your files and you&apos;re responsible for keeping copies, AI results can be wrong so check them, and you can
+          stop using Snapdeft or delete your account at any time. The full terms below are what apply.
         </p>
       }
     >
       <h2 id="agreement">1. Agreement</h2>
       <p>
-        These Terms are an agreement between you and {legal.businessName} (&ldquo;Deftly&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) for the Deftly website, iPhone app and Android
+        These Terms are an agreement between you and {legal.businessName} (&ldquo;Snapdeft&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) for the Snapdeft website, iPhone app and Android
         app (the &ldquo;Service&rdquo;). By using the Service you agree to these Terms and to our <Link href="/privacy">Privacy Policy</Link>. If you don&apos;t agree, please
         don&apos;t use the Service. You must be at least 13 years old (or the minimum age in your country) to create an account; if you are under 18, you confirm a parent or
         guardian has agreed to these Terms.
       </p>
       <p>
-        Deftly is a product name. The legal operator, service provider and billing entity is {legal.businessName}, a {legal.legalForm.toLowerCase()} owned by {legal.owner},
+        Snapdeft is a product name. The legal operator, service provider and billing entity is {legal.businessName}, a {legal.legalForm.toLowerCase()} owned by {legal.owner},
         operating under {licenseFull} in {legalAddress}.
       </p>
 
       <h2 id="service">2. The Service</h2>
       <p>
-        Deftly provides everyday utilities: document scanning and PDF tools, QR and barcode tools, background removal, file and video compression, voice recording with
+        Snapdeft provides everyday utilities: document scanning and PDF tools, QR and barcode tools, background removal, file and video compression, voice recording with
         transcription, and image conversion. Many tools run entirely on your device. Some optional features use AI services and require an account. Tools that run
         on your device are free; paid plans add AI features and credits. A desktop app for Windows and Mac is planned; features and dates may change.
       </p>
@@ -72,7 +72,7 @@ export default function TermsPage() {
 
       <h2 id="content">4. Your content</h2>
       <p>
-        You keep all rights to the files, text, images and recordings you use with Deftly (&ldquo;Your Content&rdquo;). When you use an AI feature, you give us and our service
+        You keep all rights to the files, text, images and recordings you use with Snapdeft (&ldquo;Your Content&rdquo;). When you use an AI feature, you give us and our service
         providers a limited permission to process the content you select solely to provide that feature to you; we do not store it afterwards. You confirm you have the rights
         and any permissions needed to use Your Content with the Service — including the consent of people you record or whose personal information appears in your documents,
         where the law requires it.
@@ -80,7 +80,7 @@ export default function TermsPage() {
 
       <h2 id="storage">5. Storage is your responsibility</h2>
       <p>
-        Deftly does not keep copies of your files. They are saved on your device, in your own iCloud Drive (iPhone), in a location you choose (Android), or — on the website — in
+        Snapdeft does not keep copies of your files. They are saved on your device, in your own iCloud Drive (iPhone), in a location you choose (Android), or — on the website — in
         your Downloads folder and, if you choose, in your browser&apos;s local storage. <strong>Clearing your browser data, uninstalling an app, resetting a device or removing
         files from iCloud will delete them, and we cannot recover them.</strong> Please keep backups of anything important.
       </p>
@@ -89,7 +89,7 @@ export default function TermsPage() {
       <ul>
         <li>AI output (answers, extracted text, form suggestions, transcripts, speaker labels, summaries, action items and generated images) may be inaccurate or incomplete. Review it before relying on it.</li>
         <li>AI output is not legal, medical, financial or other professional advice.</li>
-        <li>Price-check results come from third-party sources and may be out of date or incorrect; prices are not offers from Deftly.</li>
+        <li>Price-check results come from third-party sources and may be out of date or incorrect; prices are not offers from Snapdeft.</li>
         <li>You must not use AI features to create unlawful, harmful, deceptive or infringing content, or in ways that break our providers&apos; usage policies.</li>
         <li>To the extent we have any rights in AI output created for you, we assign them to you, subject to these Terms.</li>
       </ul>
@@ -138,7 +138,7 @@ export default function TermsPage() {
         transferred. Deleting your account ends your credits, but doesn&apos;t cancel a subscription bought through Apple or Google, so cancel that first.
       </p>
       <p>
-        <strong>Delivery.</strong> Paid plans and AI credits are digital services. They are delivered online, to your Deftly account, immediately after your payment is confirmed.
+        <strong>Delivery.</strong> Paid plans and AI credits are digital services. They are delivered online, to your Snapdeft account, immediately after your payment is confirmed.
       </p>
       <p>
         <strong>Who bills you.</strong> Plans and credits are sold by {legal.businessName}. Payments on the website are processed by Stripe; your card details go to Stripe and are never stored by us. Payments in the apps are collected by Apple or Google, and refunds for them follow their policies. Every payment
@@ -148,7 +148,7 @@ export default function TermsPage() {
 
       <h2 id="ip">12. Our intellectual property</h2>
       <p>
-        The Service, including its software, design, the Deftly name and logo, is owned by us or our licensors. We give you a personal, non-exclusive, non-transferable, revocable
+        The Service, including its software, design, the Snapdeft name and logo, is owned by us or our licensors. We give you a personal, non-exclusive, non-transferable, revocable
         licence to use the Service in line with these Terms. Open-source components are licensed under their own licences.
       </p>
 

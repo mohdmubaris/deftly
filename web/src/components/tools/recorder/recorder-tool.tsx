@@ -275,7 +275,7 @@ export function RecorderTool() {
     };
   }, [live]);
   useEffect(() => {
-    if (live) document.title = `${rec.phase === "paused" ? "❚❚ Paused" : "● Recording"} ${formatTimestamp(rec.elapsed / 1000)} · Deftly`;
+    if (live) document.title = `${rec.phase === "paused" ? "❚❚ Paused" : "● Recording"} ${formatTimestamp(rec.elapsed / 1000)} · Snapdeft`;
   }, [live, rec.phase, rec.elapsed]);
 
   /* ───────────── capture ───────────── */

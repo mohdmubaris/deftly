@@ -60,7 +60,7 @@ Because the password inside a Wi-Fi QR code is easy to read, the network you sha
 
 ## Creating and printing a Wi-Fi card
 
-Deftly's [QR & Barcode tool](/tools/qr-barcode) has a dedicated Wi-Fi option. You enter the network name, pick the security type (WPA/WPA2/WPA3, WEP or None), type the password, and switch on "Hidden network" if needed. The code appears as you type, and it is built in your browser, so the password isn't sent to Deftly's servers.
+Snapdeft's [QR & Barcode tool](/tools/qr-barcode) has a dedicated Wi-Fi option. You enter the network name, pick the security type (WPA/WPA2/WPA3, WEP or None), type the password, and switch on "Hidden network" if needed. The code appears as you type, and it is built in your browser, so the password isn't sent to Snapdeft's servers.
 
 From there you can:
 
@@ -70,13 +70,13 @@ From there you can:
 
 For printing, a code around 4 to 6 cm wide is comfortable for scanning from arm's length. Keep a clear margin around it and avoid glossy laminate under bright lights. The step-by-step version lives in our [Wi-Fi QR code how-to](/how-to/create-qr-code-for-wifi).
 
-The tool is free, along with Deftly's other on-device tools. Optional AI features are marked ✦ and use AI credits, but you don't need any to create or scan a Wi-Fi code.
+The tool is free, along with Snapdeft's other on-device tools. Optional AI features are marked ✦ and use AI credits, but you don't need any to create or scan a Wi-Fi code.
 
 ## Scanning on iPhone and Android
 
 Recent iPhones and many Android phones can read Wi-Fi QR codes straight from the built-in camera app: you point the camera at the code and tap the prompt to join. On some Android phones the scanner lives in the Wi-Fi settings screen or in Google Lens instead of the camera. Support and menus vary by phone model and software version, so if the camera does nothing, look for a QR scanner icon in Wi-Fi settings or quick settings.
 
-You can also scan a code from a photo or screenshot with Deftly's scanner, which shows the network name, security type and password before you do anything with it. That is handy for checking a printed card is correct, or for joining from a laptop by copying the password. The same scanner reads product barcodes too; see [how to read a barcode online](/how-to/read-barcode-online).
+You can also scan a code from a photo or screenshot with Snapdeft's scanner, which shows the network name, security type and password before you do anything with it. That is handy for checking a printed card is correct, or for joining from a laptop by copying the password. The same scanner reads product barcodes too; see [how to read a barcode online](/how-to/read-barcode-online).
 
 ## Common problems
 

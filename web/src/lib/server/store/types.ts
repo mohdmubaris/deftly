@@ -61,7 +61,7 @@ export interface PlanRecord {
   expiresAt: string | null;
   updatedAt: string;
   updatedBy?: string;
-  /** Purchases: product id (e.g. deftly.plus.monthly), billing interval and renewal state. */
+  /** Purchases: product id (e.g. snapdeft.plus.monthly), billing interval and renewal state. */
   productId?: string;
   interval?: "month" | "year";
   autoRenew?: boolean;

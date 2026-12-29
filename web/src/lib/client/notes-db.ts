@@ -1,6 +1,6 @@
 "use client";
 /**
- * Notes & To-do storage: this browser's IndexedDB only — never Deftly's servers.
+ * Notes & To-do storage: this browser's IndexedDB only — never Snapdeft's servers.
  * Tabs stay in sync through a BroadcastChannel; the same tab gets a window event.
  */
 import {
@@ -20,11 +20,11 @@ import {
   type TodoList,
 } from "@/components/tools/notes/notes-model";
 
-const DB_NAME = "deftly-notes";
+const DB_NAME = "snapdeft-notes";
 const DB_VERSION = 1;
-const SETTINGS_KEY = "deftly.notes.settings";
-const CHANNEL = "deftly-notes";
-export const NOTES_CHANGE_EVENT = "deftly:notes-change";
+const SETTINGS_KEY = "snapdeft.notes.settings";
+const CHANNEL = "snapdeft-notes";
+export const NOTES_CHANGE_EVENT = "snapdeft:notes-change";
 
 type StoreName = "notes" | "todos" | "lists";
 type RecordOf<S extends StoreName> = S extends "notes" ? Note : S extends "todos" ? Todo : TodoList;
@@ -196,10 +196,10 @@ export function saveNotesSettings(s: NotesSettings) {
 /** True if anything needs the reminder engine (lets other pages skip opening the database). */
 export function remindersWanted(): boolean {
   if (typeof localStorage === "undefined") return false;
-  return localStorage.getItem("deftly.notes.hasReminders") === "1" || getNotesSettings().daily.enabled;
+  return localStorage.getItem("snapdeft.notes.hasReminders") === "1" || getNotesSettings().daily.enabled;
 }
 export function setRemindersWanted(on: boolean) {
-  localStorage.setItem("deftly.notes.hasReminders", on ? "1" : "0");
+  localStorage.setItem("snapdeft.notes.hasReminders", on ? "1" : "0");
 }
 
 // ───────────── Backup / restore ─────────────

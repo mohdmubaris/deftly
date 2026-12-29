@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Cookie Policy",
   alternates: { canonical: "/cookies" },
-  description: "Deftly uses no advertising or analytics cookies. See what is kept in your browser, why, and how to delete it.",
+  description: "Snapdeft uses no advertising or analytics cookies. See what is kept in your browser, why, and how to delete it.",
 };
 
 const TOC = [

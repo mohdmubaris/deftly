@@ -32,7 +32,7 @@ export async function assertBulkAllowed(user: AuthedUser, settings: Settings, ba
   if (await adminRoleFor(user).catch(() => null)) return;
   const plan = await planFor(user.uid);
   if (PLAN_RANK[plan] < PLAN_RANK.pro) {
-    throw new ApiError("forbidden", `AI on many photos at once is part of Deftly ${settings.plans.pro.name}. Do them one by one, or use the free on-device remover for the whole batch.`);
+    throw new ApiError("forbidden", `AI on many photos at once is part of Snapdeft ${settings.plans.pro.name}. Do them one by one, or use the free on-device remover for the whole batch.`);
   }
 }
 
@@ -46,7 +46,7 @@ const SHADOW_PRESET: Record<Exclude<AiShadow, "none">, { mode: string; overrides
 function providerFailure(res: Response, what: string): ApiError {
   if (res.status === 401 || res.status === 403) return new ApiError("provider_not_configured", `The ${what} key was rejected.`);
   if (res.status === 402) {
-    console.error(`[deftly] ${what} account is out of credits`);
+    console.error(`[snapdeft] ${what} account is out of credits`);
     return new ApiError("provider_error", "Background removal isn't available right now. Use the free on-device option instead.");
   }
   if (res.status === 429) return new ApiError("provider_error", "Background removal is busy. Please try again in a minute.");
@@ -100,7 +100,7 @@ export async function removeBackgroundAi(settings: Settings, image: File, opts: 
     throw new ApiError("provider_error", "The background removal service is unreachable right now.");
   }
   if (!res.ok || !res.body) {
-    console.error("[deftly] background removal failed", provider, res.status, (await res.text().catch(() => "")).slice(0, 300));
+    console.error("[snapdeft] background removal failed", provider, res.status, (await res.text().catch(() => "")).slice(0, 300));
     throw providerFailure(res, provider === "removebg" ? "remove.bg" : "Photoroom");
   }
   const type = res.headers.get("content-type") ?? "image/png";

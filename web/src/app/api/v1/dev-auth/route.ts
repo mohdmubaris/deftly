@@ -4,7 +4,7 @@ import { env } from "@/lib/server/env";
 import { ApiError, parseWith, readJson, route } from "@/lib/server/http";
 import { allow, clientIp } from "@/lib/server/rate-limit";
 
-/** Local-development email + password sign-in. 404 unless DEFTLY_DEV_AUTH=1 outside production. */
+/** Local-development email + password sign-in. 404 unless SNAPDEFT_DEV_AUTH=1 outside production. */
 const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("sign-in"), email: z.string().trim().toLowerCase().email().max(254), password: z.string().min(1).max(200) }),
   z.object({ action: z.literal("sign-up"), email: z.string().trim().toLowerCase().email().max(254), password: z.string().min(8).max(200), name: z.string().trim().max(80).optional() }),

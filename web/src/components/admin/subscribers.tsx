@@ -21,7 +21,7 @@ export function SubscribersSection() {
   const exportAs = async (format: "csv" | "xlsx") => {
     setBusy(true);
     try {
-      downloadBlob(await call<Blob>(`/api/admin/subscribers?format=${format}`), `deftly-subscribers-${new Date().toISOString().slice(0, 10)}.${format}`);
+      downloadBlob(await call<Blob>(`/api/admin/subscribers?format=${format}`), `snapdeft-subscribers-${new Date().toISOString().slice(0, 10)}.${format}`);
     } catch (e) {
       notifyError(e);
     } finally {

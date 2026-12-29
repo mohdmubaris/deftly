@@ -56,9 +56,9 @@
     <string name="pdfeditor_discard_body">Your changes to this PDF will be lost.</string>
     <string name="pdfeditor_discard">Leave</string>
     <string name="pdfeditor_docx_title">Word document (view only)</string>
-    <string name="pdfeditor_docx_note">Deftly can show the text of Word files, but can\'t edit or convert them yet.</string>
+    <string name="pdfeditor_docx_note">Snapdeft can show the text of Word files, but can\'t edit or convert them yet.</string>
     <string name="pdfeditor_docx_empty">No text found in this document.</string>
     <string name="pdfeditor_edited_suffix">edited</string>
-    <string name="pdfeditor_unsupported">Deftly can\'t open this kind of file here.</string>
-    <string name="pdfeditor_open_in">Open in Deftly</string>
+    <string name="pdfeditor_unsupported">Snapdeft can\'t open this kind of file here.</string>
+    <string name="pdfeditor_open_in">Open in Snapdeft</string>
 </resources>

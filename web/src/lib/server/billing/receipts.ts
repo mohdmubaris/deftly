@@ -80,7 +80,7 @@ export function paymentFromPaddle(txn: PaddleTransaction, occurredAt: string, mo
   };
 }
 
-export const receiptId = (source: string, transactionId: string) => `DFT-${createHash("sha256").update(`${source}:${transactionId}`).digest("hex").slice(0, 12).toUpperCase()}`;
+export const receiptId = (source: string, transactionId: string) => `SNP-${createHash("sha256").update(`${source}:${transactionId}`).digest("hex").slice(0, 12).toUpperCase()}`;
 
 /** Saves a receipt for a confirmed payment. The first save wins, so repeated notifications change nothing. */
 export async function saveReceipt(uid: string, productId: string, p: Payment, credits: number): Promise<void> {
@@ -90,11 +90,11 @@ export async function saveReceipt(uid: string, productId: string, p: Payment, cr
     ...p,
     id: receiptId(p.source, p.transactionId),
     uid,
-    item: plan ? `Deftly ${plans[plan.plan].name}` : `Deftly AI credits (${credits})`,
+    item: plan ? `Snapdeft ${plans[plan.plan].name}` : `Snapdeft AI credits (${credits})`,
     interval: plan?.interval ?? null,
     seller,
   });
 }
 
 /** App purchases: a receipt that can't be saved must not make a completed purchase look failed. */
-export const trySaveReceipt = (...args: Parameters<typeof saveReceipt>) => saveReceipt(...args).catch((e) => console.error("[deftly] receipt not saved", e instanceof Error ? e.message : e));
+export const trySaveReceipt = (...args: Parameters<typeof saveReceipt>) => saveReceipt(...args).catch((e) => console.error("[snapdeft] receipt not saved", e instanceof Error ? e.message : e));

@@ -8,7 +8,7 @@ export interface ParsedUA {
   browser: string;
 }
 
-const BOT = /bot\b|bot\/|crawl|spider|slurp|scrape|headless|phantomjs|puppeteer|playwright|selenium|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|preview|facebookexternalhit|embedly|quora link|whatsapp|telegrambot|discordbot|curl\/|wget\/|python-|python\/|go-http|java\/|okhttp\/(?!.*deftly)|axios\/|node-fetch|httpclient|libwww|feedfetcher|mediapartners|google-inspectiontool|bingpreview|yandex|baiduspider|duckduckbot|applebot|petalbot|semrush|ahrefs|mj12bot|dotbot/i;
+const BOT = /bot\b|bot\/|crawl|spider|slurp|scrape|headless|phantomjs|puppeteer|playwright|selenium|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|preview|facebookexternalhit|embedly|quora link|whatsapp|telegrambot|discordbot|curl\/|wget\/|python-|python\/|go-http|java\/|okhttp\/(?!.*snapdeft)|axios\/|node-fetch|httpclient|libwww|feedfetcher|mediapartners|google-inspectiontool|bingpreview|yandex|baiduspider|duckduckbot|applebot|petalbot|semrush|ahrefs|mj12bot|dotbot/i;
 
 /** True for crawlers, link previewers, monitors, scripts and empty user agents. */
 export function isBot(ua: string | null | undefined): boolean {
@@ -26,14 +26,14 @@ export function parseUserAgent(ua: string): ParsedUA {
   else if (/Windows NT|Windows Phone|Win64|Win32/.test(s)) os = "Windows";
   else if (/Mac OS X|Macintosh/.test(s)) os = "macOS";
   else if (/Linux|X11/.test(s)) os = "Linux";
-  // Deftly apps send their own UA ("Deftly/1.2 (iOS 18.1; iPhone)" / "Deftly/1.2 (Android 15; Pixel)").
-  if (/Deftly\//.test(s)) {
+  // Snapdeft apps send their own UA ("Snapdeft/1.2 (iOS 18.1; iPhone)" / "Snapdeft/1.2 (Android 15; Pixel)").
+  if (/Snapdeft\//.test(s)) {
     if (/\biOS\b|iPhone|iPad/.test(s)) os = /iPad/.test(s) ? "iPadOS" : "iOS";
     else if (/Android/.test(s)) os = "Android";
   }
 
   let browser = "Other";
-  if (/Deftly\//.test(s)) browser = "Deftly app";
+  if (/Snapdeft\//.test(s)) browser = "Snapdeft app";
   else if (/Edg(e|A|iOS)?\//.test(s)) browser = "Edge";
   else if (/OPR\/|Opera/.test(s)) browser = "Opera";
   else if (/SamsungBrowser\//.test(s)) browser = "Samsung Internet";

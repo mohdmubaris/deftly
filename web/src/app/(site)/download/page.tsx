@@ -6,7 +6,7 @@ import { PcSoonBadge, StoreBadges } from "@/components/site/store-badges";
 
 export const metadata: Metadata = {
   title: "Get the app",
-  description: "Deftly for iPhone and Android — widgets, Live Activities, iCloud Drive and Face ID lock. Windows & Mac app launching soon.",
+  description: "Snapdeft for iPhone and Android — widgets, Live Activities, iCloud Drive and Face ID lock. Windows & Mac app launching soon.",
 };
 
 const IOS = [
@@ -29,7 +29,7 @@ export default function DownloadPage() {
       <div className="wrap grid items-center gap-12 py-14 lg:grid-cols-2">
         <div className="animate-rise">
           <h1 className="text-balance text-4xl font-medium tracking-[-0.04em] text-ink sm:text-6xl">
-            Deftly in your <span className="text-grad">pocket.</span>
+            Snapdeft in your <span className="text-grad">pocket.</span>
           </h1>
           <p className="mt-4 max-w-lg text-lg text-ink-2">Free on iPhone and Android. Every tool works offline on your device — sign in only when you want AI extras.</p>
           <StoreBadges className="mt-8" showPc={false} />

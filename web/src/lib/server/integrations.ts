@@ -68,7 +68,7 @@ export async function getSecret(id: string): Promise<string | null> {
     try {
       return open(rec.secret);
     } catch {
-      console.error(`[deftly] could not decrypt key for ${id} — was DEFTLY_ENCRYPTION_KEY changed?`);
+      console.error(`[snapdeft] could not decrypt key for ${id} — was SNAPDEFT_ENCRYPTION_KEY changed?`);
       return null;
     }
   }

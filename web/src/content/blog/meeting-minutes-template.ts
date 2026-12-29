@@ -76,7 +76,7 @@ For most workplace meetings, informal minutes are enough. A short summary, a lis
 
 Writing minutes while also taking part in the discussion is hard. One practical approach is to record the meeting and use the recording as raw material for the minutes.
 
-With the [Voice Recorder](/tools/voice-recorder), you can record in the browser or in the iPhone or Android app, drop bookmarks at important moments, and then create a transcript with **speaker labels** ✦. From the transcript, you can generate a **summary with action items** ✦. Recording is free; transcription and summaries are optional AI features that use AI credits, with a few free each day and more on the Plus and Pro plans. Only the recording you choose is sent to an AI provider, and Deftly doesn't store it.
+With the [Voice Recorder](/tools/voice-recorder), you can record in the browser or in the iPhone or Android app, drop bookmarks at important moments, and then create a transcript with **speaker labels** ✦. From the transcript, you can generate a **summary with action items** ✦. Recording is free; transcription and summaries are optional AI features that use AI credits, with a few free each day and more on the Plus and Pro plans. Only the recording you choose is sent to an AI provider, and Snapdeft doesn't store it.
 
 A sensible workflow looks like this:
 

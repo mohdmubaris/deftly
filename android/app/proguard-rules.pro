@@ -1,11 +1,11 @@
-# Deftly R8 rules
+# Snapdeft R8 rules
 # kotlinx.serialization
 -keepattributes *Annotation*, InnerClasses
 -dontnote kotlinx.serialization.AnnotationsKt
--keepclassmembers class app.deftly.** {
+-keepclassmembers class com.snapdeft.** {
     *** Companion;
 }
--keepclasseswithmembers class app.deftly.** {
+-keepclasseswithmembers class com.snapdeft.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
 # PdfBox-Android optional JPX/JBIG2 decoders

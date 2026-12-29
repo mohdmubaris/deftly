@@ -60,9 +60,9 @@ More countries now accept or require digital photos for online applications. Tha
 
 Online application portals usually run their own automatic checks and tell you if a photo fails. If yours is rejected, read the reason carefully rather than resubmitting the same image. If your phone saved the photo as HEIC and the portal wants JPG, convert it first; our guide to [converting iPhone photos to JPG](/how-to/convert-iphone-photos-to-jpg) covers that, or use the [HEIC to JPG](/convert/heic-to-jpg) converter directly.
 
-## Using Deftly's passport presets
+## Using Snapdeft's passport presets
 
-Deftly has two tools that help you prepare a photo you have already taken. They are free and run in your browser or on your device, so your photo is never stored on Deftly's servers. Optional AI features elsewhere are marked with ✦, but the steps below don't use them.
+Snapdeft has two tools that help you prepare a photo you have already taken. They are free and run in your browser or on your device, so your photo is never stored on Snapdeft's servers. Optional AI features elsewhere are marked with ✦, but the steps below don't use them.
 
 In the [Image Converter](/tools/image-converter), open the Resize options and choose a preset:
 
@@ -91,7 +91,7 @@ Taking the photo in daylight facing a window, standing a step or two in front of
 
 ## Wrapping up
 
-Passport photo rules look similar from country to country, but the details are what get applications accepted or rejected. Use the table above to know roughly what to expect, then confirm the exact requirements on the official government or embassy website for your document and where you are applying. Once you know the rules, Deftly's presets can help you crop, resize and convert the photo, but the final check against the official guidance is always yours to make.`,
+Passport photo rules look similar from country to country, but the details are what get applications accepted or rejected. Use the table above to know roughly what to expect, then confirm the exact requirements on the official government or embassy website for your document and where you are applying. Once you know the rules, Snapdeft's presets can help you crop, resize and convert the photo, but the final check against the official guidance is always yours to make.`,
   faq: [
     {
       q: "Is a 35 × 45 mm photo the same as 2 × 2 inches?",

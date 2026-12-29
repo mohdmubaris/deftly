@@ -1,12 +1,12 @@
 "use client";
 /**
- * "Open with Deftly" for the installed web app:
+ * "Open with Snapdeft" for the installed web app:
  *  - file_handlers (manifest) → window.launchQueue hands us the files the user opened;
  *  - share_target (manifest) → a tiny service worker (public/pdf-share-sw.js) catches the shared files
  *    and keeps them in this browser's Cache Storage, so they never reach our server; we read and delete them here.
  */
 
-export const SHARE_CACHE = "deftly-shared-files";
+export const SHARE_CACHE = "snapdeft-shared-files";
 export const SW_URL = "/pdf-share-sw.js";
 export const SW_SCOPE = "/tools/pdf-editor";
 

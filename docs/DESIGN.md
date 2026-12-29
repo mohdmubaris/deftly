@@ -1,4 +1,4 @@
-# Deftly design v2 (December 2026)
+# Snapdeft design v2 (December 2026)
 
 This applies to the website, iOS and Android. Where it differs from BRAND.md, this file wins.
 
@@ -36,7 +36,7 @@ with "AI" in the red gradient. Free features show nothing extra. Users should be
 ## Logo v2
 Rounded-square tile with the red → dark-red gradient (top-left to bottom-right), a white "D" (same D path as v1),
 and a **white 4-point sparkle star** at the top-right of the D (the AI hint), with a smaller sparkle beside it.
-The lens dot is gone. Files: `brand/deftly-icon.svg` and the PNG exports. Its proportions are set in `brand/scripts/export.mjs`.
+The lens dot is gone. Files: `brand/snapdeft-icon.svg` and the PNG exports. Its proportions are set in `brand/scripts/export.mjs`.
 
 ## Splash screens
 A red → dark-red gradient background with the white logo mark centred. The mark scales from 0.85 to 1 and the sparkle twinkles twice,
@@ -62,7 +62,7 @@ Admins manage them (`settings.promos`); clients read them from `GET /api/v1/conf
 | Plus | $2.99/mo or $19.99/yr | 500 a month | Recordings up to 2 h, batch AI backgrounds |
 | Pro | $6.99/mo or $49.99/yr | 2,000 a month | Recordings up to 4 h, priority processing, early features |
 
-Store product IDs: `deftly.plus.monthly`, `deftly.plus.yearly`, `deftly.pro.monthly`, `deftly.pro.yearly`
+Store product IDs: `snapdeft.plus.monthly`, `snapdeft.plus.yearly`, `snapdeft.pro.monthly`, `snapdeft.pro.yearly`
 (StoreKit 2 / Google Play Billing). Say "AI credits" the same way everywhere, including the tool screens, plans, FAQ and store listing.
 
 ## App permissions screen (iOS and Android)

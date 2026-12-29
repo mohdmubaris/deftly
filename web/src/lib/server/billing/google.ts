@@ -40,13 +40,13 @@ export function serviceAccountAssertion(sa: ServiceAccount, scope: string, nowSe
   return `${header}.${claims}.${b64u(sig)}`;
 }
 
-const g = globalThis as unknown as { __deftlyGoogleToken?: { email: string; token: string; exp: number } };
+const g = globalThis as unknown as { __snapdeftGoogleToken?: { email: string; token: string; exp: number } };
 
 async function accessToken(): Promise<string> {
   const raw = await getSecret(SECRET_IDS.googleServiceAccount);
   if (!raw) throw new ApiError("provider_not_configured", "Google Play purchases aren't set up yet.");
   const sa = parseServiceAccount(raw);
-  const c = g.__deftlyGoogleToken;
+  const c = g.__snapdeftGoogleToken;
   if (c && c.email === sa.client_email && c.exp > Date.now() + 60_000) return c.token;
   const res = await fetch(TOKEN_URL, {
     method: "POST",
@@ -56,7 +56,7 @@ async function accessToken(): Promise<string> {
   });
   const j = (await res.json().catch(() => ({}))) as { access_token?: string; expires_in?: number };
   if (!res.ok || !j.access_token) throw new ApiError("provider_error", "Google Play couldn't confirm the purchase. Please try again.");
-  g.__deftlyGoogleToken = { email: sa.client_email, token: j.access_token, exp: Date.now() + (j.expires_in ?? 3600) * 1000 };
+  g.__snapdeftGoogleToken = { email: sa.client_email, token: j.access_token, exp: Date.now() + (j.expires_in ?? 3600) * 1000 };
   return j.access_token;
 }
 
@@ -64,7 +64,7 @@ async function play<T>(path: string, method: "GET" | "POST" = "GET"): Promise<T>
   const res = await fetch(`${API}/${path}`, { method, headers: { Authorization: `Bearer ${await accessToken()}` }, signal: AbortSignal.timeout(15_000) });
   if (res.status === 404 || res.status === 410) throw new ApiError("invalid_request", "Google Play doesn't recognise this purchase.");
   if (!res.ok) {
-    console.error("[deftly] play api", res.status, path.split("/tokens/")[0]);
+    console.error("[snapdeft] play api", res.status, path.split("/tokens/")[0]);
     throw new ApiError("provider_error", "Google Play couldn't confirm the purchase. Please try again.");
   }
   return (method === "GET" ? res.json() : Promise.resolve({})) as Promise<T>;
@@ -125,11 +125,11 @@ async function syncPlaySubscription(uid: string | null, purchaseToken: string, a
   const store = getStore();
   const owner = sub.externalAccountIdentifiers?.obfuscatedExternalAccountId;
   let target = uid;
-  if (uid && owner && owner !== appAccountTokenFor(uid)) throw new ApiError("forbidden", "This purchase belongs to a different Deftly account.");
+  if (uid && owner && owner !== appAccountTokenFor(uid)) throw new ApiError("forbidden", "This purchase belongs to a different Snapdeft account.");
   target ??= (await store.getBillingLink(`play:${purchaseToken}`)) ?? (sub.linkedPurchaseToken ? await store.getBillingLink(`play:${sub.linkedPurchaseToken}`) : null) ?? (owner ? await store.getBillingLink(`aat:${owner}`) : null);
   if (!target) return null;
   const linked = await store.getBillingLink(`play:${purchaseToken}`);
-  if (uid && linked && linked !== uid) throw new ApiError("forbidden", "This purchase is already linked to a different Deftly account.");
+  if (uid && linked && linked !== uid) throw new ApiError("forbidden", "This purchase is already linked to a different Snapdeft account.");
   await store.putBillingLink(`play:${purchaseToken}`, target);
   const state = stateFromPlaySubscription(sub, purchaseToken);
   if (!state) throw new ApiError("invalid_request", "Unknown product.");
@@ -142,7 +142,7 @@ async function syncPlaySubscription(uid: string | null, purchaseToken: string, a
   // Unacknowledged purchases are refunded by Google after 3 days.
   const productId = ackProductId ?? sub.lineItems?.[0]?.productId;
   if (sub.acknowledgementState === "ACKNOWLEDGEMENT_STATE_PENDING" && productId && state.active) {
-    await play(`${pkg}/purchases/subscriptions/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(purchaseToken)}:acknowledge`, "POST").catch((e) => console.error("[deftly] play acknowledge failed", (e as Error).message));
+    await play(`${pkg}/purchases/subscriptions/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(purchaseToken)}:acknowledge`, "POST").catch((e) => console.error("[snapdeft] play acknowledge failed", (e as Error).message));
   }
   return { result, state };
 }
@@ -152,7 +152,7 @@ async function grantPlayCredits(uid: string, productId: string, purchaseToken: s
   const p = await play<{ purchaseState?: number; consumptionState?: number; orderId?: string; purchaseType?: number; obfuscatedExternalAccountId?: string }>(
     `${pkg}/purchases/products/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(purchaseToken)}`,
   );
-  if (p.obfuscatedExternalAccountId && p.obfuscatedExternalAccountId !== appAccountTokenFor(uid)) throw new ApiError("forbidden", "This purchase belongs to a different Deftly account.");
+  if (p.obfuscatedExternalAccountId && p.obfuscatedExternalAccountId !== appAccountTokenFor(uid)) throw new ApiError("forbidden", "This purchase belongs to a different Snapdeft account.");
   if (p.purchaseState !== 0) return false; // 0 = purchased, 1 = cancelled, 2 = pending
   await getStore().putBillingLink(`play:${purchaseToken}`, uid);
   const granted = await grantCreditPack(uid, cfg.creditPack.credits, `play:${p.orderId ?? purchaseToken}`, "play");
@@ -172,15 +172,15 @@ export async function verifyPlayPurchase(uid: string, productId: string, purchas
 }
 
 // ───────── RTDN (Pub/Sub push) ─────────
-const jwks = globalThis as unknown as { __deftlyGoogleJwks?: { keys: Map<string, JsonWebKey>; exp: number } };
+const jwks = globalThis as unknown as { __snapdeftGoogleJwks?: { keys: Map<string, JsonWebKey>; exp: number } };
 
 async function googleKey(kid: string): Promise<JsonWebKey | null> {
-  const c = jwks.__deftlyGoogleJwks;
+  const c = jwks.__snapdeftGoogleJwks;
   if (c && c.exp > Date.now() && c.keys.has(kid)) return c.keys.get(kid)!;
   const res = await fetch("https://www.googleapis.com/oauth2/v3/certs", { signal: AbortSignal.timeout(10_000) });
   const j = (await res.json()) as { keys: (JsonWebKey & { kid: string })[] };
-  jwks.__deftlyGoogleJwks = { keys: new Map(j.keys.map((k) => [k.kid, k])), exp: Date.now() + 3600_000 };
-  return jwks.__deftlyGoogleJwks.keys.get(kid) ?? null;
+  jwks.__snapdeftGoogleJwks = { keys: new Map(j.keys.map((k) => [k.kid, k])), exp: Date.now() + 3600_000 };
+  return jwks.__snapdeftGoogleJwks.keys.get(kid) ?? null;
 }
 
 /** Verifies a Google-signed OIDC token (Pub/Sub push auth). `getKey` is injectable for tests. */

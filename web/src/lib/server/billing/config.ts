@@ -9,11 +9,11 @@ import { getStore } from "../store";
  * encrypted integrations store and is never sent back to the browser.
  */
 export const PRODUCT_IDS = {
-  "plus.month": "deftly.plus.monthly",
-  "plus.year": "deftly.plus.yearly",
-  "pro.month": "deftly.pro.monthly",
-  "pro.year": "deftly.pro.yearly",
-  credits: "deftly.credits.100",
+  "plus.month": "snapdeft.plus.monthly",
+  "plus.year": "snapdeft.plus.yearly",
+  "pro.month": "snapdeft.pro.monthly",
+  "pro.year": "snapdeft.pro.yearly",
+  credits: "snapdeft.credits.100",
 } as const;
 export type PriceSlot = keyof typeof PRODUCT_IDS;
 export const PRICE_SLOTS = Object.keys(PRODUCT_IDS) as PriceSlot[];
@@ -44,7 +44,7 @@ export const billingConfigSchema = z.object({
     allowSandbox: z.boolean().default(true),
   }),
   google: z.object({
-    packageName: z.string().trim().max(155).regex(/^([A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+)?$/, "e.g. app.deftly.android").default(""),
+    packageName: z.string().trim().max(155).regex(/^([A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+)?$/, "e.g. com.snapdeft.android").default(""),
     /** Audience configured on the Pub/Sub push subscription (usually the full RTDN URL). */
     rtdnAudience: z.string().trim().max(300).default(""),
     /** Service account the push subscription signs its OIDC token as (optional extra check). */
@@ -114,9 +114,9 @@ export function slotForPrice(c: BillingConfig, gatewayPriceId: string | null | u
   return null;
 }
 
-/** deftly.pro.yearly → { plan: "pro", interval: "year" }; credit packs and unknown ids → null. */
+/** snapdeft.pro.yearly → { plan: "pro", interval: "year" }; credit packs and unknown ids → null. */
 export function planForProduct(productId: string | null | undefined): { plan: "plus" | "pro"; interval: "month" | "year" } | null {
-  const m = /^deftly\.(plus|pro)\.(monthly|yearly)$/.exec(productId ?? "");
+  const m = /^snapdeft\.(plus|pro)\.(monthly|yearly)$/.exec(productId ?? "");
   return m ? { plan: m[1] as "plus" | "pro", interval: m[2] === "yearly" ? "year" : "month" } : null;
 }
 export const slotToPlan = (slot: PriceSlot | null) => (slot && slot !== "credits" ? planForProduct(PRODUCT_IDS[slot]) : null);

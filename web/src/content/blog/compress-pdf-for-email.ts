@@ -32,7 +32,7 @@ Knowing which case you have helps you pick the right fix. A scanned contract and
 
 ## Getting under the limit
 
-The quickest route is a tool that lets you name the target size. Deftly's [Compressor](/tools/compressor) has an **Email (25 MB)** preset: drop in the PDF, pick the preset, and it works toward a file that fits. If your recipient's server is stricter, choose **Custom size** and enter a smaller number in MB, such as 10. If it cannot reach the target without wrecking the pages, it tells you the smallest size it managed so you can decide what to do next.
+The quickest route is a tool that lets you name the target size. Snapdeft's [Compressor](/tools/compressor) has an **Email (25 MB)** preset: drop in the PDF, pick the preset, and it works toward a file that fits. If your recipient's server is stricter, choose **Custom size** and enter a smaller number in MB, such as 10. If it cannot reach the target without wrecking the pages, it tells you the smallest size it managed so you can decide what to do next.
 
 If you prefer more control, the [Scan & PDF tool](/tools/pdf-scanner) has a **Compress** tab with three levels:
 
@@ -42,7 +42,7 @@ If you prefer more control, the [Scan & PDF tool](/tools/pdf-scanner) has a **Co
 | Balanced | Email and most documents | Small loss of detail on close inspection |
 | Best quality | Contracts, forms, anything printed | Smaller savings |
 
-You can also nudge the image quality slider within each level. Start with Balanced, open the result, and zoom in on the smallest text before sending. Both tools run in your browser, so the PDF is processed on your device and never stored on Deftly's servers. They are free to use, and the optional AI ✦ features elsewhere in the app are not involved in compression.
+You can also nudge the image quality slider within each level. Start with Balanced, open the result, and zoom in on the smallest text before sending. Both tools run in your browser, so the PDF is processed on your device and never stored on Snapdeft's servers. They are free to use, and the optional AI ✦ features elsewhere in the app are not involved in compression.
 
 The step-by-step guide on [how to reduce PDF size](/how-to/reduce-pdf-size) walks through the same process one step at a time.
 
@@ -91,8 +91,8 @@ Most oversized PDFs are oversized because of images, so the fix is to reduce tho
       a: "Strong settings can soften small text, because pages are redrawn as images at a lower resolution. Use a balanced or best-quality level for documents with fine print, and zoom in to check before sending.",
     },
     {
-      q: "Is my PDF uploaded when I compress it with Deftly?",
-      a: "No. PDF compression runs in your browser or the Deftly app, so the file is processed on your device and never stored on Deftly's servers.",
+      q: "Is my PDF uploaded when I compress it with Snapdeft?",
+      a: "No. PDF compression runs in your browser or the Snapdeft app, so the file is processed on your device and never stored on Snapdeft's servers.",
     },
   ],
 };

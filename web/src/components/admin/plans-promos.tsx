@@ -64,7 +64,7 @@ export function PlansPanel({ draft, set }: { draft: Settings; set: SetFn }) {
           </fieldset>
         ))}
         <p className="text-sm text-ink-2">
-          Store prices are set in App Store Connect and Google Play Console (product IDs <code>deftly.plus.monthly</code>, <code>deftly.plus.yearly</code>, <code>deftly.pro.monthly</code>, <code>deftly.pro.yearly</code>) — keep these numbers in sync. Give someone a plan from <strong>Users</strong>.
+          Store prices are set in App Store Connect and Google Play Console (product IDs <code>snapdeft.plus.monthly</code>, <code>snapdeft.plus.yearly</code>, <code>snapdeft.pro.monthly</code>, <code>snapdeft.pro.yearly</code>) — keep these numbers in sync. Give someone a plan from <strong>Users</strong>.
         </p>
       </div>
     </Panel>
@@ -109,7 +109,7 @@ export function PromosPanel({ draft, set }: { draft: Settings; set: SetFn }) {
               <Field label="Button text" htmlFor={`pr-${i}-c`}>
                 <Input id={`pr-${i}-c`} maxLength={30} value={p.cta} onChange={(e) => set((s) => void (s.promos[i].cta = e.target.value))} />
               </Field>
-              <Field label="Link" htmlFor={`pr-${i}-h`} hint="/pricing, /tools/compressor, https://… or deftly://">
+              <Field label="Link" htmlFor={`pr-${i}-h`} hint="/pricing, /tools/compressor, https://… or snapdeft://">
                 <Input id={`pr-${i}-h`} value={p.href} onChange={(e) => set((s) => void (s.promos[i].href = e.target.value))} />
               </Field>
               <Field label="3D emoji" htmlFor={`pr-${i}-e`}>

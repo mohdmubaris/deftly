@@ -29,7 +29,7 @@ export async function generateBackground(settings: Settings, prompt: string, sty
   if (res.status === 401 || res.status === 403) throw new ApiError("provider_not_configured", "The OpenAI key was rejected.");
   if (res.status === 400) throw new ApiError("invalid_request", "That prompt couldn't be used. Try describing the scene differently.");
   if (!res.ok) {
-    console.error("[deftly] image generation failed", res.status);
+    console.error("[snapdeft] image generation failed", res.status);
     throw new ApiError("provider_error", "Image generation failed. Please try again.");
   }
   const j = (await res.json()) as { data?: { b64_json?: string }[] };

@@ -35,7 +35,7 @@ export function SiteFooter() {
           ]}
         />
         <FooterCol
-          title="Deftly"
+          title="Snapdeft"
           links={[
             { href: "/download", label: "iPhone and Android apps" },
             { href: "/tools", label: "All tools" },

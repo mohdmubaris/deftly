@@ -270,7 +270,7 @@ export function reorder(ids: string[], todos: Todo[]): { id: string; order: numb
 
 // ───────────── Backup / restore ─────────────
 
-export const BACKUP_APP = "deftly-notes";
+export const BACKUP_APP = "snapdeft-notes";
 export const backupSchema = z.object({
   app: z.literal(BACKUP_APP),
   version: z.literal(1),
@@ -297,7 +297,7 @@ export function parseBackup(text: string): { ok: true; backup: Backup } | { ok: 
   const r = backupSchema.safeParse(raw);
   if (!r.success) {
     const first = r.error.issues[0];
-    if (first?.path[0] === "app") return { ok: false, error: "That file isn't a Deftly Notes backup." };
+    if (first?.path[0] === "app") return { ok: false, error: "That file isn't a Snapdeft Notes backup." };
     return { ok: false, error: `This backup looks damaged (${first?.path.join(".") || "format"}: ${first?.message ?? "invalid"}).` };
   }
   return { ok: true, backup: r.data };

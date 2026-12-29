@@ -42,14 +42,14 @@ Our post on [product photo background removal tips](/blog/product-photo-backgrou
 
 ## Step 2: remove the background
 
-Deftly's [Background Remover](/tools/background-remover) runs on your device in the browser, so your product photos aren't uploaded to Deftly's servers. It is designed for exactly this job:
+Snapdeft's [Background Remover](/tools/background-remover) runs on your device in the browser, so your product photos aren't uploaded to Snapdeft's servers. It is designed for exactly this job:
 
 1. Add your photos. You can drop in a whole batch.
 2. Choose **Product shot**. This places the cutout on a **White** or **Soft grey** backdrop, with an optional **Soft shadow** so the product doesn't look like it is floating.
 3. Check the edges. If the model missed a strap or kept a bit of the table, use the brush to restore or erase those areas.
 4. Pick the framing and size, then export.
 
-If a photo is particularly difficult, such as fine hair, transparent packaging or low contrast, the optional HD cutout ✦ uses an AI model and AI credits. Only the photo you choose is sent to the AI provider, and Deftly doesn't store it. The standard on-device removal is free and unlimited.
+If a photo is particularly difficult, such as fine hair, transparent packaging or low contrast, the optional HD cutout ✦ uses an AI model and AI credits. Only the photo you choose is sent to the AI provider, and Snapdeft doesn't store it. The standard on-device removal is free and unlimited.
 
 > Tip: for Amazon main images, use the plain White backdrop. A drop shadow is often acceptable for secondary images, but check your category's current rules before using one on the main image.
 

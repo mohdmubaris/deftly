@@ -49,7 +49,7 @@ A code that is technically valid can still be hard to scan in a dim dining room.
 - **Keep strong contrast.** Dark code on a light background works best. Light codes on dark backgrounds, low-contrast brand colors and busy photos behind the code all cause failures. The tool warns you when your colors are too close.
 - **Leave a quiet zone.** Keep a clear margin around the code, ideally at least four modules (the small squares) wide. Don't let borders or text crowd it.
 - **Watch the finish.** Glossy lamination can reflect overhead lights. A matte finish scans more reliably.
-- **Mind the logo.** A small logo in the center is fine if error correction is set high, and Deftly locks it to High when you add one. Test before printing a batch.
+- **Mind the logo.** A small logo in the center is fine if error correction is set high, and Snapdeft locks it to High when you add one. Test before printing a batch.
 - **Add a short label.** A few words such as "Scan for menu" or "Scan for Wi-Fi" tell guests what to expect and make a swapped sticker easier to spot.
 
 > Tip: print one test tent, put it on a real table at dinner-time lighting, and scan it with a couple of different phones, including an older one, before you print the full run.
@@ -73,7 +73,7 @@ Rules on menu information, such as allergen and calorie labeling, vary by countr
 - **Use a recognizable domain.** If the code opens your own website, guests can see they are in the right place.
 - **Never ask for card details or logins through a menu code.** If you use QR ordering and payment, make sure it runs through a provider you chose and that the payment page shows the expected address.
 
-A scanner that shows the link before opening it helps too. Deftly's scanner displays what a code contains first and flags plain \`http\` links, so you can check where it goes. Our article on [QR code tips for small businesses](/blog/qr-code-tips-for-small-businesses) covers more general practices.
+A scanner that shows the link before opening it helps too. Snapdeft's scanner displays what a code contains first and flags plain \`http\` links, so you can check where it goes. Our article on [QR code tips for small businesses](/blog/qr-code-tips-for-small-businesses) covers more general practices.
 
 ## Beyond the menu
 

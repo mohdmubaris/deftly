@@ -57,7 +57,7 @@ People often switch format hoping for a smaller file. What decides the size is t
 2. Lower the resolution. 1080p is plenty for a phone screen, and 720p is often fine.
 3. Lower the bitrate.
 
-Deftly's [Compressor](/tools/compressor) handles the last two for you. Choose a target size, including one made for WhatsApp, and it saves an MP4 without uploading the clip. The [WhatsApp guide](/how-to/compress-video-for-whatsapp) walks through it, and [this article](/blog/send-large-videos-on-whatsapp) explains the limits.
+Snapdeft's [Compressor](/tools/compressor) handles the last two for you. Choose a target size, including one made for WhatsApp, and it saves an MP4 without uploading the clip. The [WhatsApp guide](/how-to/compress-video-for-whatsapp) walks through it, and [this article](/blog/send-large-videos-on-whatsapp) explains the limits.
 
 ## Quick answers
 

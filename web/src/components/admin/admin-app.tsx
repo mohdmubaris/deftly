@@ -110,7 +110,7 @@ export function AdminApp() {
           <div className="relative flex items-center gap-2.5 px-2 py-1">
             <LogoMark size={28} animated />
             <div>
-              <p className="text-[15px] font-medium leading-5 text-ink">deftly</p>
+              <p className="text-[15px] font-medium leading-5 text-ink">snapdeft</p>
               <p className="text-xs text-ink-3">Admin</p>
             </div>
           </div>

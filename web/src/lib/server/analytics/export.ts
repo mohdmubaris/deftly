@@ -31,7 +31,7 @@ export function reportToCsv(r: Report): string {
 export async function reportToXlsx(r: Report): Promise<Buffer> {
   const { default: ExcelJS } = await import("exceljs");
   const wb = new ExcelJS.Workbook();
-  wb.creator = "Deftly";
+  wb.creator = "Snapdeft";
   wb.created = new Date();
   const sheet = (name: string, columns: { header: string; key: string; width?: number }[], rows: object[]) => {
     const ws = wb.addWorksheet(name);

@@ -1,11 +1,11 @@
-# XcodeGen spec for Deftly (iOS).
+# XcodeGen spec for Snapdeft (iOS).
 #   brew install xcodegen && cd ios && xcodegen generate
-# The generated Deftly.xcodeproj, Info.plist files and .entitlements files are not committed
+# The generated Snapdeft.xcodeproj, Info.plist files and .entitlements files are not committed
 # (see .gitignore) — this file is the single source of truth.
-name: Deftly
+name: Snapdeft
 
 options:
-  bundleIdPrefix: app.deftly
+  bundleIdPrefix: com.snapdeft
   deploymentTarget:
     iOS: "26.0"
   developmentLanguage: en
@@ -20,7 +20,7 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     CODE_SIGN_STYLE: Automatic
     # Website domain: passkey relying party + Associated Domains (webcredentials). Change per env.
-    DEFTLY_DOMAIN: deftly.app
+    SNAPDEFT_DOMAIN: snapdeft.com
     DEVELOPMENT_TEAM: ""
     TARGETED_DEVICE_FAMILY: "1,2"
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
@@ -41,19 +41,19 @@ packages:
     from: 8.0.0
 
 targets:
-  Deftly:
+  Snapdeft:
     type: application
     platform: iOS
     sources:
-      - path: Deftly
+      - path: Snapdeft
         excludes:
           - "**/.DS_Store"
       - path: Shared
     info:
-      path: Deftly/Info.plist
+      path: Snapdeft/Info.plist
       properties:
-        CFBundleDisplayName: Deftly
-        CFBundleName: Deftly
+        CFBundleDisplayName: Snapdeft
+        CFBundleName: Snapdeft
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: en
@@ -83,13 +83,13 @@ targets:
         LSSupportsOpeningDocumentsInPlace: true
         # We forward the APNs token to Firebase Messaging ourselves (no swizzling).
         FirebaseAppDelegateProxyEnabled: false
-        # Base URL of the Deftly API (docs/API.md). Change per environment.
-        DeftlyAPIBaseURL: https://deftly.app
+        # Base URL of the Snapdeft API (docs/API.md). Change per environment.
+        SnapdeftAPIBaseURL: https://snapdeft.com
         # Replace REPLACE_ME with the REVERSED_CLIENT_ID from your GoogleService-Info.plist
         # (here AND in CFBundleURLTypes below). See README.md.
-        DeftlyGoogleReversedClientID: com.googleusercontent.apps.REPLACE_ME
+        SnapdeftGoogleReversedClientID: com.googleusercontent.apps.REPLACE_ME
         # Passkey relying party (WebAuthn rpID) = the website's domain.
-        DeftlyPasskeyDomain: $(DEFTLY_DOMAIN)
+        SnapdeftPasskeyDomain: $(SNAPDEFT_DOMAIN)
         # Open PDFs, images and Word files from Files / Mail / Share sheet.
         CFBundleDocumentTypes:
           - CFBundleTypeName: PDF document
@@ -105,47 +105,47 @@ targets:
             LSHandlerRank: Alternate
             LSItemContentTypes: [org.openxmlformats.wordprocessingml.document, com.microsoft.word.doc]
         CFBundleURLTypes:
-          - CFBundleURLName: app.deftly
-            CFBundleURLSchemes: [deftly]
-          - CFBundleURLName: app.deftly.google
+          - CFBundleURLName: com.snapdeft
+            CFBundleURLSchemes: [snapdeft]
+          - CFBundleURLName: com.snapdeft.google
             CFBundleURLSchemes: [com.googleusercontent.apps.REPLACE_ME]
         NSUbiquitousContainers:
-          iCloud.app.deftly:
+          iCloud.com.snapdeft:
             NSUbiquitousContainerIsDocumentScopePublic: true
-            NSUbiquitousContainerName: Deftly
+            NSUbiquitousContainerName: Snapdeft
             NSUbiquitousContainerSupportedFolderLevels: Any
-        NSCameraUsageDescription: Deftly uses the camera to scan documents and codes. Images stay on your device.
-        NSMicrophoneUsageDescription: Deftly uses the microphone to record voice notes. Recordings stay on your device.
-        NSPhotoLibraryAddUsageDescription: Deftly saves the images and videos you create to your photo library.
-        NSPhotoLibraryUsageDescription: Deftly opens the photos and videos you pick so you can convert, compress or edit them.
-        NSSpeechRecognitionUsageDescription: Deftly transcribes your recordings on this iPhone when you ask it to.
-        NSFaceIDUsageDescription: Deftly uses Face ID to unlock the app when App Lock is on.
-        NSRemindersFullAccessUsageDescription: Deftly adds the action items you choose to Reminders.
-        NSRemindersUsageDescription: Deftly adds the action items you choose to Reminders.
-        NSContactsUsageDescription: Deftly adds contacts you scan from QR codes when you ask it to.
+        NSCameraUsageDescription: Snapdeft uses the camera to scan documents and codes. Images stay on your device.
+        NSMicrophoneUsageDescription: Snapdeft uses the microphone to record voice notes. Recordings stay on your device.
+        NSPhotoLibraryAddUsageDescription: Snapdeft saves the images and videos you create to your photo library.
+        NSPhotoLibraryUsageDescription: Snapdeft opens the photos and videos you pick so you can convert, compress or edit them.
+        NSSpeechRecognitionUsageDescription: Snapdeft transcribes your recordings on this iPhone when you ask it to.
+        NSFaceIDUsageDescription: Snapdeft uses Face ID to unlock the app when App Lock is on.
+        NSRemindersFullAccessUsageDescription: Snapdeft adds the action items you choose to Reminders.
+        NSRemindersUsageDescription: Snapdeft adds the action items you choose to Reminders.
+        NSContactsUsageDescription: Snapdeft adds contacts you scan from QR codes when you ask it to.
     entitlements:
-      path: Deftly/Deftly.entitlements
+      path: Snapdeft/Snapdeft.entitlements
       properties:
         com.apple.developer.applesignin: [Default]
         aps-environment: development
-        com.apple.security.application-groups: [group.app.deftly]
-        com.apple.developer.icloud-container-identifiers: [iCloud.app.deftly]
-        com.apple.developer.ubiquity-container-identifiers: [iCloud.app.deftly]
+        com.apple.security.application-groups: [group.com.snapdeft]
+        com.apple.developer.icloud-container-identifiers: [iCloud.com.snapdeft]
+        com.apple.developer.ubiquity-container-identifiers: [iCloud.com.snapdeft]
         com.apple.developer.icloud-services: [CloudKit, CloudDocuments]
         com.apple.developer.networking.HotspotConfiguration: true
-        com.apple.developer.associated-domains: ["webcredentials:$(DEFTLY_DOMAIN)"]
+        com.apple.developer.associated-domains: ["webcredentials:$(SNAPDEFT_DOMAIN)"]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.deftly
-        PRODUCT_NAME: Deftly
+        PRODUCT_BUNDLE_IDENTIFIER: com.snapdeft
+        PRODUCT_NAME: Snapdeft
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: NO
     dependencies:
-      - target: DeftlyWidgets
+      - target: SnapdeftWidgets
         embed: true
-      - target: DeftlyShare
+      - target: SnapdeftShare
         embed: true
       - package: Firebase
         product: FirebaseAuth
@@ -157,48 +157,48 @@ targets:
         product: GoogleSignInSwift
     scheme:
       testTargets:
-        - DeftlyTests
+        - SnapdeftTests
       gatherCoverageData: false
 
-  DeftlyWidgets:
+  SnapdeftWidgets:
     type: app-extension
     platform: iOS
     sources:
-      - path: DeftlyWidgets
+      - path: SnapdeftWidgets
       - path: Shared
-      - path: Deftly/Logic/ByteFormat.swift
+      - path: Snapdeft/Logic/ByteFormat.swift
     info:
-      path: DeftlyWidgets/Info.plist
+      path: SnapdeftWidgets/Info.plist
       properties:
-        CFBundleDisplayName: Deftly
+        CFBundleDisplayName: Snapdeft
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleLocalizations: [en, ar]
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     entitlements:
-      path: DeftlyWidgets/DeftlyWidgets.entitlements
+      path: SnapdeftWidgets/SnapdeftWidgets.entitlements
       properties:
-        com.apple.security.application-groups: [group.app.deftly]
+        com.apple.security.application-groups: [group.com.snapdeft]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.deftly.widgets
-        PRODUCT_NAME: DeftlyWidgets
+        PRODUCT_BUNDLE_IDENTIFIER: com.snapdeft.widgets
+        PRODUCT_NAME: SnapdeftWidgets
         SKIP_INSTALL: YES
         APPLICATION_EXTENSION_API_ONLY: YES
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: ""
         ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: ""
 
-  DeftlyShare:
+  SnapdeftShare:
     type: app-extension
     platform: iOS
     sources:
-      - path: DeftlyShare
+      - path: SnapdeftShare
       - path: Shared/SharedConstants.swift
     info:
-      path: DeftlyShare/Info.plist
+      path: SnapdeftShare/Info.plist
       properties:
-        CFBundleDisplayName: Open in Deftly
+        CFBundleDisplayName: Open in Snapdeft
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleLocalizations: [en, ar]
@@ -211,31 +211,31 @@ targets:
               NSExtensionActivationSupportsImageWithMaxCount: 30
               NSExtensionActivationSupportsMovieWithMaxCount: 10
     entitlements:
-      path: DeftlyShare/DeftlyShare.entitlements
+      path: SnapdeftShare/SnapdeftShare.entitlements
       properties:
-        com.apple.security.application-groups: [group.app.deftly]
+        com.apple.security.application-groups: [group.com.snapdeft]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.deftly.share
-        PRODUCT_NAME: DeftlyShare
+        PRODUCT_BUNDLE_IDENTIFIER: com.snapdeft.share
+        PRODUCT_NAME: SnapdeftShare
         SKIP_INSTALL: YES
         APPLICATION_EXTENSION_API_ONLY: YES
 
-  DeftlyTests:
+  SnapdeftTests:
     type: bundle.unit-test
     platform: iOS
     # Pure-logic tests (Swift Testing). The logic sources are compiled straight into the
     # test bundle, so no host app (and no Firebase) has to launch.
     sources:
-      - path: DeftlyTests
-      - path: Deftly/Logic
+      - path: SnapdeftTests
+      - path: Snapdeft/Logic
       - path: Shared/DeepLink.swift
-      - path: Shared/DeftlyTool.swift
+      - path: Shared/SnapdeftTool.swift
       - path: Shared/AccentTheme.swift
       - path: Shared/SharedConstants.swift
       - path: Shared/FluentEmojiKey.swift
       - path: Shared/NotesLogic.swift
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.deftly.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.snapdeft.tests
         GENERATE_INFOPLIST_FILE: YES

@@ -69,7 +69,7 @@ test("owner sees subscribers and payment settings; secrets come back masked", as
   await expect(page.getByTestId("subscribers-list")).toContainText(email);
   const download = page.waitForEvent("download");
   await page.getByTestId("subscribers-csv").click();
-  expect((await download).suggestedFilename()).toMatch(/deftly-subscribers-.*\.csv/);
+  expect((await download).suggestedFilename()).toMatch(/snapdeft-subscribers-.*\.csv/);
 
   await page.getByTestId("admin-nav-analytics").click();
   await expect(page.getByTestId("analytics-export-csv")).toBeVisible();

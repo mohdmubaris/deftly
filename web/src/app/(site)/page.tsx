@@ -17,7 +17,7 @@ import { TOOLS } from "@/lib/tools";
 const FORMATS = ["PDF", "HEIC", "AVIF", "WebP", "JPG", "PNG", "SVG", "TIFF", "MP4", "M4A", "QR", "EAN-13"];
 
 const PRIVACY = [
-  { icon: HardDrive, title: "On your device", text: "Saved in the Deftly folder in Files on iPhone, or wherever you pick on Android" },
+  { icon: HardDrive, title: "On your device", text: "Saved in the Snapdeft folder in Files on iPhone, or wherever you pick on Android" },
   { icon: Cloud, title: "In your own cloud", text: "Keep backups in iCloud Drive, Google Drive or any drive app — your account, not ours" },
   { icon: Lock, title: "In this browser only", text: "On the website, results stay in your browser if you want. Clear your data and they're gone" },
   { icon: ShieldCheck, title: "AI without keeping", text: "AI features send only the file you choose, encrypted, and nothing is stored afterwards" },
@@ -79,9 +79,9 @@ export default function HomePage() {
       <section className="lazy-section border-y border-line bg-surface">
         <div className="wrap grid gap-12 py-20 sm:py-24 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <SectionTitle className="reveal" eyebrow="Privacy" title="Your files stay with you" subtitle="Deftly never keeps a copy of your files. You choose where they live, and only you can see them." />
+            <SectionTitle className="reveal" eyebrow="Privacy" title="Your files stay with you" subtitle="Snapdeft never keeps a copy of your files. You choose where they live, and only you can see them." />
             <p className="readout mt-8 inline-flex items-center gap-2 rounded-[12px] border border-line bg-paper px-3 py-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden /> Files stored on Deftly servers: 0
+              <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden /> Files stored on Snapdeft servers: 0
             </p>
           </div>
           <ul className="reveal-children grid gap-x-8 gap-y-8 sm:grid-cols-2">
@@ -148,7 +148,7 @@ export default function HomePage() {
       <section className="wrap ">
         <div className="flex flex-col items-start justify-between gap-8 overflow-hidden rounded-[28px] bg-accent px-6 pt-10 text-accent-ink sm:px-12 lg:flex-row lg:items-center lg:pt-0">
           <div className="lg:py-14">
-            <h2 className="text-[28px] font-medium leading-tight tracking-[-0.02em] sm:text-4xl">Take Deftly with you</h2>
+            <h2 className="text-[28px] font-medium leading-tight tracking-[-0.02em] sm:text-4xl">Take Snapdeft with you</h2>
             <p className="mt-3 max-w-lg text-[17px] leading-7">Free on iPhone, Android and the web. A desktop app for Windows and Mac is coming.</p>
             <StoreBadges showPc={false} className="mt-8 [&>*]:!bg-white [&>*]:!text-[#1c1a17]" />
           </div>

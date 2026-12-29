@@ -33,7 +33,7 @@
     <string name="qr_colour_n">Colour %1$d</string>
     <string name="qr_preview">QR code preview</string>
     <string name="qr_too_long">That\'s too much text for one code. Try a shorter version</string>
-    <string name="qr_file_prefix">Deftly QR</string>
+    <string name="qr_file_prefix">Snapdeft QR</string>
     <string name="qr_history_empty_title">No codes yet</string>
     <string name="qr_history_empty_body">Codes you scan or create are kept here, on this device</string>
     <string name="qr_starred">Starred</string>

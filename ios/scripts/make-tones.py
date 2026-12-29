@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generates Deftly's notification tones (original sine chimes, no third-party audio).
+"""Generates Snapdeft's notification tones (original sine chimes, no third-party audio).
 
-Writes 16-bit mono 44.1 kHz linear-PCM CAF files to Deftly/Resources/Sounds/.
+Writes 16-bit mono 44.1 kHz linear-PCM CAF files to Snapdeft/Resources/Sounds/.
 Run from ios/:  python3 scripts/make-tones.py
 """
 import math
@@ -9,7 +9,7 @@ import os
 import struct
 
 RATE = 44100
-OUT = os.path.join(os.path.dirname(__file__), "..", "Deftly", "Resources", "Sounds")
+OUT = os.path.join(os.path.dirname(__file__), "..", "Snapdeft", "Resources", "Sounds")
 
 
 def tone(freqs, length, decay=6.0, harmonics=(1.0, 0.3, 0.12), start=0.0):

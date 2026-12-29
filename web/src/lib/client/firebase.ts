@@ -11,8 +11,8 @@ const config = {
 };
 
 export const firebaseConfigured = Boolean(config.apiKey && config.authDomain && config.projectId && config.appId);
-/** Local testing only — see DEFTLY_DEV_AUTH in .env.example. */
-export const devAuthEnabled = process.env.NEXT_PUBLIC_DEFTLY_DEV_AUTH === "1";
+/** Local testing only — see SNAPDEFT_DEV_AUTH in .env.example. */
+export const devAuthEnabled = process.env.NEXT_PUBLIC_SNAPDEFT_DEV_AUTH === "1";
 
 let app: FirebaseApp | null = null;
 export function firebaseApp(): FirebaseApp | null {

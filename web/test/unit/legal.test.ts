@@ -11,14 +11,14 @@ import { USE_CASES } from "@/lib/seo/use-cases";
 
 const root = join(__dirname, "../..");
 const read = (p: string) => readFileSync(join(root, p), "utf8");
-const LINE = "© 2026 Deftly · Operated by LAHMART ONLINE SELLER (Sole Establishment), Dubai, UAE · Dubai DET License No. 1622791";
+const LINE = "© 2026 Snapdeft · Operated by LAHMART ONLINE SELLER (Sole Establishment), Dubai, UAE · Dubai DET License No. 1622791";
 
 describe("business identity", () => {
   it("shows the exact operator line, also in the apps", () => {
     expect(operatorLine).toBe(LINE);
     expect(operatorLine).not.toMatch(/powered by/i);
     expect(read("../android/app/src/main/res/values/legal.xml")).toContain(LINE);
-    expect(read("../ios/Deftly/Logic/LegalInfo.swift")).toContain(LINE);
+    expect(read("../ios/Snapdeft/Logic/LegalInfo.swift")).toContain(LINE);
   });
 
   it("is written in one web file only", () => {
@@ -34,7 +34,7 @@ describe("business identity", () => {
       expect(sellerText).toContain(v);
     }
     const [org] = siteLd["@graph"] as { name: string; legalName?: string }[];
-    expect(org).toMatchObject({ name: "Deftly", legalName: "LAHMART ONLINE SELLER" });
+    expect(org).toMatchObject({ name: "Snapdeft", legalName: "LAHMART ONLINE SELLER" });
   });
 
   it("has a page for every policy", () => {
@@ -54,7 +54,7 @@ describe("business identity", () => {
 
 describe("receipts", () => {
   beforeEach(() => {
-    delete (globalThis as { __deftlyStore?: unknown }).__deftlyStore;
+    delete (globalThis as { __snapdeftStore?: unknown }).__snapdeftStore;
   });
 
   it("reads amounts in the right unit", async () => {
@@ -82,11 +82,11 @@ describe("receipts", () => {
     const { saveReceipt, receiptId } = await import("@/lib/server/billing/receipts");
     const { getStore } = await import("@/lib/server/store");
     const pay = { source: "stripe" as const, transactionId: "in_once", periodStart: null, periodEnd: null, amount: 1.99, tax: 0, currency: "USD", paidAt: "2027-01-01T00:00:00.000Z", test: true };
-    await saveReceipt("anna", "deftly.plus.monthly", pay, 0);
-    await saveReceipt("anna", "deftly.plus.monthly", { ...pay, amount: 5 }, 0);
+    await saveReceipt("anna", "snapdeft.plus.monthly", pay, 0);
+    await saveReceipt("anna", "snapdeft.plus.monthly", { ...pay, amount: 5 }, 0);
     const mine = await getStore().listReceipts("anna");
     expect(mine).toHaveLength(1);
-    expect(mine[0]).toMatchObject({ id: receiptId("stripe", "in_once"), item: "Deftly Plus", interval: "month", amount: 1.99, seller });
+    expect(mine[0]).toMatchObject({ id: receiptId("stripe", "in_once"), item: "Snapdeft Plus", interval: "month", amount: 1.99, seller });
     expect(await getStore().listReceipts("ben")).toEqual([]);
     await getStore().deleteUserData("anna");
     expect(await getStore().listReceipts("anna")).toHaveLength(1); // accounting records are kept

@@ -8,7 +8,7 @@
     <string name="notes_as_checklist">تحويل إلى قائمة تحقق</string>
     <string name="notes_as_text">تحويل إلى نص</string>
     <string name="notes_backup">النسخ الاحتياطي</string>
-    <string name="notes_backup_desc">احفظ نسخة JSON من ملاحظاتك ومهامك في Google Drive أو أي مجلد تختاره. لا يرفعها Deftly أبدًا.</string>
+    <string name="notes_backup_desc">احفظ نسخة JSON من ملاحظاتك ومهامك في Google Drive أو أي مجلد تختاره. لا يرفعها Snapdeft أبدًا.</string>
     <string name="notes_backup_done">تم حفظ النسخة الاحتياطية</string>
     <string name="notes_backup_export">تصدير</string>
     <string name="notes_backup_import">استعادة</string>
@@ -36,7 +36,7 @@
     <string name="notes_new_todo">مهمة جديدة</string>
     <string name="notes_no_due">بدون تاريخ استحقاق</string>
     <string name="notes_no_results">لا توجد ملاحظات تطابق بحثك</string>
-    <string name="notes_notif_rationale_body">يستخدم Deftly الإشعارات لتذكيرك بالمهام في الوقت الذي تحدده فقط.</string>
+    <string name="notes_notif_rationale_body">يستخدم Snapdeft الإشعارات لتذكيرك بالمهام في الوقت الذي تحدده فقط.</string>
     <string name="notes_notif_rationale_title">السماح بالتذكيرات</string>
     <string name="notes_pin">تثبيت</string>
     <string name="notes_pinned">مثبّتة</string>
@@ -46,7 +46,7 @@
     <string name="notes_priority_medium">متوسطة</string>
     <string name="notes_remind_me">ذكّرني</string>
     <string name="notes_reminder_due">مستحقة الآن</string>
-    <string name="notes_restore_failed">هذا الملف ليس نسخة احتياطية لملاحظات Deftly</string>
+    <string name="notes_restore_failed">هذا الملف ليس نسخة احتياطية لملاحظات Snapdeft</string>
     <string name="notes_search_hint">ابحث في الملاحظات والوسوم</string>
     <string name="notes_section_done">المكتملة</string>
     <string name="notes_section_someday">لاحقًا</string>
@@ -69,7 +69,7 @@
     <string name="notes_tomorrow">غدًا</string>
     <string name="notes_tone">صوت التذكير</string>
     <string name="notes_tone_default">الافتراضي للنظام</string>
-    <string name="notes_tone_n">نغمة Deftly %1$d</string>
+    <string name="notes_tone_n">نغمة Snapdeft %1$d</string>
     <string name="notes_tone_preview">تشغيل</string>
     <string name="notes_tone_system">اختر صوتًا من الهاتف</string>
     <string name="notes_unpin">إلغاء التثبيت</string>

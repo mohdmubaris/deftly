@@ -234,7 +234,7 @@ export function EditTabs({ s, set, onCropTab }: { s: ConvertSettings; set: (p: P
 
   const rotate = (d: 90 | -90) => setEdit({ rotate: (((e.rotate + d) % 360) + 360) % 360 as Rotation });
   const wm = e.watermark;
-  const setWm = (p: Partial<NonNullable<EditOptions["watermark"]>>) => setEdit({ watermark: { text: "© Deftly", pos: "br", opacity: 0.6, size: 5, color: "light", ...wm, ...p } });
+  const setWm = (p: Partial<NonNullable<EditOptions["watermark"]>>) => setEdit({ watermark: { text: "© Snapdeft", pos: "br", opacity: 0.6, size: 5, color: "light", ...wm, ...p } });
 
   const tabs: { value: Tab; label: string; icon: ReactNode }[] = [
     { value: "resize", label: "Resize", icon: <Scaling className="h-4 w-4" /> },
@@ -405,7 +405,7 @@ export function EditTabs({ s, set, onCropTab }: { s: ConvertSettings; set: (p: P
       {tab === "mark" && (
         <div className="grid grid-cols-2 gap-4">
           <div className="col-span-2">
-            <Switch checked={!!wm} onChange={(on) => setEdit({ watermark: on ? { text: "© Deftly", pos: "br", opacity: 0.6, size: 5, color: "light" } : null })} label="Add a text watermark" description="Stamped onto every image." />
+            <Switch checked={!!wm} onChange={(on) => setEdit({ watermark: on ? { text: "© Snapdeft", pos: "br", opacity: 0.6, size: 5, color: "light" } : null })} label="Add a text watermark" description="Stamped onto every image." />
           </div>
           {wm && (
             <>

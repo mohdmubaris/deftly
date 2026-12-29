@@ -410,7 +410,7 @@ function TodoDetails({ todo, lists }: { todo: Todo; lists: TodoList[] }) {
               Allow notifications so reminders show even in another tab
             </button>
           )}
-          {todo.remindAt && perm === "denied" && <p className="text-xs text-ink-3">Notifications are blocked — reminders will play a tone while Deftly is open.</p>}
+          {todo.remindAt && perm === "denied" && <p className="text-xs text-ink-3">Notifications are blocked — reminders will play a tone while Snapdeft is open.</p>}
         </div>
       </div>
 

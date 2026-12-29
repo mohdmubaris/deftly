@@ -41,14 +41,14 @@ For these, extra contrast and even lighting matter even more. With glassware, a 
 
 ## On-device removal vs AI tools
 
-Deftly's [Background Remover](/tools/background-remover) gives you two ways to lift the subject out, and it is worth knowing the trade-off.
+Snapdeft's [Background Remover](/tools/background-remover) gives you two ways to lift the subject out, and it is worth knowing the trade-off.
 
 | Option | How it works | Best for |
 |---|---|---|
 | Free, on-device | Runs in your browser or app; the photo never leaves your device | Everyday products with clear edges, large batches, private images |
 | HD cutout ✦ | The photo you choose is sent securely to an AI provider, uses AI credits, and isn't kept afterwards | Tricky edges such as hair, fur or fine details |
 
-If the tool picks the wrong subject, you can tap the thing you want to keep and run it again. Like most of Deftly, the core tool is free and unlimited, with optional AI ✦ features for when you want an extra boost.
+If the tool picks the wrong subject, you can tap the thing you want to keep and run it again. Like most of Snapdeft, the core tool is free and unlimited, with optional AI ✦ features for when you want an extra boost.
 
 There is also an **AI backgrounds ✦** mode, which generates a new scene behind your cut-out from a style or a short description you type. Only that text is sent to generate the scene, not your photo; your cut-out is placed on top afterwards. It is handy for lifestyle images and social posts, but for the main listing image most sellers stick to a plain studio look.
 
@@ -64,7 +64,7 @@ Rules differ between platforms and change over time, and they can vary by catego
 - accepted file types and maximum file size
 - whether props, text, borders or watermarks are allowed
 
-In Deftly, the **one-tap product shot** produces a square image with your product centered, a white or soft grey backdrop, and an optional soft contact shadow so the item doesn't look like it is floating. If a marketplace asks for pure white, choose white; the grey studio look suits your own website or social posts better. For more on preparing white-background listings, see [how to make product photos with a white background](/how-to/make-product-photos-white-background).
+In Snapdeft, the **one-tap product shot** produces a square image with your product centered, a white or soft grey backdrop, and an optional soft contact shadow so the item doesn't look like it is floating. If a marketplace asks for pure white, choose white; the grey studio look suits your own website or social posts better. For more on preparing white-background listings, see [how to make product photos with a white background](/how-to/make-product-photos-white-background).
 
 ## Keep a catalogue consistent
 
@@ -102,7 +102,7 @@ Clean cut-outs start before you open any editor: strong contrast, soft even ligh
       a: "If the main image must be on white, a JPG on a white background is usually fine and smaller. Keep a transparent PNG master for reuse on other backgrounds. Always check each marketplace's current accepted formats and size limits.",
     },
     {
-      q: "Is my photo uploaded when I remove a background in Deftly?",
+      q: "Is my photo uploaded when I remove a background in Snapdeft?",
       a: "Not with the free on-device option, which runs entirely in your browser or app. If you choose the HD cutout ✦, the photo you pick is sent securely to an AI provider to produce the result and isn't kept afterwards.",
     },
   ],

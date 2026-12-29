@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Payments, Billing and Delivery",
   alternates: { canonical: "/payments" },
-  description: "Who you pay for Deftly, the currency, how renewals work, how card details are protected by Stripe and how digital plans are delivered.",
+  description: "Who you pay for Snapdeft, the currency, how renewals work, how card details are protected by Stripe and how digital plans are delivered.",
 };
 
 const TOC = [
@@ -43,7 +43,7 @@ export default function PaymentsPage() {
 
       <h2 id="products">2. What we sell</h2>
       <ul>
-        <li>Deftly Plus and Deftly Pro: monthly or yearly subscriptions that add AI features and a set number of AI credits each month.</li>
+        <li>Snapdeft Plus and Snapdeft Pro: monthly or yearly subscriptions that add AI features and a set number of AI credits each month.</li>
         <li>AI credit packs, when offered: a one-off purchase of extra credits.</li>
       </ul>
       <p>
@@ -64,14 +64,14 @@ export default function PaymentsPage() {
 
       <h2 id="delivery">5. Digital delivery</h2>
       <p>
-        Plans and AI credits are digital services. They are delivered online, to the Deftly account you were signed in to, immediately after your payment is confirmed. We don&apos;t sell or
+        Plans and AI credits are digital services. They are delivered online, to the Snapdeft account you were signed in to, immediately after your payment is confirmed. We don&apos;t sell or
         send physical goods. A receipt for each payment appears in your <Link href="/account">Account</Link>.
       </p>
 
       <h2 id="security">6. Payment security</h2>
       <p>
         Website payments are processed by <a href="https://stripe.com">Stripe</a>, which is certified as a PCI Service Provider Level 1. You enter your card on Stripe&apos;s own page over an
-        encrypted connection. Your card number and security code go to Stripe and are never sent to, or stored by, Deftly. The payment methods available to you are shown at checkout.
+        encrypted connection. Your card number and security code go to Stripe and are never sent to, or stored by, Snapdeft. The payment methods available to you are shown at checkout.
       </p>
 
       <h2 id="promotions">7. Promotions</h2>
@@ -88,7 +88,7 @@ export default function PaymentsPage() {
 
       <h2 id="restrictions">9. Legal restrictions</h2>
       <p>
-        You may not buy or use Deftly where that would break the law, including UAE law and any trade sanctions or export rules that apply to you or to us. You must be old enough to make a
+        You may not buy or use Snapdeft where that would break the law, including UAE law and any trade sanctions or export rules that apply to you or to us. You must be old enough to make a
         binding contract, or have a parent or guardian&apos;s permission. This page is governed by {legal.governingLaw} and is part of our <Link href="/terms">Terms of Service</Link>.
       </p>
     </LegalPage>

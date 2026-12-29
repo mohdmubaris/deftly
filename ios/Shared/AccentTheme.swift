@@ -161,17 +161,17 @@ nonisolated struct ThemeSnapshot: Equatable, Sendable {
     }
 
     /// `prefix` separates the user's chosen theme ("chosen.") from the effective one (App Group).
-    static func load(from defaults: UserDefaults = DeftlyShared.defaults, prefix: String =") -> ThemeSnapshot {
-        let accent = AccentPreset.from(id: defaults.string(forKey: prefix + DeftlyShared.Keys.accent))
-        let custom = defaults.string(forKey: prefix + DeftlyShared.Keys.accentCustom).flatMap(ColorMath.parseHex) ?? ColorMath.brandRed
-        let appearance = AppearanceMode(rawValue: defaults.string(forKey: prefix + DeftlyShared.Keys.appearance) ??") ?? .system
+    static func load(from defaults: UserDefaults = SnapdeftShared.defaults, prefix: String =") -> ThemeSnapshot {
+        let accent = AccentPreset.from(id: defaults.string(forKey: prefix + SnapdeftShared.Keys.accent))
+        let custom = defaults.string(forKey: prefix + SnapdeftShared.Keys.accentCustom).flatMap(ColorMath.parseHex) ?? ColorMath.brandRed
+        let appearance = AppearanceMode(rawValue: defaults.string(forKey: prefix + SnapdeftShared.Keys.appearance) ??") ?? .system
         return ThemeSnapshot(accent: accent, customHex: custom, appearance: appearance)
     }
 
-    func save(to defaults: UserDefaults = DeftlyShared.defaults, prefix: String =") {
-        defaults.set(accent.rawValue, forKey: prefix + DeftlyShared.Keys.accent)
-        defaults.set(ColorMath.hexString(customHex), forKey: prefix + DeftlyShared.Keys.accentCustom)
-        defaults.set(appearance.rawValue, forKey: prefix + DeftlyShared.Keys.appearance)
+    func save(to defaults: UserDefaults = SnapdeftShared.defaults, prefix: String =") {
+        defaults.set(accent.rawValue, forKey: prefix + SnapdeftShared.Keys.accent)
+        defaults.set(ColorMath.hexString(customHex), forKey: prefix + SnapdeftShared.Keys.accentCustom)
+        defaults.set(appearance.rawValue, forKey: prefix + SnapdeftShared.Keys.appearance)
     }
 }
 

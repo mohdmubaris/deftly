@@ -9,9 +9,9 @@
         android:shortcutShortLabel="@string/shortcut_scan">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="deftly://tool/scanner?action=scan"
-            android:targetClass="app.deftly.MainActivity"
-            android:targetPackage="app.deftly" />
+            android:data="snapdeft://tool/scanner?action=scan"
+            android:targetClass="com.snapdeft.MainActivity"
+            android:targetPackage="com.snapdeft" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -21,9 +21,9 @@
         android:shortcutShortLabel="@string/shortcut_qr">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="deftly://tool/qr?action=scan"
-            android:targetClass="app.deftly.MainActivity"
-            android:targetPackage="app.deftly" />
+            android:data="snapdeft://tool/qr?action=scan"
+            android:targetClass="com.snapdeft.MainActivity"
+            android:targetPackage="com.snapdeft" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -33,9 +33,9 @@
         android:shortcutShortLabel="@string/shortcut_record">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="deftly://tool/recorder?action=record"
-            android:targetClass="app.deftly.MainActivity"
-            android:targetPackage="app.deftly" />
+            android:data="snapdeft://tool/recorder?action=record"
+            android:targetClass="com.snapdeft.MainActivity"
+            android:targetPackage="com.snapdeft" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -45,8 +45,8 @@
         android:shortcutShortLabel="@string/shortcut_compress">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="deftly://tool/compressor"
-            android:targetClass="app.deftly.MainActivity"
-            android:targetPackage="app.deftly" />
+            android:data="snapdeft://tool/compressor"
+            android:targetClass="com.snapdeft.MainActivity"
+            android:targetPackage="com.snapdeft" />
     </shortcut>
 </shortcuts>

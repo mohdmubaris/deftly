@@ -24,7 +24,7 @@ async function failIfBad(res: Response, provider: string) {
   if (res.status === 401 || res.status === 403) throw new ApiError("provider_not_configured", `The ${provider} key was rejected. An admin needs to update it.`);
   if (res.status === 413) throw new ApiError("payload_too_large", "This recording is too large to transcribe.");
   const body = await res.text().catch(() => "");
-  console.error(`[deftly] ${provider} transcription failed`, res.status, body.slice(0, 500));
+  console.error(`[snapdeft] ${provider} transcription failed`, res.status, body.slice(0, 500));
   throw new ApiError("provider_error", "Transcription failed. Please try again.");
 }
 
@@ -128,7 +128,7 @@ export async function transcribe(settings: Settings, audio: Blob, language: stri
     return await openai(key, audio, settings.ai.transcriptionModel, language);
   } catch (e) {
     if (e instanceof ApiError) throw e;
-    console.error("[deftly] transcription error", e);
+    console.error("[snapdeft] transcription error", e);
     throw new ApiError("provider_error", "The transcription service is unreachable right now.");
   }
 }

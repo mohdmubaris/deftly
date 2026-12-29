@@ -46,9 +46,9 @@ export function DeleteAccount() {
       <div className="card p-8 text-center" data-testid="delete-done">
         <CircleCheck className="mx-auto h-10 w-10 text-success" />
         <h2 className="mt-3 text-xl font-medium text-ink">Your account has been deleted</h2>
-        <p className="mt-1 text-ink-2">Thanks for trying Deftly. You can keep using the on-device tools without an account.</p>
+        <p className="mt-1 text-ink-2">Thanks for trying Snapdeft. You can keep using the on-device tools without an account.</p>
         <ButtonLink href="/" className="mt-5">
-          Back to Deftly
+          Back to Snapdeft
         </ButtonLink>
       </div>
     );
@@ -59,7 +59,7 @@ export function DeleteAccount() {
       <div className="card p-6">
         <h2 className="text-lg font-medium text-ink">What gets deleted</h2>
         <ul className="mt-3 list-disc space-y-1.5 ps-5 text-ink-2">
-          <li>Your sign-in account (Apple, Google or email) for Deftly.</li>
+          <li>Your sign-in account (Apple, Google or email) for Snapdeft.</li>
           <li>Your AI usage counters, registered devices for notifications and any admin role.</li>
           <li>Nothing else — we never stored your files, scans or recordings on our servers.</li>
         </ul>
@@ -98,7 +98,7 @@ export function DeleteAccount() {
         <Smartphone className="mt-0.5 h-5 w-5 text-accent" />
         <p className="text-sm text-ink-2">
           In the iPhone or Android app: <strong className="text-ink">More → Account → Delete account</strong>. Can&apos;t sign in? Email{" "}
-          <a href={`mailto:${site.privacyEmail}?subject=Delete%20my%20Deftly%20account`} className="text-accent underline">
+          <a href={`mailto:${site.privacyEmail}?subject=Delete%20my%20Snapdeft%20account`} className="text-accent underline">
             {site.privacyEmail}
           </a>{" "}
           from your account&apos;s email address and we&apos;ll delete it within 30 days.

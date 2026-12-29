@@ -51,7 +51,7 @@ export function AccountView() {
   const refreshStorage = useCallback(() => void storageEstimate().then(setUsage), []);
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect -- read browser-only preferences after mount */
-    setHaptics(localStorage.getItem("deftly.haptics") !== "off");
+    setHaptics(localStorage.getItem("snapdeft.haptics") !== "off");
     setKeep(keepInBrowser());
     /* eslint-enable react-hooks/set-state-in-effect */
     refreshStorage();
@@ -167,7 +167,7 @@ export function AccountView() {
           checked={haptics}
           onChange={(v) => {
             setHaptics(v);
-            localStorage.setItem("deftly.haptics", v ? "on" : "off");
+            localStorage.setItem("snapdeft.haptics", v ? "on" : "off");
             if (v) haptic("success");
           }}
           label="Vibration (haptics)"
@@ -258,7 +258,7 @@ export function AccountView() {
           <h2 className="flex items-center gap-2 text-lg font-medium text-danger">
             <Trash className="h-5 w-5" /> Delete account
           </h2>
-          <p className="mt-1 text-ink-2">Permanently delete your Deftly account and everything we keep about it. Files on your devices are not affected.</p>
+          <p className="mt-1 text-ink-2">Permanently delete your Snapdeft account and everything we keep about it. Files on your devices are not affected.</p>
           <ButtonLink href="/account/delete" variant="danger" size="sm" className="mt-4" data-testid="delete-account-link">
             Delete my account…
           </ButtonLink>

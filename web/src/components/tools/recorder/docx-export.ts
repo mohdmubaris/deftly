@@ -41,7 +41,7 @@ export function buildDocxDocument(model: ExportModel): Document {
     }
   });
   return new Document({
-    creator: "Deftly",
+    creator: "Snapdeft",
     title: model.title,
     description: "Voice recording transcript and summary",
     sections: [{ children }],

@@ -35,9 +35,9 @@ Most compression tools use a mix of these techniques:
 
 Because images are usually the heaviest part, downsampling and recompression produce most of the savings.
 
-### How Deftly compresses PDFs
+### How Snapdeft compresses PDFs
 
-It's worth being clear about Deftly's approach, because it affects what you get back. Deftly rebuilds each page as a compressed image at the resolution you choose, right on your device. That works very well for scans and photo-heavy documents, and it reliably hits a size target. The trade-off: text in the result is no longer selectable or searchable, and interactive features such as links and fillable form fields don't survive. For a text-based contract you still need to edit or search, keep the original.
+It's worth being clear about Snapdeft's approach, because it affects what you get back. Snapdeft rebuilds each page as a compressed image at the resolution you choose, right on your device. That works very well for scans and photo-heavy documents, and it reliably hits a size target. The trade-off: text in the result is no longer selectable or searchable, and interactive features such as links and fillable form fields don't survive. For a text-based contract you still need to edit or search, keep the original.
 
 You can do this in two places, both free and unlimited:
 
@@ -120,7 +120,7 @@ Big PDFs are almost always big because of images, either embedded photos or scan
     },
     {
       q: "Will compressing a PDF make the text unselectable?",
-      a: "With Deftly, yes: each page is rebuilt as a compressed image, so text, links and form fields become part of the picture. Keep the original if you need to search, copy or edit the text.",
+      a: "With Snapdeft, yes: each page is rebuilt as a compressed image, so text, links and form fields become part of the picture. Keep the original if you need to search, copy or edit the text.",
     },
     {
       q: "What DPI should I use for a PDF I'm emailing?",

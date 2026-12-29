@@ -43,7 +43,7 @@ async function paddleApi<T>(mode: "test" | "live", path: string, body?: unknown)
   });
   const json = (await res.json().catch(() => ({}))) as { data?: T; error?: { detail?: string } };
   if (!res.ok || !json.data) {
-    console.error("[deftly] paddle api", path, res.status, json.error?.detail ?? "");
+    console.error("[snapdeft] paddle api", path, res.status, json.error?.detail ?? "");
     throw new ApiError("provider_error", "The payment provider couldn't start checkout. Please try again.");
   }
   return json.data;

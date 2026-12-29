@@ -12,7 +12,7 @@ export interface BarcodeLookup {
   usedPaidProvider: boolean;
 }
 
-const UA = "Deftly/1.0 (+https://deftly.app)";
+const UA = "Snapdeft/1.0 (+https://snapdeft.com)";
 const CURRENCY: Record<string, string> = { ae: "AED", sa: "SAR", qa: "QAR", kw: "KWD", om: "OMR", bh: "BHD", us: "USD", gb: "GBP", in: "INR" };
 
 export function searchLinks(query: string, country: string): BarcodeLookup["searchLinks"] {

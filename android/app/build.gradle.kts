@@ -22,17 +22,17 @@ val localProps = Properties().apply {
     if (f.exists()) f.inputStream().use { load(it) }
 }
 
-fun deftlyProp(name: String, default: String): String =
+fun snapdeftProp(name: String, default: String): String =
     (project.findProperty(name) as String?) ?: localProps.getProperty(name) ?: default
 
 fun String.asBuildConfigString(): String = "\"" + replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
 android {
-    namespace = "app.deftly"
+    namespace = "com.snapdeft"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.deftly"
+        applicationId = "com.snapdeft"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -41,9 +41,9 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
 
-        buildConfigField("String", "API_BASE_URL", deftlyProp("deftly.apiBaseUrl", "https://deftly.app").asBuildConfigString())
-        buildConfigField("String", "WEB_BASE_URL", deftlyProp("deftly.webBaseUrl", "https://deftly.app").asBuildConfigString())
-        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", deftlyProp("deftly.googleWebClientId", "").asBuildConfigString())
+        buildConfigField("String", "API_BASE_URL", snapdeftProp("snapdeft.apiBaseUrl", "https://snapdeft.com").asBuildConfigString())
+        buildConfigField("String", "WEB_BASE_URL", snapdeftProp("snapdeft.webBaseUrl", "https://snapdeft.com").asBuildConfigString())
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", snapdeftProp("snapdeft.googleWebClientId", "").asBuildConfigString())
         buildConfigField("boolean", "HAS_GOOGLE_SERVICES_JSON", hasGoogleServicesJson.toString())
     }
 
@@ -57,7 +57,7 @@ android {
             // Debug builds talk to a locally running web/ API by default (Android emulator → host).
             buildConfigField(
                 "String", "API_BASE_URL",
-                deftlyProp("deftly.apiBaseUrl.debug", "http://10.0.2.2:3000").asBuildConfigString(),
+                snapdeftProp("snapdeft.apiBaseUrl.debug", "http://10.0.2.2:3000").asBuildConfigString(),
             )
         }
         release {

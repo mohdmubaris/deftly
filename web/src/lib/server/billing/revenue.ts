@@ -19,6 +19,6 @@ export async function recordRevenue(source: PurchaseSource, productId: string, c
     const cents = Math.round(price * 100);
     recordServerCounters({ "t:purchase": 1, [`purchase:${productId}`]: 1, [`rev:${source}`]: cents, "t:revenue_cents": cents });
   } catch (e) {
-    console.error("[deftly] revenue counter failed", e instanceof Error ? e.message : e);
+    console.error("[snapdeft] revenue counter failed", e instanceof Error ? e.message : e);
   }
 }

@@ -7,8 +7,8 @@ import { dueReminders, missedDaily, nextDailyOccurrence, nextTodoReminder, timer
 import { scheduleTriggered, showSystemNotification, vibrate } from "./notify";
 import { playTone } from "./tones";
 
-const DAILY_LAST = "deftly.notes.dailyLastFired";
-const LOCK = "deftly-notes-reminders";
+const DAILY_LAST = "snapdeft.notes.dailyLastFired";
+const LOCK = "snapdeft-notes-reminders";
 
 function alert(title: string, body: string, tag: string, todo?: Todo) {
   const s = getNotesSettings();
@@ -70,7 +70,7 @@ function startEngine(): () => void {
     const missed = missedDaily(settings.daily, last, new Date(now));
     if (missed) {
       localStorage.setItem(DAILY_LAST, String(now));
-      alert("Your day in Deftly", dailyBody(todos), "daily");
+      alert("Your day in Snapdeft", dailyBody(todos), "daily");
     } else if (settings.daily.enabled && last === null) {
       // First run after enabling: don't fire for a time that already passed today.
       localStorage.setItem(DAILY_LAST, String(now));
@@ -80,7 +80,7 @@ function startEngine(): () => void {
     const nextTodo = nextTodoReminder(todos, now);
     const nextDaily = settings.daily.enabled ? nextDailyOccurrence(settings.daily, new Date(now)) : null;
     const at = Math.min(nextTodo?.at ?? Infinity, nextDaily?.getTime() ?? Infinity);
-    if (nextTodo) void scheduleTriggered(`${nextTodo.todo.title}`, "Reminder from Deftly", `todo-${nextTodo.todo.id}`, nextTodo.at);
+    if (nextTodo) void scheduleTriggered(`${nextTodo.todo.title}`, "Reminder from Snapdeft", `todo-${nextTodo.todo.id}`, nextTodo.at);
     if (at !== Infinity) timer = window.setTimeout(() => void plan(), timerDelay(at, now) + 250);
   };
 

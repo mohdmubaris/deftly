@@ -61,7 +61,7 @@ To get there at home:
 4. Have someone else take the photo from about 1 to 1.5 meters away at eye level, rather than taking a selfie. Selfies at arm's length distort facial proportions.
 5. Use the main camera, turn off portrait or beauty modes, and take several shots.
 
-If your wall isn't plain enough, Deftly's [Background Remover](/tools/background-remover) can place you on a white or custom-colored backdrop. Be careful, though: some authorities don't allow photos to be digitally altered, and an edited background with uneven edges around the hair can itself be a reason for rejection. A real plain wall is always the safest option. Our [step-by-step on removing a photo background](/how-to/remove-background-from-photo) explains how to check the edges if you do go this route.
+If your wall isn't plain enough, Snapdeft's [Background Remover](/tools/background-remover) can place you on a white or custom-colored backdrop. Be careful, though: some authorities don't allow photos to be digitally altered, and an edited background with uneven edges around the hair can itself be a reason for rejection. A real plain wall is always the safest option. Our [step-by-step on removing a photo background](/how-to/remove-background-from-photo) explains how to check the edges if you do go this route.
 
 ## Digital photo uploads
 
@@ -75,9 +75,9 @@ Many applications are now online, and digital photo rules are often different fr
 
 These requirements vary widely, so read the upload page carefully. If your phone saves photos as HEIC, convert to JPG first; see [how to convert iPhone photos to JPG](/how-to/convert-iphone-photos-to-jpg) or use the [HEIC to JPG converter](/convert/heic-to-jpg).
 
-## Cropping and resizing with Deftly
+## Cropping and resizing with Snapdeft
 
-Deftly's [Image Converter](/tools/image-converter) has a **Passport photo · 35×45 mm** preset. It produces an image of 413 × 531 pixels, which is exactly 35 × 45 mm at 300 DPI, a common print resolution. It's free, and it runs in your browser, so the photo isn't uploaded.
+Snapdeft's [Image Converter](/tools/image-converter) has a **Passport photo · 35×45 mm** preset. It produces an image of 413 × 531 pixels, which is exactly 35 × 45 mm at 300 DPI, a common print resolution. It's free, and it runs in your browser, so the photo isn't uploaded.
 
 1. Start with a photo where your face is already roughly centered and there is space around your head and shoulders.
 2. Open the Image Converter and pick the passport preset.
@@ -108,7 +108,7 @@ A passport photo passes when it matches the official rules exactly: the right si
     },
     {
       q: "How many pixels is a 35 × 45 mm photo?",
-      a: "At 300 DPI, 35 × 45 mm is 413 × 531 pixels, which is what Deftly's passport preset produces. Online applications may ask for different pixel dimensions, so check the official upload requirements.",
+      a: "At 300 DPI, 35 × 45 mm is 413 × 531 pixels, which is what Snapdeft's passport preset produces. Online applications may ask for different pixel dimensions, so check the official upload requirements.",
     },
     {
       q: "Can I wear glasses in my passport photo?",

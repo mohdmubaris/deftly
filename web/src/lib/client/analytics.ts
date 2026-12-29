@@ -25,8 +25,8 @@ export interface TrackProps {
 }
 
 const ENDPOINT = "/api/v1/collect";
-const SID_KEY = "deftly.sid";
-const SEEN_KEY = "deftly.sid.seen";
+const SID_KEY = "snapdeft.sid";
+const SEEN_KEY = "snapdeft.sid.seen";
 const queue: (TrackProps & { type: TrackEvent; newSession?: boolean })[] = [];
 let timer: ReturnType<typeof setTimeout> | null = null;
 let memorySid: string | null = null;

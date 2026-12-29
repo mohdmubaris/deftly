@@ -14,7 +14,7 @@ export const GET = route(async (req) => {
   const format = q.format ?? "csv";
   const report = await readReport(resolveRange(q.range, q.from, q.to), 1000);
   await audit(user.email, "analytics.export", format, { range: q.range, from: report.range.from, to: report.range.to });
-  const name = `deftly-analytics-${report.range.from.slice(0, 10)}-to-${report.range.to.slice(0, 10)}`;
+  const name = `snapdeft-analytics-${report.range.from.slice(0, 10)}-to-${report.range.to.slice(0, 10)}`;
   if (format === "xlsx") {
     const buf = await reportToXlsx(report);
     return new Response(new Uint8Array(buf), {

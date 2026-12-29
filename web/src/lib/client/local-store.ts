@@ -2,13 +2,13 @@
 import type { ToolId } from "@/lib/tools";
 
 /**
- * Everything the website keeps lives here, in this browser's IndexedDB — never on Deftly's servers.
+ * Everything the website keeps lives here, in this browser's IndexedDB — never on Snapdeft's servers.
  * Clearing the browser's site data (cache/cookies/storage) deletes it all.
  */
-const DB_NAME = "deftly-local";
+const DB_NAME = "snapdeft-local";
 const DB_VERSION = 1;
-const KEEP_KEY = "deftly.keepInBrowser";
-export const LOCAL_CHANGE_EVENT = "deftly:local-change";
+const KEEP_KEY = "snapdeft.keepInBrowser";
+export const LOCAL_CHANGE_EVENT = "snapdeft:local-change";
 
 export interface LocalFile {
   id: string;
@@ -130,11 +130,11 @@ export async function deleteCode(id: string) {
   changed();
 }
 
-/** Deletes everything Deftly kept in this browser. */
+/** Deletes everything Snapdeft kept in this browser. */
 export async function clearAllLocalData() {
   await tx("files", "readwrite", (s) => s.clear());
   await tx("codes", "readwrite", (s) => s.clear());
-  localStorage.removeItem("deftly.myDetails");
+  localStorage.removeItem("snapdeft.myDetails");
   changed();
 }
 

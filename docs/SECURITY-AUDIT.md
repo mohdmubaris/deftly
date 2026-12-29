@@ -1,4 +1,4 @@
-# Security audit: Deftly, 29 December 2026
+# Security audit: Snapdeft, 29 December 2026
 
 Scope: `web/` (site, API, admin), `android/`, `ios/`, `.github/`. Target: OWASP ASVS level 2.
 Fixes were applied straight away because the owner asked for "audit and fix everything".
@@ -61,7 +61,7 @@ Critical 0 · High 2 · Medium 7 · Low 4, all fixed. Six items need the owner (
 
 ## Checklist for the owner
 
-- [ ] Create new values for `DEFTLY_ENCRYPTION_KEY` and `DEFTLY_ANALYTICS_SALT` in the host's secret manager
+- [ ] Create new values for `SNAPDEFT_ENCRYPTION_KEY` and `SNAPDEFT_ANALYTICS_SALT` in the host's secret manager
 - [ ] Set `SUPER_ADMIN_EMAILS`, `NEXT_PUBLIC_SITE_URL`, `PASSKEY_*` and `TRUSTED_PROXY_HOPS`
 - [ ] Deploy `firebase/firestore.rules` (denies all direct access)
 - [ ] In Firebase: turn on email enumeration protection, a 12-character password minimum, and App Check

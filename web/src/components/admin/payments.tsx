@@ -213,7 +213,7 @@ function Editor({ data, onSaved }: { data: View; onSaved: (v: View) => void }) {
         </div>
       </Panel>
 
-      <Panel title="App Store" description="Apple collects the payment and the tax. These details let Deftly confirm each purchase with Apple.">
+      <Panel title="App Store" description="Apple collects the payment and the tax. These details let Snapdeft confirm each purchase with Apple.">
         {secret("apple-iap-key")}
         <div className="mt-2 grid gap-4 sm:grid-cols-3">
           <Field label="Issuer ID" htmlFor="ap-iss"><Input id="ap-iss" value={c.apple.issuerId} onChange={(e) => edit((d) => void (d.apple.issuerId = e.target.value.trim()))} /></Field>
@@ -223,11 +223,11 @@ function Editor({ data, onSaved }: { data: View; onSaved: (v: View) => void }) {
         <div className="mt-4"><Endpoint label="Server notifications address for App Store Connect" url={data.endpoints.apple} /></div>
       </Panel>
 
-      <Panel title="Google Play" description="Google collects the payment and the tax. These details let Deftly confirm each purchase with Google.">
+      <Panel title="Google Play" description="Google collects the payment and the tax. These details let Snapdeft confirm each purchase with Google.">
         {secret("google-play-sa")}
         {secret("google-rtdn-token")}
         <div className="mt-2 grid gap-4 sm:grid-cols-2">
-          <Field label="Package name" htmlFor="gp-pkg"><Input id="gp-pkg" placeholder="app.deftly" value={c.google.packageName} onChange={(e) => edit((d) => void (d.google.packageName = e.target.value.trim()))} /></Field>
+          <Field label="Package name" htmlFor="gp-pkg"><Input id="gp-pkg" placeholder="com.snapdeft" value={c.google.packageName} onChange={(e) => edit((d) => void (d.google.packageName = e.target.value.trim()))} /></Field>
           <Field label="Pub/Sub audience" htmlFor="gp-aud"><Input id="gp-aud" value={c.google.rtdnAudience} onChange={(e) => edit((d) => void (d.google.rtdnAudience = e.target.value.trim()))} /></Field>
         </div>
         <div className="mt-4"><Endpoint label="Real-time notifications address for Pub/Sub" url={data.endpoints.google} /></div>

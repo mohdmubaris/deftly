@@ -15,7 +15,7 @@ export const post: BlogPost = {
 
 ## Step 1: Get the memo off your phone
 
-If you record directly in the [Voice Recorder](/tools/voice-recorder) on the Deftly website or in the iPhone or Android app, you can skip this step: the recording is already where you need it. For memos made in your phone's built-in recorder, you need to share or save the file first.
+If you record directly in the [Voice Recorder](/tools/voice-recorder) on the Snapdeft website or in the iPhone or Android app, you can skip this step: the recording is already where you need it. For memos made in your phone's built-in recorder, you need to share or save the file first.
 
 ### On iPhone
 
@@ -43,7 +43,7 @@ Recording, playback, trimming and bookmarks are free and unlimited because they 
 
 When you transcribe, the transcript comes back split by speaker, labeled generically at first (for example, Speaker 1 and Speaker 2). You can rename each label to the person's real name, and the change applies throughout the transcript. That makes an interview or meeting far easier to read than one long block of text.
 
-Only the recording you choose is sent to an AI provider to produce the transcript, and Deftly doesn't store it. If you'd like more on handling recordings privately, our article on [on-device processing](/blog/keep-your-files-private-on-device-processing) explains which parts of Deftly run locally and which don't.
+Only the recording you choose is sent to an AI provider to produce the transcript, and Snapdeft doesn't store it. If you'd like more on handling recordings privately, our article on [on-device processing](/blog/keep-your-files-private-on-device-processing) explains which parts of Snapdeft run locally and which don't.
 
 Once you have a transcript, you can also ask for a summary with action items ✦, which is useful for meetings. For a full meeting routine, see [how to record meeting notes](/how-to/record-meeting-notes).
 
@@ -100,7 +100,7 @@ Transcribing voice memos takes three things: getting the file off your phone, a 
     },
     {
       q: "Is my recording stored when I transcribe it?",
-      a: "For AI features, only the recording you choose is sent to an AI provider to create the transcript, and Deftly doesn't store it. Download the audio or export the transcript if you want to keep a copy.",
+      a: "For AI features, only the recording you choose is sent to an AI provider to create the transcript, and Snapdeft doesn't store it. Download the audio or export the transcript if you want to keep a copy.",
     },
   ],
 };

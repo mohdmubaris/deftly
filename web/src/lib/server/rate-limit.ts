@@ -4,8 +4,8 @@ import "server-only";
  * Small per-instance sliding-window limiter for public endpoints (passkey sign-in).
  * Per instance only — put Cloud Armor / App Hosting rate limits in front for global limits.
  */
-const g = globalThis as unknown as { __deftlyRate?: Map<string, number[]> };
-const hits = (g.__deftlyRate ??= new Map());
+const g = globalThis as unknown as { __snapdeftRate?: Map<string, number[]> };
+const hits = (g.__snapdeftRate ??= new Map());
 
 /**
  * Caller's address for rate limits. Anyone can send their own X-Forwarded-For, and proxies append to it,

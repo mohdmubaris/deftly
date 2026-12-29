@@ -311,7 +311,7 @@ export function ConverterTool() {
             failed++;
             patch(it.id, {
               status: "error",
-              error: fmt === "heic" ? "This HEIC photo couldn't be opened here. Try Safari, or the Deftly app" : friendlyError(err, "Couldn't convert this file."),
+              error: fmt === "heic" ? "This HEIC photo couldn't be opened here. Try Safari, or the Snapdeft app" : friendlyError(err, "Couldn't convert this file."),
             });
           }
         } finally {
@@ -328,9 +328,9 @@ export function ConverterTool() {
       const all = items.flatMap((i) => pdfParts.current.get(i.id) ?? []);
       if (all.length) {
         try {
-          const blob = await buildPdf(all, settings.pdfSize, settings.pdfMargin, "Deftly images");
-          const pattern = settings.edit.rename.includes("{name}") ? "Deftly images" : settings.edit.rename;
-          setBundle({ blob, url: track(blob), name: renameOutput(pattern, { name: "Deftly images", n: 1, ext: "pdf" }), w: 0, h: 0 });
+          const blob = await buildPdf(all, settings.pdfSize, settings.pdfMargin, "Snapdeft images");
+          const pattern = settings.edit.rename.includes("{name}") ? "Snapdeft images" : settings.edit.rename;
+          setBundle({ blob, url: track(blob), name: renameOutput(pattern, { name: "Snapdeft images", n: 1, ext: "pdf" }), w: 0, h: 0 });
         } catch (e) {
           toast.error(friendlyError(e, "Couldn't build the PDF."));
         }
@@ -357,7 +357,7 @@ export function ConverterTool() {
     const names = uniqueNames(list.map((o) => o.name));
     try {
       const zip = await zipBlobs(list.map((o, k) => ({ name: names[k], blob: o.blob })));
-      await deliverResult(zip, "Deftly images.zip", "converter", { files: list.length });
+      await deliverResult(zip, "Snapdeft images.zip", "converter", { files: list.length });
     } catch (e) {
       toast.error(friendlyError(e, "Couldn't make the zip."));
     }

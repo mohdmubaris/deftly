@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
-    // PDF Studio: "Open with Deftly" from the file manager, and "Share to Deftly" from other apps.
+    // PDF Studio: "Open with Snapdeft" from the file manager, and "Share to Snapdeft" from other apps.
     // Shared files are caught on the device by public/pdf-share-sw.js — they never reach the server.
     file_handlers: [
       {

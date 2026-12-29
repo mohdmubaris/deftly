@@ -36,7 +36,7 @@
     <uses-feature android:name="android.hardware.wifi" android:required="false" />
 
     <application
-        android:name=".DeftlyApp"
+        android:name=".SnapdeftApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:enableOnBackInvokedCallback="true"
@@ -47,39 +47,39 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Deftly"
+        android:theme="@style/Theme.Snapdeft"
         tools:targetApi="36">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
-            android:theme="@style/Theme.Deftly.Starting"
+            android:theme="@style/Theme.Snapdeft.Starting"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- deftly://tool/{id}, deftly://library, deftly://settings -->
+            <!-- snapdeft://tool/{id}, snapdeft://library, snapdeft://settings -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="deftly" />
+                <data android:scheme="snapdeft" />
             </intent-filter>
 
-            <!-- https://deftly.app/tools/{slug} (placeholder domain; set yours in build config). -->
+            <!-- https://snapdeft.com/tools/{slug} (placeholder domain; set yours in build config). -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" />
-                <data android:host="deftly.app" />
+                <data android:host="snapdeft.com" />
                 <data android:pathPrefix="/tools" />
             </intent-filter>
 
-            <!-- "Open with Deftly" from Files, Mail and other apps. -->
+            <!-- "Open with Snapdeft" from Files, Mail and other apps. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -88,7 +88,7 @@
                 <data android:mimeType="image/*" />
             </intent-filter>
 
-            <!-- Share target: "Send to Deftly" for images, videos, PDFs and audio. -->
+            <!-- Share target: "Send to Snapdeft" for images, videos, PDFs and audio. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -124,7 +124,7 @@
 
         <!-- FCM: only active when the developer adds google-services.json. -->
         <service
-            android:name=".core.push.DeftlyMessagingService"
+            android:name=".core.push.SnapdeftMessagingService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
@@ -135,10 +135,10 @@
             android:value="announcements" />
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
-            android:resource="@drawable/ic_stat_deftly" />
+            android:resource="@drawable/ic_stat_snapdeft" />
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_color"
-            android:resource="@color/deftly_red" />
+            android:resource="@color/snapdeft_red" />
 
         <!-- No analytics: make sure no Firebase component collects anything automatically. -->
         <meta-data

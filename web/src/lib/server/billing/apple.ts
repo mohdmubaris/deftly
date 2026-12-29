@@ -99,7 +99,7 @@ interface AppleNotification {
 
 /** Deterministic UUID for StoreKit's appAccountToken (Apple requires a UUID; Firebase uids aren't). */
 export function appAccountTokenFor(uid: string): string {
-  const h = createHash("sha256").update(`deftly-app-account:${uid}`).digest();
+  const h = createHash("sha256").update(`snapdeft-app-account:${uid}`).digest();
   h[6] = (h[6] & 0x0f) | 0x50; // version 5 style
   h[8] = (h[8] & 0x3f) | 0x80; // RFC 4122 variant
   const x = h.subarray(0, 16).toString("hex");
@@ -158,10 +158,10 @@ export async function verifyApplePurchase(uid: string, signedTransaction: string
   const cfg = await getBillingConfig();
   const tx = decode<AppleTransaction>(signedTransaction);
   checkTransactionClaims(tx, cfg);
-  if (tx.appAccountToken && tx.appAccountToken.toLowerCase() !== appAccountTokenFor(uid)) throw new ApiError("forbidden", "This purchase belongs to a different Deftly account.");
+  if (tx.appAccountToken && tx.appAccountToken.toLowerCase() !== appAccountTokenFor(uid)) throw new ApiError("forbidden", "This purchase belongs to a different Snapdeft account.");
   const store = getStore();
   const linked = await store.getBillingLink(`appstore:${tx.originalTransactionId}`);
-  if (linked && linked !== uid) throw new ApiError("forbidden", "This purchase is already linked to a different Deftly account.");
+  if (linked && linked !== uid) throw new ApiError("forbidden", "This purchase is already linked to a different Snapdeft account.");
   await store.putBillingLink(`appstore:${tx.originalTransactionId}`, uid);
 
   if (tx.productId === PRODUCT_IDS.credits) {

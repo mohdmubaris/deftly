@@ -27,6 +27,6 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
-    env: { DEFTLY_DIST_DIR: ".next/e2e", DEFTLY_DEV_AUTH: "1", NEXT_PUBLIC_DEFTLY_DEV_AUTH: "1", SUPER_ADMIN_EMAILS: "owner@example.test", DEFTLY_DEV_DATA_DIR: ".dev-data/e2e" },
+    env: { SNAPDEFT_DIST_DIR: ".next/e2e", SNAPDEFT_DEV_AUTH: "1", NEXT_PUBLIC_SNAPDEFT_DEV_AUTH: "1", SUPER_ADMIN_EMAILS: "owner@example.test", SNAPDEFT_DEV_DATA_DIR: ".dev-data/e2e" },
   },
 });

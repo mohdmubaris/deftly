@@ -1,10 +1,10 @@
-# Deftly — Brand & Design Tokens
+# Snapdeft — Brand & Design Tokens
 
-**Name:** Deftly · **Tagline:** *Everyday tools, done deftly.* · **Promise:** *Your files stay yours.*
+**Name:** Snapdeft · **Tagline:** *Everyday tools, done in a snap.* · **Promise:** *Your files stay yours.*
 
 **Look:** red & black. Bold black surfaces, a vivid red accent, and a dark-red → light-red gradient.
 
-Deftly is a privacy-first, all-in-one utility app: scan & PDF, QR & barcode, background remover,
+Snapdeft is a privacy-first, all-in-one utility app: scan & PDF, QR & barcode, background remover,
 file/video compressor, voice recorder with transcription, and image converter.
 
 ## Logo
@@ -15,11 +15,11 @@ colours (black, red, white), legible at 16 px.
 
 | File | Use |
 |---|---|
-| `brand/deftly-icon.svg` | Rounded black tile, red D, white lens — website, docs, social |
-| `brand/deftly-icon-square.svg` | Full-bleed square — iOS AppIcon source (iOS applies its own mask) |
-| `brand/deftly-icon-dark.svg` | Dark-appearance app icon (pure black, brighter red #FF3B52) |
-| `brand/deftly-icon-red.svg` | Alternate: red tile, white D, black lens (marketing only) |
-| `brand/deftly-mark-red.svg` / `-white.svg` / `-mono.svg` | Mark only (transparent) |
+| `brand/snapdeft-icon.svg` | Rounded black tile, red D, white lens — website, docs, social |
+| `brand/snapdeft-icon-square.svg` | Full-bleed square — iOS AppIcon source (iOS applies its own mask) |
+| `brand/snapdeft-icon-dark.svg` | Dark-appearance app icon (pure black, brighter red #FF3B52) |
+| `brand/snapdeft-icon-red.svg` | Alternate: red tile, white D, black lens (marketing only) |
+| `brand/snapdeft-mark-red.svg` / `-white.svg` / `-mono.svg` | Mark only (transparent) |
 | `brand/exports/*.png` | Rasters for App Store, Play Store, favicons, adaptive icon, OG image |
 
 Geometry (1024-unit canvas, `fill-rule="evenodd"`):
@@ -102,7 +102,7 @@ Scale (pt/sp): Display 40/34 · Title 28 · Headline 22 · Body 17 (iOS) / 16 ·
 
 - Springs everywhere (iOS `.smooth`/`.bouncy`, Compose `spring(dampingRatio = 0.8f)`, web `motion` springs).
 - Durations: micro 120 ms · standard 220 ms · emphasised 380 ms. Respect Reduce Motion on all platforms.
-- **Loading:** the *Deftly lens loader* — the spark lens pulses (scale 0.82↔1.0) while a 270° arc
+- **Loading:** the *Snapdeft lens loader* — the spark lens pulses (scale 0.82↔1.0) while a 270° arc
   painted with the signature gradient orbits the D. Lists use a soft shimmer skeleton.
 - **Loops (keep them slow and calm):** dark-red/red/light-red "aurora" blobs drifting (20 s), the
   signature gradient panning across primary buttons and headline text (8 s), a conic gradient ring
@@ -126,4 +126,4 @@ Users can turn haptics off in Settings (on by default).
 ## Voice & tone
 
 Short, friendly, plain words. Verbs on buttons ("Scan", "Compress", "Save to iCloud").
-Always say where a file goes: *"Saved to iCloud Drive › Deftly"*, *"Kept in this browser only"*.
+Always say where a file goes: *"Saved to iCloud Drive › Snapdeft"*, *"Kept in this browser only"*.

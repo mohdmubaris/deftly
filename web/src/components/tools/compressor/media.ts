@@ -20,7 +20,7 @@ export async function compressImage(file: File, target: number, format: ImageFor
     img = await decodeAny(file, fmt);
   } catch (e) {
     if (e instanceof SkipError) throw e;
-    throw new SkipError(/\.(heic|heif)$/i.test(file.name) || /hei[cf]/i.test(file.type) ? "This HEIC photo couldn't be opened here. Try Safari, or the Deftly app." : "This image can't be opened in this browser.");
+    throw new SkipError(/\.(heic|heif)$/i.test(file.name) || /hei[cf]/i.test(file.type) ? "This HEIC photo couldn't be opened here. Try Safari, or the Snapdeft app." : "This image can't be opened in this browser.");
   }
   try {
     const base = scaleToMaxEdge(img.width, img.height, maxEdge);
@@ -62,7 +62,7 @@ export function compressVideo(file: File, target: number, onProgress: (p: number
   let cancelled = false;
   const promise = (async () => {
     if (typeof VideoEncoder === "undefined" || typeof VideoDecoder === "undefined") {
-      throw new SkipError("This browser can't compress video. Use a recent Chrome, Edge or Safari — or the Deftly app.");
+      throw new SkipError("This browser can't compress video. Use a recent Chrome, Edge or Safari — or the Snapdeft app.");
     }
     const mb = await import("mediabunny");
     const input = new mb.Input({ source: new mb.BlobSource(file), formats: mb.ALL_FORMATS });

@@ -44,7 +44,7 @@ export const USE_CASES: UseCase[] = [
     title: "File tools for small businesses: receipts, contracts and QR codes",
     description: "Scan receipts, sign contracts, make Wi-Fi and contact QR codes and turn meetings into action items. Files stay on your own device.",
     h1: "The paperwork side of a small business",
-    intro: "Receipts, quotes, contracts and the Wi-Fi password customers keep asking for. Deftly handles the small file jobs without another monthly office subscription, and the documents stay on your device.",
+    intro: "Receipts, quotes, contracts and the Wi-Fi password customers keep asking for. Snapdeft handles the small file jobs without another monthly office subscription, and the documents stay on your device.",
     jobs: [
       { tool: "scanner", title: "Scan receipts and invoices", text: "Turn a pile of paper into one PDF your accountant can open." },
       { tool: "pdf-editor", title: "Sign and send back", text: "Draw, type or photograph your signature, add the date and return the PDF." },
@@ -58,7 +58,7 @@ export const USE_CASES: UseCase[] = [
       { href: "/blog/qr-code-tips-for-small-businesses", label: "QR code tips for small businesses" },
     ],
     faqs: [
-      { q: "Do my documents get uploaded?", a: "Scanning, signing, merging and compressing run on your device. Only the optional AI features send the content you choose, and Deftly doesn't keep it afterwards." },
+      { q: "Do my documents get uploaded?", a: "Scanning, signing, merging and compressing run on your device. Only the optional AI features send the content you choose, and Snapdeft doesn't keep it afterwards." },
       { q: "Is a drawn signature legally binding?", a: "It is accepted for many everyday agreements, but some documents need a certified or in-person signature. Check the rules that apply to yours." },
     ],
   },
@@ -83,7 +83,7 @@ export const USE_CASES: UseCase[] = [
     ],
     faqs: [
       { q: "How many photos can I do at once?", a: "Up to 30 in one batch." },
-      { q: "Will the photos have a watermark?", a: "No. Files you save from Deftly never carry a watermark." },
+      { q: "Will the photos have a watermark?", a: "No. Files you save from Snapdeft never carry a watermark." },
     ],
   },
   {
@@ -92,7 +92,7 @@ export const USE_CASES: UseCase[] = [
     title: "Tools for freelancers: sign PDFs, record calls, send smaller files",
     description: "Sign client contracts, send files that fit in an email, keep call notes and remember follow-ups. One set of free tools for solo work.",
     h1: "Less admin between projects",
-    intro: "When you work alone you are also the office manager. Deftly covers the small jobs around client work: a contract to sign, a video that's too big to email and a follow-up you can't forget.",
+    intro: "When you work alone you are also the office manager. Snapdeft covers the small jobs around client work: a contract to sign, a video that's too big to email and a follow-up you can't forget.",
     jobs: [
       { tool: "pdf-editor", title: "Sign the contract", text: "Your signature is remembered on your device, so the next one takes seconds." },
       { tool: "compressor", title: "Send large files", text: "Presets fit a file under 25 MB for email or 16 MB for WhatsApp." },

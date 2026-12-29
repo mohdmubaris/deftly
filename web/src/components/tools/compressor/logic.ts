@@ -56,10 +56,10 @@ export function explainDiscard(reason: DiscardReason, track: "video" | "audio"):
     case "unknown_source_codec":
     case "undecodable_source_codec":
       return track === "video"
-        ? "Your browser can't decode this video's format (often HEVC/H.265 from iPhones on Firefox or older Windows). Try Chrome, Edge or Safari — or the Deftly app."
+        ? "Your browser can't decode this video's format (often HEVC/H.265 from iPhones on Firefox or older Windows). Try Chrome, Edge or Safari — or the Snapdeft app."
         : "Your browser can't decode this video's sound.";
     case "no_encodable_target_codec":
-      return "Your browser can't create MP4 video. Try a recent Chrome, Edge or Safari — or the Deftly app.";
+      return "Your browser can't create MP4 video. Try a recent Chrome, Edge or Safari — or the Snapdeft app.";
     default:
       return "This video couldn't be converted in the browser.";
   }

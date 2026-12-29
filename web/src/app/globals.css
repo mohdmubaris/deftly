@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ───────────── Deftly design tokens (see docs/BRAND.md) ───────────── */
+/* ───────────── Snapdeft design tokens (see docs/BRAND.md) ───────────── */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
@@ -381,4 +381,14 @@ html[data-splash] body { overflow: hidden; }
   @media (prefers-reduced-motion: no-preference) {
     .anim-rule { animation-timing-function: linear; animation-timeline: view(); animation-range: entry 0% cover 25%; }
   }
+}
+
+/* Text fields show focus with their caret, border or container. The square outline is for buttons and links. */
+:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), textarea):focus-visible { outline-color: transparent; }
+:is(input, textarea).border:focus-visible { border-color: var(--accent); }
+
+/* Thin scrollbar that stays inside rounded panels */
+@utility slim-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
 }

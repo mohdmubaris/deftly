@@ -222,7 +222,7 @@ export function IntegrationsSection() {
     <div className="grid gap-4">
       <Panel
         title="Integrations & API keys"
-        description="Connect the AI and data providers that power Deftly's AI features. Keys are encrypted before they're stored and never sent to apps or browsers. A key set here overrides the server environment variable."
+        description="Connect the AI and data providers that power Snapdeft's AI features. Keys are encrypted before they're stored and never sent to apps or browsers. A key set here overrides the server environment variable."
         actions={<AddCustom onAdded={reload} />}
       >
         <ErrorNote error={error} />

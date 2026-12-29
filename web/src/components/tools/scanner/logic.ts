@@ -255,7 +255,7 @@ export const PROFILE_FIELDS: ProfileField[] = [
   { key: "jobTitle", label: "Job title", autoComplete: "organization-title" },
 ];
 
-export const PROFILE_STORAGE_KEY = "deftly.myDetails";
+export const PROFILE_STORAGE_KEY = "snapdeft.myDetails";
 
 export interface StoredProfile {
   values: Record<string, string>;

@@ -23,6 +23,6 @@ run() {
     exit 1
   fi
 }
-run app -project Deftly.xcodeproj -scheme Deftly -configuration Debug -destination "id=$SIM" -derivedDataPath build build
-run tests -project Deftly.xcodeproj -scheme Deftly -destination "id=$SIM" -derivedDataPath build -only-testing:DeftlyTests test
+run app -project Snapdeft.xcodeproj -scheme Snapdeft -configuration Debug -destination "id=$SIM" -derivedDataPath build build
+run tests -project Snapdeft.xcodeproj -scheme Snapdeft -destination "id=$SIM" -derivedDataPath build -only-testing:SnapdeftTests test
 echo "Build and tests passed"

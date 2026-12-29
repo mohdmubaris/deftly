@@ -37,7 +37,7 @@ Support is improving, and recent versions of most operating systems can preview 
 
 ## How to convert WebP to JPG
 
-Deftly's [Image Converter](/tools/image-converter) runs in your browser and processes images on your device, so the files are never stored on Deftly's servers. It is free to use; the optional AI ✦ features elsewhere in the app are not needed for conversion.
+Snapdeft's [Image Converter](/tools/image-converter) runs in your browser and processes images on your device, so the files are never stored on Snapdeft's servers. It is free to use; the optional AI ✦ features elsewhere in the app are not needed for conversion.
 
 1. Open the [WebP to JPG converter](/convert/webp-to-jpg).
 2. Drop in one or more WebP files.

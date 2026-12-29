@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { ToolId } from "@/lib/tools";
 
 /**
- * Deftly's own 2D flat icons: two tones of one colour, no outlines, no gradients. The part with an
+ * Snapdeft's own 2D flat icons: two tones of one colour, no outlines, no gradients. The part with an
  * `fi-…` class is the one that moves (globals.css), showing what the tool does.
  */
 export type GlyphProps = { className?: string; strokeWidth?: number };

@@ -86,7 +86,7 @@ Format choice is only part of the picture — server response time, render-block
 
 ## Converting and compressing your images
 
-If you aren't using an automated image pipeline, you can prepare files by hand. Deftly's [Image Converter](/tools/image-converter) turns JPG, PNG, HEIC and other formats into AVIF, WebP, JPG or PNG with a quality slider and resizing, and can strip hidden metadata such as camera location before you publish. The [Compressor](/tools/compressor) can shrink a whole batch to a target size. Both run in your browser, so your images are never stored on Deftly's servers, and both are free — Deftly's optional AI ✦ features are reserved for other jobs.
+If you aren't using an automated image pipeline, you can prepare files by hand. Snapdeft's [Image Converter](/tools/image-converter) turns JPG, PNG, HEIC and other formats into AVIF, WebP, JPG or PNG with a quality slider and resizing, and can strip hidden metadata such as camera location before you publish. The [Compressor](/tools/compressor) can shrink a whole batch to a target size. Both run in your browser, so your images are never stored on Snapdeft's servers, and both are free — Snapdeft's optional AI ✦ features are reserved for other jobs.
 
 Handy shortcuts for common conversions: [JPG to AVIF](/convert/jpg-to-avif), [PNG to AVIF](/convert/png-to-avif), [JPG to WebP](/convert/jpg-to-webp), and [PNG to SVG](/convert/png-to-svg) for simple logos (complex artwork is better redrawn as a proper vector). If you sell products online, our [product photo background removal tips](/blog/product-photo-background-removal-tips) pair well with this guide.
 

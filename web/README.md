@@ -1,4 +1,4 @@
-# Deftly — website, API and admin dashboard
+# Snapdeft — website, API and admin dashboard
 
 Next.js 16 (App Router, Cache Components) + Tailwind 4 + Firebase.
 
@@ -8,7 +8,7 @@ cp .env.example .env.local
 npm run dev            # http://localhost:3000
 ```
 
-For local work without Firebase set `DEFTLY_DEV_AUTH=1` and `NEXT_PUBLIC_DEFTLY_DEV_AUTH=1`
+For local work without Firebase set `SNAPDEFT_DEV_AUTH=1` and `NEXT_PUBLIC_SNAPDEFT_DEV_AUTH=1`
 in `.env.local`: sign-in then takes any email (no password) and data lives in memory.
 It is ignored in production builds.
 

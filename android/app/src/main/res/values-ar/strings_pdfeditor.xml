@@ -56,9 +56,9 @@
     <string name="pdfeditor_discard_body">ستفقد تغييراتك على ملف PDF هذا.</string>
     <string name="pdfeditor_discard">مغادرة</string>
     <string name="pdfeditor_docx_title">مستند Word (للعرض فقط)</string>
-    <string name="pdfeditor_docx_note">يمكن لـ Deftly عرض نص ملفات Word، لكن لا يمكنه تعديلها أو تحويلها بعد.</string>
+    <string name="pdfeditor_docx_note">يمكن لـ Snapdeft عرض نص ملفات Word، لكن لا يمكنه تعديلها أو تحويلها بعد.</string>
     <string name="pdfeditor_docx_empty">لم يُعثر على نص في هذا المستند.</string>
     <string name="pdfeditor_edited_suffix">معدّل</string>
-    <string name="pdfeditor_unsupported">لا يمكن لـ Deftly فتح هذا النوع من الملفات هنا.</string>
-    <string name="pdfeditor_open_in">فتح في Deftly</string>
+    <string name="pdfeditor_unsupported">لا يمكن لـ Snapdeft فتح هذا النوع من الملفات هنا.</string>
+    <string name="pdfeditor_open_in">فتح في Snapdeft</string>
 </resources>

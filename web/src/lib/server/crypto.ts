@@ -4,16 +4,16 @@ import { env } from "./env";
 
 /**
  * AES-256-GCM for API keys entered in the admin dashboard.
- * DEFTLY_ENCRYPTION_KEY must be 32 random bytes, base64-encoded (`openssl rand -base64 32`).
+ * SNAPDEFT_ENCRYPTION_KEY must be 32 random bytes, base64-encoded (`openssl rand -base64 32`).
  */
 function key(): Buffer {
   if (env.encryptionKey) {
     const k = Buffer.from(env.encryptionKey, "base64");
-    if (k.length !== 32) throw new Error("DEFTLY_ENCRYPTION_KEY must decode to exactly 32 bytes");
+    if (k.length !== 32) throw new Error("SNAPDEFT_ENCRYPTION_KEY must decode to exactly 32 bytes");
     return k;
   }
-  if (env.isProd) throw new Error("DEFTLY_ENCRYPTION_KEY is required in production");
-  return createHash("sha256").update("deftly-local-development-key").digest();
+  if (env.isProd) throw new Error("SNAPDEFT_ENCRYPTION_KEY is required in production");
+  return createHash("sha256").update("snapdeft-local-development-key").digest();
 }
 
 export interface Sealed {

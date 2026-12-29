@@ -17,7 +17,7 @@ export const POST = route(async (req) => {
     rpName: RP_NAME,
     rpID,
     userName: user.email ?? user.uid,
-    userDisplayName: user.name ?? user.email ?? "Deftly user",
+    userDisplayName: user.name ?? user.email ?? "Snapdeft user",
     userID: new TextEncoder().encode(user.uid),
     attestationType: "none",
     excludeCredentials: existing.map((k) => ({ id: k.id, transports: k.transports })),

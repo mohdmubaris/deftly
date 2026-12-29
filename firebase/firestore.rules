@@ -1,5 +1,5 @@
 rules_version = '2';
-// Deftly stores nothing user-facing in Firestore that clients read directly.
+// Snapdeft stores nothing user-facing in Firestore that clients read directly.
 // All access goes through the Next.js API with the Admin SDK (which bypasses rules),
 // so every client read/write is denied.
 service cloud.firestore {

@@ -71,8 +71,8 @@
     <string name="home_recents_empty">تظهر هنا الملفات التي تنشئها. وتبقى على هذا الجهاز.</string>
     <string name="home_tip_title">نصيحة اليوم</string>
     <string-array name="home_tips">
-        <item>اضغط مطولًا على أيقونة Deftly للوصول إلى الاختصارات.</item>
-        <item>شارك صورة مع Deftly لإزالة خلفيتها بلمسة واحدة.</item>
+        <item>اضغط مطولًا على أيقونة Snapdeft للوصول إلى الاختصارات.</item>
+        <item>شارك صورة مع Snapdeft لإزالة خلفيتها بلمسة واحدة.</item>
         <item>خيار «أقل من 16 ميغابايت» يجعل الفيديو مناسبًا لواتساب.</item>
         <item>أضف ملاحظات إلى الرموز الممسوحة لتجدها لاحقًا بسهولة.</item>
         <item>اختر أي لون تحبه من المزيد › المظهر.</item>
@@ -91,7 +91,7 @@
     <string name="filter_codes">الرموز</string>
     <string name="library_search_hint">ابحث في الملفات والملاحظات</string>
     <string name="library_empty_title">لا شيء هنا بعد</string>
-    <string name="library_empty_body">كل ما تحفظه عبر Deftly يظهر هنا، على هذا الجهاز فقط.</string>
+    <string name="library_empty_body">كل ما تحفظه عبر Snapdeft يظهر هنا، على هذا الجهاز فقط.</string>
     <string name="library_no_results">لا نتائج لـ «%1$s»</string>
     <string name="library_note_title">ملاحظة</string>
     <string name="library_note_hint">أضف ملاحظة</string>
@@ -101,7 +101,7 @@
     <string name="library_delete_code_body">ستتم إزالة هذا الرمز من السجل.</string>
     <string name="library_deleted">تم الحذف</string>
     <string name="library_removed_kept">أُزيل من المكتبة. يبقى الملف نفسه في %1$s.</string>
-    <string name="library_missing">نُقل هذا الملف أو حُذف خارج Deftly.</string>
+    <string name="library_missing">نُقل هذا الملف أو حُذف خارج Snapdeft.</string>
     <string name="library_location">محفوظ في %1$s</string>
     <string name="library_codes_empty">تظهر هنا الرموز التي تمسحها أو تنشئها.</string>
     <string name="library_chat_pdf">تحدّث مع ملف PDF</string>
@@ -131,9 +131,9 @@
     <string name="account_current_password">كلمة المرور الحالية</string>
     <string name="account_new_password">كلمة المرور الجديدة</string>
     <string name="account_delete">حذف الحساب</string>
-    <string name="account_delete_desc">احذف حسابك في Deftly نهائيًا</string>
+    <string name="account_delete_desc">احذف حسابك في Snapdeft نهائيًا</string>
     <string name="account_delete_title">حذف حسابك؟</string>
-    <string name="account_delete_body">سيؤدي هذا إلى حذف حسابك في Deftly وسجل استخدام الذكاء الاصطناعي وتسجيلات الإشعارات نهائيًا. لن تُمس الملفات على هذا الجهاز. لا يمكن التراجع عن ذلك.</string>
+    <string name="account_delete_body">سيؤدي هذا إلى حذف حسابك في Snapdeft وسجل استخدام الذكاء الاصطناعي وتسجيلات الإشعارات نهائيًا. لن تُمس الملفات على هذا الجهاز. لا يمكن التراجع عن ذلك.</string>
     <string name="account_delete_type">اكتب DELETE للتأكيد</string>
     <string name="account_deleting">جارٍ الحذف…</string>
     <string name="account_deleted">تم حذف حسابك</string>
@@ -225,49 +225,49 @@
     <string name="storage_title">التخزين</string>
     <string name="storage_default_location">عند حفظ ملف</string>
     <string name="storage_ask">اسأل في كل مرة</string>
-    <string name="storage_ask_desc">اختر Deftly أو المعرض/التنزيلات أو أي مجلد</string>
-    <string name="storage_app">الاحتفاظ في Deftly</string>
+    <string name="storage_ask_desc">اختر Snapdeft أو المعرض/التنزيلات أو أي مجلد</string>
+    <string name="storage_app">الاحتفاظ في Snapdeft</string>
     <string name="storage_app_desc">تخزين خاص بالتطبيق، يظهر في المكتبة</string>
     <string name="storage_shared">المعرض والتنزيلات</string>
-    <string name="storage_shared_desc">الصور أو الأفلام أو الموسيقى أو التنزيلات › Deftly</string>
-    <string name="storage_used">المحفوظ في Deftly: %1$s</string>
+    <string name="storage_shared_desc">الصور أو الأفلام أو الموسيقى أو التنزيلات › Snapdeft</string>
+    <string name="storage_used">المحفوظ في Snapdeft: %1$s</string>
     <string name="storage_temp">الملفات المؤقتة: %1$s</string>
     <string name="storage_clear_temp">مسح الملفات المؤقتة</string>
     <string name="storage_cleared">تم مسح الملفات المؤقتة</string>
-    <string name="storage_note">لا يرفع Deftly ملفاتك أبدًا. ميزات الذكاء الاصطناعي ترسل فقط ما تحتاجه، وفقط عندما تطلب ذلك.</string>
+    <string name="storage_note">لا يرفع Snapdeft ملفاتك أبدًا. ميزات الذكاء الاصطناعي ترسل فقط ما تحتاجه، وفقط عندما تطلب ذلك.</string>
 
     <string name="settings_haptics">الاهتزاز</string>
     <string name="settings_haptics_desc">اهتزازات خفيفة عند الإجراءات</string>
     <string name="settings_app_lock">قفل التطبيق</string>
     <string name="settings_app_lock_desc">افتح بالبصمة أو الوجه أو قفل الشاشة</string>
     <string name="app_lock_unavailable">عيّن قفل شاشة على هذا الجهاز أولًا</string>
-    <string name="lock_title">Deftly مقفل</string>
+    <string name="lock_title">Snapdeft مقفل</string>
     <string name="lock_unlock">فتح القفل</string>
-    <string name="lock_prompt_title">فتح Deftly</string>
+    <string name="lock_prompt_title">فتح Snapdeft</string>
     <string name="lock_prompt_subtitle">أكّد هويتك</string>
     <string name="settings_notifications">الإشعارات</string>
     <string name="notif_tasks">اكتمال المهام</string>
     <string name="notif_tasks_desc">عند انتهاء الضغط أو التصدير أو التفريغ النصي</string>
     <string name="notif_announcements">الأخبار والنصائح</string>
-    <string name="notif_announcements_desc">إعلانات متفرقة من Deftly (تحتاج حسابًا)</string>
-    <string name="notif_permission_off">الإشعارات متوقفة لـ Deftly</string>
+    <string name="notif_announcements_desc">إعلانات متفرقة من Snapdeft (تحتاج حسابًا)</string>
+    <string name="notif_permission_off">الإشعارات متوقفة لـ Snapdeft</string>
     <string name="notif_allow">السماح بالإشعارات</string>
     <string name="notif_system">إعدادات إشعارات النظام</string>
     <string name="permission_notifications_title">السماح بالإشعارات؟</string>
-    <string name="permission_notifications_body">يخبرك Deftly عند انتهاء المهام الطويلة مثل الضغط أو التفريغ النصي. بلا إزعاج.</string>
+    <string name="permission_notifications_body">يخبرك Snapdeft عند انتهاء المهام الطويلة مثل الضغط أو التفريغ النصي. بلا إزعاج.</string>
     <string name="settings_language">اللغة</string>
     <string name="language_system">لغة النظام</string>
     <string name="settings_privacy">سياسة الخصوصية</string>
     <string name="settings_terms">الشروط</string>
     <string name="settings_delete_data">حذف كل البيانات على هذا الجهاز</string>
-    <string name="settings_delete_data_desc">السجل والتسجيلات والملفات المحفوظة في Deftly</string>
+    <string name="settings_delete_data_desc">السجل والتسجيلات والملفات المحفوظة في Snapdeft</string>
     <string name="delete_data_title">حذف كل البيانات على هذا الجهاز؟</string>
-    <string name="delete_data_body">سيُزيل هذا مكتبتك وسجل المسح والتسجيلات وكل ملف محفوظ في Deftly، ويعيد ضبط الإعدادات. لن تُمس النسخ المحفوظة في المعرض أو التنزيلات أو المجلدات الأخرى.</string>
-    <string name="delete_data_done">تم حذف كل بيانات Deftly على هذا الجهاز</string>
+    <string name="delete_data_body">سيُزيل هذا مكتبتك وسجل المسح والتسجيلات وكل ملف محفوظ في Snapdeft، ويعيد ضبط الإعدادات. لن تُمس النسخ المحفوظة في المعرض أو التنزيلات أو المجلدات الأخرى.</string>
+    <string name="delete_data_done">تم حذف كل بيانات Snapdeft على هذا الجهاز</string>
     <string name="settings_about">حول</string>
     <string name="about_version">الإصدار %1$s</string>
     <string name="about_licences">تراخيص المصادر المفتوحة</string>
-    <string name="about_privacy_promise">لا يخزّن Deftly ملفاتك على خوادمه أبدًا. ميزات الذكاء الاصطناعي ترسل المحتوى للمعالجة فقط.</string>
+    <string name="about_privacy_promise">لا يخزّن Snapdeft ملفاتك على خوادمه أبدًا. ميزات الذكاء الاصطناعي ترسل المحتوى للمعالجة فقط.</string>
     <string name="about_made_with">صُنع باستخدام Kotlin وJetpack Compose وMaterial 3.</string>
     <string name="settings_profile">بياناتي</string>
     <string name="settings_profile_desc">تُستخدم لتعبئة نماذج PDF تلقائيًا. تبقى على هذا الجهاز.</string>
@@ -282,7 +282,7 @@
     <string name="profile_company">الشركة</string>
     <string name="profile_job_title">المسمى الوظيفي</string>
     <string name="profile_saved">حُفظ على هذا الجهاز</string>
-    <string name="profile_note">لا تُرسل إلى Deftly إلا عندما تضغط «تعبئة تلقائية» في نموذج PDF، ولا تُخزَّن أبدًا.</string>
+    <string name="profile_note">لا تُرسل إلى Snapdeft إلا عندما تضغط «تعبئة تلقائية» في نموذج PDF، ولا تُخزَّن أبدًا.</string>
 
     <string name="error_network">أنت غير متصل تحقّق من الاتصال وحاول مجددًا.</string>
     <string name="error_sign_in_again">يرجى تسجيل الدخول مجددًا.</string>
@@ -299,23 +299,23 @@
     <string name="error_tool_disabled">هذه الأداة متوقفة حاليًا.</string>
     <string name="error_email_not_verified">وثّق بريدك الإلكتروني لاستخدام ميزات الذكاء الاصطناعي.</string>
     <string name="error_provider">حدثت مشكلة في خدمة الذكاء الاصطناعي. حاول مجددًا.</string>
-    <string name="error_maintenance">Deftly قيد الصيانة. حاول قريبًا.</string>
+    <string name="error_maintenance">Snapdeft قيد الصيانة. حاول قريبًا.</string>
     <string name="error_unavailable">هذه الميزة غير متاحة حاليًا.</string>
     <string name="error_generic">حدث خطأ ما حاول مجددًا.</string>
     <string name="error_too_big_for_device">هذا الملف أكبر من أن يُعالج على هذا الجهاز.</string>
     <string name="error_no_app_to_open">لا يوجد تطبيق يمكنه فتح هذا الملف.</string>
     <string name="error_cant_read_file">تعذّر فتح هذا الملف.</string>
 
-    <string name="permission_open_settings_body">تم إيقاف الإذن. يمكنك السماح به من الإعدادات › التطبيقات › Deftly › الأذونات.</string>
+    <string name="permission_open_settings_body">تم إيقاف الإذن. يمكنك السماح به من الإعدادات › التطبيقات › Snapdeft › الأذونات.</string>
     <string name="permission_storage_title">السماح بالحفظ في مجلداتك؟</string>
     <string name="permission_storage_body">يحتاج Android 9 والأقدم إلى إذن التخزين لحفظ النسخ في الصور أو الأفلام أو التنزيلات.</string>
     <string name="permission_camera_title">السماح باستخدام الكاميرا؟</string>
-    <string name="permission_camera_body">يستخدم Deftly الكاميرا لمسح الرموز مباشرة. لا يُسجَّل أو يُرفع أي شيء.</string>
+    <string name="permission_camera_body">يستخدم Snapdeft الكاميرا لمسح الرموز مباشرة. لا يُسجَّل أو يُرفع أي شيء.</string>
     <string name="permission_mic_title">السماح باستخدام الميكروفون؟</string>
-    <string name="permission_mic_body">يحتاج Deftly الميكروفون للتسجيل. تبقى التسجيلات على هذا الجهاز ما لم تختر تفريغها نصيًا.</string>
+    <string name="permission_mic_body">يحتاج Snapdeft الميكروفون للتسجيل. تبقى التسجيلات على هذا الجهاز ما لم تختر تفريغها نصيًا.</string>
 
     <string name="save_to_title">حفظ في…</string>
-    <string name="save_keep_in_app">الاحتفاظ في Deftly</string>
+    <string name="save_keep_in_app">الاحتفاظ في Snapdeft</string>
     <string name="save_keep_in_app_desc">خاص بهذا التطبيق · يظهر في المكتبة</string>
     <string name="save_shared">حفظ في %1$s</string>
     <string name="save_shared_desc">يظهر في المعرض والملفات والتطبيقات الأخرى</string>
@@ -342,40 +342,40 @@
         <item quantity="other">%1$d ملف · %2$s</item>
     </plurals>
     <string name="size_saved_percent">−%1$d٪</string>
-    <string name="location_app_storage">Deftly (هذا الجهاز)</string>
-    <string name="location_pictures">الصور › Deftly</string>
-    <string name="location_movies">الأفلام › Deftly</string>
-    <string name="location_music">الموسيقى › Deftly</string>
-    <string name="location_downloads">التنزيلات › Deftly</string>
+    <string name="location_app_storage">Snapdeft (هذا الجهاز)</string>
+    <string name="location_pictures">الصور › Snapdeft</string>
+    <string name="location_movies">الأفلام › Snapdeft</string>
+    <string name="location_music">الموسيقى › Snapdeft</string>
+    <string name="location_downloads">التنزيلات › Snapdeft</string>
     <string name="location_custom">مجلدك (%1$s)</string>
     <string name="location_provider_device">هذا الجهاز</string>
     <string name="location_provider_downloads">التنزيلات</string>
 
     <string name="channel_announcements">الأخبار والنصائح</string>
-    <string name="channel_announcements_desc">إعلانات من Deftly</string>
+    <string name="channel_announcements_desc">إعلانات من Snapdeft</string>
     <string name="channel_tasks">المهام</string>
     <string name="channel_tasks_desc">التقدم والمهام المكتملة</string>
 
     <string name="onb_1_title">أدوات يومية، بإتقان.</string>
     <string name="onb_1_body">امسح، اضغط، حوّل، سجّل، واقصص. ست أدوات في تطبيق هادئ واحد.</string>
     <string name="onb_2_title">ملفاتك تبقى لك.</string>
-    <string name="onb_2_body">كل شيء يعمل على هذا الجهاز. لا يحتفظ Deftly بملفاتك على أي خادم.</string>
+    <string name="onb_2_body">كل شيء يعمل على هذا الجهاز. لا يحتفظ Snapdeft بملفاتك على أي خادم.</string>
     <string name="onb_3_title">اجعله لك.</string>
     <string name="onb_3_body">ميزات الذكاء الاصطناعي تستخدم أرصدة الذكاء الاصطناعي (5 مجانًا يوميًا). كل شيء آخر مجاني دائمًا.</string>
     <string name="onb_get_started">ابدأ</string>
     <string name="onb_sign_in">لدي حساب</string>
     <string name="onb_page">الصفحة %1$d من %2$d</string>
 
-    <string name="share_title">إرسال إلى Deftly</string>
+    <string name="share_title">إرسال إلى Snapdeft</string>
     <plurals name="share_subtitle">
-        <item quantity="zero">%d ملف. ماذا يفعل Deftly؟</item>
-        <item quantity="one">ملف واحد. ماذا يفعل Deftly؟</item>
-        <item quantity="two">ملفان. ماذا يفعل Deftly؟</item>
-        <item quantity="few">%d ملفات. ماذا يفعل Deftly؟</item>
-        <item quantity="many">%d ملفًا. ماذا يفعل Deftly؟</item>
-        <item quantity="other">%d ملف. ماذا يفعل Deftly؟</item>
+        <item quantity="zero">%d ملف. ماذا يفعل Snapdeft؟</item>
+        <item quantity="one">ملف واحد. ماذا يفعل Snapdeft؟</item>
+        <item quantity="two">ملفان. ماذا يفعل Snapdeft؟</item>
+        <item quantity="few">%d ملفات. ماذا يفعل Snapdeft؟</item>
+        <item quantity="many">%d ملفًا. ماذا يفعل Snapdeft؟</item>
+        <item quantity="other">%d ملف. ماذا يفعل Snapdeft؟</item>
     </plurals>
-    <string name="share_unsupported">لا يستطيع Deftly التعامل مع هذا النوع من الملفات.</string>
+    <string name="share_unsupported">لا يستطيع Snapdeft التعامل مع هذا النوع من الملفات.</string>
     <string name="share_make_pdf">إنشاء PDF</string>
     <string name="share_remove_bg">إزالة الخلفية</string>
     <string name="share_compress">ضغط</string>
@@ -386,7 +386,7 @@
 
     <string name="widget_quick_scan_name">مسح سريع</string>
     <string name="widget_quick_scan_desc">امسح مستندًا أو رمز QR</string>
-    <string name="widget_tools_name">أدوات Deftly</string>
+    <string name="widget_tools_name">أدوات Snapdeft</string>
     <string name="widget_tools_desc">الأدوات الست على بُعد لمسة</string>
     <string name="widget_scan">مسح</string>
     <string name="widget_qr">QR</string>
@@ -399,8 +399,8 @@
     <string name="shortcut_compress">ضغط</string>
     <string name="shortcut_compress_long">اضغط فيديو أو صورة</string>
 
-    <string name="banner_maintenance">Deftly قيد الصيانة. قد لا تتوفر ميزات الذكاء الاصطناعي.</string>
-    <string name="banner_update">يتوفر إصدار أحدث من Deftly.</string>
+    <string name="banner_maintenance">Snapdeft قيد الصيانة. قد لا تتوفر ميزات الذكاء الاصطناعي.</string>
+    <string name="banner_update">يتوفر إصدار أحدث من Snapdeft.</string>
     <string name="action_learn_more">اعرف المزيد</string>
     <string name="ai_badge_cd">يستخدم الذكاء الاصطناعي</string>
     <string name="credits_label">أرصدة الذكاء الاصطناعي</string>
@@ -433,13 +433,13 @@
     <string name="plan_feature_all_tools">كل الأدوات، بلا حدود على الجهاز</string>
     <string name="permissions_title">الأذونات</string>
     <string name="permissions_row_desc">الكاميرا والميكروفون والصور والإشعارات</string>
-    <string name="perm_intro">لا يطلب Deftly أي إذن إلا عندما تحتاجه أداة، ويشرح السبب أولًا.</string>
+    <string name="perm_intro">لا يطلب Snapdeft أي إذن إلا عندما تحتاجه أداة، ويشرح السبب أولًا.</string>
     <string name="perm_camera">الكاميرا</string>
     <string name="perm_camera_reason">لمسح المستندات ورموز QR والباركود.</string>
     <string name="perm_mic">الميكروفون</string>
     <string name="perm_mic_reason">لتسجيل الملاحظات الصوتية والاجتماعات.</string>
     <string name="perm_photos">الصور</string>
-    <string name="perm_photos_reason">تختار الصور عبر منتقي الصور الخاص في Android، فلا يرى Deftly بقية صورك.</string>
+    <string name="perm_photos_reason">تختار الصور عبر منتقي الصور الخاص في Android، فلا يرى Snapdeft بقية صورك.</string>
     <string name="perm_notifications">الإشعارات</string>
     <string name="perm_notifications_reason">لعرض تقدّم المهام الطويلة وبعض الإعلانات.</string>
     <string name="perm_granted">مسموح</string>
@@ -449,7 +449,7 @@
     <string name="about_emoji_credit">الرموز التعبيرية ثلاثية الأبعاد: Fluent Emoji من Microsoft، بترخيص MIT.</string>
     <string name="about_oss_credit">مبني أيضًا باستخدام AndroidX وJetpack Compose وFirebase وML Kit وCameraX وMedia3 وOkHttp وZXing وPdfBox-Android.</string>
     <string name="appearance_colour_sign_in">سجّل الدخول لاختيار لون التطبيق</string>
-    <string name="auth_error_no_passkey">لا يوجد مفتاح مرور لـ Deftly على هذا الجهاز بعد سجّل الدخول بطريقة أخرى ثم أضف مفتاحًا من المزيد ← مفاتيح المرور.</string>
+    <string name="auth_error_no_passkey">لا يوجد مفتاح مرور لـ Snapdeft على هذا الجهاز بعد سجّل الدخول بطريقة أخرى ثم أضف مفتاحًا من المزيد ← مفاتيح المرور.</string>
     <string name="auth_continue_passkey">تسجيل الدخول بمفتاح مرور</string>
     <string name="passkeys_title">مفاتيح المرور</string>
     <string name="passkeys_desc">سجّل الدخول ببصمتك أو وجهك بدون كلمة مرور</string>

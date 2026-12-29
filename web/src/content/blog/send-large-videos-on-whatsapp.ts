@@ -57,9 +57,9 @@ Three levers decide the final size:
 
 > If a long video has to fit under 16 MB, trim it first. Squeezing several minutes into that space forces the bitrate so low that no encoder can make it look good.
 
-## How to do it with Deftly
+## How to do it with Snapdeft
 
-Deftly's [Compressor](/tools/compressor) has a **Fit under 16 MB (WhatsApp)** preset that does the arithmetic for you. It works out a bitrate that keeps the file just under the limit (with a small safety margin), and it runs on your device in the browser, so your videos are never stored on Deftly's servers. It's free, like most of Deftly's tools, with optional AI ✦ features elsewhere for the jobs that need them.
+Snapdeft's [Compressor](/tools/compressor) has a **Fit under 16 MB (WhatsApp)** preset that does the arithmetic for you. It works out a bitrate that keeps the file just under the limit (with a small safety margin), and it runs on your device in the browser, so your videos are never stored on Snapdeft's servers. It's free, like most of Snapdeft's tools, with optional AI ✦ features elsewhere for the jobs that need them.
 
 1. Trim the clip first if it's long — your phone's built-in editor is fine for this.
 2. Open the [Compressor](/tools/compressor) and drop in one video or several; it handles a batch queue.

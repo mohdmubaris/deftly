@@ -34,7 +34,7 @@ It is less helpful if you need to **share** the photos. Installing a codec on yo
 
 ## Option 2: Convert HEIC to JPG in your browser
 
-Converting gives you files that open everywhere: every version of Windows, every browser, office software, and upload forms that only accept JPG or PNG. Deftly's [Image Converter](/tools/image-converter) runs in the browser, so you do not need to install anything on the PC, and the photos are processed on your device rather than uploaded and stored on a server.
+Converting gives you files that open everywhere: every version of Windows, every browser, office software, and upload forms that only accept JPG or PNG. Snapdeft's [Image Converter](/tools/image-converter) runs in the browser, so you do not need to install anything on the PC, and the photos are processed on your device rather than uploaded and stored on a server.
 
 1. Open the [HEIC to JPG converter](/convert/heic-to-jpg) in any modern browser.
 2. Drop in one photo or a whole folder's worth.
@@ -43,7 +43,7 @@ Converting gives you files that open everywhere: every version of Windows, every
 5. Optionally resize, for example to a maximum of 1,920 pixels for screens.
 6. Download the converted files.
 
-If a photo has a transparent area or you want lossless output for editing, the [HEIC to PNG converter](/convert/heic-to-png) is the alternative, at the cost of much larger files. The converter is free, as are most Deftly tools; the optional AI ✦ features elsewhere in the app are not needed here.
+If a photo has a transparent area or you want lossless output for editing, the [HEIC to PNG converter](/convert/heic-to-png) is the alternative, at the cost of much larger files. The converter is free, as are most Snapdeft tools; the optional AI ✦ features elsewhere in the app are not needed here.
 
 > Converted JPGs are usually larger than the HEIC originals. That is expected, because JPG compression is less efficient. Lower the quality slightly or resize if file size matters.
 
@@ -93,7 +93,7 @@ Windows cannot always open HEIC files because the underlying HEVC compression ne
     },
     {
       q: "Can I convert HEIC to JPG on Windows without installing software?",
-      a: "Yes. A browser-based converter such as Deftly's Image Converter works in any modern browser, processes the photos on your device, and lets you download JPGs that open everywhere.",
+      a: "Yes. A browser-based converter such as Snapdeft's Image Converter works in any modern browser, processes the photos on your device, and lets you download JPGs that open everywhere.",
     },
   ],
 };

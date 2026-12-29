@@ -82,8 +82,8 @@ export function MakePdf() {
       const { PDFDocument } = await loadPdfLib();
       const pdf = await PDFDocument.create();
       pdf.setTitle(name.trim() || "Scan");
-      pdf.setProducer("Deftly");
-      pdf.setCreator("Deftly");
+      pdf.setProducer("Snapdeft");
+      pdf.setCreator("Snapdeft");
       const skipped: string[] = [];
       for (let i = 0; i < usable.length; i++) {
         const it = usable[i];
@@ -157,7 +157,7 @@ export function MakePdf() {
           >
             <div className="relative grid aspect-[3/4] place-items-center overflow-hidden bg-surface-2 p-2">
               {it.broken ? (
-                <p className="px-2 text-center text-xs text-ink-2">This browser can&apos;t open this image (HEIC opens in Safari or the Deftly app).</p>
+                <p className="px-2 text-center text-xs text-ink-2">This browser can&apos;t open this image (HEIC opens in Safari or the Snapdeft app).</p>
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element -- local object URL preview
                 <img

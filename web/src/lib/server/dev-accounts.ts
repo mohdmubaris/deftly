@@ -5,7 +5,7 @@ import path from "node:path";
 import { env } from "./env";
 
 /**
- * Local-development accounts, used only when Firebase isn't configured and DEFTLY_DEV_AUTH=1
+ * Local-development accounts, used only when Firebase isn't configured and SNAPDEFT_DEV_AUTH=1
  * (never in production — env.devAuth is false there). Behaves like a real sign-in:
  * an account needs a password (scrypt-hashed), and sign-in returns a random session token.
  * Stored in web/.dev-data/ (git-ignored) so a server restart doesn't sign everyone out.
@@ -14,19 +14,19 @@ interface Account { email: string; name: string; salt: string; hash: string; cre
 interface Session { email: string; expiresAt: number }
 interface Db { accounts: Record<string, Account>; sessions: Record<string, Session> }
 
-const FILE = path.join(process.cwd(), process.env.DEFTLY_DEV_DATA_DIR ?? ".dev-data", "accounts.json");
+const FILE = path.join(process.cwd(), process.env.SNAPDEFT_DEV_DATA_DIR ?? ".dev-data", "accounts.json");
 const SESSION_MS = 30 * 24 * 3600 * 1000;
-const g = globalThis as unknown as { __deftlyDevDb?: Db };
+const g = globalThis as unknown as { __snapdeftDevDb?: Db };
 
 function db(): Db {
-  if (g.__deftlyDevDb) return g.__deftlyDevDb;
+  if (g.__snapdeftDevDb) return g.__snapdeftDevDb;
   try {
     if (process.env.VITEST) throw new Error("tests stay in memory");
-    g.__deftlyDevDb = JSON.parse(readFileSync(FILE, "utf8")) as Db;
+    g.__snapdeftDevDb = JSON.parse(readFileSync(FILE, "utf8")) as Db;
   } catch {
-    g.__deftlyDevDb = { accounts: {}, sessions: {} };
+    g.__snapdeftDevDb = { accounts: {}, sessions: {} };
   }
-  return g.__deftlyDevDb;
+  return g.__snapdeftDevDb;
 }
 function save() {
   if (process.env.VITEST) return;

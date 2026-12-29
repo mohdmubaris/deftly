@@ -11,6 +11,6 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["src/**/*.test.ts", "test/unit/**/*.test.ts"],
-    env: { NODE_ENV: "test", DEFTLY_DEV_AUTH: "1", SUPER_ADMIN_EMAILS: "owner@example.com" },
+    env: { NODE_ENV: "test", SNAPDEFT_DEV_AUTH: "1", SUPER_ADMIN_EMAILS: "owner@example.com" },
   },
 });

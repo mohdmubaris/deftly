@@ -9,7 +9,7 @@ import { ReminderEngine } from "./reminder-engine";
 import { Sheet } from "./sheet";
 
 /** Event that opens the quick-note sheet from anywhere (e.g. the ⌘K command palette). */
-export const QUICK_NOTE_EVENT = "deftly:quick-note";
+export const QUICK_NOTE_EVENT = "snapdeft:quick-note";
 export const openQuickNote = () => window.dispatchEvent(new Event(QUICK_NOTE_EVENT));
 
 /** Site-wide pieces of Notes & To-do: the quick-note sheet and the reminder engine. */

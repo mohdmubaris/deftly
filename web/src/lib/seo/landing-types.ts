@@ -25,7 +25,7 @@ export interface ConvertPair {
   intro: string;
   /** 3–4 concrete reasons people do this conversion. */
   why: string[];
-  /** 3–5 short steps using the Deftly tool. */
+  /** 3–5 short steps using the Snapdeft tool. */
   steps: string[];
   /** One short paragraph about each format. */
   about: { from: string; to: string };

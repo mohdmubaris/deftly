@@ -95,7 +95,7 @@ Putting it together, a routine for each new image might look like this:
 6. Strip metadata
 7. Add width, height and alt text when you place it on the page, and lazy-load it unless it is above the fold
 
-Deftly's image tools are free and unlimited because they run in your browser or on your device, and your files are never stored on Deftly's servers. Some other tools on the site offer optional AI features marked with ✦, but resizing, converting and compressing images doesn't use them. The same tools are available in the iPhone and Android apps if you prepare images on your phone.
+Snapdeft's image tools are free and unlimited because they run in your browser or on your device, and your files are never stored on Snapdeft's servers. Some other tools on the site offer optional AI features marked with ✦, but resizing, converting and compressing images doesn't use them. The same tools are available in the iPhone and Android apps if you prepare images on your phone.
 
 ## Wrapping up
 
@@ -111,7 +111,7 @@ Faster images come down to a short list: right dimensions, a modern format, a qu
     },
     {
       q: "Does compressing an image remove its EXIF data?",
-      a: "It depends on the tool. Re-encoding an image in the browser typically drops EXIF data, and Deftly's Image Converter has an explicit option to remove location, camera details and dates. Always check if privacy matters, because some tools copy metadata across.",
+      a: "It depends on the tool. Re-encoding an image in the browser typically drops EXIF data, and Snapdeft's Image Converter has an explicit option to remove location, camera details and dates. Always check if privacy matters, because some tools copy metadata across.",
     },
   ],
 };

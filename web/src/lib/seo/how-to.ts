@@ -20,17 +20,17 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     slug: "compress-video-for-whatsapp",
     title: "How to compress a video for WhatsApp (under 16 MB)",
     description:
-      "Shrink a video so it fits WhatsApp's media limit. Pick “Fit under 16 MB” in Deftly's Compressor — it runs in your browser and nothing is uploaded.",
+      "Shrink a video so it fits WhatsApp's media limit. Pick “Fit under 16 MB” in Snapdeft's Compressor — it runs in your browser and nothing is uploaded.",
     h1: "How to compress a video for WhatsApp",
     intro:
-      "WhatsApp only sends fairly small videos as regular media, so long clips from a modern phone often bounce. Deftly's **Compressor** has a “Fit under 16 MB” preset that works out the right quality for you, right in your browser.",
+      "WhatsApp only sends fairly small videos as regular media, so long clips from a modern phone often bounce. Snapdeft's **Compressor** has a “Fit under 16 MB” preset that works out the right quality for you, right in your browser.",
     tool: "compressor",
     emoji: "clamp",
     totalTime: "PT3M",
     needs: ["The video you want to send", "A recent Chrome, Edge or Safari browser"],
     steps: [
       { name: "Open the Compressor", text: "Go to the Compressor and drop in your video. You can add several clips and they'll be processed one after another." },
-      { name: "Pick the WhatsApp preset", text: "Choose “Fit under 16 MB (WhatsApp)” as the target size. Deftly aims a little below the limit so the file isn't rejected." },
+      { name: "Pick the WhatsApp preset", text: "Choose “Fit under 16 MB (WhatsApp)” as the target size. Snapdeft aims a little below the limit so the file isn't rejected." },
       { name: "Compress", text: "Press Compress and wait for the progress bar. Longer and higher-resolution videos take more time because the work happens on your own device." },
       { name: "Save and send", text: "Download the new MP4 (or all files as a .zip), then attach it in WhatsApp as a video." },
     ],
@@ -41,16 +41,16 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
       },
       {
         heading: "Getting the best quality from a small file",
-        body: "- **Trim first.** A shorter clip leaves more of the 16 MB budget for picture quality, so cut the parts you don't need before compressing.\n- **Very long videos will look soft.** Squeezing ten minutes into 16 MB means low detail; split it into parts or send it as a document instead.\n- **Already small?** If the video is under the target, Deftly keeps your original rather than making it worse.\n\n> If your browser can't read the video (often iPhone HEVC clips on Firefox or older Windows), try Chrome, Edge or Safari, or the Deftly app.",
+        body: "- **Trim first.** A shorter clip leaves more of the 16 MB budget for picture quality, so cut the parts you don't need before compressing.\n- **Very long videos will look soft.** Squeezing ten minutes into 16 MB means low detail; split it into parts or send it as a document instead.\n- **Already small?** If the video is under the target, Snapdeft keeps your original rather than making it worse.\n\n> If your browser can't read the video (often iPhone HEVC clips on Firefox or older Windows), try Chrome, Edge or Safari, or the Snapdeft app.",
       },
       {
         heading: "Your video stays on your device",
-        body: "Compression runs entirely in your browser. The video is never uploaded and never stored on Deftly's servers, which matters for family clips and work recordings alike. The trade-off is speed: a fast laptop finishes much sooner than an older phone, and keeping the tab open in the foreground helps. If you need to compress many clips regularly, the Deftly app does the same job on your phone. Because nothing is uploaded, you also don't need a fast connection or an account to compress a clip. Read more about [why on-device processing keeps files private](/blog/keep-your-files-private-on-device-processing).",
+        body: "Compression runs entirely in your browser. The video is never uploaded and never stored on Snapdeft's servers, which matters for family clips and work recordings alike. The trade-off is speed: a fast laptop finishes much sooner than an older phone, and keeping the tab open in the foreground helps. If you need to compress many clips regularly, the Snapdeft app does the same job on your phone. Because nothing is uploaded, you also don't need a fast connection or an account to compress a clip. Read more about [why on-device processing keeps files private](/blog/keep-your-files-private-on-device-processing).",
       },
     ],
     faqs: [
       { q: "Will compressing change the format of my video?", a: "Yes. The result is saved as an MP4, which plays in WhatsApp and on almost every phone and computer." },
-      { q: "Why did my video lose its sound?", a: "A few browsers can compress the picture but can't encode audio. Deftly tells you when that happens; trying a recent Chrome, Edge or Safari usually fixes it." },
+      { q: "Why did my video lose its sound?", a: "A few browsers can compress the picture but can't encode audio. Snapdeft tells you when that happens; trying a recent Chrome, Edge or Safari usually fixes it." },
       { q: "Can I compress several videos at once?", a: "Yes. Add as many as you like and they're compressed one after another. When they're done you can download each file or everything as a .zip." },
     ],
     relatedGuides: ["compress-images-for-email", "reduce-pdf-size", "record-meeting-notes"],
@@ -60,10 +60,10 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     slug: "reduce-pdf-size",
     title: "How to reduce PDF file size for email and uploads",
     description:
-      "Make a large PDF small enough for email or an upload form. Set a target size in Deftly's Compressor and the PDF is shrunk in your browser, never uploaded.",
+      "Make a large PDF small enough for email or an upload form. Set a target size in Snapdeft's Compressor and the PDF is shrunk in your browser, never uploaded.",
     h1: "How to reduce the size of a PDF",
     intro:
-      "Scanned contracts and photo-heavy PDFs can easily be too big for an email or a portal upload. Deftly's **Compressor** rebuilds the PDF to fit a size you choose, without sending it anywhere.",
+      "Scanned contracts and photo-heavy PDFs can easily be too big for an email or a portal upload. Snapdeft's **Compressor** rebuilds the PDF to fit a size you choose, without sending it anywhere.",
     tool: "compressor",
     emoji: "clamp",
     totalTime: "PT2M",
@@ -77,15 +77,15 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     sections: [
       {
         heading: "How the compression works (and its one trade-off)",
-        body: "Deftly redraws every page as a JPEG image and rebuilds the PDF, keeping each page's size and orientation. That works extremely well for scans, photographed receipts and image-heavy brochures, which is where most PDF bloat comes from.\n\nThe trade-off: **text in the compressed copy is no longer selectable or searchable**, because each page becomes a picture. Keep your original if you'll need to copy text later, or run the compressed copy through [Read text](/tools/pdf-scanner) to pull the words back out. For the background, read [PDF compression explained](/blog/pdf-compression-explained).",
+        body: "Snapdeft redraws every page as a JPEG image and rebuilds the PDF, keeping each page's size and orientation. That works extremely well for scans, photographed receipts and image-heavy brochures, which is where most PDF bloat comes from.\n\nThe trade-off: **text in the compressed copy is no longer selectable or searchable**, because each page becomes a picture. Keep your original if you'll need to copy text later, or run the compressed copy through [Read text](/tools/pdf-scanner) to pull the words back out. For the background, read [PDF compression explained](/blog/pdf-compression-explained).",
       },
       {
         heading: "Picking the right target size",
-        body: "- **Upload portals** often state a limit such as 2 MB or 5 MB per file. Use *Custom size* and enter that number; Deftly aims slightly below it.\n- **Email:** Gmail allows attachments up to 25 MB in total per message at the time of writing, and other providers are often lower, so choose a target well under the limit if you're attaching several files.\n- **Long documents** spread the budget across every page, so a 100-page PDF squeezed to 1 MB will look rough. Split it or choose a bigger target.\n\n> Already small enough? Deftly keeps your original instead of making it worse.",
+        body: "- **Upload portals** often state a limit such as 2 MB or 5 MB per file. Use *Custom size* and enter that number; Snapdeft aims slightly below it.\n- **Email:** Gmail allows attachments up to 25 MB in total per message at the time of writing, and other providers are often lower, so choose a target well under the limit if you're attaching several files.\n- **Long documents** spread the budget across every page, so a 100-page PDF squeezed to 1 MB will look rough. Split it or choose a bigger target.\n\n> Already small enough? Snapdeft keeps your original instead of making it worse.",
       },
     ],
     faqs: [
-      { q: "Is my PDF uploaded to compress it?", a: "No. The PDF is opened and rebuilt inside your browser. It never leaves your device and is never stored on Deftly's servers." },
+      { q: "Is my PDF uploaded to compress it?", a: "No. The PDF is opened and rebuilt inside your browser. It never leaves your device and is never stored on Snapdeft's servers." },
       { q: "Why can't I select text after compressing?", a: "Each page is saved as an image to make the file smaller. Keep the original for copying text, or use Read text in Scan & PDF to extract it." },
       { q: "Can I compress a password-protected PDF?", a: "Only if your browser can open it. Remove the password in the app that created it first, then compress the unlocked copy." },
     ],
@@ -96,10 +96,10 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     slug: "scan-documents-with-phone",
     title: "How to scan documents with your phone into a PDF",
     description:
-      "Use your phone's camera to scan paper documents into one tidy PDF. Snap each page in Deftly, reorder and rotate, then save — free and on your device.",
+      "Use your phone's camera to scan paper documents into one tidy PDF. Snap each page in Snapdeft, reorder and rotate, then save — free and on your device.",
     h1: "How to scan documents with your phone",
     intro:
-      "You don't need a scanner to send a signed form or a stack of receipts. Deftly's **Scan & PDF** tool lets you photograph each page with your phone camera and turns them into a single PDF in your browser.",
+      "You don't need a scanner to send a signed form or a stack of receipts. Snapdeft's **Scan & PDF** tool lets you photograph each page with your phone camera and turns them into a single PDF in your browser.",
     tool: "pdf-scanner",
     emoji: "page",
     totalTime: "PT3M",
@@ -118,11 +118,11 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
       },
       {
         heading: "After scanning: make it searchable, smaller or signed",
-        body: "A phone scan is a set of photos inside a PDF, so the text isn't searchable yet. Use the **Read text** tab to pull out the words on your device, or the optional *Enhanced AI OCR* (AI ✦) for handwriting and tables.\n\nIf the file is too big for an email or upload form, the [Compressor](/tools/compressor) can shrink it to a target size. Need to sign it? The **Sign** tab lets you draw or type your signature and place it on the page. All of the free steps run on your device: your scans never leave it and are never stored on Deftly's servers.",
+        body: "A phone scan is a set of photos inside a PDF, so the text isn't searchable yet. Use the **Read text** tab to pull out the words on your device, or the optional *Enhanced AI OCR* (AI ✦) for handwriting and tables.\n\nIf the file is too big for an email or upload form, the [Compressor](/tools/compressor) can shrink it to a target size. Need to sign it? The **Sign** tab lets you draw or type your signature and place it on the page. All of the free steps run on your device: your scans never leave it and are never stored on Snapdeft's servers.",
       },
     ],
     faqs: [
-      { q: "Does Deftly straighten or crop my photos automatically?", a: "No. Pages are used as photographed, so frame the paper carefully. You can rotate pages and choose margins and page size before building the PDF." },
+      { q: "Does Snapdeft straighten or crop my photos automatically?", a: "No. Pages are used as photographed, so frame the paper carefully. You can rotate pages and choose margins and page size before building the PDF." },
       { q: "Can I add photos I already took?", a: "Yes. Instead of the camera, choose Add photos or images and pick JPG, PNG, WebP or HEIC files from your gallery." },
       { q: "Is there a page limit?", a: "There's no fixed limit; very long scans just depend on your phone's memory. For big documents, scan in sections and merge the PDFs afterward." },
     ],
@@ -133,10 +133,10 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     slug: "sign-a-pdf-online",
     title: "How to sign a PDF online without printing it",
     description:
-      "Add your signature to a PDF without printing or scanning. Draw, type or photograph it in Deftly's PDF Studio, place it on the page and download it.",
+      "Add your signature to a PDF without printing or scanning. Draw, type or photograph it in Snapdeft's PDF Studio, place it on the page and download it.",
     h1: "How to sign a PDF online",
     intro:
-      "Printing a form just to sign it and scan it back is slow. In Deftly's **PDF Studio** you can draw, type or upload your signature, drop it where it belongs and share the signed PDF — all inside your browser.",
+      "Printing a form just to sign it and scan it back is slow. In Snapdeft's **PDF Studio** you can draw, type or upload your signature, drop it where it belongs and share the signed PDF — all inside your browser.",
     tool: "pdf-editor",
     emoji: "memo",
     totalTime: "PT2M",
@@ -155,7 +155,7 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
       },
       {
         heading: "Keeping your signature private",
-        body: "Your PDF and signature are handled entirely in your browser. They never leave your device and are never stored on Deftly's servers. If you switch on *Remember on this device*, the signature is saved only in this browser so you can reuse it next time; turn it off on a shared or public computer.\n\n> Prefer a quick one-off? The **Sign** tab in [Scan & PDF](/tools/pdf-scanner) also lets you draw or type a signature, tap where it goes and download the signed copy.",
+        body: "Your PDF and signature are handled entirely in your browser. They never leave your device and are never stored on Snapdeft's servers. If you switch on *Remember on this device*, the signature is saved only in this browser so you can reuse it next time; turn it off on a shared or public computer.\n\n> Prefer a quick one-off? The **Sign** tab in [Scan & PDF](/tools/pdf-scanner) also lets you draw or type a signature, tap where it goes and download the signed copy.",
       },
     ],
     faqs: [
@@ -170,10 +170,10 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     slug: "remove-background-from-photo",
     title: "How to remove the background from a photo for free",
     description:
-      "Cut out a person, pet or object and get a transparent PNG. Deftly's free Background Remover runs on your device, with an optional HD cutout using AI.",
+      "Cut out a person, pet or object and get a transparent PNG. Snapdeft's free Background Remover runs on your device, with an optional HD cutout using AI.",
     h1: "How to remove the background from a photo",
     intro:
-      "Whether it's a profile picture, a sticker or a slide, a clean cut-out makes the subject stand out. Deftly's **Background Remover** finds the subject automatically and lets you save it transparent or on a new backdrop.",
+      "Whether it's a profile picture, a sticker or a slide, a clean cut-out makes the subject stand out. Snapdeft's **Background Remover** finds the subject automatically and lets you save it transparent or on a new backdrop.",
     tool: "background-remover",
     emoji: "scissors",
     totalTime: "PT1M",
@@ -188,7 +188,7 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     sections: [
       {
         heading: "Free on-device removal vs. HD cutout",
-        body: "The free option runs a model directly in your browser. Photos never leave your device and are never stored on Deftly's servers, and it's unlimited. You can choose **Best quality** for any subject, **People** for portraits with fine hair, or **Fast** for older phones. The first run downloads the model once.\n\n**HD cutout (AI ✦)** uses AI credits — you get a few free each day when signed in. Only the photo you choose is sent to an AI provider when you press Remove background, and it isn't stored by Deftly. It's worth it for tricky edges like fur, glass or busy backgrounds.",
+        body: "The free option runs a model directly in your browser. Photos never leave your device and are never stored on Snapdeft's servers, and it's unlimited. You can choose **Best quality** for any subject, **People** for portraits with fine hair, or **Fast** for older phones. The first run downloads the model once.\n\n**HD cutout (AI ✦)** uses AI credits — you get a few free each day when signed in. Only the photo you choose is sent to an AI provider when you press Remove background, and it isn't stored by Snapdeft. It's worth it for tricky edges like fur, glass or busy backgrounds.",
       },
       {
         heading: "Getting a clean cut-out",
@@ -207,10 +207,10 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     slug: "make-product-photos-white-background",
     title: "How to make product photos with a white background",
     description:
-      "Turn phone snaps into clean, square product photos on white with a soft shadow. Deftly's One-tap product shot is free, batch-friendly and on-device.",
+      "Turn phone snaps into clean, square product photos on white with a soft shadow. Snapdeft's One-tap product shot is free, batch-friendly and on-device.",
     h1: "How to make product photos with a white background",
     intro:
-      "Marketplaces and online shops look more trustworthy when every product sits on the same clean backdrop. Deftly's **One-tap product shot** cuts out the item, centers it on white with a soft shadow and sizes it for listings.",
+      "Marketplaces and online shops look more trustworthy when every product sits on the same clean backdrop. Snapdeft's **One-tap product shot** cuts out the item, centers it on white with a soft shadow and sizes it for listings.",
     tool: "background-remover",
     emoji: "sparkles",
     totalTime: "PT5M",
@@ -225,11 +225,11 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     sections: [
       {
         heading: "Shoot for an easy cut-out",
-        body: "The cleaner the original, the cleaner the result. Place the product on a plain surface that contrasts with it, shoot near a window for soft light, and fill most of the frame. Avoid strong shadows from overhead lights; Deftly adds its own subtle contact shadow so the item doesn't look like it's floating.\n\nShiny, transparent or very fluffy products are the hardest. For those, the **HD cutout (AI ✦)** option, which uses AI credits, usually gives crisper edges. More ideas in [product photo background removal tips](/blog/product-photo-background-removal-tips).",
+        body: "The cleaner the original, the cleaner the result. Place the product on a plain surface that contrasts with it, shoot near a window for soft light, and fill most of the frame. Avoid strong shadows from overhead lights; Snapdeft adds its own subtle contact shadow so the item doesn't look like it's floating.\n\nShiny, transparent or very fluffy products are the hardest. For those, the **HD cutout (AI ✦)** option, which uses AI credits, usually gives crisper edges. More ideas in [product photo background removal tips](/blog/product-photo-background-removal-tips).",
       },
       {
         heading: "Marketplace image rules to check",
-        body: "Many marketplaces prefer a square image with a pure white or neutral background and the product filling most of the frame, and some require a minimum size. The 2000 × 2000 option covers the common zoom requirements, while 1080 px suits social posts. Requirements change and differ by store, so check your marketplace's current seller guidelines.\n\n- Keep the same backdrop and size across your catalog for a consistent shop.\n- Download PNG if you'll edit further, JPG for smaller uploads.\n\nThe free on-device path keeps your product photos private: they never leave your device and are never stored on Deftly's servers.",
+        body: "Many marketplaces prefer a square image with a pure white or neutral background and the product filling most of the frame, and some require a minimum size. The 2000 × 2000 option covers the common zoom requirements, while 1080 px suits social posts. Requirements change and differ by store, so check your marketplace's current seller guidelines.\n\n- Keep the same backdrop and size across your catalog for a consistent shop.\n- Download PNG if you'll edit further, JPG for smaller uploads.\n\nThe free on-device path keeps your product photos private: they never leave your device and are never stored on Snapdeft's servers.",
       },
     ],
     faqs: [
@@ -244,10 +244,10 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     slug: "create-qr-code-for-wifi",
     title: "How to create a QR code for your Wi-Fi network",
     description:
-      "Let guests join your Wi-Fi by scanning a code instead of typing a password. Make a Wi-Fi QR code in Deftly, style it, then download or print it.",
+      "Let guests join your Wi-Fi by scanning a code instead of typing a password. Make a Wi-Fi QR code in Snapdeft, style it, then download or print it.",
     h1: "How to create a QR code for Wi-Fi",
     intro:
-      "Spelling out a long Wi-Fi password to every guest gets old fast. With Deftly's **QR & Barcode** tool you can turn your network name and password into a code that phones join with a single scan.",
+      "Spelling out a long Wi-Fi password to every guest gets old fast. With Snapdeft's **QR & Barcode** tool you can turn your network name and password into a code that phones join with a single scan.",
     tool: "qr-barcode",
     emoji: "phone",
     totalTime: "PT2M",
@@ -266,7 +266,7 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
       },
       {
         heading: "Security and design tips",
-        body: "Anyone who can see the code can join your network, so for a shop or rental consider a separate guest network on your router and put the code for that one on display.\n\n- **Keep contrast high:** dark code on a light background scans best; avoid light-on-light colors.\n- **Raise error correction** (Quartile or High) if you add a logo or the print might get scuffed.\n- **Print big enough** to scan from where people will stand.\n\nThe code is generated in your browser, so your Wi-Fi password is never sent to or stored on Deftly's servers. More ideas in [QR code tips for small businesses](/blog/qr-code-tips-for-small-businesses).",
+        body: "Anyone who can see the code can join your network, so for a shop or rental consider a separate guest network on your router and put the code for that one on display.\n\n- **Keep contrast high:** dark code on a light background scans best; avoid light-on-light colors.\n- **Raise error correction** (Quartile or High) if you add a logo or the print might get scuffed.\n- **Print big enough** to scan from where people will stand.\n\nThe code is generated in your browser, so your Wi-Fi password is never sent to or stored on Snapdeft's servers. More ideas in [QR code tips for small businesses](/blog/qr-code-tips-for-small-businesses).",
       },
     ],
     faqs: [
@@ -281,10 +281,10 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     slug: "read-barcode-online",
     title: "How to read a barcode or QR code online",
     description:
-      "Scan a barcode or QR code with your camera, or read one from a screenshot. Deftly decodes EAN, UPC, Code 128, Data Matrix and more right in your browser.",
+      "Scan a barcode or QR code with your camera, or read one from a screenshot. Snapdeft decodes EAN, UPC, Code 128, Data Matrix and more right in your browser.",
     h1: "How to read a barcode online",
     intro:
-      "Sometimes you need to know what a code says without installing an app — or the code is in a screenshot on the same phone. Deftly's **QR & Barcode** scanner reads codes from your camera or from an image you pick.",
+      "Sometimes you need to know what a code says without installing an app — or the code is in a screenshot on the same phone. Snapdeft's **QR & Barcode** scanner reads codes from your camera or from an image you pick.",
     tool: "qr-barcode",
     emoji: "phone",
     totalTime: "PT1M",
@@ -298,15 +298,15 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     sections: [
       {
         heading: "Which codes it reads",
-        body: "Deftly reads QR codes and the common product and shipping barcodes: **EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, ITF, Codabar, Data Matrix, PDF417 and Aztec**. It uses your browser's built-in barcode detector where available and a fallback reader otherwise, so it works across Chrome, Safari, Edge and Firefox.\n\nDecoding happens on your device. Images and camera frames never leave it and are never stored on Deftly's servers; your scan history is kept in this browser. Codes inside a photo or screenshot work too, as long as the code is reasonably sharp and not cut off at the edge.",
+        body: "Snapdeft reads QR codes and the common product and shipping barcodes: **EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, ITF, Codabar, Data Matrix, PDF417 and Aztec**. It uses your browser's built-in barcode detector where available and a fallback reader otherwise, so it works across Chrome, Safari, Edge and Firefox.\n\nDecoding happens on your device. Images and camera frames never leave it and are never stored on Snapdeft's servers; your scan history is kept in this browser. Codes inside a photo or screenshot work too, as long as the code is reasonably sharp and not cut off at the edge.",
       },
       {
         heading: "When a code won't scan",
-        body: "- **Move back a little.** Phones struggle to focus very close up; let the code fill about half the frame.\n- **Cut the glare.** Tilt shiny packaging or screens slightly away from the light.\n- **Damaged or tiny barcodes:** a sharp photo taken in good light, then scanned from the image, often works better than the live camera.\n- **Dark room?** Turn on the light if your device offers it, or move the item closer to a window.\n\n> Be careful with QR codes on stickers in public places. Check the link Deftly shows you before opening it.",
+        body: "- **Move back a little.** Phones struggle to focus very close up; let the code fill about half the frame.\n- **Cut the glare.** Tilt shiny packaging or screens slightly away from the light.\n- **Damaged or tiny barcodes:** a sharp photo taken in good light, then scanned from the image, often works better than the live camera.\n- **Dark room?** Turn on the light if your device offers it, or move the item closer to a window.\n\n> Be careful with QR codes on stickers in public places. Check the link Snapdeft shows you before opening it.",
       },
       {
         heading: "Checking a product's price (AI ✦)",
-        body: "For product barcodes, **Price check (AI ✦)** looks up offers from online stores. It uses AI credits — a few are free each day when you're signed in. Only the barcode number is sent to an AI provider for the lookup, and it isn't stored by Deftly. Prices and availability come from third-party stores, so treat them as a starting point and confirm on the store's own page.\n\nScanning and decoding stay free and unlimited. Price check only runs when you ask for it, so you can read any number of codes without using credits.",
+        body: "For product barcodes, **Price check (AI ✦)** looks up offers from online stores. It uses AI credits — a few are free each day when you're signed in. Only the barcode number is sent to an AI provider for the lookup, and it isn't stored by Snapdeft. Prices and availability come from third-party stores, so treat them as a starting point and confirm on the store's own page.\n\nScanning and decoding stay free and unlimited. Price check only runs when you ask for it, so you can read any number of codes without using credits.",
       },
     ],
     faqs: [
@@ -324,7 +324,7 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
       "Record a meeting in your browser, get a transcript with speaker labels and a summary with action items, then export to Word, Markdown or plain text.",
     h1: "How to record meeting notes automatically",
     intro:
-      "Taking notes while also trying to take part in a meeting rarely works well. Deftly's **Voice Recorder** lets you record, then turns the audio into a transcript and a short summary with action items using AI.",
+      "Taking notes while also trying to take part in a meeting rarely works well. Snapdeft's **Voice Recorder** lets you record, then turns the audio into a transcript and a short summary with action items using AI.",
     tool: "voice-recorder",
     emoji: "mic",
     totalTime: "PT5M",
@@ -343,7 +343,7 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
       },
       {
         heading: "What's free and what uses AI credits",
-        body: "Recording, playback, trimming and bookmarks are free and happen on your device. The recording is kept only in this browser and is never uploaded unless you transcribe it.\n\n**Transcription and summaries (AI ✦)** use AI credits, and you get a few free each day when signed in. Only the recording you choose to transcribe is sent to an AI provider, and Deftly doesn't store it. Longer recordings use more credits, so trim silence first. For a full workflow, see [meeting notes workflow with AI](/blog/meeting-notes-workflow-with-ai).",
+        body: "Recording, playback, trimming and bookmarks are free and happen on your device. The recording is kept only in this browser and is never uploaded unless you transcribe it.\n\n**Transcription and summaries (AI ✦)** use AI credits, and you get a few free each day when signed in. Only the recording you choose to transcribe is sent to an AI provider, and Snapdeft doesn't store it. Longer recordings use more credits, so trim silence first. For a full workflow, see [meeting notes workflow with AI](/blog/meeting-notes-workflow-with-ai).",
       },
       {
         heading: "Tips for a clearer transcript",
@@ -365,7 +365,7 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
       "Say what's on your mind and get a tidy to-do list with due dates and priorities. Review it before saving; your notes and to-dos stay on your device.",
     h1: "How to turn voice notes into a to-do list",
     intro:
-      "Talking through your day is often faster than typing it. Deftly's **Notes & To-do** has a *Voice → to-do* option that listens to a short voice note and turns it into separate tasks you can check, edit and save.",
+      "Talking through your day is often faster than typing it. Snapdeft's **Notes & To-do** has a *Voice → to-do* option that listens to a short voice note and turns it into separate tasks you can check, edit and save.",
     tool: "notes",
     emoji: "notepad",
     totalTime: "PT3M",
@@ -383,7 +383,7 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
       },
       {
         heading: "Privacy and AI credits",
-        body: "Voice → to-do (AI ✦) uses AI credits — a few are free each day when you're signed in. Only the recording or text you choose is sent to an AI provider to make the list; your audio isn't stored by Deftly and the result comes straight back to you.\n\nEverything else — notes, lists, reminders — is free and lives on your device, not on Deftly's servers. You can back it up to your own drive from Settings. Reminders show a notification, or play a tone while Deftly is open if notifications are blocked.",
+        body: "Voice → to-do (AI ✦) uses AI credits — a few are free each day when you're signed in. Only the recording or text you choose is sent to an AI provider to make the list; your audio isn't stored by Snapdeft and the result comes straight back to you.\n\nEverything else — notes, lists, reminders — is free and lives on your device, not on Snapdeft's servers. You can back it up to your own drive from Settings. Reminders show a notification, or play a tone while Snapdeft is open if notifications are blocked.",
       },
     ],
     faqs: [
@@ -401,7 +401,7 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
       "Convert iPhone HEIC photos to JPG so they open on Windows, Android and upload forms. Batch convert in your browser; location data is removed by default.",
     h1: "How to convert iPhone photos to JPG",
     intro:
-      "iPhones save photos as **HEIC** to save space, but many websites and Windows apps still expect JPG. Deftly's **Image Converter** turns a whole batch into JPGs in your browser, with no uploads.",
+      "iPhones save photos as **HEIC** to save space, but many websites and Windows apps still expect JPG. Snapdeft's **Image Converter** turns a whole batch into JPGs in your browser, with no uploads.",
     tool: "image-converter",
     toolQuery: "?from=heic&to=jpg",
     emoji: "camera",
@@ -416,11 +416,11 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     sections: [
       {
         heading: "Why iPhones use HEIC",
-        body: "HEIC stores photos at roughly half the size of a similar JPG, which saves a lot of space on your phone. The catch is compatibility: Apple devices open it natively, but many upload forms, older Windows PCs and some Android apps don't. JPG works almost everywhere, which is why converting before you share saves headaches.\n\nSafari decodes HEIC itself; in other browsers Deftly loads a decoder the first time, which may take a moment. Learn more in [HEIC vs JPG explained](/blog/heic-vs-jpg-explained).",
+        body: "HEIC stores photos at roughly half the size of a similar JPG, which saves a lot of space on your phone. The catch is compatibility: Apple devices open it natively, but many upload forms, older Windows PCs and some Android apps don't. JPG works almost everywhere, which is why converting before you share saves headaches.\n\nSafari decodes HEIC itself; in other browsers Snapdeft loads a decoder the first time, which may take a moment. Learn more in [HEIC vs JPG explained](/blog/heic-vs-jpg-explained).",
       },
       {
         heading: "Stop the problem at the source",
-        body: "If you'd rather your iPhone took JPGs in the first place, go to **Settings → Camera → Formats** and choose *Most Compatible*. New photos will be JPG, at the cost of more storage. Alternatively, iPhones often convert to JPG automatically when you share via some apps or email, but that behavior varies.\n\n- Need transparency or editing headroom? Convert to PNG instead.\n- Posting on a website? WebP or AVIF are smaller still.\n\nAll conversions run on your device: your photos never leave it and are never stored on Deftly's servers.",
+        body: "If you'd rather your iPhone took JPGs in the first place, go to **Settings → Camera → Formats** and choose *Most Compatible*. New photos will be JPG, at the cost of more storage. Alternatively, iPhones often convert to JPG automatically when you share via some apps or email, but that behavior varies.\n\n- Need transparency or editing headroom? Convert to PNG instead.\n- Posting on a website? WebP or AVIF are smaller still.\n\nAll conversions run on your device: your photos never leave it and are never stored on Snapdeft's servers.",
       },
     ],
     faqs: [
@@ -438,7 +438,7 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
       "Crop and resize a photo to common passport sizes like 35×45 mm or 2×2 in, ready to print at 300 dpi. Always check your government's official photo rules.",
     h1: "How to make a passport-size photo",
     intro:
-      "Many passport and visa applications reject photos that are the wrong size or framing. Deftly's **Image Converter** has passport presets that crop and resize your photo to the exact dimensions for printing or uploading.",
+      "Many passport and visa applications reject photos that are the wrong size or framing. Snapdeft's **Image Converter** has passport presets that crop and resize your photo to the exact dimensions for printing or uploading.",
     tool: "image-converter",
     emoji: "camera",
     totalTime: "PT5M",
@@ -456,13 +456,13 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
       },
       {
         heading: "Taking a photo that passes",
-        body: "- Stand about a meter from a plain, light wall and face the camera straight on.\n- Use soft, even light so there are no shadows on your face or behind you.\n- Keep a neutral expression with your eyes open and hair away from your face.\n- Ask someone else to take it at eye level — selfies distort features.\n\nIf your wall isn't plain, the [Background Remover](/tools/background-remover) has a Passport layout and white or light blue backdrops. Photos are processed on your device and never stored on Deftly's servers.",
+        body: "- Stand about a meter from a plain, light wall and face the camera straight on.\n- Use soft, even light so there are no shadows on your face or behind you.\n- Keep a neutral expression with your eyes open and hair away from your face.\n- Ask someone else to take it at eye level — selfies distort features.\n\nIf your wall isn't plain, the [Background Remover](/tools/background-remover) has a Passport layout and white or light blue backdrops. Photos are processed on your device and never stored on Snapdeft's servers.",
       },
     ],
     faqs: [
       { q: "Can I print the photo at home?", a: "Yes. Print at actual size (100%, no “fit to page”) on photo paper. Many print shops will also print a JPG at a set size." },
       { q: "Is the US 2×2 inch preset the right pixel size for online uploads?", a: "The preset gives a 600 × 600 pixel image, a common requirement for US online forms. Check the specific form's instructions, as requirements change." },
-      { q: "Does Deftly check whether my photo meets the rules?", a: "No. It handles size and cropping. Judging head size, background, lighting and expression is up to you, using your government's official guidance." },
+      { q: "Does Snapdeft check whether my photo meets the rules?", a: "No. It handles size and cropping. Judging head size, background, lighting and expression is up to you, using your government's official guidance." },
     ],
     relatedGuides: ["remove-background-from-photo", "convert-iphone-photos-to-jpg", "compress-images-for-email"],
     relatedPairs: ["heic-to-jpg", "png-to-jpg", "jpg-to-pdf"],
@@ -471,10 +471,10 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     slug: "compress-images-for-email",
     title: "How to compress photos for email attachments",
     description:
-      "Shrink a batch of photos so they fit in one email. Pick the Email (25 MB) preset or a custom size in Deftly's Compressor and download a .zip in minutes.",
+      "Shrink a batch of photos so they fit in one email. Pick the Email (25 MB) preset or a custom size in Snapdeft's Compressor and download a .zip in minutes.",
     h1: "How to compress images for email",
     intro:
-      "Phone photos are often several megabytes each, so a handful can exceed an email attachment limit. Deftly's **Compressor** shrinks a whole batch to a size you choose, right on your device.",
+      "Phone photos are often several megabytes each, so a handful can exceed an email attachment limit. Snapdeft's **Compressor** shrinks a whole batch to a size you choose, right on your device.",
     tool: "compressor",
     emoji: "clamp",
     totalTime: "PT2M",
@@ -492,7 +492,7 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
       },
       {
         heading: "Choosing the right settings",
-        body: "- **Max photo size** has the biggest effect. Phone photos are often 4000 pixels or more across, far more than any screen needs; 1920 px looks sharp on laptops and phones.\n- **JPG vs WebP:** JPG opens everywhere; WebP is smaller but some older email clients and apps can't preview it.\n- **Location is removed automatically** from compressed photos, so you don't accidentally share where they were taken.\n\nCompression runs in your browser: photos never leave your device and are never stored on Deftly's servers. For web use, see [the best image format for websites](/blog/best-image-format-for-websites).",
+        body: "- **Max photo size** has the biggest effect. Phone photos are often 4000 pixels or more across, far more than any screen needs; 1920 px looks sharp on laptops and phones.\n- **JPG vs WebP:** JPG opens everywhere; WebP is smaller but some older email clients and apps can't preview it.\n- **Location is removed automatically** from compressed photos, so you don't accidentally share where they were taken.\n\nCompression runs in your browser: photos never leave your device and are never stored on Snapdeft's servers. For web use, see [the best image format for websites](/blog/best-image-format-for-websites).",
       },
     ],
     faqs: [
@@ -507,10 +507,10 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     slug: "merge-pdf-files",
     title: "How to merge PDF files into one document",
     description:
-      "Combine several PDFs into one file in the order you choose. Deftly merges PDFs in your browser for free — nothing is uploaded or stored on a server.",
+      "Combine several PDFs into one file in the order you choose. Snapdeft merges PDFs in your browser for free — nothing is uploaded or stored on a server.",
     h1: "How to merge PDF files",
     intro:
-      "Application forms, invoices and reports often need to be sent as a single PDF. Deftly's **Scan & PDF** tool has a Merge tab that combines two or more PDFs into one, in whatever order you set.",
+      "Application forms, invoices and reports often need to be sent as a single PDF. Snapdeft's **Scan & PDF** tool has a Merge tab that combines two or more PDFs into one, in whatever order you set.",
     tool: "pdf-scanner",
     emoji: "page",
     totalTime: "PT2M",
@@ -524,11 +524,11 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     sections: [
       {
         heading: "Before you merge",
-        body: "- **Photos aren't PDFs.** The Merge tab only accepts PDF files. To include photos or scans, turn them into a PDF first with [Make PDF](/how-to/make-a-pdf-from-photos), then merge.\n- **Locked PDFs** that your browser can't open can't be merged; remove the password in the original app first.\n- **Name files clearly** (for example 01-cover.pdf, 02-form.pdf) so the order is obvious when you arrange them.\n\nMerging happens entirely in your browser. Your PDFs never leave your device and are never stored on Deftly's servers.",
+        body: "- **Photos aren't PDFs.** The Merge tab only accepts PDF files. To include photos or scans, turn them into a PDF first with [Make PDF](/how-to/make-a-pdf-from-photos), then merge.\n- **Locked PDFs** that your browser can't open can't be merged; remove the password in the original app first.\n- **Name files clearly** (for example 01-cover.pdf, 02-form.pdf) so the order is obvious when you arrange them.\n\nMerging happens entirely in your browser. Your PDFs never leave your device and are never stored on Snapdeft's servers.",
       },
       {
         heading: "After merging: size, signatures and questions",
-        body: "Combining several scans can create a large file. If it's too big to email or upload, run it through the [Compressor](/how-to/reduce-pdf-size) with a target size. If the merged document needs a signature, use the **Sign** tab or [PDF Studio](/how-to/sign-a-pdf-online).\n\nWorking through a long merged report? **Chat with PDF (AI ✦)** lets you ask questions about it. It uses AI credits, a few of which are free each day when signed in; only the PDF you choose is sent to an AI provider, and Deftly doesn't store it.",
+        body: "Combining several scans can create a large file. If it's too big to email or upload, run it through the [Compressor](/how-to/reduce-pdf-size) with a target size. If the merged document needs a signature, use the **Sign** tab or [PDF Studio](/how-to/sign-a-pdf-online).\n\nWorking through a long merged report? **Chat with PDF (AI ✦)** lets you ask questions about it. It uses AI credits, a few of which are free each day when signed in; only the PDF you choose is sent to an AI provider, and Snapdeft doesn't store it.",
       },
     ],
     faqs: [
@@ -543,10 +543,10 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     slug: "remove-location-from-photos",
     title: "How to remove location data from photos",
     description:
-      "Strip GPS location, camera details and dates from photos before sharing them online. Deftly's Image Converter cleans them in your browser for free.",
+      "Strip GPS location, camera details and dates from photos before sharing them online. Snapdeft's Image Converter cleans them in your browser for free.",
     h1: "How to remove location data from photos",
     intro:
-      "Most phone photos quietly record where they were taken, down to the street. Deftly's **Image Converter** strips that hidden information — GPS location, camera details and dates — before you post or send a photo.",
+      "Most phone photos quietly record where they were taken, down to the street. Snapdeft's **Image Converter** strips that hidden information — GPS location, camera details and dates — before you post or send a photo.",
     tool: "image-converter",
     emoji: "lock",
     totalTime: "PT1M",
@@ -564,7 +564,7 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
       },
       {
         heading: "Good to know",
-        body: "- Hidden info is removed by default for every format. When converting JPG to JPG you can choose to keep it; other formats always start clean.\n- The cleaning happens in your browser, so the original photos never leave your device and are never stored on Deftly's servers.\n- The [Compressor](/tools/compressor) also removes location and camera details from photos automatically while shrinking them.\n\n> To stop recording location in the first place, turn off location access for your camera app in your phone's privacy settings.",
+        body: "- Hidden info is removed by default for every format. When converting JPG to JPG you can choose to keep it; other formats always start clean.\n- The cleaning happens in your browser, so the original photos never leave your device and are never stored on Snapdeft's servers.\n- The [Compressor](/tools/compressor) also removes location and camera details from photos automatically while shrinking them.\n\n> To stop recording location in the first place, turn off location access for your camera app in your phone's privacy settings.",
       },
     ],
     faqs: [
@@ -582,7 +582,7 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
       "Combine photos, screenshots or scans into one PDF. Reorder and rotate pages, choose A4, Letter or fit-to-photo, and save it — free, in your browser.",
     h1: "How to make a PDF from photos",
     intro:
-      "Many forms and portals want a single PDF, not a folder of pictures. Deftly's **Make PDF** turns JPG, PNG, WebP or HEIC images into one PDF, in the order you choose, without uploading anything.",
+      "Many forms and portals want a single PDF, not a folder of pictures. Snapdeft's **Make PDF** turns JPG, PNG, WebP or HEIC images into one PDF, in the order you choose, without uploading anything.",
     tool: "pdf-scanner",
     emoji: "page",
     totalTime: "PT2M",
@@ -600,7 +600,7 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
       },
       {
         heading: "Keep the file small and private",
-        body: "Modern phone photos are large, so a PDF of twenty photos can quickly hit an email limit. If it's too big, use the [Compressor](/how-to/reduce-pdf-size) with a target size afterward. Choosing *Fit to photo* with no margins doesn't make the file smaller; the photos themselves account for most of the size.\n\nEverything happens in your browser: your images never leave your device and are never stored on Deftly's servers. If you'd rather convert many images in one step, the [Image Converter](/tools/image-converter) can also export to PDF, either as one PDF for all images or one PDF per image.",
+        body: "Modern phone photos are large, so a PDF of twenty photos can quickly hit an email limit. If it's too big, use the [Compressor](/how-to/reduce-pdf-size) with a target size afterward. Choosing *Fit to photo* with no margins doesn't make the file smaller; the photos themselves account for most of the size.\n\nEverything happens in your browser: your images never leave your device and are never stored on Snapdeft's servers. If you'd rather convert many images in one step, the [Image Converter](/tools/image-converter) can also export to PDF, either as one PDF for all images or one PDF per image.",
       },
     ],
     faqs: [
@@ -615,10 +615,10 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     slug: "extract-text-from-image",
     title: "How to extract text from an image or scanned PDF",
     description:
-      "Copy text out of a photo, screenshot or scanned PDF. Deftly reads English and Arabic on your device for free, with an optional enhanced AI reader.",
+      "Copy text out of a photo, screenshot or scanned PDF. Snapdeft reads English and Arabic on your device for free, with an optional enhanced AI reader.",
     h1: "How to extract text from an image",
     intro:
-      "Retyping text from a photo, receipt or scanned letter is slow and error-prone. Deftly's **Read text** tool recognizes the words in an image or PDF so you can copy, edit or save them.",
+      "Retyping text from a photo, receipt or scanned letter is slow and error-prone. Snapdeft's **Read text** tool recognizes the words in an image or PDF so you can copy, edit or save them.",
     tool: "pdf-scanner",
     emoji: "robot",
     totalTime: "PT2M",
@@ -633,7 +633,7 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
     sections: [
       {
         heading: "On-device reading vs. Enhanced AI OCR",
-        body: "The standard reader runs entirely in your browser and is free. Your image or PDF never leaves your device and is never stored on Deftly's servers; only the language data downloads once the first time.\n\n**Enhanced AI OCR (AI ✦)** is better with handwriting, tables and mixed Arabic and English. It uses AI credits — a few are free each day when you're signed in — and covers a limited number of pages per run. Only the page images you choose are sent to an AI provider for reading, and Deftly doesn't store them.",
+        body: "The standard reader runs entirely in your browser and is free. Your image or PDF never leaves your device and is never stored on Snapdeft's servers; only the language data downloads once the first time.\n\n**Enhanced AI OCR (AI ✦)** is better with handwriting, tables and mixed Arabic and English. It uses AI credits — a few are free each day when you're signed in — and covers a limited number of pages per run. Only the page images you choose are sent to an AI provider for reading, and Snapdeft doesn't store them.",
       },
       {
         heading: "Getting accurate results",

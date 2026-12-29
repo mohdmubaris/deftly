@@ -67,7 +67,7 @@ Run transcription to get a full text version with **speaker labels**, so you can
 
 Next, generate a summary. You get a clean overview of the discussion plus a list of **action items** you can tick off as they're completed.
 
-Transcription and summaries are AI features marked with the ✦ sparkle. They use AI credits: you get a few free every day, and the Plus and Pro plans include more, while recording itself is free. Only the audio or text you choose to process is sent securely to an AI provider to produce the result, and Deftly doesn't store it afterwards.
+Transcription and summaries are AI features marked with the ✦ sparkle. They use AI credits: you get a few free every day, and the Plus and Pro plans include more, while recording itself is free. Only the audio or text you choose to process is sent securely to an AI provider to produce the result, and Snapdeft doesn't store it afterwards.
 
 ### Verify before you share
 

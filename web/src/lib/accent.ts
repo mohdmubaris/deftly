@@ -20,9 +20,9 @@ export const THEME_MODES = ["system", "light", "dark"] as const;
 export type ThemeMode = (typeof THEME_MODES)[number];
 export const isThemeMode = (v: unknown): v is ThemeMode => THEME_MODES.includes(v as ThemeMode);
 
-export const THEME_STORAGE_KEY = "deftly.theme";
-export const ACCENT_STORAGE_KEY = "deftly.accent";
-export const CUSTOM_ACCENT_STORAGE_KEY = "deftly.accentCustom";
+export const THEME_STORAGE_KEY = "snapdeft.theme";
+export const ACCENT_STORAGE_KEY = "snapdeft.accent";
+export const CUSTOM_ACCENT_STORAGE_KEY = "snapdeft.accentCustom";
 
 const HEX = /^#[0-9a-f]{6}$/i;
 export const isHexColor = (v: unknown): v is string => typeof v === "string" && HEX.test(v);

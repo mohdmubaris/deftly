@@ -53,7 +53,7 @@ interface AuthContextValue {
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
-const DEV_KEY = "deftly.devSession";
+const DEV_KEY = "snapdeft.devSession";
 type DevSession = { token: string; email: string; name: string };
 const readDev = (): DevSession | null => {
   try {
@@ -118,7 +118,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
     }
     if (devAuthEnabled) {
-      localStorage.removeItem("deftly.devUser"); // old password-less format
+      localStorage.removeItem("snapdeft.devUser"); // old password-less format
       const d = readDev();
       // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration from localStorage
       setUser(d ? devUser(d) : null);

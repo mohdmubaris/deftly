@@ -183,7 +183,7 @@ export function SettingsEditor({ view, owner }: { view: View; owner: boolean }) 
             <div className="grid gap-4">
               <Switch checked={draft.banner.enabled} onChange={(v) => set((s) => void (s.banner.enabled = v))} label="Show banner" />
               <Field label="Text" htmlFor="b-text">
-                <Input id="b-text" maxLength={160} value={draft.banner.text} onChange={(e) => set((s) => void (s.banner.text = e.target.value))} placeholder="Deftly for iPhone is here!" />
+                <Input id="b-text" maxLength={160} value={draft.banner.text} onChange={(e) => set((s) => void (s.banner.text = e.target.value))} placeholder="Snapdeft for iPhone is here!" />
               </Field>
               <Field label="Link (optional)" htmlFor="b-url">
                 <Input id="b-url" type="url" value={draft.banner.url ?? ""} onChange={(e) => set((s) => void (s.banner.url = nullable(e.target.value)))} placeholder="https://…" />
@@ -198,7 +198,7 @@ export function SettingsEditor({ view, owner }: { view: View; owner: boolean }) 
                 <Input id="l-ios" type="url" value={draft.links.appStore ?? ""} onChange={(e) => set((s) => void (s.links.appStore = nullable(e.target.value)))} placeholder="https://apps.apple.com/app/…" />
               </Field>
               <Field label="Google Play URL" htmlFor="l-play">
-                <Input id="l-play" type="url" value={draft.links.playStore ?? ""} onChange={(e) => set((s) => void (s.links.playStore = nullable(e.target.value)))} placeholder="https://play.google.com/store/apps/details?id=app.deftly" />
+                <Input id="l-play" type="url" value={draft.links.playStore ?? ""} onChange={(e) => set((s) => void (s.links.playStore = nullable(e.target.value)))} placeholder="https://play.google.com/store/apps/details?id=com.snapdeft" />
               </Field>
             </div>
           </Panel>

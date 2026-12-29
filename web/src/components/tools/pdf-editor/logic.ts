@@ -380,6 +380,6 @@ export function outputName(name: string, suffix: string, ext = "pdf"): string {
 export function mailtoLink(fileName: string, note?: string): string {
   const subject = `Document: ${fileName}`.slice(0, 120);
   const body =
-    (note?.trim() ? `${note.trim()}\n\n` : "") + `I've attached "${fileName}".\n\n(Prepared with Deftly — the file was edited on my device.)`;
+    (note?.trim() ? `${note.trim()}\n\n` : "") + `I've attached "${fileName}".\n\n(Prepared with Snapdeft — the file was edited on my device.)`;
   return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

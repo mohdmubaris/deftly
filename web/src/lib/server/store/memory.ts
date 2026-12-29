@@ -233,6 +233,6 @@ class MemoryStore implements Store {
   }
 }
 
-const g = globalThis as unknown as { __deftlyMemoryStore?: MemoryStore };
-export const memoryStore = (): MemoryStore => (g.__deftlyMemoryStore ??= new MemoryStore());
+const g = globalThis as unknown as { __snapdeftMemoryStore?: MemoryStore };
+export const memoryStore = (): MemoryStore => (g.__snapdeftMemoryStore ??= new MemoryStore());
 export type { MemoryStore };

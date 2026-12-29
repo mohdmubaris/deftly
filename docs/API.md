@@ -1,7 +1,7 @@
-# Deftly API (v1)
+# Snapdeft API (v1)
 
-Served by the Next.js app in `web/` (route handlers). Base URL: `https://deftly.app` (placeholder;
-apps read it from build config: iOS `Info.plist` key `DeftlyAPIBaseURL`, Android `BuildConfig.API_BASE_URL`).
+Served by the Next.js app in `web/` (route handlers). Base URL: `https://snapdeft.com` (placeholder;
+apps read it from build config: iOS `Info.plist` key `SnapdeftAPIBaseURL`, Android `BuildConfig.API_BASE_URL`).
 
 ## Conventions
 
@@ -179,7 +179,7 @@ when a paid price provider is used.
 
 ```json
 { "notification": { "title": "New: AI backgrounds", "body": "Turn any photo into a product shot." },
-  "data": { "type": "broadcast", "campaignId": "c_123", "deeplink": "deftly://tool/background" } }
+  "data": { "type": "broadcast", "campaignId": "c_123", "deeplink": "snapdeft://tool/background" } }
 ```
 Android channel ids: `announcements` (push), `tasks` (local progress/finished). iOS: `sound: default`,
 `mutable-content: 1`.

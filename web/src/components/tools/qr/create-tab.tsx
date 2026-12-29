@@ -10,11 +10,11 @@ import { canvasToBlob, deliverResult, loadImage } from "@/lib/client/files";
 import { saveCode } from "@/lib/client/local-store";
 import { buildWifiPayload, type WifiSecurity } from "@/lib/utils/wifi";
 import { buildEmail, buildPhone, buildSms, buildVCard, colourWarning, normalizeUrl } from "./payloads";
-import { DEFTLY_MARK_SVG, toSvg, type Matrix } from "./render";
+import { SNAPDEFT_MARK_SVG, toSvg, type Matrix } from "./render";
 
 type Kind = "link" | "text" | "wifi" | "contact" | "email" | "phone" | "sms";
 type Ecc = "L" | "M" | "Q" | "H";
-type LogoChoice = "none" | "deftly" | "custom";
+type LogoChoice = "none" | "snapdeft" | "custom";
 
 const KINDS: { value: Kind; label: string }[] = [
   { value: "link", label: "Link" },
@@ -96,7 +96,7 @@ export function CreateTab() {
   }, [kind, f]);
 
   const level: Ecc = logo !== "none" ? "H" : ecc;
-  const logoSpec = logo === "deftly" ? { svg: DEFTLY_MARK_SVG } : logo === "custom" && logoData ? { href: logoData } : null;
+  const logoSpec = logo === "snapdeft" ? { svg: SNAPDEFT_MARK_SVG } : logo === "custom" && logoData ? { href: logoData } : null;
 
   const { svg, tooLong } = useMemo(() => {
     if (!lib || !payload) return { svg: null, tooLong: false };
@@ -111,7 +111,7 @@ export function CreateTab() {
   }, [lib, payload, level, fg, bg, px, logo, logoData]);
 
   const warn = colourWarning(fg, bg);
-  const baseName = `deftly-${kind}-qr`;
+  const baseName = `snapdeft-${kind}-qr`;
 
   const remember = () => saveCode(payload, "qr_code", "created").catch(() => null);
 
@@ -155,7 +155,7 @@ export function CreateTab() {
         <div className="space-y-4" data-testid="qr-create-form">
           {kind === "link" && (
             <Field label="Link" htmlFor="qr-url">
-              <Input id="qr-url" inputMode="url" placeholder="deftly.app" value={f.url} onChange={set("url")} data-testid="qr-input-url" dir="ltr" />
+              <Input id="qr-url" inputMode="url" placeholder="snapdeft.com" value={f.url} onChange={set("url")} data-testid="qr-input-url" dir="ltr" />
             </Field>
           )}
           {kind === "text" && (
@@ -253,7 +253,7 @@ export function CreateTab() {
                   onChange={(v) => (v === "custom" && !logoData ? document.getElementById("qr-logo-file")?.click() : setLogo(v))}
                   options={[
                     { value: "none", label: "None" },
-                    { value: "deftly", label: "Deftly" },
+                    { value: "snapdeft", label: "Snapdeft" },
                     { value: "custom", label: "My image", icon: <ImagePlus className="h-4 w-4" /> },
                   ]}
                 />

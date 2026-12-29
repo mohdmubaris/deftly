@@ -85,7 +85,7 @@ export function HistoryTab() {
 
   const exportCsv = () => {
     const csv = codesToCsv(rows.map(({ rec, kind }) => ({ createdAt: rec.createdAt, kind: KIND_LABEL[kind], format: rec.format, text: rec.text, note: rec.note })));
-    downloadBlob(new Blob(["﻿", csv], { type: "text/csv;charset=utf-8" }), "deftly-codes.csv");
+    downloadBlob(new Blob(["﻿", csv], { type: "text/csv;charset=utf-8" }), "snapdeft-codes.csv");
     haptic("success");
     toast.success("Exported 📄", { description: "Saved to your Downloads." });
   };

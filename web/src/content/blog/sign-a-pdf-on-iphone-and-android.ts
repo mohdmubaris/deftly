@@ -27,7 +27,7 @@ Android has no single built-in equivalent, because the PDF viewer depends on you
 
 ## Option 2: sign in your browser
 
-A browser tool sidesteps the iPhone/Android split, because the same steps work everywhere. Deftly's [PDF Editor](/tools/pdf-editor) runs in your phone's browser, and the file is processed on your device rather than uploaded to a server. Here is the basic flow:
+A browser tool sidesteps the iPhone/Android split, because the same steps work everywhere. Snapdeft's [PDF Editor](/tools/pdf-editor) runs in your phone's browser, and the file is processed on your device rather than uploaded to a server. Here is the basic flow:
 
 1. Open the PDF in the editor (from Files, Downloads, or a share sheet).
 2. Pick the **Sign** tool and create a signature: draw it, type your name in a script style, or use a photo of your signature on paper.
@@ -37,7 +37,7 @@ A browser tool sidesteps the iPhone/Android split, because the same steps work e
 
 The editor also handles form filling, so if the document has typed fields you can complete them before signing. If you prefer a scanner-style workflow, the [Scan & PDF tool](/tools/pdf-scanner) has a Sign option too, which is useful when you are also turning paper pages into a PDF first. Both tools are free and run on your device, with optional AI features marked ✦ (such as summarizing a long agreement before you sign) that use AI credits.
 
-Deftly also has iPhone and Android apps if you would rather work in an app than a browser tab.
+Snapdeft also has iPhone and Android apps if you would rather work in an app than a browser tab.
 
 ## Getting a signature that looks clean
 
@@ -48,7 +48,7 @@ A finger signature on a small screen often looks shaky. A few habits help:
 - **Use a stylus if you have one.** Even a cheap capacitive stylus feels closer to a pen.
 - **Pick dark ink.** Black or dark blue reads well when the document is printed or faxed later. Avoid bright colors.
 - **Try the photo method.** Sign a plain white sheet with a good pen, photograph it in even light, and use that image. It usually looks the most like your real signature.
-- **Save it once.** Deftly remembers saved signatures on that device only, so you don't redraw them for every document, and you can delete them whenever you like.
+- **Save it once.** Snapdeft remembers saved signatures on that device only, so you don't redraw them for every document, and you can delete them whenever you like.
 
 > Tip: zoom in before placing the signature. It is much easier to line it up with the signature line at 150 to 200 percent than at full-page view.
 
@@ -72,7 +72,7 @@ If the document needs to go back as part of a bundle (for example, a signed form
 | Android phone with no signing option | Browser-based PDF editor |
 | Form with dates, text fields and initials | PDF Editor (Sign, Date and Text tools) |
 | Paper document that needs a signature | Scan to PDF first, then sign |
-| You want the file to stay on your device | An on-device tool such as Deftly |
+| You want the file to stay on your device | An on-device tool such as Snapdeft |
 
 ## A brief word on legal validity
 
@@ -86,11 +86,11 @@ Signing a PDF on a phone no longer requires workarounds. iPhone users can often 
   faq: [
     {
       q: "Can I sign a PDF on my phone without installing an app?",
-      a: "Yes. A browser-based editor such as Deftly's PDF Editor works in Safari, Chrome and other modern mobile browsers. You open the file, add your signature, and export the signed PDF without installing anything.",
+      a: "Yes. A browser-based editor such as Snapdeft's PDF Editor works in Safari, Chrome and other modern mobile browsers. You open the file, add your signature, and export the signed PDF without installing anything.",
     },
     {
       q: "Is my signature uploaded anywhere when I sign in the browser?",
-      a: "With Deftly, the PDF and your signature are processed on your device. Saved signatures are kept in that browser only, and you can delete them at any time. Only optional AI features send the file you choose to an AI provider, and Deftly doesn't store it.",
+      a: "With Snapdeft, the PDF and your signature are processed on your device. Saved signatures are kept in that browser only, and you can delete them at any time. Only optional AI features send the file you choose to an AI provider, and Snapdeft doesn't store it.",
     },
     {
       q: "Is a signature drawn on a phone legally binding?",

@@ -26,7 +26,7 @@ export function Unsubscribe() {
 
   return (
     <div className="card p-6 sm:p-8">
-      <h1 className="text-2xl font-medium tracking-[-0.02em] text-ink">{state === "done" ? "You're unsubscribed" : "Unsubscribe from Deftly emails"}</h1>
+      <h1 className="text-2xl font-medium tracking-[-0.02em] text-ink">{state === "done" ? "You're unsubscribed" : "Unsubscribe from Snapdeft emails"}</h1>
       <p className="mt-2 text-ink-2">
         {state === "done" ? "Your address has been removed from the newsletter list." : valid ? "We'll remove your address from the newsletter list." : "This link is incomplete. Open the unsubscribe link from the email again."}
       </p>
@@ -34,7 +34,7 @@ export function Unsubscribe() {
       <div className="mt-6">
         {state === "done" || !valid ? (
           <ButtonLink href="/" variant="secondary">
-            Back to Deftly
+            Back to Snapdeft
           </ButtonLink>
         ) : (
           <Button onClick={go} disabled={state === "busy"}>

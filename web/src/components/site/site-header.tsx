@@ -20,7 +20,7 @@ const NAV = [
 ];
 
 export function openCommandPalette() {
-  window.dispatchEvent(new Event("deftly:command"));
+  window.dispatchEvent(new Event("snapdeft:command"));
 }
 
 function Avatar({ name, photo }: { name: string; photo: string | null }) {
@@ -87,7 +87,7 @@ export function SiteHeader() {
           (scrolled || menu) && "is-raised",
         )}
       >
-        <Link href="/" aria-label="Deftly home" className="me-4 rounded-[12px]">
+        <Link href="/" aria-label="Snapdeft home" className="me-4 rounded-[12px]">
           <Logo />
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-0.5 md:flex">

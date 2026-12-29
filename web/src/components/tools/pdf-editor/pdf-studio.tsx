@@ -223,7 +223,7 @@ export function PdfStudio() {
     const [first, ...rest] = files;
     const kind = detectKind(first.name, first.type);
     if (kind === "unknown") {
-      toast.error("Deftly can't open that kind of file yet", { description: "Try a PDF, a Word document (.docx), text, Markdown or a photo." });
+      toast.error("Snapdeft can't open that kind of file yet", { description: "Try a PDF, a Word document (.docx), text, Markdown or a photo." });
       return;
     }
     if (open && !rest.length && (kind === "pdf" || kind === "image")) return void addFiles(files);
@@ -302,7 +302,7 @@ export function PdfStudio() {
     }
   };
 
-  // "Open with Deftly" (PWA file handler) and files shared to the app (share target) — both stay on-device.
+  // "Open with Snapdeft" (PWA file handler) and files shared to the app (share target) — both stay on-device.
   const openFilesRef = useRef(openFiles);
   useEffect(() => {
     openFilesRef.current = openFiles;
@@ -562,7 +562,7 @@ export function PdfStudio() {
         try {
           await navigator.share({ files: [file], title: fileName });
           haptic("success");
-          toast.success("Shared", { description: "Sent straight from your device — nothing was uploaded to Deftly." });
+          toast.success("Shared", { description: "Sent straight from your device — nothing was uploaded to Snapdeft." });
         } catch (e) {
           if ((e as Error).name !== "AbortError") throw e;
         }
@@ -574,7 +574,7 @@ export function PdfStudio() {
   const email = () =>
     withBusy("Preparing your email…", async () => {
       downloadBlob(await build(), fileName);
-      toast.message("Attach the PDF we just downloaded", { description: "Your mail app is opening. Deftly never uploads your file." });
+      toast.message("Attach the PDF we just downloaded", { description: "Your mail app is opening. Snapdeft never uploads your file." });
       window.location.href = mailtoLink(fileName);
     });
   const keep = () =>
@@ -1218,7 +1218,7 @@ function EmptyState({ onFiles, opening }: { onFiles: (f: File[]) => void; openin
         ))}
       </div>
       <p className="flex flex-wrap items-center gap-2 text-sm text-ink-2">
-        <AiBadge /> Summarise, ask questions and translate pages with AI credits. Install Deftly as an app to open PDFs straight from your files.
+        <AiBadge /> Summarise, ask questions and translate pages with AI credits. Install Snapdeft as an app to open PDFs straight from your files.
       </p>
     </div>
   );

@@ -33,7 +33,7 @@
     <string name="qr_colour_n">اللون %1$d</string>
     <string name="qr_preview">معاينة رمز QR</string>
     <string name="qr_too_long">النص طويل جدًا لرمز واحد. جرّب نصًا أقصر</string>
-    <string name="qr_file_prefix">Deftly QR</string>
+    <string name="qr_file_prefix">Snapdeft QR</string>
     <string name="qr_history_empty_title">لا توجد رموز بعد</string>
     <string name="qr_history_empty_body">تُحفظ الرموز التي تمسحها أو تنشئها هنا على جهازك</string>
     <string name="qr_starred">المميزة</string>

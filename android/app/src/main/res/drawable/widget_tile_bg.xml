@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Flat accent tile for widget buttons (design v3). -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/deftly_red" />
+    <solid android:color="@color/snapdeft_red" />
     <corners android:radius="10dp" />
 </shape>

@@ -35,6 +35,6 @@ jobs:
           npx playwright install --with-deps chromium
           npm run test:e2e -- --trace off
         env:
-          DEFTLY_DEV_AUTH: "1"
-          NEXT_PUBLIC_DEFTLY_DEV_AUTH: "1"
+          SNAPDEFT_DEV_AUTH: "1"
+          NEXT_PUBLIC_SNAPDEFT_DEV_AUTH: "1"
           SUPER_ADMIN_EMAILS: owner@example.com

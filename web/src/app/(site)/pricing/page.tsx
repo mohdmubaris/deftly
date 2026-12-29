@@ -6,7 +6,7 @@ import { Plans } from "@/components/site/plans";
 export const metadata: Metadata = {
   title: "Pricing",
   alternates: { canonical: "/pricing" },
-  description: "Every Deftly tool is free and unlimited on your device. AI features include free daily credits — get more with Plus or Pro.",
+  description: "Every Snapdeft tool is free and unlimited on your device. AI features include free daily credits — get more with Plus or Pro.",
 };
 
 const FAQ = [
@@ -16,7 +16,7 @@ const FAQ = [
   { q: "How do I cancel?", a: "Any time, from wherever you subscribed: Account on this website, your Apple subscriptions, or Google Play. You keep the plan until the end of the period you paid for." },
   { q: "Is tax included?", a: "In the App Store and Google Play the price you see is handled by Apple or Google, including tax where it applies. On the website, any sales tax or VAT is shown at checkout before you pay." },
   { q: "When do I get my plan or credits?", a: "Immediately. Plans and AI credits are digital services, added to your account online as soon as your payment is confirmed." },
-  { q: "Who sells Deftly plans?", a: `${legal.businessName} (${legal.legalForm}), ${legal.location}, owned by ${legal.owner} under ${licenseFull}. Every payment made here has a receipt in your account.` },
+  { q: "Who sells Snapdeft plans?", a: `${legal.businessName} (${legal.legalForm}), ${legal.location}, owned by ${legal.owner} under ${licenseFull}. Every payment made here has a receipt in your account.` },
 ];
 
 export default function PricingPage() {

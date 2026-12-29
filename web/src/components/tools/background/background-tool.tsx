@@ -131,7 +131,7 @@ const OUTLINE_COLORS = [
 const STAGE_TEXT: Record<Stage, string> = {
   model: "Getting the on-device model ready (first time only)",
   working: "Finding the subject",
-  upload: "Sending to Deftly AI",
+  upload: "Sending to Snapdeft AI",
 };
 
 const errorMessage = (e: unknown) => (e instanceof Error && e.message ? e.message : "Something went wrong. Please try again.");
@@ -594,7 +594,7 @@ export function BackgroundTool() {
       setExporting({ label: "Packing the ZIP", value: 1 });
       const names = uniqueNames(outputs.map((o) => o.name));
       const zip = zipSync(Object.fromEntries(outputs.map((o, k) => [names[k], [o.bytes, { level: 0 }] as [Uint8Array, { level: 0 }]])));
-      await deliverResult(new Blob([zip as Uint8Array<ArrayBuffer>], { type: "application/zip" }), "deftly-backgrounds.zip", "background", meta({ count: list.length }));
+      await deliverResult(new Blob([zip as Uint8Array<ArrayBuffer>], { type: "application/zip" }), "snapdeft-backgrounds.zip", "background", meta({ count: list.length }));
       haptic("success");
     } catch (e) {
       haptic("error");
@@ -796,7 +796,7 @@ export function BackgroundTool() {
                 <p className="text-sm text-ink-2">
                   AI on {idleItems.length} photos at once is part of{" "}
                   <Link href="/pricing" className="font-medium text-accent underline-offset-4 hover:underline">
-                    Deftly Pro
+                    Snapdeft Pro
                   </Link>
                   . The on-device remover does the whole batch for free.
                 </p>
@@ -1258,7 +1258,7 @@ function AiModePanel({
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[14px] bg-accent text-accent-ink">
           <Sparkle className="h-5 w-5" />
         </span>
-        <p className="min-w-0 flex-1 text-sm text-ink">AI remover is part of Deftly Plus — $1.99/mo. The free on-device remover is right here.</p>
+        <p className="min-w-0 flex-1 text-sm text-ink">AI remover is part of Snapdeft Plus — $1.99/mo. The free on-device remover is right here.</p>
         <div className="flex gap-2">
           {!signedIn && (
             <ButtonLink href="/sign-in" size="sm" variant="ghost">
