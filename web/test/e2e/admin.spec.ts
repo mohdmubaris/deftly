@@ -110,7 +110,12 @@ test("a message to everyone shows up in the website's bell", async ({ page }) =>
   const item = page.getByTestId("push-item").filter({ hasText: title });
   await expect(item).toBeVisible();
   // What visitors get never says who sent it
-  const raw = await (await page.request.get("/api/v1/notifications")).text();
+  const feed = async () => {
+    const { token } = await page.evaluate(() => Object.values(localStorage).map((v) => { try { return JSON.parse(v); } catch { return null; } }).find((v) => v?.token?.startsWith?.("devs_")));
+    return (await page.request.get("/api/v1/notifications", { headers: { authorization: `Bearer ${token}` } })).text();
+  };
+  expect((await page.request.get("/api/v1/notifications")).status()).toBe(401);
+  const raw = await feed();
   expect(raw).toContain(title);
   expect(raw).not.toContain(OWNER);
   await page.goto("/");
@@ -120,6 +125,16 @@ test("a message to everyone shows up in the website's bell", async ({ page }) =>
   await expect(page).toHaveURL(/\/tools\/qr-barcode$/);
   await expect(page.getByTestId("notification-count")).toHaveCount(0);
 
+  // Someone who joins later doesn't get older messages
+  const later = await (await page.context().browser()!.newContext()).newPage();
+  await devSignIn(later, `late-${Date.now()}@example.test`);
+  await later.setViewportSize({ width: 320, height: 640 });
+  await later.getByTestId("notification-bell").click();
+  await expect(later.getByTestId("notification-panel")).toContainText("all caught up");
+  await expect(later.getByTestId("notification-panel")).toBeInViewport({ ratio: 1 });
+  expect(await later.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await later.context().close();
+
   // Correct it, then take it back
   await page.goto("/manage#notifications");
   await item.getByRole("button", { name: "Edit" }).click();
@@ -127,7 +142,6 @@ test("a message to everyone shows up in the website's bell", async ({ page }) =>
   await page.getByTestId("push-send").click();
   await expect(item).toContainText("Corrected text");
   await expect(item).toContainText("edited");
-  const feed = async () => (await page.request.get("/api/v1/notifications")).text();
   expect(await feed()).toContain("Corrected text");
   page.once("dialog", (d) => d.accept());
   await item.getByRole("button", { name: "Revoke" }).click();

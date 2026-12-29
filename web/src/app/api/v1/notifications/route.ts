@@ -1,11 +1,11 @@
-import { connection } from "next/server";
-import { publicAnnouncements } from "@/lib/server/announcements";
+import { announcementsFor, recentMessages } from "@/lib/server/announcements";
+import { requireUser } from "@/lib/server/auth";
 import { route } from "@/lib/server/http";
-import { getStore } from "@/lib/server/store";
+import { accountCreatedAt } from "@/lib/server/users";
 
-/** Messages for the bell on the website. Public and the same for everyone, so our edge cache keeps it for a minute (browsers always ask again, so edits show up). */
-export const GET = route(async () => {
-  await connection();
-  const notifications = publicAnnouncements(await getStore().listNotifications(50));
-  return Response.json({ notifications }, { headers: { "Cache-Control": "public, max-age=0, s-maxage=60" } });
+/** Messages for the bell: signed-in people only, and only what was sent after they joined. */
+export const GET = route(async (req) => {
+  const user = await requireUser(req);
+  const [since, messages] = await Promise.all([accountCreatedAt(user.uid), recentMessages()]);
+  return Response.json({ notifications: announcementsFor(messages, since) }, { headers: { "Cache-Control": "private, no-store" } });
 });

@@ -28,8 +28,11 @@ test("nothing runs off the side of a small phone", async ({ page }) => {
   for (const path of ["/", "/tools", "/pricing", "/download", "/blog", "/sign-in", "/sign-up", "/account", "/privacy", "/terms", "/refunds", "/cookies", "/payments", "/acceptable-use", "/about", "/tools/pdf-scanner", "/tools/qr-barcode", "/tools/compressor", "/tools/background-remover", "/tools/image-converter"]) {
     await page.goto(path);
     if (path === "/") {
-      await page.getByTestId("notification-bell").click();
-      await expect(page.getByTestId("notification-panel")).toBeInViewport({ ratio: 1 });
+      // The bell is for signed-in people
+      await expect(page.getByTestId("notification-bell")).toHaveCount(0);
+      await page.getByTestId("theme-menu").click();
+      await expect(page.getByTestId("theme-dark")).toBeInViewport({ ratio: 1 });
+      await expect(page.getByTestId("theme-system")).toBeInViewport({ ratio: 1 });
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(320);
   }

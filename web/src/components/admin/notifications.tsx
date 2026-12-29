@@ -96,7 +96,7 @@ export function NotificationsSection() {
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Who gets it" htmlFor="n-aud">
               <Select id="n-aud" disabled={!!editing} value={form.audience} onChange={(e) => setForm({ ...form, audience: e.target.value as NotificationRecord["audience"] })}>
-                <option value="all">Everyone (apps and the website bell)</option>
+                <option value="all">Everyone signed in (apps and website)</option>
                 <option value="ios">iPhone only</option>
                 <option value="android">Android only</option>
               </Select>

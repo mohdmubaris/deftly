@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { requireAdmin } from "@/lib/server/admins";
+import { forgetRecentMessages } from "@/lib/server/announcements";
 import { audit } from "@/lib/server/audit";
 import { ApiError, parseWith, readJson, route } from "@/lib/server/http";
 import { pushAvailable, sendPush } from "@/lib/server/push";
@@ -20,6 +21,7 @@ export const POST = route(async (req) => {
     const messageId = await sendPush({ ...body, campaignId });
     const record = { ...base, messageId, status: messageId ? ("sent" as const) : ("simulated" as const) };
     await getStore().addNotification(record);
+    forgetRecentMessages();
     await audit(user.email, "notification.send", body.audience, { campaignId, status: record.status });
     return Response.json({ ok: true, status: record.status, messageId });
   } catch (e) {
@@ -41,6 +43,7 @@ export const PATCH = route(async (req) => {
     ...(edited ? { editedAt: now } : {}),
     ...(revoked === undefined ? {} : { revokedAt: revoked ? now : null }),
   });
+  forgetRecentMessages();
   if (!found) throw new ApiError("not_found", "That message no longer exists.");
   await audit(user.email, revoked === undefined ? "notification.edit" : revoked ? "notification.revoke" : "notification.restore", id);
   return Response.json({ ok: true });

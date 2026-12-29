@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import type { Todo } from "@/components/tools/notes/notes-model";
 import { notifyState, requestNotify, type NotifyState } from "@/components/tools/notes/notify";
 import { api } from "@/lib/client/api";
+import { useAuth } from "@/lib/client/auth";
 import { haptic } from "@/lib/client/haptics";
 import { loadAll, onNotesChange } from "@/lib/client/notes-db";
 import { cn } from "@/lib/utils/cn";
@@ -38,7 +39,15 @@ const rung = (todos: Todo[]): Item[] =>
     .filter((t) => !t.done && t.remindedAt && Date.now() - t.remindedAt < WEEK)
     .map((t) => ({ id: t.id, title: t.title, body: "To-do reminder", at: t.remindedAt!, href: "/tools/notes?view=today", kind: "reminder" }));
 
+/** Signed-in people only. The server also limits the list to messages sent after they joined. */
 export function NotificationBell() {
+  const { user } = useAuth();
+  return user ? <BellMenu key={user.uid} uid={user.uid} /> : null;
+}
+
+function BellMenu({ uid }: { uid: string }) {
+  const { getToken } = useAuth();
+  const seenKey = `${SEEN_KEY}.${uid}`;
   const [open, setOpen] = useState(false);
   const [news, setNews] = useState<Item[]>([]);
   const [reminders, setReminders] = useState<Item[]>([]);
@@ -49,10 +58,10 @@ export function NotificationBell() {
   useDismiss(open, ref, close);
 
   const loadNews = useCallback(() => {
-    api<{ notifications: { id: string; title: string; body: string; at: string; href: string | null }[] }>("/api/v1/notifications")
+    api<{ notifications: { id: string; title: string; body: string; at: string; href: string | null }[] }>("/api/v1/notifications", { token: getToken })
       .then((r) => setNews(r.notifications.map((n) => ({ ...n, at: Date.parse(n.at), kind: "news" }))))
       .catch(() => undefined);
-  }, []);
+  }, [getToken]);
   const loadReminders = useCallback(() => {
     loadAll()
       .then((d) => setReminders(rung(d.todos)))
@@ -61,7 +70,7 @@ export function NotificationBell() {
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only value, read after mount
-    setSeen(Number(localStorage.getItem(SEEN_KEY)) || 0);
+    setSeen(Number(localStorage.getItem(seenKey)) || 0);
     loadNews();
     const id = window.setInterval(() => document.visibilityState === "visible" && loadNews(), REFRESH_MS);
     const off = onNotesChange(loadReminders);
@@ -69,7 +78,7 @@ export function NotificationBell() {
       window.clearInterval(id);
       off();
     };
-  }, [loadNews, loadReminders]);
+  }, [loadNews, loadReminders, seenKey]);
 
   const items = [...news, ...reminders].sort((a, b) => b.at - a.at).slice(0, 20);
   const unread = items.filter((i) => i.at > seen).length;
@@ -86,13 +95,13 @@ export function NotificationBell() {
   const newest = items[0]?.at ?? 0;
   useEffect(() => {
     if (!open || newest <= seen) return;
-    localStorage.setItem(SEEN_KEY, String(newest));
+    localStorage.setItem(seenKey, String(newest));
     const t = window.setTimeout(() => setSeen(newest), 1500);
     return () => {
       window.clearTimeout(t);
       setSeen(newest); // closed early: still read
     };
-  }, [open, newest, seen]);
+  }, [open, newest, seen, seenKey]);
 
   return (
     <div ref={ref} className="sm:relative">

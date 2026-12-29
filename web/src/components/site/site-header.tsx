@@ -94,6 +94,7 @@ function AccountButton() {
 }
 
 export function SiteHeader() {
+  const { user } = useAuth();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -150,8 +151,8 @@ export function SiteHeader() {
             <Search className="h-[18px] w-[18px]" strokeWidth={1.6} />
           </button>
           <NotificationBell />
-          {/* Phones: light and dark are under Profile, which keeps this bar short. */}
-          <div className="max-sm:hidden">
+          {/* Phones: once signed in the bell takes this place, and light and dark are under Profile. */}
+          <div className={user ? "max-sm:hidden" : undefined}>
             <ThemeMenu />
           </div>
           <AccountButton />

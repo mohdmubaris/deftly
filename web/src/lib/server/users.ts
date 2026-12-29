@@ -106,3 +106,18 @@ export const devDirectory = () => (g.__snapdeftDevDirectory ??= new DevDirectory
 export function userDirectory(): UserDirectory {
   return adminApp() ? new FirebaseDirectory() : devDirectory();
 }
+
+const joined = new Map<string, string>();
+
+/** When the account was created. It never changes, so it is remembered. */
+export async function accountCreatedAt(uid: string): Promise<string | null> {
+  const known = joined.get(uid);
+  if (known) return known;
+  const app = adminApp();
+  const at = app ? toIso((await getAuth(app).getUser(uid)).metadata.creationTime) : (devDirectory().users.get(uid)?.createdAt ?? null);
+  if (joined.size > 5000) joined.clear();
+  if (at && app) joined.set(uid, at);
+  return at;
+}
+
+const toIso = (s: string | undefined) => (s ? new Date(s).toISOString() : null);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { publicAnnouncements, webLink } from "@/lib/server/announcements";
+import { announcementsFor, webLink } from "@/lib/server/announcements";
 import type { NotificationRecord } from "@/lib/server/store/types";
 
 const now = Date.parse("2026-12-29T12:00:00Z");
@@ -15,7 +15,12 @@ describe("website bell", () => {
     expect(webLink(null)).toBeNull();
   });
   it("only shows recent, delivered messages for everyone, without the sender", () => {
-    const list = publicAnnouncements([rec({}), rec({ audience: "ios" }), rec({ revokedAt: "2026-12-29T11:00:00Z" }), rec({ status: "failed", error: "secret detail" }), rec({ at: "2026-09-01T00:00:00Z" })], now);
+    const list = announcementsFor([rec({}), rec({ audience: "ios" }), rec({ revokedAt: "2026-12-29T11:00:00Z" }), rec({ status: "failed", error: "secret detail" }), rec({ at: "2026-09-01T00:00:00Z" })], "2026-01-01T00:00:00Z", now);
     expect(list).toEqual([{ id: "1", title: "T", body: "B", at: "2026-12-29T10:00:00Z", href: null }]);
+  });
+  it("leaves out everything sent before the account was created", () => {
+    const list = [rec({ id: "today" }), rec({ id: "yesterday", at: "2026-12-28T10:00:00Z" })];
+    expect(announcementsFor(list, "2026-12-29T08:00:00Z", now).map((n) => n.id)).toEqual(["today"]);
+    expect(announcementsFor(list, null, now)).toEqual([]);
   });
 });
