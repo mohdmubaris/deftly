@@ -31,7 +31,7 @@ final class PasskeyService {
     static var defaultRelyingParty: String {
         if let value = Bundle.main.object(forInfoDictionaryKey: "SnapdeftPasskeyDomain") as? String,
            !value.isEmpty, !value.contains("$(") { return value }
-        return APIClient.shared.webURL("").host() ?? "snapdeft.com"
+        return APIClient.shared.webURL("").host() ?? "snapdeft.web.app"
     }
 
     // MARK: Sign in

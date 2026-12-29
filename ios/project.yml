@@ -20,7 +20,7 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     CODE_SIGN_STYLE: Automatic
     # Website domain: passkey relying party + Associated Domains (webcredentials). Change per env.
-    SNAPDEFT_DOMAIN: snapdeft.com
+    SNAPDEFT_DOMAIN: snapdeft.web.app
     DEVELOPMENT_TEAM: ""
     TARGETED_DEVICE_FAMILY: "1,2"
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
@@ -84,7 +84,7 @@ targets:
         # We forward the APNs token to Firebase Messaging ourselves (no swizzling).
         FirebaseAppDelegateProxyEnabled: false
         # Base URL of the Snapdeft API (docs/API.md). Change per environment.
-        SnapdeftAPIBaseURL: https://snapdeft.com
+        SnapdeftAPIBaseURL: https://snapdeft.web.app
         # Replace REPLACE_ME with the REVERSED_CLIENT_ID from your GoogleService-Info.plist
         # (here AND in CFBundleURLTypes below). See README.md.
         SnapdeftGoogleReversedClientID: com.googleusercontent.apps.REPLACE_ME

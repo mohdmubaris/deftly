@@ -13,7 +13,7 @@ nonisolated enum SnapdeftShared {
     }
     static let iCloudContainerID = "iCloud.com.snapdeft"
     static let urlScheme = "snapdeft"
-    static let webHost = "snapdeft.com"
+    static let webHost = "snapdeft.web.app"
 
     /// UserDefaults shared through the App Group. Falls back to `.standard` when the group
     /// isn't provisioned (unsigned CI / simulator builds).

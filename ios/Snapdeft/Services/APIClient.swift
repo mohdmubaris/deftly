@@ -1,7 +1,7 @@
 import Foundation
 
 /// HTTP client for the Snapdeft API (docs/API.md).
-/// - Base URL from Info.plist `SnapdeftAPIBaseURL` (default https://snapdeft.com).
+/// - Base URL from Info.plist `SnapdeftAPIBaseURL` (default https://snapdeft.web.app).
 /// - Bearer token from Firebase `getIDToken()` for endpoints.
 /// - Non-2xx responses are decoded from the error envelope into `SnapdeftAPIError`.
 final class APIClient {
@@ -15,7 +15,7 @@ final class APIClient {
         if let raw, !raw.isEmpty, let url = URL(string: raw) {
             baseURL = url
         } else {
-            baseURL = URL(string: "https://snapdeft.com")!
+            baseURL = URL(string: "https://snapdeft.web.app")!
         }
     }
 
