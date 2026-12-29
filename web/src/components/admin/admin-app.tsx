@@ -2,13 +2,15 @@
 import { Bell, Blocks, ChartLine, ChevronLeft, CreditCard, Gauge, History, LayoutGrid, Lock, LogOut, Mail, Settings2, ShieldCheck, Users } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { LensLoader } from "@/components/ui/lens-loader";
 import { LogoMark } from "@/components/site/logo";
 import { ThemeMenu } from "@/components/site/theme-menu";
 import { api, ApiClientError } from "@/lib/client/api";
-import { useAuth } from "@/lib/client/auth";
+import { authErrorMessage, useAuth } from "@/lib/client/auth";
+import { googleSignIn } from "@/lib/client/firebase";
 import { cn } from "@/lib/utils/cn";
 import { AdminsSection } from "./admins";
 import { AnalyticsSection } from "./analytics";
@@ -47,9 +49,44 @@ function Gate({ title, text, children }: { title: string; text: string; children
         </span>
         <h1 className="mt-4 text-xl font-medium text-ink">{title}</h1>
         <p className="mt-1 text-ink-2">{text}</p>
-        <div className="mt-5 flex justify-center gap-2">{children}</div>
+        <div className="mt-5 flex flex-wrap justify-center gap-2">{children}</div>
       </div>
     </div>
+  );
+}
+
+/** Signed in, but the address isn't proven yet: the dashboard only opens for confirmed emails. */
+function ConfirmEmailGate() {
+  const auth = useAuth();
+  const [busy, setBusy] = useState(false);
+  const run = async (fn: () => Promise<void>, done?: string) => {
+    setBusy(true);
+    try {
+      await fn();
+      if (done) toast.success(done);
+    } catch (e) {
+      toast.error(authErrorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Gate title="Confirm your email first" text={`The dashboard only opens once ${auth.user?.email} is confirmed.${googleSignIn ? " Continuing with Google confirms it straight away." : ""}`}>
+      {googleSignIn && (
+        <Button className="w-full" disabled={busy} onClick={() => run(auth.signInWithGoogle)}>
+          Continue with Google
+        </Button>
+      )}
+      <Button variant="secondary" disabled={busy} onClick={() => run(auth.resendVerification, "Email sent. Check your spam folder too.")}>
+        Email me a link
+      </Button>
+      <Button variant="secondary" disabled={busy} onClick={() => run(auth.reload)}>
+        I&apos;ve confirmed it
+      </Button>
+      <Button variant="ghost" onClick={() => auth.signOut()}>
+        Sign out
+      </Button>
+    </Gate>
   );
 }
 
@@ -90,6 +127,7 @@ export function AdminApp() {
         <ButtonLink href="/sign-in?next=/manage">Sign in</ButtonLink>
       </Gate>
     );
+  if (denied && !auth.user.emailVerified) return <ConfirmEmailGate />;
   if (denied)
     return (
       <Gate title={denied.status === 403 ? "No access" : "Couldn't open the dashboard"} text={denied.status === 403 ? `${auth.user.email} doesn't have dashboard access. Ask an owner to add you.` : denied.message}>
