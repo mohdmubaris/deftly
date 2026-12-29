@@ -40,6 +40,7 @@ export const BILLING_SECRETS: ProviderInfo[] = [
   { id: "google-rtdn-token", name: "Play RTDN shared token", usedFor: "Pub/Sub push verification (alternative to OIDC)", docsUrl: "https://developer.android.com/google/play/billing/getting-ready#configure-rtdn", envFallback: "GOOGLE_RTDN_TOKEN", keyHint: "Random string ≥ 24 chars" },
 ];
 
+export const isBillingSecret = (id: string) => BILLING_SECRETS.some((p) => p.id === id);
 export const providerById = (id: string) => PROVIDERS.find((p) => p.id === id) ?? BILLING_SECRETS.find((p) => p.id === id);
 
 export interface IntegrationView {

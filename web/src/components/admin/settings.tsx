@@ -31,7 +31,7 @@ interface ConfigResponse {
 
 const nullable = (v: string) => (v.trim() ? v.trim() : null);
 
-export function SettingsEditor({ view }: { view: View }) {
+export function SettingsEditor({ view, owner }: { view: View; owner: boolean }) {
   const call = useAdminApi();
   const { data, error, setData } = useAdminResource<ConfigResponse>("/api/admin/config");
   const [draft, setDraft] = useState<Settings | null>(null);
@@ -165,7 +165,7 @@ export function SettingsEditor({ view }: { view: View }) {
               </Field>
             </div>
           </Panel>
-          <PlansPanel draft={draft} set={set} />
+          {owner && <PlansPanel draft={draft} set={set} />}
           <Panel title="Limits">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Max upload (MB)" htmlFor="lim-up" hint="1–30 MB. Check your host's request limit.">

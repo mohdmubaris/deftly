@@ -30,3 +30,8 @@ export async function requireAdmin(req: Request): Promise<AdminContext> {
   if (!role) throw new ApiError("forbidden", "You don't have access to the admin dashboard.");
   return { user: user as AdminContext["user"], role };
 }
+
+/** Prices, payment keys and payouts: only owners, never admins added from the dashboard. */
+export function assertOwner(role: AdminRole): void {
+  if (role !== "owner") throw new ApiError("forbidden", "Only the owner can see or change payment settings.");
+}

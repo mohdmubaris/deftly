@@ -2,14 +2,15 @@ import { describe, expect, it } from "vitest";
 import { GET as adminsGET, POST as adminsPOST, DELETE as adminsDELETE } from "@/app/api/admin/admins/route";
 import { GET as auditGET } from "@/app/api/admin/audit/route";
 import { GET as configGET, PUT as configPUT } from "@/app/api/admin/config/route";
-import { GET as integrationsGET, PUT as integrationsPUT } from "@/app/api/admin/integrations/route";
+import { DELETE as integrationsDELETE, GET as integrationsGET, PUT as integrationsPUT } from "@/app/api/admin/integrations/route";
+import { POST as integrationsTestPOST } from "@/app/api/admin/integrations/test/route";
 import { GET as adminMeGET } from "@/app/api/admin/me/route";
 import { PATCH as usersPATCH } from "@/app/api/admin/users/route";
 import { DELETE as meDELETE, GET as meGET } from "@/app/api/v1/me/route";
 import { DEFAULT_SETTINGS, normalizeSettings } from "@/lib/config-schema";
 import { mask, open, seal } from "@/lib/server/crypto";
 import { devIssueSession, devSessionEmail, devSignIn, devSignUp } from "@/lib/server/dev-accounts";
-import { PUT as billingPUT } from "@/app/api/admin/billing/route";
+import { DELETE as billingDELETE, GET as billingGET, PUT as billingPUT } from "@/app/api/admin/billing/route";
 import { clientIp } from "@/lib/server/rate-limit";
 import { consumeAiQuota } from "@/lib/server/quota";
 import { getStore } from "@/lib/server/store";
@@ -174,5 +175,30 @@ describe("payment keys", () => {
     const text = await res.text();
     expect(text).toContain("••••4321");
     expect(text).not.toContain(key);
+  });
+  it("is owner-only, on every route that can reach prices or payment keys", async () => {
+    const helper = "pay-helper@example.com";
+    await adminsPOST(req("/api/admin/admins", OWNER, { method: "POST", body: JSON.stringify({ email: helper }) }), ctx);
+    const secret = "sk_test_" + "0".repeat(20) + "9999";
+    const id = "stripe-secret-test";
+    const before = JSON.stringify(await getStore().getIntegration(id));
+    const { settings } = await (await configGET(req("/api/admin/config", helper), ctx)).json();
+    const cheaper = structuredClone(settings);
+    cheaper.plans.pro.monthly = 0.01;
+    const blocked = await Promise.all([
+      billingGET(req("/api/admin/billing", helper), ctx),
+      billingPUT(req("/api/admin/billing", helper, json({ purchasesEnabled: true })), ctx),
+      billingDELETE(req(`/api/admin/billing?id=${id}`, helper, { method: "DELETE" }), ctx),
+      integrationsPUT(req("/api/admin/integrations", helper, json({ id, secret })), ctx),
+      integrationsDELETE(req(`/api/admin/integrations?id=${id}`, helper, { method: "DELETE" }), ctx),
+      integrationsTestPOST(req("/api/admin/integrations/test", helper, { method: "POST", body: JSON.stringify({ id }) }), ctx),
+      configPUT(req("/api/admin/config", helper, json(cheaper)), ctx),
+    ]);
+    expect(blocked.map((r) => r.status)).toEqual([403, 403, 403, 403, 403, 403, 403]);
+    expect(JSON.stringify(await getStore().getIntegration(id))).toBe(before);
+    // Everything else an added admin does still works.
+    const text = await configPUT(req("/api/admin/config", helper, json({ ...settings, banner: { enabled: true, text: "Hi", url: null } })), ctx);
+    expect(text.status).toBe(200);
+    expect((await configPUT(req("/api/admin/config", OWNER, json(cheaper)), ctx)).status).toBe(200);
   });
 });

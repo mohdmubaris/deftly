@@ -1,7 +1,7 @@
-import { requireAdmin } from "@/lib/server/admins";
+import { assertOwner, requireAdmin } from "@/lib/server/admins";
 import { audit } from "@/lib/server/audit";
 import { ApiError, parseWith, readJson, route } from "@/lib/server/http";
-import { listIntegrationViews, providerById, saveIntegration } from "@/lib/server/integrations";
+import { isBillingSecret, listIntegrationViews, providerById, saveIntegration } from "@/lib/server/integrations";
 import { getStore } from "@/lib/server/store";
 import { integrationIdSchema, saveIntegrationSchema } from "@/lib/validation";
 
@@ -12,8 +12,10 @@ export const GET = route(async (req) => {
 
 /** Create or update. Keys are encrypted (AES-256-GCM) and never returned — only the last 4 characters. */
 export const PUT = route(async (req) => {
-  const { user } = await requireAdmin(req);
+  const { user, role } = await requireAdmin(req);
   const body = parseWith(saveIntegrationSchema, await readJson(req, 20_000));
+  // Payment keys live in the same store, so this route must not be a way around the owner check.
+  if (isBillingSecret(body.id)) assertOwner(role);
   const builtIn = providerById(body.id);
   const existing = await getStore().getIntegration(body.id);
   const isCustom = !builtIn;
@@ -35,8 +37,9 @@ export const PUT = route(async (req) => {
 });
 
 export const DELETE = route(async (req) => {
-  const { user } = await requireAdmin(req);
+  const { user, role } = await requireAdmin(req);
   const id = parseWith(integrationIdSchema, new URL(req.url).searchParams.get("id") ?? "");
+  if (isBillingSecret(id)) assertOwner(role);
   await getStore().removeIntegration(id);
   await audit(user.email, "integration.delete", id);
   return Response.json({ ok: true });

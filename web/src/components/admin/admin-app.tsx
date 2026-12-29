@@ -99,7 +99,10 @@ export function AdminApp() {
     );
   if (!me) return <div className="grid min-h-dvh place-items-center"><LensLoader size={56} label="Checking access" /></div>;
 
-  const current = SECTIONS.find((s) => s.id === section)!;
+  // Payments is owner-only; the server refuses everyone else too.
+  const owner = me.role === "owner";
+  const sections = SECTIONS.filter((s) => owner || s.id !== "payments");
+  const current = sections.find((s) => s.id === section) ?? sections[0];
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[264px_1fr]">
       <aside className="border-line lg:sticky lg:top-0 lg:h-dvh lg:border-e">
@@ -112,19 +115,19 @@ export function AdminApp() {
             </div>
           </div>
           <nav aria-label="Admin sections" className="no-scrollbar relative mt-5 flex gap-0.5 overflow-x-auto lg:flex-col lg:overflow-visible">
-            {SECTIONS.map((s) => (
+            {sections.map((s) => (
               <button
                 key={s.id}
                 type="button"
                 onClick={() => go(s.id)}
                 data-testid={`admin-nav-${s.id}`}
-                aria-current={section === s.id ? "page" : undefined}
+                aria-current={current.id === s.id ? "page" : undefined}
                 className={cn(
                   "flex h-9 shrink-0 items-center gap-2.5 rounded-[8px] px-3 text-sm transition-colors",
-                  section === s.id ? "bg-surface-2 text-ink" : "text-ink-2 hover:text-ink",
+                  current.id === s.id ? "bg-surface-2 text-ink" : "text-ink-2 hover:text-ink",
                 )}
               >
-                <s.icon className={cn("h-4 w-4", section === s.id ? "text-accent" : "text-ink-3")} strokeWidth={1.75} /> {s.label}
+                <s.icon className={cn("h-4 w-4", current.id === s.id ? "text-accent" : "text-ink-3")} strokeWidth={1.75} /> {s.label}
               </button>
             ))}
           </nav>
@@ -149,17 +152,17 @@ export function AdminApp() {
             <LogOut className="h-5 w-5" />
           </Button>
         </header>
-        <main className="mx-auto max-w-6xl animate-rise p-5" key={section}>
-          {section === "overview" && <Overview me={me} go={go} />}
+        <main className="mx-auto max-w-6xl animate-rise p-5" key={current.id}>
+          {current.id === "overview" && <Overview me={me} go={go} />}
           {section === "analytics" && <AnalyticsSection />}
-          {section === "payments" && <PaymentsSection />}
+          {current.id === "payments" && <PaymentsSection />}
           {section === "newsletter" && <SubscribersSection />}
           {section === "users" && <UsersSection myEmail={me.email} />}
           {section === "admins" && <AdminsSection role={me.role} />}
           {section === "integrations" && <IntegrationsSection />}
-          {section === "tools" && <SettingsEditor view="tools" />}
+          {section === "tools" && <SettingsEditor view="tools" owner={owner} />}
           {section === "notifications" && <NotificationsSection />}
-          {section === "site" && <SettingsEditor view="site" />}
+          {section === "site" && <SettingsEditor view="site" owner={owner} />}
           {section === "audit" && <AuditSection />}
         </main>
       </div>

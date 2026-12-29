@@ -1,6 +1,6 @@
 import { createPrivateKey } from "node:crypto";
 import { z } from "zod";
-import { requireAdmin } from "@/lib/server/admins";
+import { assertOwner, requireAdmin } from "@/lib/server/admins";
 import { audit } from "@/lib/server/audit";
 import { billingConfigSchema, getBillingConfig, saveBillingConfig, webCheckoutReady } from "@/lib/server/billing/config";
 import { parseServiceAccount } from "@/lib/server/billing/google";
@@ -91,12 +91,13 @@ async function view(req: Request) {
 }
 
 export const GET = route(async (req) => {
-  await requireAdmin(req);
+  assertOwner((await requireAdmin(req)).role);
   return Response.json(await view(req));
 });
 
 export const PUT = route(async (req) => {
-  const { user } = await requireAdmin(req);
+  const { user, role } = await requireAdmin(req);
+  assertOwner(role);
   const body = parseWith(putSchema, await readJson(req, 60_000));
   for (const [id, value] of Object.entries(body.secrets ?? {}) as [string, string][]) {
     const rule = SECRET_RULES[id];
@@ -124,7 +125,8 @@ export const PUT = route(async (req) => {
 });
 
 export const DELETE = route(async (req) => {
-  const { user } = await requireAdmin(req);
+  const { user, role } = await requireAdmin(req);
+  assertOwner(role);
   const id = new URL(req.url).searchParams.get("id") ?? "";
   if (!BILLING_SECRETS.some((s) => s.id === id)) throw new ApiError("invalid_request", "Unknown key.");
   await getStore().removeIntegration(id);

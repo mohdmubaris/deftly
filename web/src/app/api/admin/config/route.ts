@@ -1,4 +1,5 @@
-import { requireAdmin } from "@/lib/server/admins";
+import { isDeepStrictEqual } from "node:util";
+import { assertOwner, requireAdmin } from "@/lib/server/admins";
 import { audit } from "@/lib/server/audit";
 import { parseWith, readJson, route } from "@/lib/server/http";
 import { computeFeatures, getSettings, saveSettings } from "@/lib/server/settings";
@@ -11,9 +12,10 @@ export const GET = route(async (req) => {
 });
 
 export const PUT = route(async (req) => {
-  const { user } = await requireAdmin(req);
+  const { user, role } = await requireAdmin(req);
   const before = await getSettings();
   const next = parseWith(settingsUpdateSchema, await readJson(req, 50_000));
+  if (!isDeepStrictEqual(next.plans, before.plans)) assertOwner(role); // prices and "Sell plans"
   await saveSettings(next);
   const changed = Object.keys(next).filter((k) => JSON.stringify(next[k as keyof typeof next]) !== JSON.stringify(before[k as keyof typeof before]));
   await audit(user.email, "config.update", "settings", { changed });
