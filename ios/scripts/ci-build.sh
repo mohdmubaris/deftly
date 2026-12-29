@@ -16,7 +16,7 @@ print(found[0] if found else "")')
 mkdir -p build
 run() {
   local log="build/$1.log"; shift
-  if ! xcodebuild "$@" CODE_SIGNING_ALLOWED=NO > "$log" 2>&1; then
+  if ! xcodebuild "$@" -IDEBuildingContinueBuildingAfterErrors=YES CODE_SIGNING_ALLOWED=NO > "$log" 2>&1; then
     # Show every compiler error once, not only the first few.
     grep -E "error:|Testing failed|✘|failed -" "$log" | sort -u | head -150 || true
     tail -20 "$log"

@@ -166,7 +166,7 @@ extension View {
             .sensoryFeedback(.impact(flexibility: .rigid), trigger: bus.capture) { _, _ in AppPreferences.hapticsEnabled }
             .sensoryFeedback(.success, trigger: bus.success) { _, _ in AppPreferences.hapticsEnabled }
             .sensoryFeedback(.error, trigger: bus.failure) { _, _ in AppPreferences.hapticsEnabled }
-            .sensoryFeedback(.impact(weight: .semibold), trigger: bus.record) { _, _ in AppPreferences.hapticsEnabled }
+            .sensoryFeedback(.impact(weight: .medium), trigger: bus.record) { _, _ in AppPreferences.hapticsEnabled }
     }
 
     /// Local selection haptic for pickers/toggles.
