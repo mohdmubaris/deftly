@@ -13,7 +13,7 @@
     <string name="background_remove_item">Remove from batch</string>
     <string name="background_mode_device">On device</string>
     <string name="background_mode_ai">AI cut-out</string>
-    <string name="background_mode_ai_desc">Sharper edges on hair and fur. Uses 1 AI credit per photo</string>
+    <string name="background_mode_ai_desc">Sharper edges on hair and fur. Uses AI credits</string>
     <string name="background_redo_ai">Redo with AI</string>
     <string name="background_tab_background">Background</string>
     <string name="background_tab_effects">Effects</string>

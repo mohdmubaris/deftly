@@ -2,13 +2,15 @@ import { isDeepStrictEqual } from "node:util";
 import { assertOwner, requireAdmin } from "@/lib/server/admins";
 import { audit } from "@/lib/server/audit";
 import { parseWith, readJson, route } from "@/lib/server/http";
+import { freePoolUsed } from "@/lib/server/quota";
 import { computeFeatures, getSettings, saveSettings } from "@/lib/server/settings";
 import { settingsUpdateSchema } from "@/lib/validation";
 
 export const GET = route(async (req) => {
   await requireAdmin(req);
   const settings = await getSettings();
-  return Response.json({ settings, effectiveFeatures: await computeFeatures(settings) });
+  const [effectiveFeatures, poolUsed] = await Promise.all([computeFeatures(settings), freePoolUsed()]);
+  return Response.json({ settings, effectiveFeatures, freePoolUsed: poolUsed });
 });
 
 export const PUT = route(async (req) => {

@@ -13,6 +13,9 @@ export function GET() {
 
 Tools that run on the device are free, with no account and no watermark. AI features use credits; some are free every day. Operated by ${legal.businessName}, ${legal.location}, ${licenseFull}.
 
+## Boards
+[Boards](${site.url}/boards): a drag-and-drop board for notes, photos, files, links, tables and to-do lists, with a space for each client. Free with an account. Saved on the device and, if connected, in the person's own Google Drive.
+
 ## Tools
 ${list(TOOLS.map((t) => [t.name, `/tools/${t.slug}`, t.short]))}
 

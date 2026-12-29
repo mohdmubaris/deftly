@@ -12,6 +12,8 @@ import {
   EmailAuthProvider,
   reauthenticateWithCredential,
   updatePassword,
+  linkWithPopup,
+  reauthenticateWithPopup,
   signInWithPopup,
   signOut as fbSignOut,
   updateProfile,
@@ -43,6 +45,8 @@ interface AuthContextValue {
   resetPassword: (email: string) => Promise<void>;
   resendVerification: () => Promise<void>;
   /** Local development only (no Firebase): email + password against the dev server. */
+  /** Asks Google for a key to the files Snapdeft makes in the person's Drive, and nothing else there. Lasts about an hour. */
+  connectDrive: () => Promise<string>;
   devAuth: (action: "sign-in" | "sign-up", email: string, password: string, name?: string) => Promise<void>;
   /** Sign in with a passkey (Face ID, fingerprint, device PIN). Resolves false if the user cancelled. */
   signInWithPasskey: () => Promise<boolean>;
@@ -156,6 +160,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         p.setCustomParameters({ prompt: "select_account" });
         const r = await signInWithPopup(requireAuth(), p);
         if (getAdditionalUserInfo(r)?.isNewUser) track("signup", { method: "google" });
+      },
+      connectDrive: async () => {
+        const u = requireAuth().currentUser;
+        if (!u) throw new Error("Sign in first.");
+        const p = new GoogleAuthProvider();
+        p.addScope("https://www.googleapis.com/auth/drive.file");
+        const google = u.providerData.find((x) => x.providerId === "google.com");
+        if (google?.email) p.setCustomParameters({ login_hint: google.email });
+        // Never signs in as someone else: it re-checks this person, or adds Google to their account.
+        const r = google ? await reauthenticateWithPopup(u, p) : await linkWithPopup(u, p);
+        const token = GoogleAuthProvider.credentialFromResult(r)?.accessToken;
+        if (!token) throw new Error("Google didn't allow access to Drive. Please try again.");
+        return token;
       },
       signInWithApple: async () => {
         const p = new OAuthProvider("apple.com");

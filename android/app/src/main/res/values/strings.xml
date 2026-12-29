@@ -365,7 +365,7 @@
     <string name="onb_2_title">Your files stay yours.</string>
     <string name="onb_2_body">Everything runs on this device. Snapdeft never keeps your files on a server.</string>
     <string name="onb_3_title">Make it yours.</string>
-    <string name="onb_3_body">AI features use AI credits (5 free a day). Everything else is free, forever.</string>
+    <string name="onb_3_body">AI features use AI credits (3 free a day). Everything else is free, forever.</string>
     <string name="onb_get_started">Get started</string>
     <string name="onb_sign_in">I have an account</string>
     <string name="onb_page">Page %1$d of %2$d</string>
@@ -407,7 +407,7 @@
     <string name="action_learn_more">Learn more</string>
     <string name="ai_badge_cd">Uses AI</string>
     <string name="credits_label">AI credits</string>
-    <string name="credits_free_daily">5 free AI credits a day. On-device tools are always free.</string>
+    <string name="credits_free_daily">3 free AI credits a day. On-device tools are always free.</string>
     <string name="credits_unlimited">Unlimited AI credits</string>
     <string name="credits_meter_day">%1$d of %2$d AI credits used today</string>
     <string name="credits_meter_month">%1$d of %2$d AI credits used this month</string>
@@ -431,7 +431,7 @@
     <string name="plan_restore">Restore purchases</string>
     <string name="plan_store_unavailable">Google Play isn\'t available right now</string>
     <string name="plan_sign_in_needed">Sign in so your AI credits follow you.</string>
-    <string name="plan_cost_note">1 AI credit = one AI action: a PDF chat message, an OCR page, a form auto-fill, a summary, a background removal or an AI background. Transcription uses 1 credit per started 10 minutes of audio.</string>
+    <string name="plan_cost_note">Most AI jobs use 1 credit. Transcription, AI background removal and AI backgrounds use more. If the AI fails, you get the credits back.</string>
     <string name="plan_thanks">You\'re all set Enjoy your AI credits.</string>
     <string name="plan_feature_all_tools">All tools, unlimited on-device</string>
     <string name="permissions_title">Permissions</string>
@@ -473,4 +473,6 @@
     <string name="plan_credit_pack">Get 100 extra AI credits for %1$s</string>
     <string name="usage_stats">Share usage counts</string>
     <string name="usage_stats_desc">Counts which tools are used. Never your files, name or account</string>
+    <string name="home_boards_title">Boards</string>
+    <string name="home_boards_body">Notes, photos, files and links for each client on one board. Opens in your browser.</string>
 </resources>

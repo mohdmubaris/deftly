@@ -302,7 +302,7 @@ export function AccountView() {
               className="text-danger"
               data-testid="clear-local"
               onClick={async () => {
-                if (!window.confirm("Delete every file, code and recording kept in this browser? This can't be undone.")) return;
+                if (!window.confirm("Delete every file, board, code and recording kept in this browser? This can't be undone.")) return;
                 await clearAllLocalData();
                 refreshStorage();
                 toast.success("Everything kept in this browser was deleted");

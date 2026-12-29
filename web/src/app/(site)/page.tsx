@@ -13,6 +13,7 @@ import { StoreBadges } from "@/components/site/store-badges";
 import { ToolCard } from "@/components/site/tool-card";
 import { FeatureIcon } from "@/components/site/tool-icon";
 import { ACCENTS } from "@/lib/accent";
+import { BoardsTeaser } from "@/components/boards/intro";
 import { TOOLS } from "@/lib/tools";
 
 const FORMATS = ["PDF", "HEIC", "AVIF", "WebP", "JPG", "PNG", "SVG", "TIFF", "MP4", "M4A", "QR", "EAN-13"];
@@ -77,6 +78,8 @@ export default function HomePage() {
 
       {/* Promo banners (managed in the dashboard) */}
       <PromoBanners className="mb-14 mt-10 sm:mb-20 sm:mt-0" />
+
+      <BoardsTeaser />
 
       <FreeVsAi />
 

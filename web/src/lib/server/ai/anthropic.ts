@@ -10,6 +10,8 @@ import { getSecret } from "../integrations";
  * request on its recommended fallback model inside the same call.
  */
 const FALLBACK_BETA = "server-side-fallback-2026-07-01";
+/** Models without it (Haiku) would reject the request, so it is only sent to the others. */
+const withFallback = (model: string) => (/haiku/i.test(model) ? {} : { betas: [FALLBACK_BETA], fallbacks: "default" as const });
 
 async function client(): Promise<Anthropic> {
   const apiKey = await getSecret("anthropic");
@@ -51,9 +53,8 @@ export async function structured<T>(
   try {
     res = await c.beta.messages.create({
       model: settings.ai.model,
-      max_tokens: opts.maxTokens ?? 16000,
-      betas: [FALLBACK_BETA],
-      fallbacks: "default",
+      max_tokens: opts.maxTokens ?? 8000,
+      ...withFallback(settings.ai.model),
       output_config: { effort: opts.effort, format: { type: "json_schema", schema: opts.schema } },
       system: opts.system,
       messages: [{ role: "user", content: opts.content }],
@@ -62,7 +63,7 @@ export async function structured<T>(
     mapError(e);
   }
   if (res.stop_reason === "refusal") throw new ApiError("invalid_request", "The AI declined to process this content.");
-  if (res.stop_reason === "max_tokens") throw new ApiError("provider_error", "The result was too long. Try a shorter input.");
+  if (res.stop_reason === "max_tokens") throw new ApiError("invalid_request", "The result was too long. Try a shorter input.");
   try {
     return JSON.parse(textOf(res.content)) as T;
   } catch {
@@ -92,9 +93,8 @@ export async function streamPdfChat(settings: Settings, documentName: string, do
   try {
     stream = c.beta.messages.stream({
       model: settings.ai.model,
-      max_tokens: 16000,
-      betas: [FALLBACK_BETA],
-      fallbacks: "default",
+      max_tokens: 5000,
+      ...withFallback(settings.ai.model),
       output_config: { effort: settings.ai.effort },
       system: [
         { type: "text", text: PDF_CHAT_SYSTEM },

@@ -20,7 +20,7 @@ export async function generateBackground(settings: Settings, prompt: string, sty
     res = await fetch("https://api.openai.com/v1/images/generations", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: settings.ai.imageModel, prompt: fullPrompt, size, n: 1 }),
+      body: JSON.stringify({ model: settings.ai.imageModel, prompt: fullPrompt, size, quality: "medium", n: 1 }),
       signal: AbortSignal.timeout(170_000),
     });
   } catch {

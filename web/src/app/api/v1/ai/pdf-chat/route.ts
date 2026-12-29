@@ -1,7 +1,8 @@
+import { textCredits } from "@/lib/ai-pricing";
 import { streamPdfChat } from "@/lib/server/ai/anthropic";
 import { requireUser } from "@/lib/server/auth";
 import { ApiError, parseWith, readJson, route } from "@/lib/server/http";
-import { consumeAiQuota } from "@/lib/server/quota";
+import { withAiCredits } from "@/lib/server/quota";
 import { requireFeature } from "@/lib/server/settings";
 import { pdfChatSchema } from "@/lib/validation";
 
@@ -14,7 +15,7 @@ export const POST = route(async (req) => {
   if (body.documentText.length > settings.limits.maxPdfChars) {
     throw new ApiError("payload_too_large", `This PDF has too much text (limit ${settings.limits.maxPdfChars.toLocaleString()} characters).`);
   }
-  await consumeAiQuota(user, settings);
-  const stream = await streamPdfChat(settings, body.documentName, body.documentText, body.messages);
+  const credits = textCredits(body.documentText + body.messages.map((m) => m.content).join(""), settings.ai.credits.text);
+  const stream = await withAiCredits(user, settings, credits, undefined, () => streamPdfChat(settings, body.documentName, body.documentText, body.messages));
   return new Response(stream, { headers: { "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" } });
 });

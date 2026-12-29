@@ -19,7 +19,7 @@ export default defineConfig({
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], ...(process.env.CI ? {} : { channel: process.env.E2E_CHANNEL ?? "msedge" }) } },
-    { name: "mobile", use: { ...devices["Pixel 7"], ...(process.env.CI ? {} : { channel: process.env.E2E_CHANNEL ?? "msedge" }) }, testMatch: /(smoke|account)\.spec\.ts/ },
+    { name: "mobile", use: { ...devices["Pixel 7"], ...(process.env.CI ? {} : { channel: process.env.E2E_CHANNEL ?? "msedge" }) }, testMatch: /(smoke|account|boards)\.spec\.ts/ },
   ],
   webServer: {
     // Dev server: development sign-in only works outside production builds.

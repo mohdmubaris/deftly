@@ -75,7 +75,7 @@ export function DeleteAccount() {
           </p>
           <label className="mt-4 flex items-start gap-3 text-sm text-ink-2">
             <input type="checkbox" className="mt-1 accent-[var(--accent)]" checked={wipeLocal} onChange={(e) => setWipeLocal(e.target.checked)} />
-            Also delete everything kept in this browser (My files, scan history, recordings)
+            Also delete everything kept in this browser (My files, boards, scan history, recordings)
           </label>
           <Field label={'Type DELETE to confirm'} htmlFor="confirm-delete" className="mt-4">
             <Input id="confirm-delete" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="off" data-testid="confirm-delete" />

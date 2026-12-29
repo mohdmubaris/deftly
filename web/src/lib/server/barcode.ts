@@ -45,7 +45,7 @@ async function getJson<T>(url: string): Promise<T | null> {
   }
 }
 
-export async function lookupBarcode(code: string, country: string): Promise<BarcodeLookup> {
+export async function lookupBarcode(code: string, country: string, shopPrices = true): Promise<BarcodeLookup> {
   const valid = isValidGtin(code);
   const base: BarcodeLookup = { code, format: retailFormat(code), valid, product: null, offers: [], searchLinks: [], usedPaidProvider: false };
   if (!valid) return base;
@@ -72,7 +72,7 @@ export async function lookupBarcode(code: string, country: string): Promise<Barc
     }
   }
 
-  const serpKey = await getSecret("serpapi");
+  const serpKey = shopPrices ? await getSecret("serpapi") : null;
   if (serpKey) {
     const q = base.product ? `${base.product.brand ?? ""} ${base.product.name}`.trim() : code;
     type Serp = { shopping_results?: { source?: string; extracted_price?: number; link?: string; product_link?: string }[] };

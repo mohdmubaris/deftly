@@ -135,6 +135,16 @@ export async function clearAllLocalData() {
   await tx("files", "readwrite", (s) => s.clear());
   await tx("codes", "readwrite", (s) => s.clear());
   localStorage.removeItem("snapdeft.myDetails");
+  // Boards live in their own database for each person who signed in here.
+  const all = (await indexedDB.databases?.()) ?? [];
+  await Promise.all(
+    all
+      .filter((d) => d.name?.startsWith("snapdeft-boards-"))
+      .map((d) => new Promise<void>((done) => {
+        const r = indexedDB.deleteDatabase(d.name!);
+        r.onsuccess = r.onerror = r.onblocked = () => done();
+      })),
+  );
   changed();
 }
 

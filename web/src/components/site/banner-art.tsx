@@ -42,7 +42,7 @@ export function BannerArt({ emoji, inverted }: { emoji: EmojiName; inverted?: bo
         <div className={`mt-3 h-2 overflow-hidden rounded-full ${line}`}>
           <div className="anim-fill h-full w-[71%] rounded-full bg-accent" />
         </div>
-        <p className="readout mt-3 !text-inherit opacity-60">Refills 1 Jan · Plus $1.99/mo</p>
+        <p className="readout mt-3 !text-inherit opacity-60">Refills 1 Jan · Plus $2.99/mo</p>
       </div>
     );
   if (kind === "compress")

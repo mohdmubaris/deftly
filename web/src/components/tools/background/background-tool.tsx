@@ -1251,6 +1251,7 @@ function AiModePanel({
   relight: boolean;
   onRelight: (v: boolean) => void;
 }) {
+  const { config } = useConfig();
   if (!loaded || (signedIn && plan === null && enabled)) return <Progress value={null} label="Loading" />;
   if (!enabled) return <Notice icon={<Lock className="h-4 w-4" />}>The AI remover isn&apos;t switched on right now. The free on-device remover works as usual.</Notice>;
   if (!signedIn || plan === "free") {
@@ -1259,7 +1260,7 @@ function AiModePanel({
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[14px] bg-accent text-accent-ink">
           <Sparkle className="h-5 w-5" />
         </span>
-        <p className="min-w-0 flex-1 text-sm text-ink">AI remover is part of Snapdeft Plus — $1.99/mo. The free on-device remover is right here.</p>
+        <p className="min-w-0 flex-1 text-sm text-ink">AI remover is part of Snapdeft Plus. The free on-device remover is right here.</p>
         <div className="flex gap-2">
           {!signedIn && (
             <ButtonLink href="/sign-in" size="sm" variant="ghost">
@@ -1276,7 +1277,7 @@ function AiModePanel({
   return (
     <div className="space-y-3" data-testid="bg-ai-options">
       <p className="text-sm text-ink-2">
-        Studio-grade edges from our AI partner. 1 credit per photo{caps?.shadows ? ", +1 for an AI shadow or relighting" : ""}. Each photo is sent only when you press the button, and nothing is kept.
+        Studio-grade edges from our AI partner. {config.credits.cutout} AI credits per photo{caps?.shadows ? `, or ${config.credits.cutoutPro} with an AI shadow or relighting` : ""}. Each photo is sent only when you press the button, and nothing is kept.
       </p>
       {caps?.shadows && (
         <>

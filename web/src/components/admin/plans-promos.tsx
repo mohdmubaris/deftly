@@ -16,7 +16,7 @@ export function PlansPanel({ draft, set }: { draft: Settings; set: SetFn }) {
   return (
     <Panel
       title="Plans & AI credits"
-      description="Every on-device tool is free and unlimited. Only AI features spend credits (1 per action; transcription 1 per started 10 minutes). Admins are unlimited."
+      description="Every on-device tool is free and unlimited. Only AI features spend credits; what each one costs is set below. Admins are unlimited."
     >
       <div className="grid gap-5">
         <div className="grid gap-4 sm:grid-cols-3">

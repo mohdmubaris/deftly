@@ -1,5 +1,5 @@
 "use client";
-import { ChevronLeft, CreditCard, FolderOpen, LifeBuoy, LogOut, Palette, Search, ShieldCheck, UserRound } from "lucide-react";
+import { ChevronLeft, CreditCard, FolderOpen, Frame, LifeBuoy, LogOut, Palette, Search, ShieldCheck, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -13,6 +13,7 @@ import { NotificationBell } from "./notification-bell";
 import { useDismiss } from "./use-dismiss";
 
 const NAV = [
+  { href: "/boards", label: "Boards" },
   { href: "/pricing", label: "Pricing" },
   { href: "/library", label: "My files" },
   { href: "/download", label: "Get the app" },
@@ -34,6 +35,7 @@ function Avatar({ name, photo }: { name: string; photo: string | null }) {
 const ACCOUNT_LINKS = [
   { href: "/account", label: "Profile and settings", icon: UserRound },
   { href: "/account#subscription", label: "Plan and AI credits", icon: CreditCard },
+  { href: "/boards", label: "My boards", icon: Frame },
   { href: "/library", label: "My files", icon: FolderOpen },
   { href: "/account#security", label: "Password and passkeys", icon: ShieldCheck },
   { href: "/account#appearance", label: "Appearance", icon: Palette },

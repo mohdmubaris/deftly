@@ -404,7 +404,7 @@
     <string name="action_learn_more">اعرف المزيد</string>
     <string name="ai_badge_cd">يستخدم الذكاء الاصطناعي</string>
     <string name="credits_label">أرصدة الذكاء الاصطناعي</string>
-    <string name="credits_free_daily">5 أرصدة ذكاء اصطناعي مجانية يوميًا. أدوات الجهاز مجانية دائمًا.</string>
+    <string name="credits_free_daily">3 أرصدة ذكاء اصطناعي مجانية يوميًا. أدوات الجهاز مجانية دائمًا.</string>
     <string name="credits_unlimited">أرصدة ذكاء اصطناعي غير محدودة</string>
     <string name="credits_meter_day">استُخدم %1$d من %2$d من أرصدة الذكاء الاصطناعي اليوم</string>
     <string name="credits_meter_month">استُخدم %1$d من %2$d من أرصدة الذكاء الاصطناعي هذا الشهر</string>
@@ -428,7 +428,7 @@
     <string name="plan_restore">استعادة المشتريات</string>
     <string name="plan_store_unavailable">Google Play غير متاح الآن</string>
     <string name="plan_sign_in_needed">سجّل الدخول لتبقى أرصدتك معك.</string>
-    <string name="plan_cost_note">رصيد واحد = إجراء ذكاء اصطناعي واحد: رسالة دردشة PDF، أو صفحة OCR، أو تعبئة نموذج، أو ملخص، أو إزالة خلفية، أو خلفية بالذكاء الاصطناعي. النسخ النصي يستخدم رصيدًا لكل 10 دقائق صوت تبدأ.</string>
+    <string name="plan_cost_note">معظم مهام الذكاء الاصطناعي تستخدم رصيدًا واحدًا. النسخ النصي وإزالة الخلفية والخلفيات بالذكاء الاصطناعي تستخدم أكثر. إذا فشلت المهمة نعيد الرصيد إليك.</string>
     <string name="plan_thanks">كل شيء جاهز استمتع بأرصدة الذكاء الاصطناعي.</string>
     <string name="plan_feature_all_tools">كل الأدوات، بلا حدود على الجهاز</string>
     <string name="permissions_title">الأذونات</string>
@@ -470,4 +470,6 @@
     <string name="plan_credit_pack">احصل على 100 رصيد ذكاء اصطناعي إضافي مقابل %1$s</string>
     <string name="usage_stats">مشاركة أعداد الاستخدام</string>
     <string name="usage_stats_desc">نحصي الأدوات المستخدمة فقط، ولا نجمع ملفاتك أو اسمك أو حسابك</string>
+    <string name="home_boards_title">اللوحات</string>
+    <string name="home_boards_body">ملاحظات وصور وملفات وروابط لكل عميل على لوحة واحدة. تُفتح في المتصفح.</string>
 </resources>

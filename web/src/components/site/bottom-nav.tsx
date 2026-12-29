@@ -1,5 +1,5 @@
 "use client";
-import { FolderOpen, House, LayoutGrid, NotebookPen, Plus, UserRound } from "lucide-react";
+import { FolderOpen, Frame, House, LayoutGrid, NotebookPen, Plus, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
@@ -14,7 +14,7 @@ import { ToolIcon } from "./tool-icon";
 const TABS = [
   { href: "/", label: "Home", icon: House, on: (p: string) => p === "/" },
   { href: "/tools", label: "Tools", icon: LayoutGrid, on: (p: string) => /^\/(tools|convert|how-to|for)(\/|$)/.test(p) },
-  { href: "/library", label: "Files", icon: FolderOpen, on: (p: string) => p.startsWith("/library") },
+  { href: "/boards", label: "Boards", icon: Frame, on: (p: string) => p.startsWith("/boards") },
   { href: "/account", label: "Profile", icon: UserRound, on: (p: string) => /^\/(account|sign-in|sign-up|forgot-password)(\/|$)/.test(p) },
 ] as const;
 
@@ -86,6 +86,12 @@ export function BottomNav() {
             </li>
           ))}
         </ul>
+        <Link href="/library" onClick={close} className="mt-2 flex h-14 w-full items-center gap-3 rounded-[18px] border border-line bg-surface px-3 text-sm font-medium text-ink transition-transform duration-150 active:scale-[0.98]">
+          <span className="grid h-9 w-9 place-items-center rounded-[12px] bg-surface-2">
+            <FolderOpen className="h-[18px] w-[18px]" strokeWidth={1.75} />
+          </span>
+          Open my files
+        </Link>
         <button
           type="button"
           onClick={() => {

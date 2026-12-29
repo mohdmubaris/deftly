@@ -52,15 +52,17 @@ Admins manage them (`settings.promos`); clients read them from `GET /api/v1/conf
 
 ## Free vs AI, and plans
 - **Every tool is free, with no limit, when it runs on the device.** Only AI features use **AI credits**.
-- 1 credit = one AI action (a PDF chat message, an OCR page, a form auto-fill, a summary, a background removal or an AI background).
-  Transcription costs 1 credit per started 10 minutes of audio.
+- 1 credit is sold to cover $0.003 of provider cost. Defaults per action: text AI and a scanned page 1, transcription 2 a minute,
+  AI background 5, AI cutout 8 (35 with shadow or relight), shop price search 9. Long texts cost 1 for about every 25 pages.
+  The table is in `web/src/lib/ai-pricing.ts`; admins edit it under Tools & AI, which also shows the profit per plan.
+- Free AI has a shared daily limit for everyone together (`limits.freePoolPerDay`), so free use can never cost more than a fixed amount.
 - The plans below are the defaults. Admins can edit them, and clients read them from `/api/v1/config` → `plans`.
 
 | Plan | Price | AI credits | Extras |
 | --- | --- | --- | --- |
-| Free | $0 | 5 a day | All tools, unlimited on-device |
-| Plus | $2.99/mo or $19.99/yr | 500 a month | Recordings up to 2 h, batch AI backgrounds |
-| Pro | $6.99/mo or $49.99/yr | 2,000 a month | Recordings up to 4 h, priority processing, early features |
+| Free | $0 | 3 a day | All tools, unlimited on-device |
+| Plus | $2.99/mo or $23.99/yr | 300 a month | Recordings up to 2 h, batch AI backgrounds |
+| Pro | $6.99/mo or $54.99/yr | 1,000 a month | Recordings up to 4 h, priority processing, early features |
 
 Store product IDs: `snapdeft.plus.monthly`, `snapdeft.plus.yearly`, `snapdeft.pro.monthly`, `snapdeft.pro.yearly`
 (StoreKit 2 / Google Play Billing). Say "AI credits" the same way everywhere, including the tool screens, plans, FAQ and store listing.

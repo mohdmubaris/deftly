@@ -1,8 +1,9 @@
 import { summarizeTranscript } from "@/lib/server/ai/anthropic";
 import { requireUser } from "@/lib/server/auth";
 import { parseWith, readJson, route } from "@/lib/server/http";
-import { consumeAiQuota } from "@/lib/server/quota";
+import { withAiCredits } from "@/lib/server/quota";
 import { requireFeature } from "@/lib/server/settings";
+import { textCredits } from "@/lib/ai-pricing";
 import { summarizeSchema } from "@/lib/validation";
 
 export const maxDuration = 300;
@@ -15,6 +16,5 @@ export const POST = route(async (req) => {
   const transcript = body.segments?.some((s) => s.speaker)
     ? body.segments.map((s) => `${s.speaker ?? "Speaker"}: ${s.text}`).join("\n").slice(0, 200_000)
     : body.transcript;
-  await consumeAiQuota(user, settings);
-  return Response.json(await summarizeTranscript(settings, transcript, body.kind));
+  return Response.json(await withAiCredits(user, settings, textCredits(transcript, settings.ai.credits.text), undefined, () => summarizeTranscript(settings, transcript, body.kind)));
 });

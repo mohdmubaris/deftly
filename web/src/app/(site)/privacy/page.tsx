@@ -98,6 +98,12 @@ export default function PrivacyPage() {
         Scan history, QR/barcode history with notes, recordings, transcripts and your &ldquo;My details&rdquo; auto-fill profile are stored the same way — on your device, in your
         iCloud (iPhone, if enabled), or in your browser. They are never uploaded to Snapdeft.
       </p>
+      <p>
+        Boards on the website, with the notes, photos and files on them, are saved in your browser. If you choose to connect Google Drive, your browser also saves them in a folder
+        called &ldquo;Snapdeft Boards&rdquo; in <strong>your own Google Drive</strong>. Snapdeft asks only for access to the files it creates there and cannot see anything else in your
+        Drive. The connection goes straight from your browser to Google; the access key is kept in memory only, and is never sent to or stored on our servers. You can disconnect at
+        any time, and remove access in your Google Account settings.
+      </p>
 
       <h2 id="collect">3. Information we collect</h2>
       <h3>Account information (only if you create an account)</h3>
@@ -148,6 +154,7 @@ export default function PrivacyPage() {
         <li>Transcription — the audio recording you choose. Summaries and action items — the transcript text.</li>
         <li>Voice to to-do — the recording, then its transcript, to suggest tasks. Your notes, to-dos and reminders themselves stay on your device.</li>
         <li>Background removal (cloud option) — the photo you choose. AI backgrounds — the text description of the background.</li>
+        <li>AI for boards — the text on the cards you choose, or on the whole board, and your request. Photos and files are never sent.</li>
         <li>Price check — the barcode number only.</li>
       </ul>
       <p>
@@ -193,7 +200,7 @@ export default function PrivacyPage() {
             <td>Audio you choose to transcribe</td>
           </tr>
           <tr>
-            <td>remove.bg or Photoroom (one, as configured)</td>
+            <td>Photoroom or remove.bg (one, as configured)</td>
             <td>Cloud background removal</td>
             <td>Photo you choose</td>
           </tr>
@@ -230,7 +237,7 @@ export default function PrivacyPage() {
       <p>The website stores the following only in your browser. You can delete all of it by clearing this site&apos;s data in your browser settings, or with &ldquo;Delete all browser data&rdquo; in Account.</p>
       <ul>
         <li>Your theme, colour, vibration and &ldquo;keep results&rdquo; preferences (local storage).</li>
-        <li>Files, QR/barcode history and recordings you choose to keep (IndexedDB).</li>
+        <li>Files, boards, QR/barcode history and recordings you choose to keep (IndexedDB).</li>
         <li>Your &ldquo;My details&rdquo; auto-fill profile, if you fill it in (local storage).</li>
         <li>Your sign-in session, managed by Firebase Authentication (IndexedDB/local storage).</li>
       </ul>

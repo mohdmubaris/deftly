@@ -10,6 +10,8 @@ import { ToolIcon } from "@/components/site/tool-icon";
 import type { FeatureKey, Settings } from "@/lib/config-schema";
 import { TOOLS } from "@/lib/tools";
 import { ContentPanel, PlansPanel, PromosPanel } from "./plans-promos";
+import { CLAUDE_MODELS } from "@/lib/ai-pricing";
+import { CreditsPanel } from "./credits";
 import { ErrorNote, notifyError, Panel, useAdminApi, useAdminResource } from "./shared";
 
 const FEATURES: { key: FeatureKey; label: string; needs: string }[] = [
@@ -19,7 +21,8 @@ const FEATURES: { key: FeatureKey; label: string; needs: string }[] = [
   { key: "transcription", label: "Transcription with speaker labels", needs: "the transcription provider below" },
   { key: "summaries", label: "Summaries & action items", needs: "Anthropic" },
   { key: "aiBackgrounds", label: "AI-generated backgrounds", needs: "OpenAI" },
-  { key: "remoteBackgroundRemoval", label: "Cloud background removal (website)", needs: "remove.bg or Photoroom" },
+  { key: "remoteBackgroundRemoval", label: "Cloud background removal (website)", needs: "Photoroom" },
+  { key: "aiBoards", label: "AI for boards", needs: "Anthropic" },
   { key: "priceCheck", label: "Barcode price check", needs: "free sources (+ SerpApi for store prices)" },
 ];
 
@@ -27,6 +30,8 @@ type View = "tools" | "site";
 interface ConfigResponse {
   settings: Settings;
   effectiveFeatures: Record<FeatureKey, boolean>;
+  /** Credits free users spent today, all together. */
+  freePoolUsed?: number;
 }
 
 const nullable = (v: string) => (v.trim() ? v.trim() : null);
@@ -58,7 +63,7 @@ export function SettingsEditor({ view, owner }: { view: View; owner: boolean }) 
     setSaving(true);
     try {
       const r = await call<ConfigResponse & { ok: boolean }>("/api/admin/config", { method: "PUT", body: draft });
-      setData({ settings: r.settings, effectiveFeatures: r.effectiveFeatures });
+      setData({ settings: r.settings, effectiveFeatures: r.effectiveFeatures, freePoolUsed: r.freePoolUsed ?? data?.freePoolUsed });
       toast.success("Saved — apps and the website pick this up within a minute.");
     } catch (e) {
       notifyError(e);
@@ -115,8 +120,15 @@ export function SettingsEditor({ view, owner }: { view: View; owner: boolean }) 
           </Panel>
           <Panel title="AI models & providers">
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Claude model" htmlFor="model" hint="Used for chat, OCR, form fill and summaries.">
-                <Input id="model" value={draft.ai.model} onChange={(e) => set((s) => void (s.ai.model = e.target.value))} />
+              <Field label="Claude model" htmlFor="model" hint="Used for boards, chat, text scan, form fill and summaries.">
+                <Select id="model" value={draft.ai.model} onChange={(e) => set((s) => void (s.ai.model = e.target.value))}>
+                  {Object.entries(CLAUDE_MODELS).map(([id, m]) => (
+                    <option key={id} value={id}>
+                      {m.name}
+                    </option>
+                  ))}
+                  {!(draft.ai.model in CLAUDE_MODELS) && <option value={draft.ai.model}>{draft.ai.model}</option>}
+                </Select>
               </Field>
               <Field label="Effort" htmlFor="effort" hint="Higher = more thorough, slower and more expensive.">
                 <Select id="effort" value={draft.ai.effort} onChange={(e) => set((s) => void (s.ai.effort = e.target.value as Settings["ai"]["effort"]))}>
@@ -137,8 +149,8 @@ export function SettingsEditor({ view, owner }: { view: View; owner: boolean }) 
               </Field>
               <Field label="Background removal provider" htmlFor="bp">
                 <Select id="bp" value={draft.ai.backgroundProvider} onChange={(e) => set((s) => void (s.ai.backgroundProvider = e.target.value as Settings["ai"]["backgroundProvider"]))}>
-                  <option value="removebg">remove.bg</option>
-                  <option value="photoroom">Photoroom</option>
+                  <option value="photoroom">Photoroom, about $0.02 a photo</option>
+                  <option value="removebg">remove.bg, about $0.20 a photo (closing down)</option>
                 </Select>
               </Field>
               <Field label="Image model (AI backgrounds)" htmlFor="im">
@@ -166,6 +178,7 @@ export function SettingsEditor({ view, owner }: { view: View; owner: boolean }) 
             </div>
           </Panel>
           {owner && <PlansPanel draft={draft} set={set} />}
+          {owner && <CreditsPanel draft={draft} set={set} poolUsed={data.freePoolUsed} />}
           <Panel title="Limits">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Max upload (MB)" htmlFor="lim-up" hint="1–30 MB. Check your host's request limit.">

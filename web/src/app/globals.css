@@ -411,6 +411,7 @@ html[data-splash] body { overflow: hidden; }
 
 /* A tool with its own docked controls takes the bottom of the screen; the tab bar steps aside. */
 @media (max-width: 767px) { body:has([data-dock]) .tabbar { display: none; } }
+body:has([data-testid="board-canvas"]) [data-testid="quick-note-fab"] { display: none; }
 
 /* App feel on touch screens: no pinch or double-tap zoom, and text boxes at 16px so iPhones don't zoom in on tap.
    Text placed on a PDF page sets its own size, so it is left alone. */
@@ -418,3 +419,11 @@ html, body { touch-action: pan-x pan-y; }
 @media (pointer: coarse) {
   :is(input, textarea, select):not([style*="font-size"]) { font-size: 16px !important; }
 }
+
+/* ───── Boards ───── */
+.bd { --h: transparent; --bdc: var(--surface); background: var(--bdc); border: 1px solid var(--line); }
+.bd-yellow { --h: #e8b100; } .bd-red { --h: #d8404f; } .bd-green { --h: #2f9e62; } .bd-blue { --h: #2f7fd6; } .bd-purple { --h: #7a5bd0; }
+.bd-yellow, .bd-red, .bd-green, .bd-blue, .bd-purple { --bdc: color-mix(in oklab, var(--h) 20%, var(--surface)); border-color: color-mix(in oklab, var(--h) 30%, var(--line)); }
+.bd-group { background: color-mix(in oklab, var(--bdc) 45%, var(--paper)); }
+.bd-dot { background: var(--h); }
+.bd-canvas { touch-action: none; overscroll-behavior: none; background-color: var(--paper); background-image: radial-gradient(circle, var(--line-strong) 1px, transparent 1.2px); }

@@ -72,7 +72,7 @@ test("phones get the app bar; larger screens don't", async ({ page }) => {
   await page.getByRole("dialog").getByRole("link", { name: "Scan a document" }).click();
   await expect(page).toHaveURL(/\/tools\/pdf-scanner$/);
   await expect(page.getByRole("dialog")).toBeHidden();
-  for (const [tab, url] of [["tab-files", /\/library$/], ["tab-profile", /\/account$/], ["tab-tools", /\/tools$/], ["tab-home", /\/$/]] as const) {
+  for (const [tab, url] of [["tab-boards", /\/boards$/], ["tab-profile", /\/account$/], ["tab-tools", /\/tools$/], ["tab-home", /\/$/]] as const) {
     await page.getByTestId(tab).click();
     await expect(page).toHaveURL(url);
     await expect(page.getByTestId(tab)).toHaveAttribute("aria-current", "page");

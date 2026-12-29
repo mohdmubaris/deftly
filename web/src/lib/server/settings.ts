@@ -27,6 +27,7 @@ export function providerForFeature(feature: FeatureKey, s: Settings): string | n
     case "aiOcr":
     case "aiFormFill":
     case "summaries":
+    case "aiBoards":
       return "anthropic";
     case "transcription":
       return s.ai.transcriptionProvider;
@@ -63,6 +64,7 @@ export async function getPublicConfig(): Promise<PublicConfig> {
     plans: s.plans,
     promos: s.promos.filter((p) => p.enabled),
     content: s.content,
+    credits: s.ai.credits,
   };
 }
 

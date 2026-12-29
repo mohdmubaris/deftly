@@ -74,7 +74,7 @@
     <string name="notes_tone_system">اختر صوتًا من الهاتف</string>
     <string name="notes_unpin">إلغاء التثبيت</string>
     <string name="notes_voice_card_body">قل ما تريد فعله ويحوّله الذكاء الاصطناعي إلى قائمة</string>
-    <string name="notes_voice_cost">يستخدم رصيد ذكاء اصطناعي واحدًا لكل 10 دقائق صوت تبدأ، وواحدًا لإنشاء القائمة</string>
+    <string name="notes_voice_cost">يستخدم أرصدة ذكاء اصطناعي لكل دقيقة صوت، ورصيدًا واحدًا لإنشاء القائمة</string>
     <string name="notes_voice_hint">اذكر التواريخ والأوقات، مثل اتصل بسارة يوم الجمعة الساعة 3</string>
     <string name="notes_voice_intro">تحدّث عن خططك. ستراجع القائمة قبل حفظ أي شيء.</string>
     <string name="notes_voice_no_credits">نفدت أرصدة الذكاء الاصطناعي حاليًا. التسجيل والمهام تعمل بدون الذكاء الاصطناعي.</string>

@@ -11,6 +11,7 @@ import { ToolIcon } from "./tool-icon";
 const QUICK_NOTE_HREF = "#quick-note";
 const PAGES = [
   { label: "Quick note", href: QUICK_NOTE_HREF, keywords: "note jot write memo quick add sticky remember todo" },
+  { label: "Boards", href: "/boards", keywords: "canvas board whiteboard notion milanote group client project plan moodboard space" },
   { label: "My files in this browser", href: "/library", keywords: "library history saved local" },
   { label: "Account & appearance", href: "/account", keywords: "theme dark light colour profile settings" },
   { label: "Get the iPhone & Android app", href: "/download", keywords: "ios android app store play pc" },

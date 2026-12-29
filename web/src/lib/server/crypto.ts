@@ -31,7 +31,7 @@ export function seal(plaintext: string, k: Buffer = key()): Sealed {
 }
 
 export function open(sealed: Sealed, k: Buffer = key()): string {
-  const decipher = createDecipheriv("aes-256-gcm", k, Buffer.from(sealed.iv, "base64"));
+  const decipher = createDecipheriv("aes-256-gcm", k, Buffer.from(sealed.iv, "base64"), { authTagLength: 16 });
   decipher.setAuthTag(Buffer.from(sealed.tag, "base64"));
   return Buffer.concat([decipher.update(Buffer.from(sealed.data, "base64")), decipher.final()]).toString("utf8");
 }

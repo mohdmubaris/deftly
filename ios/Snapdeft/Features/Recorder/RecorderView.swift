@@ -168,7 +168,7 @@ struct RecordingDetailView: View {
             } header: {
                 Text("Transcript")
             } footer: {
-                AICreditNote(credits: max(1, Int((item.durationSeconds / 600).rounded(.up))))
+                AICreditNote(credits: max(1, Int((item.durationSeconds / 60).rounded(.up))) * 2)
             }
 
             if let summaryText = item.summary, !summaryText.isEmpty {

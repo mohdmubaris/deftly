@@ -455,7 +455,7 @@ function AiInner({ docName, getDocText, getPageText, pageNumber }: { docName: st
         }}
       >
         <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask this PDF…" aria-label="Ask this PDF" maxLength={4000} dir="auto" data-testid="studio-ai-input" />
-        <Button type="submit" size="icon" className="h-11 w-11 shrink-0" aria-label="Ask (1 AI credit)" disabled={busy || !q.trim()}>
+        <Button type="submit" size="icon" className="h-11 w-11 shrink-0" aria-label="Ask (uses AI credits)" disabled={busy || !q.trim()}>
           <Send className="h-5 w-5 rtl:-scale-x-100" />
         </Button>
       </form>

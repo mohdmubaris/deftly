@@ -74,7 +74,7 @@
     <string name="notes_tone_system">Choose a phone sound</string>
     <string name="notes_unpin">Unpin</string>
     <string name="notes_voice_card_body">Say what you need to do. AI turns it into a list</string>
-    <string name="notes_voice_cost">Uses 1 AI credit per started 10 minutes of audio, plus 1 to make the list</string>
+    <string name="notes_voice_cost">Uses AI credits for each minute of audio, plus 1 to make the list</string>
     <string name="notes_voice_hint">Mention dates and times, like call Sara on Friday at 3</string>
     <string name="notes_voice_intro">Talk through your plans. You review the list before anything is saved.</string>
     <string name="notes_voice_no_credits">You\'re out of AI credits for now. Recording and to-dos still work without AI.</string>

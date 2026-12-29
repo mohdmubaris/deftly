@@ -1,7 +1,8 @@
+import { transcriptionCredits } from "@/lib/ai-pricing";
 import { transcribe } from "@/lib/server/ai/transcribe";
 import { requireUser } from "@/lib/server/auth";
 import { route } from "@/lib/server/http";
-import { chargeOverage, consumeAiQuota, transcriptionCredits } from "@/lib/server/quota";
+import { chargeOverage, withAiCredits } from "@/lib/server/quota";
 import { requireFeature } from "@/lib/server/settings";
 import { readUpload } from "@/lib/server/upload";
 
@@ -16,11 +17,12 @@ export const POST = route(async (req) => {
   const language = String(form.get("language") ?? "auto").trim() || "auto";
   const lang = /^(auto|[a-z]{2,3}(-[A-Za-z]{2,4})?)$/.test(language) ? language : "auto";
   const diarize = String(form.get("diarize") ?? "true") !== "false";
-  // 1 credit per started 10 minutes. Charge the client's estimate up front, then settle on the real duration.
-  const charged = transcriptionCredits(Number(form.get("durationSec") ?? 0));
-  await consumeAiQuota(user, settings, charged);
-  const result = await transcribe(settings, file, lang, diarize);
-  const actual = result.durationSec ? transcriptionCredits(result.durationSec) : charged;
+  // Charged per started minute: charge the client's estimate up front, then settle on the real duration.
+  const perMinute = settings.ai.credits.transcribeMinute;
+  const charged = transcriptionCredits(Math.min(14_400, Number(form.get("durationSec") ?? 0)), perMinute);
+  const result = await withAiCredits(user, settings, charged, undefined, () => transcribe(settings, file, lang, diarize));
+  // Without a real length from the provider, the file size sets a floor (audio is rarely over 32 KB a second).
+  const actual = result.durationSec ? transcriptionCredits(result.durationSec, perMinute) : Math.max(charged, transcriptionCredits(file.size / 32_000, perMinute));
   // Secu28: the real length always counts, even past the limit, so an under-reported length can't get free minutes (CWE-770).
   if (actual > charged) await chargeOverage(user, settings, actual - charged);
   return Response.json({ ...result, creditsUsed: Math.max(actual, charged) });

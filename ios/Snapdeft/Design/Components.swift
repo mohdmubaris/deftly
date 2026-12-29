@@ -289,7 +289,7 @@ struct AICreditNote: View {
     var body: some View {
         Group {
             if credits == 1 {
-                Text("Uses 1 AI credit. On-device tools are always free")
+                Text("Uses AI credits. On-device tools are always free")
             } else {
                 Text("Uses \(credits) AI credits. On-device tools are always free")
             }

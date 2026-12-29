@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CREDIT_ACTIONS, DEFAULT_CREDITS, type CreditAction } from "./ai-pricing";
 import { EMOJI_NAMES, type EmojiName } from "./emoji";
 import { TOOL_IDS, type ToolBadge, type ToolId } from "./tools";
 
@@ -13,6 +14,7 @@ export const FEATURE_KEYS = [
   "transcription",
   "summaries",
   "aiBackgrounds",
+  "aiBoards",
   "priceCheck",
   "remoteBackgroundRemoval",
 ] as const;
@@ -63,6 +65,8 @@ const semver = z.string().regex(/^\d+\.\d+\.\d+$/, "Use x.y.z");
 const optionalUrl = z.union([z.null(), z.string().url().max(500)]);
 
 export const settingsSchema = z.object({
+  /** Which generation of defaults this was saved with; see upgradeStored(). */
+  rev: z.number().int().default(2),
   tools: z.object(Object.fromEntries(TOOL_IDS.map((id) => [id, toolSetting])) as Record<ToolId, typeof toolSetting>),
   features: z.object(Object.fromEntries(FEATURE_KEYS.map((k) => [k, z.boolean()])) as Record<FeatureKey, z.ZodBoolean>),
   banner: z.object({ enabled: z.boolean(), text: z.string().max(160), url: optionalUrl }),
@@ -72,6 +76,8 @@ export const settingsSchema = z.object({
   limits: z.object({
     /** Free plan: AI credits per day (UTC). Everything on-device is free and unlimited. */
     aiRequestsPerDay: z.number().int().min(0).max(100000),
+    /** Most free credits given out per day to all free users together: the ceiling on what free use can cost. */
+    freePoolPerDay: z.number().int().min(0).max(10_000_000),
     maxUploadMb: z.number().int().min(1).max(30),
     maxPdfChars: z.number().int().min(10000).max(2000000),
   }),
@@ -92,6 +98,8 @@ export const settingsSchema = z.object({
   promos: z.array(promo).max(8),
   content,
   ai: z.object({
+    /** AI credits each action costs the customer. */
+    credits: z.object(Object.fromEntries(CREDIT_ACTIONS.map((a) => [a, z.number().int().min(1).max(1000)])) as Record<CreditAction, z.ZodNumber>),
     model: z.string().min(3).max(80),
     effort: z.enum(["low", "medium", "high"]),
     transcriptionProvider: z.enum(["deepgram", "openai", "elevenlabs"]),
@@ -104,6 +112,7 @@ export const settingsSchema = z.object({
 export type Settings = z.infer<typeof settingsSchema>;
 
 export const DEFAULT_SETTINGS: Settings = {
+  rev: 2,
   tools: {
     scanner: { enabled: true, badge: null },
     qr: { enabled: true, badge: null },
@@ -121,6 +130,7 @@ export const DEFAULT_SETTINGS: Settings = {
     transcription: true,
     summaries: true,
     aiBackgrounds: true,
+    aiBoards: true,
     priceCheck: true,
     remoteBackgroundRemoval: true,
   },
@@ -128,7 +138,7 @@ export const DEFAULT_SETTINGS: Settings = {
   links: { appStore: null, playStore: null },
   pcComingSoon: true,
   maintenance: false,
-  limits: { aiRequestsPerDay: 3, maxUploadMb: 25, maxPdfChars: 400000 },
+  limits: { aiRequestsPerDay: 3, freePoolPerDay: 500, maxUploadMb: 25, maxPdfChars: 240000 },
   minAppVersion: { ios: "1.0.0", android: "1.0.0" },
   plans: {
     purchasesEnabled: false,
@@ -137,24 +147,24 @@ export const DEFAULT_SETTINGS: Settings = {
     plus: {
       name: "Plus",
       tagline: "For everyday AI help",
-      monthly: 1.99,
-      yearly: 14.99,
-      creditsPerMonth: 200,
-      perks: ["200 AI credits a month", "AI background remover + shadows", "Voice notes → to-do lists", "Chat with long PDFs"],
+      monthly: 2.99,
+      yearly: 23.99,
+      creditsPerMonth: 300,
+      perks: ["300 AI credits a month", "AI for boards, notes and spreadsheets", "AI background remover and shadows", "Chat with long PDFs"],
     },
     pro: {
       name: "Pro",
       tagline: "For work and small business",
-      monthly: 4.99,
-      yearly: 39.99,
-      creditsPerMonth: 800,
-      perks: ["800 AI credits a month", "Recordings up to 4 hours", "Batch AI on 30 files at once", "Priority processing"],
+      monthly: 6.99,
+      yearly: 54.99,
+      creditsPerMonth: 1000,
+      perks: ["1,000 AI credits a month", "Everything in Plus", "Recordings up to 4 hours", "Batch AI on 30 files at once"],
     },
     featureMinPlan: { "background.ai": "plus", "background.ai-shadow": "plus" },
   },
   promos: [
-    { id: "chat-pdf", enabled: true, title: "Ask your PDF a question", subtitle: "Get the answer and the page it came from. Uses 1 AI credit", cta: "Open PDF tools", href: "/tools/pdf-scanner", emoji: "robot", tone: "dark" },
-    { id: "plus", enabled: true, title: "Snapdeft Plus, $1.99 a month", subtitle: "200 AI credits for PDF chat, voice to-dos and the AI background remover", cta: "See plans", href: "/pricing", emoji: "gem", tone: "lavender" },
+    { id: "chat-pdf", enabled: true, title: "Ask your PDF a question", subtitle: "Get the answer and the page it came from", cta: "Open PDF tools", href: "/tools/pdf-scanner", emoji: "robot", tone: "dark" },
+    { id: "plus", enabled: true, title: "Snapdeft Plus, $2.99 a month", subtitle: "300 AI credits for boards, PDF chat, voice to-dos and photos", cta: "See plans", href: "/pricing", emoji: "gem", tone: "lavender" },
     { id: "whatsapp", enabled: true, title: "Shrink a video to fit WhatsApp", subtitle: "Compress to under 16 MB on your phone or in your browser. Free, nothing uploaded", cta: "Compress a video", href: "/tools/compressor", emoji: "rocket", tone: "mint" },
     { id: "cutout", enabled: true, title: "Product photos on a clean background", subtitle: "Cut out the subject on your device, then add a shadow and a white backdrop", cta: "Remove a background", href: "/tools/background-remover", emoji: "starstruck", tone: "peach" },
   ],
@@ -177,21 +187,56 @@ export const DEFAULT_SETTINGS: Settings = {
     ],
   },
   ai: {
-    model: "claude-opus-5-5",
+    credits: DEFAULT_CREDITS,
+    model: "claude-haiku-5-5",
     effort: "medium",
     transcriptionProvider: "deepgram",
     transcriptionModel: "nova-3",
-    backgroundProvider: "removebg",
-    imageModel: "gpt-image-1",
+    backgroundProvider: "photoroom",
+    imageModel: "gpt-image-2.5-flare",
     priceCountry: "ae",
   },
 };
 
 /** Deep-merge stored (possibly older/partial) settings over defaults, then validate. */
 export function normalizeSettings(stored: unknown): Settings {
-  const merged = deepMerge(DEFAULT_SETTINGS, stored);
+  const merged = deepMerge(DEFAULT_SETTINGS, upgradeStored(stored));
   const parsed = settingsSchema.safeParse(merged);
   return parsed.success ? parsed.data : DEFAULT_SETTINGS;
+}
+
+/** Defaults of the first generation. Settings saved back then hold these values only because nobody changed them. */
+const REV1: [string, unknown][] = [
+  ["ai.model", "claude-opus-5-5"],
+  ["ai.imageModel", "gpt-image-1"], // switched off by OpenAI in October 2026
+  ["ai.backgroundProvider", "removebg"],
+  ["limits.maxPdfChars", 400000],
+  ["plans.plus.monthly", 1.99],
+  ["plans.plus.yearly", 14.99],
+  ["plans.plus.creditsPerMonth", 200],
+  ["plans.plus.perks", ["200 AI credits a month", "AI background remover + shadows", "Voice notes → to-do lists", "Chat with long PDFs"]],
+  ["plans.pro.monthly", 4.99],
+  ["plans.pro.yearly", 39.99],
+  ["plans.pro.creditsPerMonth", 800],
+  ["plans.pro.perks", ["800 AI credits a month", "Recordings up to 4 hours", "Batch AI on 30 files at once", "Priority processing"]],
+];
+/** Settings saved before the credit prices changed: untouched old defaults move to the new ones, anything edited stays. */
+function upgradeStored(stored: unknown): unknown {
+  if (!stored || typeof stored !== "object" || ((stored as { rev?: number }).rev ?? 1) >= 2) return stored;
+  const s = structuredClone(stored) as Record<string, unknown>;
+  for (const [path, old] of REV1) {
+    const keys = path.split(".");
+    const last = keys.pop()!;
+    const at = keys.reduce<Record<string, unknown> | undefined>((o, k) => o?.[k] as Record<string, unknown> | undefined, s);
+    if (at && JSON.stringify(at[last]) === JSON.stringify(old)) delete at[last];
+  }
+  if (Array.isArray(s.promos))
+    s.promos = (s.promos as Partial<Promo>[]).map((p) => {
+      const now = DEFAULT_SETTINGS.promos.find((d) => d.id === p?.id);
+      return now && (/\$1\.99/.test(p.title ?? "") || /Uses 1 AI credit$/.test(p.subtitle ?? "")) ? { ...p, title: now.title, subtitle: now.subtitle } : p;
+    });
+  s.rev = 2;
+  return s;
 }
 
 function deepMerge<T>(base: T, over: unknown): T {
@@ -219,6 +264,8 @@ export interface PublicConfig {
   /** Enabled promo banners only. */
   promos: Promo[];
   content: SiteContent;
+  /** AI credits each action costs. */
+  credits: Settings["ai"]["credits"];
 }
 
 export const DEFAULT_PUBLIC_CONFIG: PublicConfig = {
@@ -233,4 +280,5 @@ export const DEFAULT_PUBLIC_CONFIG: PublicConfig = {
   plans: DEFAULT_SETTINGS.plans,
   promos: DEFAULT_SETTINGS.promos,
   content: DEFAULT_SETTINGS.content,
+  credits: DEFAULT_SETTINGS.ai.credits,
 };

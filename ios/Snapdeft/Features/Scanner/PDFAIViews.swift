@@ -27,7 +27,7 @@ struct PDFChatView: View {
                             } else if messages.isEmpty {
                                 VStack(alignment: .leading, spacing: 10) {
                                     AILabel(title: "Ask anything about this PDF")
-                                    Text("Answers cite pages like [Page 2]. Each question uses 1 AI credit.")
+                                    Text("Answers cite pages like [Page 2]. Each question uses 1 AI credit, or more for long PDFs.")
                                         .font(.footnote).foregroundStyle(Palette.ink2)
                                     ForEach(Array(suggestions.enumerated()), id: \.offset) { _, s in
                                         Button { ask(String(localized: s)) } label: {

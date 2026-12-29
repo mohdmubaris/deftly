@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Audiotrack
@@ -165,6 +166,17 @@ fun HomeScreen(settings: AppSettings) {
                         )
                     }
                     if (row.size == 1) Spacer(Modifier.weight(1f))
+                }
+            }
+            item {
+                SnapdeftCard(Modifier.padding(horizontal = 20.dp).fillMaxWidth(), onClick = { nav.openWeb("/boards") }) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        IconTile(Icons.Rounded.Dashboard, size = 40.dp)
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(R.string.home_boards_title), style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.home_boards_body), style = MaterialTheme.typography.bodySmall, color = c.ink2)
+                        }
+                    }
                 }
             }
             item {

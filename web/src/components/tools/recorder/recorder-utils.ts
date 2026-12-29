@@ -1,3 +1,4 @@
+import { DEFAULT_CREDITS } from "@/lib/ai-pricing";
 /** Pure helpers for the voice recorder (no DOM access — unit tested in node). */
 
 /** MediaRecorder formats in order of preference (best quality/size first, widest support last). */
@@ -145,10 +146,10 @@ export function rmsLevel(data: ArrayLike<number>): number {
 
 /* ───────────── AI credits ───────────── */
 
-/** Transcription costs 1 credit per started 10 minutes of audio. Null when the length is unknown. */
-export function transcriptionCredits(durationSec: number | null | undefined): number | null {
+/** Transcription is charged per started minute of audio. Null when the length is unknown. */
+export function transcriptionCredits(durationSec: number | null | undefined, perMinute = DEFAULT_CREDITS.transcribeMinute): number | null {
   if (!durationSec || !Number.isFinite(durationSec) || durationSec <= 0) return null;
-  return Math.max(1, Math.ceil(durationSec / 600));
+  return Math.max(1, Math.ceil(durationSec / 60)) * perMinute;
 }
 
 export const SUMMARY_CREDITS = 1;

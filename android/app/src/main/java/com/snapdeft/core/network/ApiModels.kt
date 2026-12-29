@@ -84,9 +84,9 @@ data class PaidPlan(
 data class PlansConfig(
     val purchasesEnabled: Boolean = false,
     val currency: String = "USD",
-    val freePerks: List<String> = listOf("All 6 tools, unlimited on your device", "No watermarks, no ads", "5 AI credits every day", "Files stay on your device"),
-    val plus: PaidPlan = PaidPlan("Plus", "For everyday AI help", 2.99, 19.99, 500, listOf("500 AI credits a month", "Recordings up to 2 hours", "Batch AI backgrounds")),
-    val pro: PaidPlan = PaidPlan("Pro", "For work and small business", 6.99, 49.99, 2000, listOf("2,000 AI credits a month", "Recordings up to 4 hours", "Priority processing")),
+    val freePerks: List<String> = listOf("All 6 tools, unlimited on your device", "No watermarks, no ads", "3 AI credits every day", "Files stay on your device"),
+    val plus: PaidPlan = PaidPlan("Plus", "For everyday AI help", 2.99, 23.99, 300, listOf("300 AI credits a month", "Recordings up to 2 hours", "Batch AI backgrounds")),
+    val pro: PaidPlan = PaidPlan("Pro", "For work and small business", 6.99, 54.99, 1000, listOf("1,000 AI credits a month", "Recordings up to 4 hours", "Priority processing")),
 )
 
 /** A plan as the Plans screen shows it. */
@@ -155,7 +155,7 @@ data class RemoteConfig(
         /** Offline defaults mirroring the dashboard's defaults. */
         val DefaultPromos = listOf(
             Promo("chat-pdf", "Chat with any PDF", "Ask questions, get answers with page numbers", "Try it", "/tools/pdf-scanner", "robot", "red"),
-            Promo("plus", "Snapdeft Plus", "500 AI credits a month", "See plans", "/pricing", "gem", "lavender"),
+            Promo("plus", "Snapdeft Plus", "300 AI credits a month", "See plans", "/pricing", "gem", "lavender"),
             Promo("whatsapp", "Fit under 16 MB", "Shrink any video for WhatsApp in one tap", "Compress", "/tools/compressor", "rocket", "mint"),
             Promo("cutout", "Product shots", "Remove backgrounds, free on your device", "Open", "/tools/background-remover", "starstruck", "peach"),
         )

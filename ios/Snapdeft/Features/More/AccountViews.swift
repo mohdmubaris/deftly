@@ -320,7 +320,7 @@ struct PlansView: View {
                 paidCard(id: "pro", plan: plans.pro, highlighted: false)
                 creditPack
 
-                Text("1 AI credit = one AI action (a PDF chat message, an OCR page, a form auto-fill, a summary, a voice to-do, a background removal or an AI background). Transcription uses 1 credit per started 10 minutes.")
+                Text("Most AI jobs use 1 credit. Transcription, AI background removal and AI backgrounds use more. If the AI fails, you get the credits back.")
                     .font(.caption).foregroundStyle(Palette.ink2).multilineTextAlignment(.center)
 
                 if let error = purchases.lastError {

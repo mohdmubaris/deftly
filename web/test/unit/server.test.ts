@@ -131,7 +131,7 @@ describe("accounts & quotas", () => {
   it("never limits owners", async () => {
     const owner = { uid: "owner-uid", email: OWNER, emailVerified: true };
     const settings = { ...DEFAULT_SETTINGS, limits: { ...DEFAULT_SETTINGS.limits, aiRequestsPerDay: 0 } };
-    await expect(consumeAiQuota(owner, settings)).resolves.toBeUndefined();
+    await expect(consumeAiQuota(owner, settings)).resolves.toBeTypeOf("function");
   });
   it("disabled users are signed out, and users can delete their account", async () => {
     const email = "leaver@example.com";

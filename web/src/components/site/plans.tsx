@@ -150,7 +150,7 @@ export function Plans({ compact }: { compact?: boolean }) {
         ))}
       </div>
       <p className="mt-6 max-w-3xl text-[13px] leading-5 text-ink-3">
-        1 AI credit = one AI action (a PDF chat message, an AI text scan, a summary, an HD cutout or an AI background). Transcription uses 1 credit per 10 minutes. Everything else is free and unlimited.
+        Most AI jobs use 1 credit: a board, a to-do list, a summary, a scanned page or a question about a PDF of up to about 25 pages. Transcription uses {config.credits.transcribeMinute} credits a minute, an AI background picture {config.credits.background} and an AI cutout {config.credits.cutout}. If the AI fails, you get the credits back. Everything else is free and unlimited.
       </p>
       {!compact && <SellerNote className="mt-3 max-w-3xl" />}
     </div>

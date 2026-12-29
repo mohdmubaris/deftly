@@ -38,6 +38,7 @@ export function SiteFooter() {
           title="Snapdeft"
           links={[
             { href: "/download", label: "iPhone and Android apps" },
+            { href: "/boards", label: "Boards" },
             { href: "/tools", label: "All tools" },
             { href: "/pricing", label: "Pricing" },
             { href: "/library", label: "My files (this browser)" },

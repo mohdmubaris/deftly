@@ -1,7 +1,7 @@
 import { assertBulkAllowed, providerCapabilities, removeBackgroundAi, type AiShadow } from "@/lib/server/ai/background";
 import { requireUser } from "@/lib/server/auth";
 import { ApiError, route } from "@/lib/server/http";
-import { consumeAiQuota } from "@/lib/server/quota";
+import { assertPlanFor, withAiCredits } from "@/lib/server/quota";
 import { requireFeature } from "@/lib/server/settings";
 import { readUpload } from "@/lib/server/upload";
 
@@ -17,7 +17,7 @@ export const GET = route(async () => {
 
 /**
  * ✦ AI cut-out (Plus). Form fields: image (file), shadow (none|soft|hard|floating), relight ("1"),
- * batch (photos in this run; more than one needs Pro). 1 credit, +1 for AI shadows / relighting.
+ * batch (photos in this run; more than one needs Pro). AI shadows and relighting cost more credits.
  * The photo is streamed to the provider and the result streamed back; nothing is stored.
  */
 export const POST = route(async (req) => {
@@ -34,8 +34,8 @@ export const POST = route(async (req) => {
   }
 
   await assertBulkAllowed(user, settings, batch);
-  // Plan gates (Plus by default) are checked inside consumeAiQuota before anything is charged.
-  if (extras) await consumeAiQuota(user, settings, 1, "background.ai-shadow");
-  await consumeAiQuota(user, settings, 1, "background.ai");
-  return removeBackgroundAi(settings, file, { shadow, relight });
+  // Plan gates (Plus by default) are checked before anything is charged.
+  if (extras) await assertPlanFor(user, settings, "background.ai");
+  const credits = extras ? settings.ai.credits.cutoutPro : settings.ai.credits.cutout;
+  return withAiCredits(user, settings, credits, extras ? "background.ai-shadow" : "background.ai", () => removeBackgroundAi(settings, file, { shadow, relight }));
 });

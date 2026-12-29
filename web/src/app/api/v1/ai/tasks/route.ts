@@ -1,7 +1,8 @@
+import { textCredits } from "@/lib/ai-pricing";
 import { extractTasks } from "@/lib/server/ai/tasks";
 import { requireUser } from "@/lib/server/auth";
 import { parseWith, readJson, route } from "@/lib/server/http";
-import { consumeAiQuota } from "@/lib/server/quota";
+import { withAiCredits } from "@/lib/server/quota";
 import { requireFeature } from "@/lib/server/settings";
 import { tasksRequestSchema, tasksResponseSchema } from "@/lib/notes-tasks";
 
@@ -18,7 +19,6 @@ export const POST = route(async (req) => {
   const now = body.now ? new Date(body.now) : new Date();
   // A client clock wildly off from ours is ignored (resolving "tomorrow" against a bogus date helps no one).
   const safeNow = Math.abs(now.getTime() - Date.now()) > 2 * 86_400_000 ? new Date() : now;
-  await consumeAiQuota(user, settings, 1, "notes.tasks");
-  const result = await extractTasks(settings, body.text, { timeZone: body.timeZone, now: safeNow, locale: body.locale });
+  const result = await withAiCredits(user, settings, textCredits(body.text, settings.ai.credits.text), "notes.tasks", () => extractTasks(settings, body.text, { timeZone: body.timeZone, now: safeNow, locale: body.locale }));
   return Response.json(tasksResponseSchema.parse(result));
 });

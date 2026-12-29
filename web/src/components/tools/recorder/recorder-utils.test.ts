@@ -132,11 +132,11 @@ describe("limits + levels", () => {
 });
 
 describe("credits", () => {
-  it("charges 1 credit per started 10 minutes", () => {
-    expect(transcriptionCredits(1)).toBe(1);
-    expect(transcriptionCredits(600)).toBe(1);
-    expect(transcriptionCredits(601)).toBe(2);
-    expect(transcriptionCredits(3600)).toBe(6);
+  it("charges per started minute", () => {
+    expect(transcriptionCredits(1)).toBe(2);
+    expect(transcriptionCredits(600)).toBe(20);
+    expect(transcriptionCredits(601)).toBe(22);
+    expect(transcriptionCredits(3600, 1)).toBe(60);
     expect(transcriptionCredits(null)).toBeNull();
     expect(transcriptionCredits(0)).toBeNull();
   });

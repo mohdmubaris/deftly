@@ -4,7 +4,7 @@
     <string name="scanner_ai_out_of_credits">You\'re out of AI credits for now. A plan gives you more</string>
     <string name="scanner_chat">Chat with this PDF</string>
     <string name="scanner_chat_cited">From page %1$s</string>
-    <string name="scanner_chat_cost">Each question uses 1 AI credit</string>
+    <string name="scanner_chat_cost">Each question uses 1 AI credit, or more for long PDFs</string>
     <string name="scanner_chat_desc">Ask questions and get answers with page numbers</string>
     <string name="scanner_chat_hint">Ask about this document</string>
     <string name="scanner_chat_intro">Ask anything about %1$s</string>

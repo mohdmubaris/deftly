@@ -45,7 +45,7 @@ export function FreeVsAi() {
             <Sparkle className="h-3.5 w-3.5" /> AI credits
           </p>
           <h2 className="mt-2 text-[28px] font-medium leading-tight tracking-[-0.02em] text-ink sm:text-[32px]">Optional AI extras</h2>
-          <p className="mt-2 text-[15px] leading-6 text-ink-2">3 free credits every day. Plus from $1.99 a month.</p>
+          <p className="mt-2 text-[15px] leading-6 text-ink-2">3 free credits every day. Plus is $2.99 a month.</p>
           <ul className="mt-8 grid gap-3">
             {AI.map((f) => (
               <li key={f} className="flex items-start gap-2.5 text-sm text-ink">

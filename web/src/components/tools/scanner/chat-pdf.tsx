@@ -190,7 +190,7 @@ function ChatInner({ onUseOcr }: { onUseOcr?: () => void }) {
                 <p className="font-semibold text-ink">
                   📄 Ask anything about this PDF <AiBadge credits={1} className="ms-1" />
                 </p>
-                <p className="text-xs text-ink-2">Each question uses 1 AI credit.</p>
+                <p className="text-xs text-ink-2">Each question uses 1 AI credit for about every 25 pages.</p>
                 <div className="flex flex-wrap justify-center gap-2">
                   {SUGGESTIONS.map((s) => (
                     <button

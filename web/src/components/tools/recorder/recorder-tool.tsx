@@ -954,7 +954,7 @@ function TranscribeForm({
           <Languages className="h-4 w-4" /> {again ? "Transcribe again" : "Transcribe"} <AiBadge credits={credits ?? undefined} />
         </Button>
         <p className="text-xs text-ink-3">
-          {credits ? `About ${credits} AI credit${credits === 1 ? "" : "s"} (1 per started 10 minutes). ` : "1 AI credit per started 10 minutes of audio. "}
+          {credits ? `About ${credits} AI credits. ` : "Uses AI credits for each minute of audio. "}
           Sends this audio securely for transcription only — nothing is stored. Up to {maxMb} MB.
         </p>
       </div>

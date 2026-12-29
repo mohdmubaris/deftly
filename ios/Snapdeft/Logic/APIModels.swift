@@ -235,10 +235,10 @@ nonisolated struct RemoteConfig: Codable, Equatable, Sendable {
         var currency = "USD"
         var freePerks = ["All 6 tools, unlimited on your device", "No watermarks, no ads", "3 AI credits every day",
                          "Files stay on your device"]
-        var plus = PaidPlan(name: "Plus", tagline: "For everyday AI help", monthly: 1.99, yearly: 19.99, creditsPerMonth: 500,
-                            perks: ["500 AI credits a month", "Chat with long PDFs", "Recordings up to 2 hours", "Batch AI backgrounds"])
-        var pro = PaidPlan(name: "Pro", tagline: "For work and small business", monthly: 4.99, yearly: 49.99, creditsPerMonth: 2000,
-                           perks: ["2,000 AI credits a month", "Recordings up to 4 hours", "Priority processing",
+        var plus = PaidPlan(name: "Plus", tagline: "For everyday AI help", monthly: 2.99, yearly: 23.99, creditsPerMonth: 300,
+                            perks: ["300 AI credits a month", "Chat with long PDFs", "Recordings up to 2 hours", "Batch AI backgrounds"])
+        var pro = PaidPlan(name: "Pro", tagline: "For work and small business", monthly: 6.99, yearly: 54.99, creditsPerMonth: 1000,
+                           perks: ["1,000 AI credits a month", "Recordings up to 4 hours", "Priority processing",
                                    "Early access to new tools"])
 
         init() {}

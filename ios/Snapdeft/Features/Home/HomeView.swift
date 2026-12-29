@@ -57,6 +57,28 @@ struct HomeView: View {
                         .scrollReveal()
                     }
                 }
+                Button {
+                    appState.open(href: "/boards")
+                } label: {
+                    HStack(spacing: 14) {
+                        Image(systemName: "square.on.square.dashed")
+                            .font(.title3)
+                            .foregroundStyle(theme.accentColor)
+                            .frame(width: 44, height: 44)
+                            .background(Palette.surface2, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Boards").font(.headline).foregroundStyle(Palette.ink)
+                            Text("Notes, photos, files and links for each client on one board. Opens in your browser.")
+                                .font(.footnote)
+                                .foregroundStyle(Palette.ink2)
+                                .multilineTextAlignment(.leading)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .padding(16)
+                    .background(Palette.surface, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                }
+                .buttonStyle(.plain)
                 recents
             }
             .padding(.horizontal, 20)

@@ -3,7 +3,7 @@ import { lookupBarcode } from "@/lib/server/barcode";
 import { ApiError, parseWith, route } from "@/lib/server/http";
 import { allow } from "@/lib/server/rate-limit";
 import { configuredProviders } from "@/lib/server/integrations";
-import { consumeAiQuota } from "@/lib/server/quota";
+import { consumeAiQuota, type Refund } from "@/lib/server/quota";
 import { requireFeature } from "@/lib/server/settings";
 import { barcodeQuerySchema } from "@/lib/validation";
 
@@ -13,8 +13,18 @@ export const GET = route(async (req) => {
   const settings = await requireFeature("priceCheck", "qr");
   const { code } = parseWith(barcodeQuerySchema, { code: new URL(req.url).searchParams.get("code") ?? "" });
   // Free sources (Open Food Facts, UPCitemdb) don't count; a paid price provider does — check before calling it.
-  if ((await configuredProviders()).has("serpapi")) await consumeAiQuota(user, settings);
-  const { usedPaidProvider: _paid, ...body } = await lookupBarcode(code, settings.ai.priceCountry);
+  // Someone who can't cover it still gets the product and the free offers.
+  let refund: Refund | null = null;
+  if ((await configuredProviders()).has("serpapi")) {
+    refund = await consumeAiQuota(user, settings, settings.ai.credits.priceCheck).catch((e) => {
+      if (e instanceof ApiError && e.code === "rate_limited") return null;
+      throw e;
+    });
+  }
+  const { usedPaidProvider: _paid, ...body } = await lookupBarcode(code, settings.ai.priceCountry, refund !== null).catch(async (e) => {
+    await refund?.().catch(() => {});
+    throw e;
+  });
   void _paid;
   return Response.json(body);
 });
