@@ -11,6 +11,7 @@ import type { FeatureKey, Settings } from "@/lib/config-schema";
 import { TOOLS } from "@/lib/tools";
 import { ContentPanel, PlansPanel, PromosPanel } from "./plans-promos";
 import { CLAUDE_MODELS } from "@/lib/ai-pricing";
+import { BoardsPanels } from "./boards-panel";
 import { CreditsPanel } from "./credits";
 import { ErrorNote, notifyError, Panel, useAdminApi, useAdminResource } from "./shared";
 
@@ -26,7 +27,7 @@ const FEATURES: { key: FeatureKey; label: string; needs: string }[] = [
   { key: "priceCheck", label: "Barcode price check", needs: "free sources (+ SerpApi for store prices)" },
 ];
 
-type View = "tools" | "site";
+type View = "tools" | "site" | "boards";
 interface ConfigResponse {
   settings: Settings;
   effectiveFeatures: Record<FeatureKey, boolean>;
@@ -74,7 +75,9 @@ export function SettingsEditor({ view, owner }: { view: View; owner: boolean }) 
 
   return (
     <div className="grid gap-4 pb-24">
-      {view === "tools" ? (
+      {view === "boards" ? (
+        <BoardsPanels draft={draft} set={set} />
+      ) : view === "tools" ? (
         <>
           <Panel title="Tools" description="Hide a tool everywhere, or show a badge on it.">
             <ul className="divide-y divide-line">

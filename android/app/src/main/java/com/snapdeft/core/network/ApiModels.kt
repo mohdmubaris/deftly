@@ -187,6 +187,13 @@ data class Credits(
     val fraction: Float? get() = if (unlimited) null else limit?.takeIf { it > 0 }?.let { (used.toFloat() / it).coerceIn(0f, 1f) }
 }
 
+/** A reminder set on a board. [at] is in milliseconds. */
+@Serializable
+data class BoardReminder(val id: String, val board: String, val name: String = "", val title: String, val at: Long)
+
+@Serializable
+data class BoardReminderList(val reminders: List<BoardReminder> = emptyList())
+
 @Serializable
 data class Me(
     val uid: String,

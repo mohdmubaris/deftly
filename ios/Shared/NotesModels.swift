@@ -123,7 +123,7 @@ nonisolated enum NotesStore {
 }
 
 /// Interactive widget button: toggles a to-do (runs in the widget extension process).
-nonisolated struct ToggleTodoIntent: AppIntent {
+struct ToggleTodoIntent: AppIntent {
     static let title: LocalizedStringResource = "Complete to-do"
     static let isDiscoverable: Bool = false
 

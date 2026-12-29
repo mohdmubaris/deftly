@@ -64,6 +64,7 @@ export async function getPublicConfig(): Promise<PublicConfig> {
     plans: s.plans,
     promos: s.promos.filter((p) => p.enabled),
     content: s.content,
+    boards: s.boards,
     credits: s.ai.credits,
   };
 }

@@ -1,7 +1,9 @@
 package com.snapdeft
 
+import android.Manifest
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -12,7 +14,13 @@ import com.snapdeft.core.nav.DeepLinks
 import com.snapdeft.core.nav.Destination
 import com.snapdeft.core.tools.ToolId
 import com.snapdeft.core.nav.SharedFiles
+import androidx.lifecycle.lifecycleScope
+import com.snapdeft.features.notes.BoardReminders
+import com.snapdeft.features.notes.NotesReminders
 import com.snapdeft.ui.SnapdeftRoot
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Single activity. Handles deep links (`snapdeft://…`, `https://snapdeft.com/tools/…`), app shortcuts,
@@ -39,6 +47,20 @@ class MainActivity : AppCompatActivity() {
         }
         setContent { SnapdeftRoot() }
     }
+
+    /** Reminders set on boards elsewhere; asks for notifications once there is something to ring for. */
+    override fun onResume() {
+        super.onResume()
+        lifecycleScope.launch {
+            val coming = withContext(Dispatchers.IO) { BoardReminders.sync(applicationContext) }
+            if (coming > 0 && !askedNotifications && Build.VERSION.SDK_INT >= 33 && !NotesReminders.canNotify(this@MainActivity)) {
+                askedNotifications = true
+                requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 77)
+            }
+        }
+    }
+
+    private var askedNotifications = false
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)

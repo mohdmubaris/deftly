@@ -5,6 +5,7 @@ import { requireUser } from "@/lib/server/auth";
 import { devRemoveAccount } from "@/lib/server/dev-accounts";
 import { adminApp } from "@/lib/server/firebase-admin";
 import { route } from "@/lib/server/http";
+import { forgetSharedBoards } from "@/lib/server/live-rules";
 import { subscriberId } from "@/lib/server/newsletter";
 import { unsubscribeToken } from "@/lib/server/push";
 import { creditStatus } from "@/lib/server/quota";
@@ -34,6 +35,7 @@ export const DELETE = route(async (req) => {
   const store = getStore();
   const devices = await store.listDevicesForUser(user.uid);
   await Promise.allSettled(devices.map((d) => unsubscribeToken(d.token, ["all", d.platform])));
+  await forgetSharedBoards(user.uid, user.emailVerified ? user.email : null);
   await store.deleteUserData(user.uid);
   // Secu28: only for a confirmed address, or anyone could unsubscribe someone else (CWE-639).
   if (user.email && user.emailVerified) await store.removeSubscriber(subscriberId(user.email.toLowerCase()));

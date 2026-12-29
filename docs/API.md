@@ -88,6 +88,10 @@ Anonymous, cookieless usage counters. `204`. See `src/lib/server/analytics/aggre
 Deletes the Firebase Auth user, their profile document, usage counters and registered devices.
 `{ "ok": true }`. Clients then sign out and wipe local account state (files stay on the device).
 
+### `GET /api/v1/reminders` — reminders set on boards
+Signed in. `{ "reminders": [{ "id", "board", "name", "title", "at" }] }`, `at` in milliseconds, soonest first. The apps keep them as local alarms, open `/boards?b={board}` on tap, and ask again when they open or when a quiet push with `data.type = "reminders"` arrives.
+`PUT` with `{ boards: [{ board, name, u, items: [{ id, title, at }] }] }` replaces the reminders of those boards.
+
 ### `POST /api/v1/devices` — register for push
 Body `{ "token": "<FCM token>", "platform": "ios" | "android" | "web", "locale": "en", "appVersion": "1.0.0" }`
 → `{ "ok": true, "topics": ["all", "ios"] }` (server subscribes the token to topics `all` and the platform).

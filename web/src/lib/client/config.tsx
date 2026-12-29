@@ -21,3 +21,5 @@ export function ConfigProvider({ children }: { children: ReactNode }) {
 }
 
 export const useConfig = () => useContext(Ctx);
+/** What people may do on boards, set in the dashboard. */
+export const useBoardOptions = () => useContext(Ctx).config.boards;

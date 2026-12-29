@@ -142,7 +142,7 @@ object NotesReminders {
     fun exactAlarmSettingsIntent(context: Context): Intent? =
         if (Build.VERSION.SDK_INT >= 31) Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, "package:${context.packageName}".toUri()) else null
 
-    private fun setAlarm(context: Context, at: Long, pi: PendingIntent) {
+    internal fun setAlarm(context: Context, at: Long, pi: PendingIntent) {
         val am = context.getSystemService(AlarmManager::class.java)
         if (canExact(context)) {
             try {
@@ -213,7 +213,7 @@ object NotesReminders {
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
-    private fun canNotify(context: Context): Boolean =
+    internal fun canNotify(context: Context): Boolean =
         (Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) &&
             NotificationManagerCompat.from(context).areNotificationsEnabled()
 
@@ -293,6 +293,7 @@ class NotesBootReceiver : BroadcastReceiver() {
         val pending = goAsync()
         AppGraph.appScope.launch {
             try {
+                BoardReminders.arm(context)
                 NotesGraph.repo.rescheduleAll()
             } finally {
                 pending.finish()

@@ -6,7 +6,7 @@ import { Sheet } from "@/components/tools/notes/sheet";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { LensLoader } from "@/components/ui/lens-loader";
 import { textCredits } from "@/lib/ai-pricing";
-import { aiItems, bounds, describe, type AiAction, type AiResult, type Board, type Item } from "@/lib/boards/model";
+import { aiItems, bounds, describe, insideGroup, withFolders, type AiAction, type AiResult, type Board, type Item } from "@/lib/boards/model";
 import { api, ApiClientError } from "@/lib/client/api";
 import { useAuth } from "@/lib/client/auth";
 import { useConfig } from "@/lib/client/config";
@@ -22,14 +22,15 @@ const JOBS: { action: AiAction; ask?: string; label: string; hint: string; icon:
 ];
 
 /** AI for a board. Only the text of the chosen cards is sent, and only when a button is pressed. */
-export function AiPanel({ open, onClose, board, selected, onAdd }: { open: boolean; onClose: () => void; board: Board; selected: Item[]; onAdd: (items: Item[]) => void }) {
+export function AiPanel({ open, onClose, board, here, selected, onAdd }: { open: boolean; onClose: () => void; board: Board; here: Item[]; selected: Item[]; onAdd: (items: Item[]) => void }) {
   const { getToken } = useAuth();
   const { config } = useConfig();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<{ text: string; plans: boolean } | null>(null);
   const [ask, setAsk] = useState("");
-  // A chosen group brings along what is inside it.
-  const from = selected.length ? board.items.filter((i) => selected.includes(i) || selected.some((g) => g.kind === "group" && i.x >= g.x && i.y >= g.y && i.x < g.x + g.w && i.y < g.y + g.h)) : board.items;
+  // A chosen section or folder brings along what is inside it.
+  const picked = withFolders(board.items, new Set(selected.flatMap((g) => [g.id, ...(g.kind === "group" ? insideGroup(here, g).map((i) => i.id) : [])])));
+  const from = selected.length ? board.items.filter((i) => picked.has(i.id)) : board.items;
   const text = open ? describe(from) : "";
   const credits = textCredits(text, config.credits.text);
 
@@ -38,7 +39,7 @@ export function AiPanel({ open, onClose, board, selected, onAdd }: { open: boole
     setError(null);
     try {
       const answer = await api<AiResult>("/api/v1/ai/board", { body: { action, text, ask: wish }, token: getToken });
-      const b = bounds(from);
+      const b = bounds(selected.length ? selected : here);
       const list = aiItems(answer, b ? b.x + b.w + 48 : 0, b?.y ?? 0, Math.max(0, ...board.items.map((i) => i.z)) + 1);
       if (!list.length) return void setError({ text: "AI didn't find anything to add. Try choosing other cards.", plans: false });
       onAdd(list);

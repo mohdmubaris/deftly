@@ -1,6 +1,6 @@
 "use client";
 /** Boards storage: this browser's IndexedDB, one database per account so people sharing a computer never see each other's boards. */
-import { boardSchema, mergeBoards, mergeSpaces, newSpace, spaceSchema, type Board, type Space } from "@/lib/boards/model";
+import { boardSchema, filesOf, mergeBoards, mergeSpaces, newSpace, spaceSchema, type Board, type Space } from "@/lib/boards/model";
 
 export interface BoardFile {
   id: string;
@@ -123,8 +123,8 @@ export class BoardsDb {
 export const lastEdit = (b: Board) => Math.max(b.u, ...b.items.map((i) => i.u));
 
 /** Turns a picked file into something a board can keep. Pictures also get a light copy for the canvas. */
-export async function readBoardFile(file: File): Promise<{ file: BoardFile; image: { w: number; h: number } | null }> {
-  if (file.size > MAX_FILE) throw new Error(`${file.name} is too big. Files can be up to 100 MB.`);
+export async function readBoardFile(file: File, maxMb = 100): Promise<{ file: BoardFile; image: { w: number; h: number } | null }> {
+  if (file.size > maxMb * 1024 * 1024) throw new Error(`${file.name} is too big. Files can be up to ${maxMb} MB.`);
   const rec: BoardFile = { id: crypto.randomUUID(), name: file.name || "Photo", type: file.type || "application/octet-stream", size: file.size, blob: file };
   if (!file.type.startsWith("image/")) return { file: rec, image: null };
   const url = URL.createObjectURL(file);
@@ -148,7 +148,6 @@ export async function readBoardFile(file: File): Promise<{ file: BoardFile; imag
     URL.revokeObjectURL(url);
   }
 }
-export const MAX_FILE = 100 * 1024 * 1024;
 
 // ───────── Backup file (works without Google) ─────────
 export async function exportBoards(db: BoardsDb): Promise<Blob> {
@@ -178,9 +177,9 @@ export async function importBoards(db: BoardsDb, zip: Blob): Promise<number> {
   await db.putSpaces(mergeSpaces(await db.spaces(), spaces));
   const have = await db.fileIds();
   for (const b of boards) {
-    for (const i of b.items) {
-      const data = i.file && !have.has(i.file.id) ? files[`files/${i.file.id}`] : undefined;
-      if (i.file && data) await db.putFile({ ...i.file, blob: new Blob([data as BlobPart], { type: i.file.type }) });
+    for (const { d: _, ...f } of b.items.flatMap(filesOf)) {
+      const data = have.has(f.id) ? undefined : files[`files/${f.id}`];
+      if (data) await db.putFile({ ...f, blob: new Blob([data as BlobPart], { type: f.type }) });
     }
     await db.putBoard(b);
   }

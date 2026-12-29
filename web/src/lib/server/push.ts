@@ -1,6 +1,7 @@
 import "server-only";
 import { getMessaging } from "firebase-admin/messaging";
 import { adminApp } from "./firebase-admin";
+import { getStore } from "./store";
 
 export interface PushMessage {
   title: string;
@@ -37,5 +38,19 @@ export async function sendPush(msg: PushMessage): Promise<string | null> {
     data,
     apns: { payload: { aps: { sound: "default", "mutable-content": 1 } } },
     android: { priority: "high", notification: { channelId: "announcements" } },
+  });
+}
+
+/** Quietly tells a person's phones that their reminders changed. Carries no content; the app then asks for the list. */
+export async function wakeDevices(uid: string): Promise<void> {
+  const app = adminApp();
+  if (!app) return;
+  const tokens = (await getStore().listDevicesForUser(uid)).filter((d) => d.platform !== "web").map((d) => d.token).slice(0, 100);
+  if (!tokens.length) return;
+  await getMessaging(app).sendEachForMulticast({
+    tokens,
+    data: { type: "reminders" },
+    android: { priority: "high", collapseKey: "reminders" },
+    apns: { headers: { "apns-push-type": "background", "apns-priority": "5" }, payload: { aps: { "content-available": 1 } } },
   });
 }

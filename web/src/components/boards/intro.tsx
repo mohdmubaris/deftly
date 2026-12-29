@@ -1,31 +1,37 @@
+"use client";
 import { Check, FileText, ImageIcon, Link2 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
+import { useBoardOptions } from "@/lib/client/config";
 import { cn } from "@/lib/utils/cn";
 
 const POINTS = [
   ["A space for every client", "Keep each company apart, with its own boards, notes and files."],
   ["Drag anything, on any screen", "Notes, photos, files, links, tables and to-do lists. It works with one finger on a phone."],
-  ["Your files stay yours", "Everything is saved on your device and, if you like, in your own Google Drive. We don't keep a copy."],
-  ["AI when you want it", "Turn notes into a spreadsheet, find the to-dos or write a client update."],
+  ["Work on it together", "Share a board with a link or an email. See who is there, where they point and what they change."],
+  ["Your files stay yours", "Photos and files are saved on your device and, if you like, in your own Google Drive. We don't keep a copy."],
+  ["Reminders on everything", "Set one on a task or a card. It rings on your computer and in the app on your phone."],
+  ["Bring your old board", "Give AI a screenshot or an export from Notion, Trello or any other app and it builds the same board here."],
 ] as const;
 
 /** What people see before they sign in. */
-export function BoardsIntro() {
+export function BoardsIntro({ board }: { board?: string }) {
+  const { title, subtitle } = useBoardOptions();
+  const next = board ? encodeURIComponent(`/boards?b=${board}`) : "/boards";
   return (
     <div className="wrap pb-16 pt-2 md:pt-8" data-testid="boards-intro">
       <div className="grid items-center gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div>
-          <h1 className="text-[36px] font-medium leading-[1.08] tracking-[-0.03em] text-ink sm:text-[52px]">Put a whole project on one board</h1>
-          <p className="mt-5 max-w-md text-[17px] leading-7 text-ink-2">Notes, photos, files and links side by side, for every client you work with. Drag things where they make sense.</p>
+          <h1 className="text-[36px] font-medium leading-[1.08] tracking-[-0.03em] text-ink sm:text-[52px]">{board ? "Someone shared a board with you" : title}</h1>
+          <p className="mt-5 max-w-md text-[17px] leading-7 text-ink-2">{board ? "Sign in or create a free account to open it. You can work on it together and see each other's changes as they happen." : subtitle}</p>
           <div className="mt-7 flex flex-wrap gap-2">
-            <ButtonLink href="/sign-up?next=/boards" size="lg">Create a free account</ButtonLink>
-            <ButtonLink href="/sign-in?next=/boards" size="lg" variant="secondary">Sign in</ButtonLink>
+            <ButtonLink href={`/sign-up?next=${next}`} size="lg">Create a free account</ButtonLink>
+            <ButtonLink href={`/sign-in?next=${next}`} size="lg" variant="secondary">Sign in</ButtonLink>
           </div>
           <p className="mt-4 text-sm text-ink-2">Free. You need an account so your boards stay private to you.</p>
         </div>
         <Preview />
       </div>
-      <dl className="mt-16 grid gap-x-10 gap-y-8 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="mt-16 grid gap-x-10 gap-y-8 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-5">
         {POINTS.map(([t, d]) => (
           <div key={t}>
             <dt className="text-base font-medium text-ink">{t}</dt>
@@ -39,6 +45,8 @@ export function BoardsIntro() {
 
 /** Home page section. */
 export function BoardsTeaser() {
+  const { enabled } = useBoardOptions();
+  if (!enabled) return null;
   return (
     <section className="lazy-section border-y border-line bg-surface">
       <div className="wrap grid items-center gap-8 py-14 sm:py-24 lg:grid-cols-[5fr_7fr] lg:gap-16">

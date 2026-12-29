@@ -1,5 +1,6 @@
 import "server-only";
 import { FieldValue, type Firestore } from "firebase-admin/firestore";
+import type { BoardReminders } from "@/lib/boards/reminders";
 import type { ReceiptRecord } from "@/lib/receipt";
 import type { AdminRecord, AuditEntry, DeviceRecord, IntegrationRecord, NotificationRecord, Store, PlanRecord, SubscriberRecord, PasskeyRecord } from "./types";
 import { Timestamp } from "firebase-admin/firestore";
@@ -84,6 +85,18 @@ export class FirestoreStore implements Store {
     const q = await this.db.collection("devices").where("uid", "==", uid).get();
     return q.docs.map((d) => d.data() as DeviceRecord);
   }
+  async getReminders(uid: string) {
+    return ((await this.db.doc(`reminders/${uid}`).get()).get("boards") as BoardReminders[] | undefined) ?? [];
+  }
+  async changeReminders(uid: string, change: (kept: BoardReminders[]) => BoardReminders[]) {
+    const ref = this.db.doc(`reminders/${uid}`);
+    return this.db.runTransaction(async (tx) => {
+      const next = change(((await tx.get(ref)).get("boards") as BoardReminders[] | undefined) ?? []);
+      if (next.length) tx.set(ref, { boards: next });
+      else tx.delete(ref);
+      return next;
+    });
+  }
   async countDevices() {
     const agg = await this.db.collection("devices").count().get();
     return agg.data().count;
@@ -152,6 +165,7 @@ export class FirestoreStore implements Store {
     const devices = await this.db.collection("devices").where("uid", "==", uid).get();
     devices.docs.forEach((d) => batch.delete(d.ref));
     batch.delete(this.db.doc(`credits/${uid}`));
+    batch.delete(this.db.doc(`reminders/${uid}`));
     await batch.commit();
   }
 

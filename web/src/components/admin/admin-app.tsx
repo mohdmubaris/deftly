@@ -1,5 +1,5 @@
 "use client";
-import { Bell, Blocks, ChartLine, ChevronLeft, CreditCard, Gauge, History, LayoutGrid, Lock, LogOut, Mail, Settings2, ShieldCheck, Users } from "lucide-react";
+import { Bell, Blocks, ChartLine, ChevronLeft, CreditCard, Frame, Gauge, History, LayoutGrid, Lock, LogOut, Mail, Settings2, ShieldCheck, Users } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -33,6 +33,7 @@ const SECTIONS = [
   { id: "newsletter", label: "Newsletter", icon: Mail },
   { id: "integrations", label: "Integrations & keys", icon: Blocks },
   { id: "tools", label: "Tools & AI", icon: LayoutGrid },
+  { id: "boards", label: "Boards", icon: Frame },
   { id: "notifications", label: "Push notifications", icon: Bell },
   { id: "site", label: "Site & apps", icon: Settings2 },
   { id: "audit", label: "Activity log", icon: History },
@@ -208,6 +209,7 @@ export function AdminApp() {
           {section === "admins" && <AdminsSection role={me.role} />}
           {section === "integrations" && <IntegrationsSection />}
           {section === "tools" && <SettingsEditor view="tools" owner={owner} />}
+          {section === "boards" && <SettingsEditor view="boards" owner={owner} />}
           {section === "notifications" && <NotificationsSection />}
           {section === "site" && <SettingsEditor view="site" owner={owner} />}
           {section === "audit" && <AuditSection />}

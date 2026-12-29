@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/lib/client/auth";
+import { useBoardOptions } from "@/lib/client/config";
 import { cn } from "@/lib/utils/cn";
 import { Logo } from "./logo";
 import { ThemeMenu } from "./theme-menu";
@@ -44,6 +45,7 @@ const ACCOUNT_LINKS = [
 
 function AccountButton() {
   const { user, loading, signOut } = useAuth();
+  const boards = useBoardOptions().enabled;
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(false), []);
@@ -77,7 +79,7 @@ function AccountButton() {
               </div>
             </div>
             <div className="border-t border-line py-1">
-              {ACCOUNT_LINKS.map(({ href, label, icon: Icon }) => (
+              {ACCOUNT_LINKS.filter((l) => boards || l.href !== "/boards").map(({ href, label, icon: Icon }) => (
                 <Link key={href} href={href} onClick={close} className="flex h-10 items-center gap-3 rounded-[14px] px-2.5 text-sm text-ink transition-colors hover:bg-surface-2">
                   <Icon className="h-4 w-4 text-ink-2" strokeWidth={1.6} /> {label}
                 </Link>
@@ -96,6 +98,7 @@ function AccountButton() {
 }
 
 export function SiteHeader() {
+  const boards = useBoardOptions().enabled;
   const { user } = useAuth();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -128,7 +131,7 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-0.5 md:flex">
           <ToolsMegaMenu />
-          {NAV.map((n) => (
+          {NAV.filter((n) => boards || n.href !== "/boards").map((n) => (
             <Link
               key={n.href}
               href={n.href}

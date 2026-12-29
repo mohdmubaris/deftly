@@ -43,6 +43,7 @@ struct RootView: View {
                 Task {
                     await RemoteConfigService.shared.refreshIfNeeded()
                     await AuthService.shared.reload()
+                    await BoardReminders.sync(mayAsk: true)
                 }
             case .background:
                 AppLock.shared.lockIfNeeded()

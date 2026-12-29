@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { CREDIT_ACTIONS, DEFAULT_CREDITS, type CreditAction } from "./ai-pricing";
+import { DEFAULT_BOARD_OPTIONS, KINDS, TEMPLATES, type BoardOptions, type TemplateId } from "./boards/options";
 import { EMOJI_NAMES, type EmojiName } from "./emoji";
 import { TOOL_IDS, type ToolBadge, type ToolId } from "./tools";
 
@@ -61,6 +62,27 @@ const content = z.object({
 });
 export type SiteContent = z.infer<typeof content>;
 
+const switches = <T extends string>(ids: readonly T[]) => z.object(Object.fromEntries(ids.map((k) => [k, z.boolean()])) as Record<T, z.ZodBoolean>);
+const boards = z.object({
+  enabled: z.boolean(),
+  sharing: z.boolean(),
+  publicLink: z.boolean(),
+  maxPeople: z.number().int().min(1).max(100),
+  drive: z.boolean(),
+  attachments: z.boolean(),
+  notes: z.boolean(),
+  tags: z.boolean(),
+  style: z.boolean(),
+  reminders: z.boolean(),
+  aiImport: z.boolean(),
+  maxFileMb: z.number().int().min(1).max(100),
+  maxFilesPerCard: z.number().int().min(1).max(20),
+  elements: switches(KINDS),
+  templates: switches(TEMPLATES.map((t) => t.id) as TemplateId[]),
+  title: z.string().min(1).max(80),
+  subtitle: z.string().max(200),
+});
+
 const semver = z.string().regex(/^\d+\.\d+\.\d+$/, "Use x.y.z");
 const optionalUrl = z.union([z.null(), z.string().url().max(500)]);
 
@@ -97,6 +119,7 @@ export const settingsSchema = z.object({
   }),
   promos: z.array(promo).max(8),
   content,
+  boards,
   ai: z.object({
     /** AI credits each action costs the customer. */
     credits: z.object(Object.fromEntries(CREDIT_ACTIONS.map((a) => [a, z.number().int().min(1).max(1000)])) as Record<CreditAction, z.ZodNumber>),
@@ -186,6 +209,7 @@ export const DEFAULT_SETTINGS: Settings = {
       { q: "Can I delete my account?", a: "Any time, in the app (More → Account → Delete account) or on the website under Account. It's permanent and removes your account data straight away." },
     ],
   },
+  boards: DEFAULT_BOARD_OPTIONS,
   ai: {
     credits: DEFAULT_CREDITS,
     model: "claude-haiku-5-5",
@@ -264,6 +288,7 @@ export interface PublicConfig {
   /** Enabled promo banners only. */
   promos: Promo[];
   content: SiteContent;
+  boards: BoardOptions;
   /** AI credits each action costs. */
   credits: Settings["ai"]["credits"];
 }
@@ -280,5 +305,6 @@ export const DEFAULT_PUBLIC_CONFIG: PublicConfig = {
   plans: DEFAULT_SETTINGS.plans,
   promos: DEFAULT_SETTINGS.promos,
   content: DEFAULT_SETTINGS.content,
+  boards: DEFAULT_BOARD_OPTIONS,
   credits: DEFAULT_SETTINGS.ai.credits,
 };

@@ -178,6 +178,9 @@
             android:name=".features.notes.NotesReminderReceiver"
             android:exported="false" />
         <receiver
+            android:name=".features.notes.BoardReminderReceiver"
+            android:exported="false" />
+        <receiver
             android:name=".features.notes.NotesBootReceiver"
             android:exported="false">
             <intent-filter>

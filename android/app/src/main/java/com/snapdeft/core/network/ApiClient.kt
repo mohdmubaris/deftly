@@ -83,6 +83,8 @@ class ApiClient(
 
     suspend fun me(): Me = executeJson(get("api/v1/me"), Me.serializer())
 
+    suspend fun reminders(): BoardReminderList = executeJson(get("api/v1/reminders"), BoardReminderList.serializer())
+
     suspend fun deleteMe(): OkResponse = executeJson(
         request("api/v1/me").delete().build(), OkResponse.serializer(),
     )

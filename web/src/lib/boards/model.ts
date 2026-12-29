@@ -1,19 +1,52 @@
+import { KINDS, type TemplateId } from "./options";
 import { z } from "zod";
 
 /**
  * Boards: a free canvas with cards. Everything lives on the person's own device (and in their own
- * Google Drive if they connect it), never on Snapdeft's servers.
+ * Google Drive if they connect it). Only a board they choose to share also goes through our live service,
+ * so the people on it can work together; its photos and files stay in the Drive of whoever added them.
  * `u` is the time something last changed; merging two copies keeps the newer version of every card.
  */
-export const KINDS = ["note", "text", "todo", "image", "file", "link", "table", "group"] as const;
 export type Kind = (typeof KINDS)[number];
 export const COLORS = ["plain", "yellow", "red", "green", "blue", "purple"] as const;
 export type Color = (typeof COLORS)[number];
+
+export const SHAPES = ["square", "circle", "diamond", "triangle", "hexagon", "star", "arrow", "divider"] as const;
+export type Shape = (typeof SHAPES)[number];
+export const FONTS = ["sans", "serif", "mono", "hand"] as const;
+
+export { KINDS, TEMPLATES, type TemplateId } from "./options";
+
+const hex = z.string().regex(/^#[0-9a-f]{6}$/i);
+/** Everything a person can change about how a card looks. Anything left out follows the card's kind. */
+export const styleSchema = z
+  .object({
+    px: z.number().min(8).max(200),
+    font: z.enum(FONTS),
+    wt: z.number().min(100).max(900),
+    it: z.boolean(),
+    un: z.boolean(),
+    st: z.boolean(),
+    al: z.enum(["start", "center", "end"]),
+    va: z.enum(["top", "middle", "bottom"]),
+    ink: hex,
+    fill: z.union([hex, z.literal("none")]),
+    line: hex,
+    lw: z.number().min(0).max(12),
+    r: z.number().min(0).max(80),
+    sh: z.boolean(),
+    op: z.number().min(10).max(100),
+  })
+  .partial();
+export type Style = z.infer<typeof styleSchema>;
 
 const id = z.string().regex(/^[\w-]{1,64}$/);
 const at = z.number().int().min(0).max(8.64e15);
 const pos = z.number().min(-1e6).max(1e6);
 const side = z.number().min(24).max(1e5);
+/** A photo or file. `d` is its id in the Drive of whoever added it, set once a shared board needs it. */
+const fileRef = z.object({ id, name: z.string().max(300), type: z.string().max(200), size: z.number().min(0), d: z.string().regex(/^[\w-]{10,100}$/).optional() });
+export type FileRef = z.infer<typeof fileRef>;
 export const itemSchema = z.object({
   id,
   kind: z.enum(KINDS),
@@ -28,12 +61,24 @@ export const itemSchema = z.object({
   size: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
   bold: z.boolean().optional(),
   align: z.enum(["start", "center"]).optional(),
-  checks: z.array(z.object({ id, t: z.string().max(500), d: z.boolean() })).max(200).optional(),
-  file: z.object({ id, name: z.string().max(300), type: z.string().max(200), size: z.number().min(0) }).optional(),
+  checks: z.array(z.object({ id, t: z.string().max(500), d: z.boolean(), /** When to remind about it. */ r: at.optional() })).max(200).optional(),
+  /** When to remind about this card. */
+  r: at.optional(),
+  file: fileRef.optional(),
+  /** Attached to the card, under its content. */
+  files: z.array(fileRef).max(20).optional(),
+  st: styleSchema.optional(),
+  shape: z.enum(SHAPES).optional(),
+  /** The folder this card is in. */
+  in: id.optional(),
+  lock: z.boolean().optional(),
+  tags: z.array(z.object({ t: z.string().min(1).max(40), c: z.enum(COLORS) })).max(8).optional(),
+  /** Small notes left on the card. */
+  memos: z.array(z.object({ id, t: z.string().min(1).max(500), by: z.string().max(80), at })).max(50).optional(),
   table: z.object({ cols: z.array(z.string().max(120)).min(1).max(20), rows: z.array(z.array(z.string().max(2000)).max(20)).max(500) }).optional(),
   url: z.string().max(2000).refine((v) => isWebUrl(v)).optional(),
 });
-export const lineSchema = z.object({ id, a: id, b: id, u: at });
+export const lineSchema = z.object({ id, a: id, b: id, u: at, c: hex.optional(), dash: z.boolean().optional(), t: z.string().max(80).optional() });
 export const boardSchema = z.object({
   id,
   spaceId: id,
@@ -45,6 +90,11 @@ export const boardSchema = z.object({
   lines: z.array(lineSchema).max(3000),
   /** Removed cards and lines, so a delete on one device isn't undone by another. */
   gone: z.record(z.string(), at),
+  /** The owner is sharing it. */
+  live: z.boolean().optional(),
+  /** Someone else's board: who shared it, and what this person may do. */
+  from: z.string().max(80).optional(),
+  role: z.enum(["view", "edit"]).optional(),
 });
 export const spaceSchema = z.object({ id, name: z.string().max(60), color: z.enum(COLORS), order: z.number(), u: at, deletedAt: at.nullable() });
 
@@ -72,7 +122,7 @@ export function toUrl(raw: string): string | null {
   return isWebUrl(full) && /\.[a-z0-9-]{2,}$|^localhost$/i.test(new URL(full).hostname) ? new URL(full).href : null;
 }
 
-const SIZE: Record<Kind, [number, number]> = { note: [220, 160], text: [280, 48], todo: [240, 168], image: [280, 200], file: [240, 80], link: [260, 88], table: [440, 200], group: [520, 400] };
+const SIZE: Record<Kind, [number, number]> = { note: [220, 160], text: [280, 48], todo: [240, 168], image: [280, 200], file: [240, 80], link: [260, 88], table: [440, 208], group: [520, 400], folder: [200, 168], shape: [160, 160] };
 
 export function newItem(kind: Kind, cx: number, cy: number, z: number, extra: Partial<Item> = {}, now = Date.now()): Item {
   const [w, h] = [extra.w ?? SIZE[kind][0], extra.h ?? SIZE[kind][1]];
@@ -82,7 +132,60 @@ export function newItem(kind: Kind, cx: number, cy: number, z: number, extra: Pa
   if (kind === "todo") Object.assign(base, { text: "", color: "plain", checks: [{ id: newId(), t: "", d: false }] });
   if (kind === "table") Object.assign(base, { text: "", table: { cols: ["Item", "Notes"], rows: [["", ""], ["", ""]] } });
   if (kind === "group") Object.assign(base, { text: "", color: "plain" });
+  if (kind === "folder") Object.assign(base, { text: "", color: "blue" });
+  if (kind === "shape") Object.assign(base, { text: "", shape: "square", color: "blue" });
   return { ...base, ...extra, w, h };
+}
+
+/** The full look of a card, with older boards' simple settings filled in. */
+export function look(i: Item) {
+  const mid = i.kind === "shape";
+  return { px: { 1: 15, 2: 20, 3: 30 }[i.size ?? 1], font: "sans" as const, wt: i.bold || i.kind === "folder" ? 600 : 400, al: i.align ?? (mid ? "center" : "start"), va: mid ? ("middle" as const) : ("top" as const), op: 100, ...i.st };
+}
+/** Black or white, whichever can be read on this colour. */
+export function inkOn(fill: string): string {
+  const [r, g, b] = [1, 3, 5].map((n) => parseInt(fill.slice(n, n + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.18 ? "#1c1a17" : "#ffffff";
+}
+/** Every photo and file on a card. */
+export const filesOf = (i: Item): FileRef[] => [...(i.file ? [i.file] : []), ...(i.files ?? [])];
+export const ATTACH_ROW = 44;
+
+/** What is in a folder, or on the board itself. A card whose folder is gone (someone else deleted it) shows on the board. */
+export function itemsIn(items: Item[], folder: string | undefined): Item[] {
+  if (folder) return items.filter((i) => i.in === folder);
+  const folders = new Set(items.filter((i) => i.kind === "folder").map((i) => i.id));
+  return items.filter((i) => !i.in || !folders.has(i.in));
+}
+/** The chosen cards and everything in their folders, however deep. */
+export function withFolders(items: Item[], ids: ReadonlySet<string>): Set<string> {
+  const all = new Set(ids);
+  for (let n = -1; n !== all.size; ) {
+    n = all.size;
+    for (const i of items) if (i.in && all.has(i.in)) all.add(i.id);
+  }
+  return all;
+}
+/** Copies cards with everything in their folders, and the arrows between them. */
+export function cloneItems(c: Content, ids: ReadonlySet<string>, dx: number, dy: number, z: number): { items: Item[]; lines: Line[] } {
+  const all = withFolders(c.items, ids);
+  const fresh = new Map([...all].map((k) => [k, newId()]));
+  const items = c.items
+    .filter((i) => all.has(i.id))
+    .sort((a, b) => a.z - b.z)
+    .map((i) => ({ ...i, id: fresh.get(i.id)!, z: z++, ...(ids.has(i.id) ? { x: i.x + dx, y: i.y + dy } : {}), ...(i.in && fresh.has(i.in) ? { in: fresh.get(i.in) } : {}), r: undefined, checks: i.checks?.map((k) => ({ id: newId(), t: k.t, d: k.d })) }));
+  const lines = c.lines.filter((l) => all.has(l.a) && all.has(l.b)).map((l) => ({ ...l, id: newId(), a: fresh.get(l.a)!, b: fresh.get(l.b)! }));
+  return { items, lines };
+}
+/** Puts cards in a folder (or back on the board), under what is already there, keeping their arrangement. */
+export function moveInto(items: Item[], ids: ReadonlySet<string>, folder: string | undefined): Item[] {
+  const moving = items.filter((i) => ids.has(i.id) && i.id !== folder);
+  const box = bounds(moving);
+  // A folder can't go inside itself.
+  if (!box || (folder && withFolders(items, ids).has(folder))) return items;
+  const there = bounds(itemsIn(items, folder).filter((i) => !ids.has(i.id)));
+  const [dx, dy] = there ? [there.x - box.x, there.y + there.h + 32 - box.y] : [0, 0];
+  return items.map((i) => (ids.has(i.id) && i.id !== folder ? { ...i, in: folder, x: i.x + dx, y: i.y + dy } : i));
 }
 export const newLine = (a: string, b: string): Line => ({ id: newId(), a, b, u: Date.now() });
 export const snap = (n: number, step = 8) => Math.round(n / step) * step;
@@ -93,7 +196,7 @@ export const newSpace = (name: string, color: Color, order: number, now = Date.n
 /** Cards whose middle is inside a group move together with it. */
 export function insideGroup(items: Item[], g: Item): Item[] {
   return items.filter((i) => {
-    if (i.id === g.id) return false;
+    if (i.id === g.id || i.in !== g.in) return false;
     const cx = i.x + i.w / 2;
     const cy = i.y + i.h / 2;
     const inside = cx > g.x && cx < g.x + g.w && cy > g.y && cy < g.y + g.h;
@@ -112,14 +215,18 @@ export function bounds(items: Pick<Item, "x" | "y" | "w" | "h">[]) {
 export function withContent(b: Board, next: Content, now = Date.now()): Board {
   const stamp = <T extends { id: string; u: number }>(old: T[], list: T[]) => {
     const was = new Map(old.map((o) => [o.id, o]));
-    return list.map((n) => (was.get(n.id) === n ? n : { ...n, u: now }));
+    // Always later than the version it replaces, also when two people's clocks differ.
+    return list.map((n) => {
+      const o = was.get(n.id);
+      return o === n ? n : { ...n, u: Math.max(now, (o?.u ?? 0) + 1, (b.gone[n.id] ?? -1) + 1) };
+    });
   };
   const items = stamp(b.items, next.items);
   const have = new Set(items.map((i) => i.id));
   const lines = stamp(b.lines, next.lines.filter((l) => have.has(l.a) && have.has(l.b)));
   const kept = new Set([...have, ...lines.map((l) => l.id)]);
   const gone = { ...b.gone };
-  for (const o of [...b.items, ...b.lines]) if (!kept.has(o.id)) gone[o.id] = now;
+  for (const o of [...b.items, ...b.lines]) if (!kept.has(o.id)) gone[o.id] = Math.max(now, o.u + 1);
   for (const k of kept) delete gone[k];
   return { ...b, items, lines, gone };
 }
@@ -158,17 +265,9 @@ export function version(parts: { id: string; u: number }[], gone: Record<string,
 export const boardVersion = (b: Board) => version([{ id: b.id, u: b.u }, ...b.items, ...b.lines], b.gone);
 
 /** Everything written on a board, for search. */
-export const boardText = (b: Board) => [b.name, ...b.items.flatMap((i) => [i.text, i.url, i.file?.name, ...(i.checks ?? []).map((c) => c.t), ...(i.table ? [...i.table.cols, ...i.table.rows.flat()] : [])])].filter(Boolean).join("\n").toLowerCase();
+export const boardText = (b: Board) => [b.name, ...b.items.flatMap((i) => [i.text, i.url, i.file?.name, ...(i.files ?? []).map((f) => f.name), ...(i.tags ?? []).map((t) => t.t), ...(i.memos ?? []).map((m) => m.t), ...(i.checks ?? []).map((c) => c.t), ...(i.table ? [...i.table.cols, ...i.table.rows.flat()] : [])])].filter(Boolean).join("\n").toLowerCase();
 
 // ───────── Starting points ─────────
-export const TEMPLATES = [
-  { id: "blank", name: "Empty board", hint: "Start from scratch" },
-  { id: "client", name: "Client project", hint: "Brief, tasks, files and links" },
-  { id: "week", name: "Week plan", hint: "To do, doing and done" },
-  { id: "ideas", name: "Ideas", hint: "Collect photos and thoughts" },
-] as const;
-export type TemplateId = (typeof TEMPLATES)[number]["id"];
-
 export function template(t: TemplateId, now = Date.now()): Content {
   let z = 1;
   const at = (kind: Kind, x: number, y: number, extra: Partial<Item> = {}): Item => ({ ...newItem(kind, 0, 0, z++, extra, now), x, y });
@@ -211,13 +310,14 @@ export function template(t: TemplateId, now = Date.now()): Content {
 }
 
 /** Height a card needs so its text isn't cut off. */
-export const textHeight = (text: string, w: number, size: 1 | 2 | 3 = 1) => {
-  const [line, char] = ([[24, 8], [30, 11], [40, 16]] as const)[size - 1];
+export const textHeight = (text: string, w: number, px = 15) => {
+  const [line, char] = [px * 1.5, px * 0.54];
   const lines = text.split("\n").reduce((n, l) => n + Math.max(1, Math.ceil((l.length * char) / Math.max(40, w - 32))), 0);
-  return lines * line + 36;
+  return Math.ceil(lines * line) + 36;
 };
-export const todoHeight = (n: number) => 112 + n * 36;
-export const tableHeight = (n: number) => 96 + n * 36;
+export const rowHeight = (px = 15) => Math.max(36, Math.round(px * 1.7));
+export const todoHeight = (n: number, px = 15) => 112 + n * rowHeight(px);
+export const tableHeight = (n: number) => 132 + n * 37;
 export const tableWidth = (cols: number) => Math.max(320, Math.min(1000, cols * 150));
 
 // ───────── AI ─────────
@@ -245,21 +345,22 @@ export type AiResult = { [K in AiAction]: { action: K; result: z.infer<(typeof A
 
 /** Text of some cards, as the AI reads it. */
 export function describe(items: Item[]): string {
-  const groups = items.filter((i) => i.kind === "group");
-  const line = (i: Item): string => {
-    if (i.kind === "todo") return [`To-do list: ${i.text || "Untitled"}`, ...(i.checks ?? []).filter((c) => c.t).map((c) => `- [${c.d ? "x" : " "}] ${c.t}`)].join("\n");
+  const groups = items.filter((i) => i.kind === "group" || i.kind === "folder");
+  const body = (i: Item): string => {
+    if (i.kind === "todo") return [`To-do list: ${i.text || "Untitled"}`, ...(i.checks ?? []).filter((c) => c.t).map((c) => `- [${c.d ? "x" : " "}] ${c.t}${c.r ? ` (due ${new Date(c.r).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })})` : ""}`)].join("\n");
     if (i.kind === "table") return [`Table: ${i.text || "Untitled"}`, ...[i.table!.cols, ...i.table!.rows].map((r) => r.join(" | "))].join("\n");
     if (i.kind === "link") return `Link: ${i.text ?? ""} ${i.url ?? ""}`;
     if (i.file) return `File: ${i.file.name}`;
     return i.text ?? "";
   };
+  const line = (i: Item) => [body(i), i.tags?.length && `Tags: ${i.tags.map((t) => t.t).join(", ")}`, i.files?.length && `Attached: ${i.files.map((f) => f.name).join(", ")}`, ...(i.memos ?? []).map((m) => `Note from ${m.by}: ${m.t}`)].filter(Boolean).join("\n");
   const used = new Set<string>();
   const parts = groups.map((g) => {
-    const inside = insideGroup(items, g).filter((i) => i.kind !== "group");
+    const inside = (g.kind === "folder" ? items.filter((i) => i.in === g.id) : insideGroup(items, g)).filter((i) => !groups.includes(i));
     inside.forEach((i) => used.add(i.id));
     return [`## ${g.text || "Group"}`, ...inside.map(line)].join("\n");
   });
-  return [...parts, ...items.filter((i) => i.kind !== "group" && !used.has(i.id)).map(line)].filter((t) => t.trim()).join("\n\n").slice(0, 100_000);
+  return [...parts, ...items.filter((i) => !groups.includes(i) && !used.has(i.id)).map(line)].filter((t) => t.trim()).join("\n\n").slice(0, 100_000);
 }
 
 /** Turns an AI answer into cards, starting at (x, y). */

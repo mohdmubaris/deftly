@@ -4,7 +4,7 @@
  * Uses the `drive.file` permission: Snapdeft can only see files it created itself, nothing else in the Drive.
  * The access key stays in memory and goes straight from this browser to Google; our servers never see it.
  */
-import { boardSchema, boardVersion, mergeBoards, mergeSpaces, spaceSchema, version, type Board, type Space } from "@/lib/boards/model";
+import { boardSchema, boardVersion, filesOf, mergeBoards, mergeSpaces, spaceSchema, version, type Board, type Space } from "@/lib/boards/model";
 import type { BoardFile } from "./boards-db";
 
 export const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file";
@@ -109,7 +109,9 @@ export class DriveSync {
     if (rs?.appProperties?.ver !== version(spaces)) await this.putJson("spaces", "Spaces.json", version(spaces), spaces);
 
     // Boards
-    const local = new Map((await this.store.boards()).map((b) => [b.id, b]));
+    const all = await this.store.boards();
+    // Boards shared by someone else are kept by their owner; only the files this person added to them go in here.
+    const local = new Map(all.filter((b) => !b.from).map((b) => [b.id, b]));
     const ids = new Set([...local.keys(), ...[...this.remote.keys()].filter((k) => k.startsWith("board-")).map((k) => k.slice(6))]);
     for (const id of ids) {
       const key = `board-${id}`;
@@ -127,11 +129,11 @@ export class DriveSync {
 
     // Photos and files, kept as normal files the person can open in Drive
     const have = await this.store.fileIds();
-    for (const b of local.values()) {
+    for (const b of [...local.values(), ...all.filter((x) => x.from)]) {
       if (b.deletedAt) continue;
-      for (const i of b.items) {
-        if (!i.file || this.remote.has(`file-${i.file.id}`) || !have.has(i.file.id)) continue;
-        const f = await this.store.file(i.file.id);
+      for (const ref of b.items.flatMap(filesOf)) {
+        if (ref.d || this.remote.has(`file-${ref.id}`) || !have.has(ref.id)) continue;
+        const f = await this.store.file(ref.id);
         if (f) await this.sendFile(f);
       }
     }
@@ -147,6 +149,18 @@ export class DriveSync {
     if (!to || !to.startsWith("https://www.googleapis.com/")) throw new DriveError(500, "Google Drive isn't answering right now. Your boards are safe on this device.");
     const r = await this.call(to, { method: "PUT", headers: { "Content-Type": f.type }, body: f.blob });
     this.remote.set(key, (await r.json()) as DriveFile);
+  }
+  /** Lets people with the link see one file, for a shared board. Returns its Drive id, or null when it isn't this person's file. */
+  async publish(fileId: string): Promise<string | null> {
+    const r = this.remote.get(`file-${fileId}`);
+    if (!r) return null;
+    await this.call(`${API}/${encodeURIComponent(r.id)}/permissions?fields=id`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ role: "reader", type: "anyone" }) });
+    return r.id;
+  }
+  /** Makes a file private again after sharing ends. */
+  async unpublish(fileId: string) {
+    const r = this.remote.get(`file-${fileId}`);
+    if (r) await this.call(`${API}/${encodeURIComponent(r.id)}/permissions/anyoneWithLink`, { method: "DELETE" });
   }
   /** Fetches a photo or file that was added on another device, and keeps it here. */
   async fetchFile(want: { id: string; name: string; type: string; size: number }): Promise<BoardFile | null> {

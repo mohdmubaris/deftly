@@ -207,6 +207,7 @@ final class AuthService {
         GIDSignIn.sharedInstance.signOut()
         clearAccountLocalData()
         refresh()
+        await BoardReminders.sync(mayAsk: false)
     }
 
     /// `DELETE /api/v1/me`, then local sign-out and wipe of account-linked local state.
@@ -221,6 +222,7 @@ final class AuthService {
         GIDSignIn.sharedInstance.signOut()
         clearAccountLocalData()
         refresh()
+        await BoardReminders.sync(mayAsk: false)
     }
 
     private func signIn(with credential: AuthCredential) async throws {

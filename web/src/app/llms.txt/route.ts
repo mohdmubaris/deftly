@@ -14,7 +14,7 @@ export function GET() {
 Tools that run on the device are free, with no account and no watermark. AI features use credits; some are free every day. Operated by ${legal.businessName}, ${legal.location}, ${licenseFull}.
 
 ## Boards
-[Boards](${site.url}/boards): a drag-and-drop board for notes, photos, files, links, tables and to-do lists, with a space for each client. Free with an account. Saved on the device and, if connected, in the person's own Google Drive.
+[Boards](${site.url}/boards): a drag-and-drop board for notes, photos, files, links, tables and to-do lists, with a space for each client. Free with an account. Saved on the device and, if connected, in the person's own Google Drive. Boards can be shared by email or link and edited together live. Tasks and cards can have reminders, folders, tags, attachments and small notes. AI can rebuild a board from a screenshot or an export of Notion, Trello and other apps.
 
 ## Tools
 ${list(TOOLS.map((t) => [t.name, `/tools/${t.slug}`, t.short]))}

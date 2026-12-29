@@ -9,7 +9,7 @@ export type DriveState = "off" | "paused" | "connecting" | "syncing" | "on" | "e
 const flag = (uid: string) => `snapdeft.boards.drive.${uid}`;
 
 /** Keeps boards in step with the person's Google Drive while the page is open. */
-export function useDrive(db: BoardsDb) {
+export function useDrive(db: BoardsDb, allowed: boolean) {
   const { connectDrive, configured } = useAuth();
   const [drive, setDrive] = useState<DriveSync | null>(null);
   const [state, setState] = useState<DriveState>("off");
@@ -73,5 +73,5 @@ export function useDrive(db: BoardsDb) {
     };
   }, [drive, run]);
 
-  return { available: configured, drive, state, message, connect, disconnect, changed, syncNow: () => (drive ? void run(drive) : void connect()) };
+  return { available: configured && allowed, drive, state, message, connect, disconnect, changed, syncNow: () => (drive ? void run(drive) : void connect()) };
 }

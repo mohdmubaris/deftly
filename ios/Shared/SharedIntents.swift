@@ -44,7 +44,7 @@ nonisolated enum DeepLinkHandoff {
     }
 }
 
-nonisolated struct OpenSnapdeftToolIntent: AppIntent {
+struct OpenSnapdeftToolIntent: AppIntent {
     static let title: LocalizedStringResource = "Open Snapdeft tool"
     static let openAppWhenRun: Bool = true
 

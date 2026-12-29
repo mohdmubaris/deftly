@@ -18,7 +18,9 @@ export function Sheet({ open, onClose, title, children, className, style }: { op
     return () => {
       window.removeEventListener("keydown", onKey);
       window.clearTimeout(t);
-      prev?.focus?.();
+      // Back to where they were, unless closing it already put them somewhere new.
+      const now = document.activeElement;
+      if (!now || now === document.body || now.closest('[aria-modal="true"]')) prev?.focus?.();
     };
   }, [open, onClose]);
 

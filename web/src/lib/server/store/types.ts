@@ -1,4 +1,5 @@
 import type { ReceiptRecord } from "@/lib/receipt";
+import type { BoardReminders } from "@/lib/boards/reminders";
 import type { Sealed } from "../crypto";
 
 export interface AdminRecord {
@@ -143,6 +144,9 @@ export interface Store {
   removeDevice(token: string): Promise<void>;
   listDevicesForUser(uid: string): Promise<DeviceRecord[]>;
   countDevices(): Promise<number>;
+  /** Coming reminders of one person, by board. */
+  getReminders(uid: string): Promise<BoardReminders[]>;
+  changeReminders(uid: string, change: (kept: BoardReminders[]) => BoardReminders[]): Promise<BoardReminders[]>;
 
   addNotification(n: NotificationRecord): Promise<void>;
   listNotifications(limit: number): Promise<NotificationRecord[]>;

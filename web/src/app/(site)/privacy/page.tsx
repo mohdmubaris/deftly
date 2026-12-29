@@ -54,6 +54,7 @@ export default function PrivacyPage() {
         <li>You can use every on-device tool without an account. We don&apos;t see what you scan, compress, convert or record.</li>
         <li>If you create an account, we keep only what&apos;s needed to run it: your email, name, profile picture (if your sign-in provider shares one), sign-in method and a user ID.</li>
         <li>AI features (chat with PDF, AI text recognition, form auto-fill, transcription, summaries, AI backgrounds, cloud background removal, price check) only run when you tap them. The content you choose is sent securely to process your request and is not stored by us afterwards.</li>
+        <li>If you share a board, its text and layout pass through our live service so others can work on it with you, until you stop sharing. Boards you don&apos;t share stay with you.</li>
         <li>No advertising, no selling or renting of your data, no third-party tracking or analytics SDKs.</li>
         <li>You can delete your account at any time in the app or on the website.</li>
       </ul>
@@ -104,6 +105,14 @@ export default function PrivacyPage() {
         Drive. The connection goes straight from your browser to Google; the access key is kept in memory only, and is never sent to or stored on our servers. You can disconnect at
         any time, and remove access in your Google Account settings.
       </p>
+      <h3>Boards you share</h3>
+      <p>
+        When you share a board, its text, layout and list of attachments are kept in our live database (Google Firebase, in the European Union) so the people you choose can see changes
+        as they happen. We also keep who may open it: the email addresses you add, or that everyone with the link may. While people are on the board together, they see each
+        other&apos;s name, pointer and what they have selected. Photos and files are not copied to us. They stay in your Google Drive, where Snapdeft lets anyone who has a file&apos;s
+        private link open it, and that access ends when you stop sharing. Stopping sharing, or deleting the board or your account, removes the board from our live database. People who
+        opened it may still have a copy on their device.
+      </p>
 
       <h2 id="collect">3. Information we collect</h2>
       <h3>Account information (only if you create an account)</h3>
@@ -120,6 +129,8 @@ export default function PrivacyPage() {
         outside analytics company. A random session number is kept in your browser tab and disappears when you close it. We store totals only, never your IP address, account or files, and
         we respect your browser&apos;s &ldquo;Do Not Track&rdquo; and Global Privacy Control settings.
       </p>
+      <h3>Reminders on boards</h3>
+      <p>If you set a reminder on a board, we keep its title, time and the name of the board with your account, so your other devices can ring too. It is removed once it has rung or you take it off.</p>
       <h3>Purchases</h3>
       <p>
         If you buy a plan, the payment is handled by Stripe on this website, or by Apple or Google in the apps. We receive your plan, its renewal date, the country and currency, the amount and a reference number, which we need to
@@ -155,6 +166,7 @@ export default function PrivacyPage() {
         <li>Voice to to-do — the recording, then its transcript, to suggest tasks. Your notes, to-dos and reminders themselves stay on your device.</li>
         <li>Background removal (cloud option) — the photo you choose. AI backgrounds — the text description of the background.</li>
         <li>AI for boards — the text on the cards you choose, or on the whole board, and your request. Photos and files are never sent.</li>
+        <li>Bringing in a board — the screenshots you choose and the words in the export you choose. Pictures and other files inside an export are left out.</li>
         <li>Price check — the barcode number only.</li>
       </ul>
       <p>
@@ -180,9 +192,9 @@ export default function PrivacyPage() {
         </thead>
         <tbody>
           <tr>
-            <td>Google Firebase (Authentication, Cloud Firestore, Cloud Messaging)</td>
-            <td>Accounts, settings, usage counters, push notifications</td>
-            <td>Account information, usage counters, push tokens</td>
+            <td>Google Firebase (Authentication, Cloud Firestore, Realtime Database, Cloud Messaging)</td>
+            <td>Accounts, settings, usage counters, shared boards, reminders, push notifications</td>
+            <td>Account information, usage counters, boards you share, reminder titles and times, push tokens</td>
           </tr>
           <tr>
             <td>Our hosting provider</td>
@@ -191,7 +203,7 @@ export default function PrivacyPage() {
           </tr>
           <tr>
             <td>Anthropic (Claude)</td>
-            <td>Chat with PDF, AI text recognition, form auto-fill, summaries</td>
+            <td>Chat with PDF, AI text recognition, form auto-fill, summaries, AI for boards</td>
             <td>Content you choose for these features</td>
           </tr>
           <tr>
@@ -260,6 +272,7 @@ export default function PrivacyPage() {
       <ul>
         <li>Account information and daily usage counters: while your account exists. They are deleted when you delete your account.</li>
         <li>Push tokens: until you sign out, turn off notifications, uninstall the app, or delete your account.</li>
+        <li>Shared boards: until you stop sharing, delete the board or delete your account. Reminders: until they have rung.</li>
         <li>AI request content: not stored by us. Providers may retain it briefly under their terms.</li>
         <li>Newsletter address: until you unsubscribe or delete your account.</li>
         <li>Purchase records and receipts: as long as tax and accounting law requires.</li>
@@ -279,7 +292,7 @@ export default function PrivacyPage() {
       <h2 id="delete">11. Deleting your account</h2>
       <p>
         You can delete your account at any time: in the app under <strong>More → Account → Delete account</strong>, or on the website at{" "}
-        <Link href="/account/delete">Delete your account</Link>. Deletion is immediate and permanent and removes your account information, usage counters and push tokens. Payment records are kept
+        <Link href="/account/delete">Delete your account</Link>. Deletion is immediate and permanent and removes your account information, usage counters, reminders, push tokens and the boards you shared from our servers. Payment records are kept
         for as long as tax and accounting law requires. Files
         on your devices, in your iCloud Drive or in your browser are not affected — delete those yourself if you wish (for the website, use &ldquo;Delete all browser data&rdquo; or
         clear your browser data).

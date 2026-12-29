@@ -64,6 +64,16 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         PushService.shared.didRegister(apnsToken: deviceToken)
     }
 
+    /// A quiet push: reminders on a board changed on another device.
+    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+                     fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
+        guard userInfo["type"] as? String == "reminders" else { completionHandler(.noData); return }
+        Task {
+            await BoardReminders.sync(mayAsk: false)
+            completionHandler(.newData)
+        }
+    }
+
     func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
         // Simulator / no aps entitlement — push simply stays off.
     }

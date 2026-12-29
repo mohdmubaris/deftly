@@ -31,9 +31,9 @@ async function registration(): Promise<ServiceWorkerRegistration | null> {
 }
 
 /** Shows a notification now (via the service worker when there is one). Returns false if it couldn't. */
-export async function showSystemNotification(title: string, body: string, tag: string): Promise<boolean> {
+export async function showSystemNotification(title: string, body: string, tag: string, url = "/tools/notes"): Promise<boolean> {
   if (notifyState() !== "granted") return false;
-  const opts: NotificationOptions = { body, tag, icon: "/icon-192.png", badge: "/favicon-32.png", data: { url: "/tools/notes" } };
+  const opts: NotificationOptions = { body, tag, icon: "/icon-192.png", badge: "/favicon-32.png", data: { url } };
   const reg = await registration();
   try {
     if (reg) {
@@ -43,6 +43,7 @@ export async function showSystemNotification(title: string, body: string, tag: s
     const n = new Notification(title, opts);
     n.onclick = () => {
       window.focus();
+      if (url !== "/tools/notes") window.location.assign(url);
       n.close();
     };
     return true;

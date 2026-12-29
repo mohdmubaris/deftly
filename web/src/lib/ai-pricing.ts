@@ -14,12 +14,13 @@ export const CLAUDE_MODELS = {
 } as const;
 const modelPrice = (id: string) => (CLAUDE_MODELS as Record<string, { in: number; out: number }>)[id] ?? CLAUDE_MODELS["claude-opus-5-6"];
 
-export const CREDIT_ACTIONS = ["text", "ocr", "transcribeMinute", "cutout", "cutoutPro", "background", "priceCheck"] as const;
+export const CREDIT_ACTIONS = ["text", "boardImport", "ocr", "transcribeMinute", "cutout", "cutoutPro", "background", "priceCheck"] as const;
 export type CreditAction = (typeof CREDIT_ACTIONS)[number];
 export type CreditTable = Record<CreditAction, number>;
-export const DEFAULT_CREDITS: CreditTable = { text: 1, ocr: 1, transcribeMinute: 2, cutout: 8, cutoutPro: 35, background: 5, priceCheck: 9 };
+export const DEFAULT_CREDITS: CreditTable = { text: 1, boardImport: 3, ocr: 1, transcribeMinute: 2, cutout: 8, cutoutPro: 35, background: 5, priceCheck: 9 };
 export const CREDIT_LABELS: Record<CreditAction, { label: string; hint: string }> = {
   text: { label: "Text AI", hint: "Boards, to-dos, summaries, form fill and PDF chat. Long texts cost this much for each 25 pages or so." },
+  boardImport: { label: "Bring in a board", hint: "Rebuilding a board from up to 4 screenshots or an export of another app." },
   ocr: { label: "AI text scan", hint: "Each page." },
   transcribeMinute: { label: "Transcription", hint: "Each started minute." },
   cutout: { label: "AI background remover", hint: "Each photo." },
@@ -50,6 +51,8 @@ export function providerCost(action: CreditAction, ai: { model: string; transcri
   switch (action) {
     case "text":
       return tokens(TOKENS_PER_CREDIT * 1.25, 1000);
+    case "boardImport":
+      return tokens(50_000, 8000); // 4 large screenshots, a long export and the instructions
     case "ocr":
       return tokens(5000, 3000);
     case "transcribeMinute":

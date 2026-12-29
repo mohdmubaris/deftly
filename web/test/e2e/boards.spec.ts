@@ -165,6 +165,130 @@ test("on phones every action for a chosen card fits on the screen", async ({ pag
   await newBoard(page, "client");
   await page.setViewportSize({ width: 320, height: 640 });
   await items(page, "note").first().click();
-  const r = (await page.getByTestId("board-selection").getByRole("button", { name: "Delete" }).boundingBox())!;
+  const r = (await page.getByTestId("side-tools").getByRole("button", { name: "Delete" }).boundingBox())!;
   expect(r.x + r.width).toBeLessThanOrEqual(320);
+});
+
+test("the tools beside a card move, copy, attach, note, tag and delete it, and undo covers all of it", async ({ page }) => {
+  await newBoard(page);
+  await page.getByTestId("add-note").click();
+  await page.keyboard.type("Offer");
+  await page.mouse.click(16, 300);
+  const note = items(page, "note");
+  await note.first().click();
+  const side = page.getByTestId("side-tools");
+  await expect(side).toBeVisible();
+  // Move with the grip
+  const a = await middle(page, note);
+  const g = (await side.getByRole("button", { name: "Drag to move" }).boundingBox())!;
+  await drag(page, { x: g.x + g.width / 2, y: g.y + g.height / 2 }, 40, 64);
+  expect((await middle(page, note)).y - a.y).toBeGreaterThan(40);
+  // Attach
+  const [pick] = await Promise.all([page.waitForEvent("filechooser"), side.getByRole("button", { name: "Attach files" }).click()]);
+  await pick.setFiles([{ name: "offer.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4 test") }]);
+  await expect(note).toContainText("offer.pdf");
+  // Small note
+  await side.getByRole("button", { name: "Add a small note" }).click();
+  await page.getByLabel("Write a small note").fill("Ask Lina first");
+  await page.getByTestId("memos").getByRole("button", { name: "Add" }).click();
+  await page.getByTestId("memos").getByRole("button", { name: "Close" }).click();
+  await expect(page.getByRole("button", { name: "1 small note" })).toBeVisible();
+  // Tag
+  await side.getByRole("button", { name: "More" }).click();
+  await page.getByLabel("New tag").fill("Urgent");
+  await page.getByRole("button", { name: "Add tag" }).click();
+  await page.keyboard.press("Escape");
+  await expect(note).toContainText("Urgent");
+  // Copy, then delete the copy
+  await side.getByRole("button", { name: "Duplicate" }).click();
+  await expect(note).toHaveCount(2);
+  await side.getByRole("button", { name: "Delete" }).click();
+  await expect(note).toHaveCount(1);
+  // Everything back, one step at a time
+  const undo = page.getByRole("button", { name: "Undo" });
+  await undo.click();
+  await expect(note).toHaveCount(2);
+  await undo.click();
+  await expect(note).toHaveCount(1);
+  await undo.click();
+  await expect(note).not.toContainText("Urgent");
+  await undo.click();
+  await expect(page.getByRole("button", { name: "1 small note" })).toHaveCount(0);
+  await undo.click();
+  await expect(note).not.toContainText("offer.pdf");
+  await undo.click();
+  await expect.poll(async () => Math.round((await middle(page, note)).y - a.y)).toBeLessThan(3);
+  for (let i = 0; i < 4; i++) await page.getByRole("button", { name: "Redo" }).click();
+  await expect(note).toContainText("Urgent");
+  await page.waitForTimeout(600);
+  await page.reload();
+  await expect(note).toContainText("offer.pdf");
+});
+
+test("a folder opens, holds cards and can be left again", async ({ page }) => {
+  await newBoard(page);
+  await page.getByTestId("add-note").click();
+  await page.keyboard.type("Inside");
+  await page.mouse.click(16, 300);
+  await items(page, "note").click();
+  await page.getByTestId("side-tools").getByRole("button", { name: "More" }).click();
+  await page.getByRole("button", { name: "Put in a new folder" }).click();
+  await page.getByLabel("Folder name").first().fill("Photos");
+  await page.keyboard.press("Enter");
+  await expect(items(page, "note")).toHaveCount(0);
+  await page.mouse.click(16, 300);
+  await items(page, "folder").click({ position: { x: 60, y: 40 } });
+  await expect(items(page, "note")).toHaveText(/Inside/);
+  await expect(page.getByTestId("board-name")).toHaveValue("Photos");
+  await page.getByTestId("add-todo").click();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(items(page)).toHaveCount(1);
+  await expect(items(page, "folder")).toContainText("2");
+});
+
+test("the style panel changes size, weight, colour and shape as you go", async ({ page }) => {
+  await newBoard(page);
+  await page.getByTestId("add-note").click();
+  await page.keyboard.type("Big news");
+  await page.mouse.click(16, 300);
+  const note = items(page, "note");
+  await note.click();
+  await page.getByTestId("open-style").click();
+  const panel = page.getByTestId("style-panel");
+  await panel.getByRole("spinbutton", { name: "Text size" }).fill("32");
+  await page.keyboard.press("Enter");
+  await expect(note).toHaveCSS("font-size", "32px");
+  await panel.getByRole("button", { name: "Bold text" }).click();
+  await expect(note).toHaveCSS("font-weight", "700");
+  await panel.getByRole("button", { name: "Fill #1c1a17" }).click();
+  await expect(note).toHaveCSS("background-color", "rgb(28, 26, 23)");
+  await expect(note).toHaveCSS("color", "rgb(255, 255, 255)"); // stays readable by itself
+  await panel.getByRole("button", { name: "Align centre" }).click();
+  await expect(note).toHaveCSS("text-align", "center");
+  await panel.getByRole("button", { name: "Reset" }).click();
+  await expect(note).toHaveCSS("font-size", "15px");
+});
+
+test("switch boards, go full screen and change light or dark without leaving the board", async ({ page }) => {
+  await newBoard(page);
+  await page.getByTestId("board-name").fill("First");
+  await page.getByTestId("switch-board").click();
+  await page.getByRole("button", { name: "New board" }).click();
+  await expect(page.getByTestId("board-name")).toHaveValue("New board");
+  await page.getByTestId("switch-board").click();
+  await expect(page.getByTestId("switch-to")).toHaveCount(2);
+  await page.getByTestId("switch-to").filter({ hasText: "First" }).click();
+  await expect(page.getByTestId("board-name")).toHaveValue("First");
+  const dark = () => page.evaluate(() => document.documentElement.classList.contains("dark"));
+  const was = await dark();
+  if (phone(page)) {
+    await page.getByRole("button", { name: "Board options" }).click();
+    await page.getByRole("button", { name: "Switch light or dark" }).click();
+  } else await page.getByRole("button", { name: "Light or dark", exact: true }).click();
+  await expect.poll(dark).toBe(!was);
+  if (phone(page)) return;
+  await page.getByRole("button", { name: "Full screen", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Leave full screen" })).toBeVisible();
+  await page.getByRole("button", { name: "Leave full screen" }).click();
+  await expect(page.getByRole("button", { name: "Full screen", exact: true })).toBeVisible();
 });

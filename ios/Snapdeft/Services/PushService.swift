@@ -78,7 +78,7 @@ nonisolated final class NotificationDelegate: NSObject, UNUserNotificationCenter
         let link = response.notification.request.content.userInfo["deeplink"] as? String
         if let link {
             Task { @MainActor in
-                if let url = URL(string: link) { AppState.shared.open(url: url) }
+                AppState.shared.open(href: link)
             }
         }
         completionHandler()

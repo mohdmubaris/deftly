@@ -1,0 +1,81 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "access": {
+      ".indexOn": ["owner"],
+      "$b": {
+        ".read": "auth != null && data.child('owner').val() === auth.uid",
+        ".write": "auth != null && (!newData.exists() || root.child('config/sharingOff').val() !== true) && $b.matches(/^[A-Za-z0-9_-]{8,64}$/) && (data.exists() ? data.child('owner').val() === auth.uid : newData.child('owner').val() === auth.uid)",
+        ".validate": "newData.child('owner').val() === auth.uid && newData.hasChildren(['owner', 'by'])",
+        "owner": {
+          ".read": "auth != null",
+          ".validate": "newData.isString()"
+        },
+        "by": {
+          ".read": "auth != null",
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "link": {
+          ".read": "auth != null",
+          ".validate": "(newData.val() === 'view' || newData.val() === 'edit') && root.child('config/linkOff').val() !== true"
+        },
+        "people": {
+          "$p": {
+            ".read": "auth != null && auth.token.email_verified === true && $p === auth.token.email.toLowerCase().replace('.', ',')",
+            ".validate": "(newData.val() === 'view' || newData.val() === 'edit') && $p.length <= 254"
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "boards": {
+      "$b": {
+        ".read": "auth != null && (root.child('access').child($b).child('owner').val() === auth.uid || (root.child('access').child($b).child('link').exists() && root.child('config/linkOff').val() !== true) || (root.child('config/sharingOff').val() !== true && auth.token.email_verified === true && root.child('access').child($b).child('people').child(auth.token.email.toLowerCase().replace('.', ',')).exists()))",
+        ".write": "auth != null && ((root.child('access').child($b).child('owner').val() === auth.uid) || (newData.exists() && ((root.child('access').child($b).child('link').val() === 'edit' && root.child('config/linkOff').val() !== true) || (root.child('config/sharingOff').val() !== true && auth.token.email_verified === true && root.child('access').child($b).child('people').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'edit'))))",
+        "meta": {
+          ".validate": "newData.isString() && newData.val().length <= 1000"
+        },
+        "items": {
+          "$i": {
+            ".validate": "$i.matches(/^[A-Za-z0-9_-]{1,64}$/) && newData.isString() && newData.val().length <= 200000"
+          }
+        },
+        "lines": {
+          "$i": {
+            ".validate": "$i.matches(/^[A-Za-z0-9_-]{1,64}$/) && newData.isString() && newData.val().length <= 2000"
+          }
+        },
+        "gone": {
+          "$i": {
+            ".validate": "$i.matches(/^[A-Za-z0-9_-]{1,64}$/) && newData.isNumber()"
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "here": {
+      "$b": {
+        ".read": "auth != null && (root.child('access').child($b).child('owner').val() === auth.uid || (root.child('access').child($b).child('link').exists() && root.child('config/linkOff').val() !== true) || (root.child('config/sharingOff').val() !== true && auth.token.email_verified === true && root.child('access').child($b).child('people').child(auth.token.email.toLowerCase().replace('.', ',')).exists()))",
+        ".write": "auth != null && !newData.exists() && root.child('access').child($b).child('owner').val() === auth.uid",
+        "$who": {
+          ".write": "auth != null && $who.beginsWith(auth.uid + '~') && (!newData.exists() || root.child('access').child($b).child('owner').val() === auth.uid || (root.child('access').child($b).child('link').exists() && root.child('config/linkOff').val() !== true) || (root.child('config/sharingOff').val() !== true && auth.token.email_verified === true && root.child('access').child($b).child('people').child(auth.token.email.toLowerCase().replace('.', ',')).exists()))",
+          ".validate": "newData.isString() && newData.val().length <= 4000"
+        }
+      }
+    },
+    "invited": {
+      "$p": {
+        ".read": "auth != null && auth.token.email_verified === true && $p === auth.token.email.toLowerCase().replace('.', ',')",
+        "$b": {
+          ".write": "auth != null && ((!newData.exists() && (root.child('access').child($b).child('owner').val() === auth.uid || (auth.token.email_verified === true && $p === auth.token.email.toLowerCase().replace('.', ',')))) || (newData.exists() && newData.parent().parent().parent().child('access').child($b).child('owner').val() === auth.uid && newData.parent().parent().parent().child('access').child($b).child('people').child($p).exists()))",
+          ".validate": "newData.isString() && newData.val().length <= 400"
+        }
+      }
+    }
+  }
+}

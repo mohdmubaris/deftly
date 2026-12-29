@@ -1,4 +1,5 @@
 import "server-only";
+import type { BoardReminders } from "@/lib/boards/reminders";
 import type { ReceiptRecord } from "@/lib/receipt";
 import type { AdminRecord, AuditEntry, DeviceRecord, IntegrationRecord, NotificationRecord, PasskeyRecord, PlanRecord, SubscriberRecord, Store } from "./types";
 import type { AnalyticsBucket, AnalyticsCounters, AnalyticsDelta, AnalyticsGrain } from "./types";
@@ -13,6 +14,7 @@ class MemoryStore implements Store {
   audit: AuditEntry[] = [];
   devices = new Map<string, DeviceRecord>();
   notifications: NotificationRecord[] = [];
+  reminders = new Map<string, BoardReminders[]>();
   plans = new Map<string, PlanRecord>();
   passkeys = new Map<string, PasskeyRecord>();
   challenges = new Map<string, { challenge: string; expiresAt: number }>();
@@ -116,6 +118,14 @@ class MemoryStore implements Store {
   async listDevicesForUser(uid: string) {
     return [...this.devices.values()].filter((d) => d.uid === uid);
   }
+  async getReminders(uid: string) {
+    return this.reminders.get(uid) ?? [];
+  }
+  async changeReminders(uid: string, change: (kept: BoardReminders[]) => BoardReminders[]) {
+    const next = change(this.reminders.get(uid) ?? []);
+    this.reminders.set(uid, next);
+    return next;
+  }
   async countDevices() {
     return this.devices.size;
   }
@@ -136,6 +146,7 @@ class MemoryStore implements Store {
     for (const k of [...this.usage.keys()]) if (k.startsWith(`${uid}_`)) this.usage.delete(k);
     for (const [t, d] of [...this.devices]) if (d.uid === uid) this.devices.delete(t);
     this.bonusCredits.delete(uid);
+    this.reminders.delete(uid);
   }
 
   // ───────── Analytics ─────────

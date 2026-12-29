@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { NotebookPen } from "lucide-react";
 import { toast } from "sonner";
+import { BoardReminders } from "@/components/boards/reminders";
 import { haptic } from "@/lib/client/haptics";
 import { useEffect, useState } from "react";
 import { QuickAdd } from "./notes-board";
@@ -23,6 +24,7 @@ export function NotesGlobal() {
   return (
     <>
       <ReminderEngine />
+      <BoardReminders />
       {/* Quick note, available on every page. Phones have it in the bottom bar instead. */}
       <button
         type="button"

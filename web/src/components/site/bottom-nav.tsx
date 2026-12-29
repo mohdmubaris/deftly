@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { useCallback, useState } from "react";
 import { openQuickNote } from "@/components/tools/notes/notes-global";
 import { Sheet } from "@/components/tools/notes/sheet";
+import { useBoardOptions } from "@/lib/client/config";
 import { haptic } from "@/lib/client/haptics";
 import { toolById, type ToolId } from "@/lib/tools";
 import { cn } from "@/lib/utils/cn";
@@ -17,6 +18,8 @@ const TABS = [
   { href: "/boards", label: "Boards", icon: Frame, on: (p: string) => p.startsWith("/boards") },
   { href: "/account", label: "Profile", icon: UserRound, on: (p: string) => /^\/(account|sign-in|sign-up|forgot-password)(\/|$)/.test(p) },
 ] as const;
+
+const FILES = { href: "/library", label: "Files", icon: FolderOpen, on: (p: string) => p.startsWith("/library") };
 
 /** What people come to do, in their words. Each opens the tool that does it. */
 const JOBS: { tool: ToolId; label: string }[] = [
@@ -33,9 +36,12 @@ const JOBS: { tool: ToolId; label: string }[] = [
 /** Phones only: the app-style tab bar, with a middle button that starts any job in two taps. */
 export function BottomNav() {
   const pathname = usePathname();
+  const boards = useBoardOptions().enabled;
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
-  const tab = (t: (typeof TABS)[number]) => {
+  const tab = (t0: (typeof TABS)[number]) => {
+    // With boards switched off, the tab goes to saved files instead.
+    const t = t0.href === "/boards" && !boards ? FILES : t0;
     const on = t.on(pathname);
     const Icon = t.icon;
     return (

@@ -5,6 +5,7 @@ import com.snapdeft.core.billing.BillingManager
 import android.app.Application
 import android.os.Build
 import com.snapdeft.core.account.AccountManager
+import com.snapdeft.features.notes.BoardReminders
 import com.snapdeft.core.auth.AuthManager
 import com.snapdeft.core.data.SnapdeftDatabase
 import com.snapdeft.core.data.LibraryRepository
@@ -50,7 +51,7 @@ object AppGraph {
     val config: ConfigRepository by lazy { ConfigRepository(api, settings) }
     val notifier: TaskNotifier by lazy { TaskNotifier(app) }
     val push: PushRegistrar by lazy { PushRegistrar(app, api, settings, auth) }
-    val account: AccountManager by lazy { AccountManager(auth, api, settings, push) }
+    val account: AccountManager by lazy { AccountManager(auth, api, settings, push) { BoardReminders.clear(app) } }
     val passkeys: PasskeyManager by lazy { PasskeyManager(auth, api) }
     val inbox: ShareInbox by lazy { ShareInbox() }
     val billing: BillingManager by lazy { BillingManager(app, appScope) { id, token -> api.verifyGooglePurchase(id, token) } }

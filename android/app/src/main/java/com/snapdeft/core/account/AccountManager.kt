@@ -15,6 +15,7 @@ class AccountManager(
     private val api: ApiClient,
     private val settings: SettingsRepository,
     private val push: PushRegistrar,
+    private val clearReminders: () -> Unit,
 ) {
     private val _me = MutableStateFlow<Me?>(null)
 
@@ -35,6 +36,7 @@ class AccountManager(
         push.unregister()
         auth.signOut()
         settings.clearAccountState()
+        clearReminders()
         _me.value = null
     }
 
@@ -48,6 +50,7 @@ class AccountManager(
         settings.setRegisteredPushToken(null)
         auth.signOut()
         settings.clearAccountState()
+        clearReminders()
         _me.value = null
     }
 }

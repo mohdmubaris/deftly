@@ -10,7 +10,10 @@ import com.snapdeft.core.notifications.NotificationChannels
 import com.snapdeft.core.notifications.NotificationIds
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
+import com.snapdeft.features.notes.BoardReminders
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Receives Snapdeft announcements. Payload (docs/API.md):
@@ -26,6 +29,11 @@ class SnapdeftMessagingService : FirebaseMessagingService() {
 
     @SuppressLint("MissingPermission")
     override fun onMessageReceived(message: RemoteMessage) {
+        if (message.data["type"] == "reminders") {
+            // Already on a background thread; the service stays alive until this returns.
+            runBlocking { withTimeoutOrNull(9_000) { BoardReminders.sync(applicationContext) } }
+            return
+        }
         val title = message.notification?.title ?: message.data["title"] ?: return
         val body = message.notification?.body ?: message.data["body"].orEmpty()
         val deeplink = message.data["deeplink"]
