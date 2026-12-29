@@ -1,0 +1,18 @@
+{
+  "firestore": {
+    "database": "(default)",
+    "location": "me-central1",
+    "rules": "firebase/firestore.rules"
+  },
+  "auth": {
+    "providers": {
+      "emailPassword": true
+    }
+  },
+  "run": {
+    "serviceId": "snapdeft",
+    "region": "me-central1",
+    "rootDir": "web",
+    "ignore": ["node_modules", ".git", ".next", ".env.local", ".env", ".dev-data", "test", "test-results", "playwright-report", "public/vendor", "apphosting.yaml"]
+  }
+}

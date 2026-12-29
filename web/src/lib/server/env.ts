@@ -20,5 +20,8 @@ export const env = {
   },
 };
 
+/** On Google Cloud Run the service's own identity is used, so no key file is stored there. */
+export const onCloudRun = Boolean(process.env.K_SERVICE);
+
 export const hasFirebaseAdminCredentials = () =>
-  Boolean(env.firebase.serviceAccountB64 || (env.firebase.projectId && env.firebase.clientEmail && env.firebase.privateKey));
+  Boolean(onCloudRun || env.firebase.serviceAccountB64 || (env.firebase.projectId && env.firebase.clientEmail && env.firebase.privateKey));
