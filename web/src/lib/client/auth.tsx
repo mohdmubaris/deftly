@@ -228,6 +228,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const u = firebaseAuth()?.currentUser;
         if (u) {
           await u.reload();
+          await u.getIdToken(true); // the server reads "email verified" from the token
           setUser(toSession(u));
         }
       },

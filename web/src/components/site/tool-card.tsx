@@ -23,7 +23,7 @@ export function ToolCard({ tool }: { tool: ToolMeta; index?: number }) {
     <Link
       href={`/tools/${tool.slug}`}
       data-testid={`tool-card-${tool.id}`}
-      className="fi-host group flex flex-col rounded-[24px] border border-line bg-surface p-3.5 transition-colors duration-150 hover:border-accent sm:p-5"
+      className="fi-host group flex flex-col rounded-[24px] border border-line bg-surface p-3.5 transition-[border-color,transform] duration-150 hover:border-accent active:scale-[0.98] sm:p-5"
     >
       <div className="flex items-start justify-between gap-3">
         <ToolIcon id={tool.id} size="lg" />

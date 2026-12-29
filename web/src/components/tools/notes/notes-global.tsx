@@ -23,7 +23,7 @@ export function NotesGlobal() {
   return (
     <>
       <ReminderEngine />
-      {/* Quick note, available on every page. Kept small and out of the way; hidden when printing. */}
+      {/* Quick note, available on every page. Phones have it in the bottom bar instead. */}
       <button
         type="button"
         onClick={() => {
@@ -33,7 +33,7 @@ export function NotesGlobal() {
         aria-label="Quick note"
         title="Quick note (also in Ctrl/⌘ K)"
         data-testid="quick-note-fab"
-        className="fixed bottom-5 end-5 z-[55] grid h-12 w-12 place-items-center glass rounded-full text-ink transition-transform duration-150 hover:-translate-y-0.5 active:scale-95 print:hidden"
+        className="fixed bottom-5 end-5 z-[55] hidden h-12 w-12 place-items-center glass rounded-full text-ink transition-transform duration-150 hover:-translate-y-0.5 active:scale-95 md:grid print:hidden"
       >
         <NotebookPen className="h-5 w-5" strokeWidth={1.75} />
       </button>

@@ -24,18 +24,18 @@ export function ToolShell({ id, children }: { id: ToolId; children: ReactNode })
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         }}
       />
-      <div className="wrap pb-10 pt-8">
-        <Link href="/tools" className="inline-flex items-center gap-1 text-sm font-medium text-ink-2 hover:text-ink">
+      <div className="wrap pb-10 pt-4 sm:pt-8">
+        <Link href="/tools" className="hidden items-center gap-1 text-sm font-medium text-ink-2 hover:text-ink md:inline-flex">
           <ChevronLeft className="h-4 w-4 rtl:-scale-x-100" /> All tools
         </Link>
-        <div className="mt-5 flex animate-rise items-start gap-4">
+        <div className="flex animate-rise items-start gap-3.5 md:mt-5 md:gap-4">
           <ToolIcon id={tool.id} size="lg" />
           <div>
-            <h1 className="text-[28px] font-medium tracking-[-0.02em] text-ink sm:text-4xl">{tool.name}</h1>
-            <p className="mt-1.5 max-w-2xl text-pretty text-ink-2 sm:text-lg">{tool.description}</p>
+            <h1 className="text-[24px] font-medium tracking-[-0.02em] text-ink sm:text-4xl">{tool.name}</h1>
+            <p className="mt-1 max-w-2xl text-pretty text-[15px] leading-6 text-ink-2 sm:mt-1.5 sm:text-lg">{tool.description}</p>
           </div>
         </div>
-        <div className="mt-8">{children}</div>
+        <div className="mt-5 sm:mt-8">{children}</div>
         <ToolReading slug={tool.slug} />
       </div>
     </div>

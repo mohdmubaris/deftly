@@ -971,6 +971,7 @@ export function BackgroundTool() {
               )}
               aria-disabled={selected.status !== "done"}
               data-testid="bg-controls"
+              data-dock={selected.status === "done" && !refining ? "" : undefined}
             >
               <button
                 type="button"

@@ -21,11 +21,13 @@ export const metadata: Metadata = {
   alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: `${site.name} blog` }] } },
   other: { copyright: `© ${legal.copyrightYear} ${legal.businessName}` },
   openGraph: { type: "website", siteName: site.name, images: ["/og-image.png"] },
+  appleWebApp: { capable: true, title: site.name, statusBarStyle: "default" },
   twitter: { card: "summary_large_image", images: ["/og-image.png"] },
   icons: { icon: [{ url: "/favicon-32.png", sizes: "32x32" }, { url: "/icon-192.png", sizes: "192x192" }], apple: "/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f7f5f1" },
     { media: "(prefers-color-scheme: dark)", color: "#141312" },

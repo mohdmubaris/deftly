@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import { AnalyticsTracker } from "@/components/site/analytics-tracker";
+import { BottomNav } from "@/components/site/bottom-nav";
 import { Banner, MaintenanceNotice } from "@/components/site/banner";
 import { CommandPalette } from "@/components/site/command-palette";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -22,10 +23,11 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <MaintenanceNotice />
       <SiteHeader />
       {/* Pages start below the floating header; a first section marked data-bleed runs under it instead. */}
-      <main id="main" className="relative pt-[76px] sm:pt-[88px] has-[>[data-bleed]:first-child]:pt-0">
+      <main id="main" className="relative pt-[calc(76px+env(safe-area-inset-top))] sm:pt-[88px] has-[>[data-bleed]:first-child]:pt-0">
         {children}
       </main>
       <SiteFooter />
+      <BottomNav />
       <CommandPalette />
       <Suspense fallback={null}>
         <AnalyticsTracker />

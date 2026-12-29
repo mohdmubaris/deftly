@@ -26,3 +26,15 @@ test("My files shows a friendly empty state", async ({ page }) => {
   await page.goto("/library");
   await expect(page.getByTestId("library-empty")).toBeVisible();
 });
+
+test("the appearance and account menus never sit on top of each other", async ({ page }) => {
+  await devSignIn(page, "menus@example.test");
+  test.skip((page.viewportSize()?.width ?? 1280) < 768, "phones open the Profile screen instead of a menu");
+  await page.getByTestId("theme-menu").click();
+  await expect(page.getByTestId("theme-dark").first()).toBeVisible();
+  await page.getByTestId("account-menu").click();
+  await expect(page.getByRole("link", { name: "Password and passkeys" })).toBeVisible();
+  await expect(page.locator("header").getByTestId("theme-dark")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("link", { name: "Password and passkeys" })).toHaveCount(0);
+});

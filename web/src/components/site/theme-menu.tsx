@@ -2,12 +2,13 @@
 import { Check, Lock, Monitor, Moon, Palette, Pipette, Sun } from "lucide-react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { ACCENTS, THEME_MODES, type ThemeMode } from "@/lib/accent";
 import { useAuth } from "@/lib/client/auth";
 import { haptic } from "@/lib/client/haptics";
 import { useTheme } from "@/lib/client/theme";
 import { cn } from "@/lib/utils/cn";
+import { useDismiss } from "./use-dismiss";
 
 const MODE_ICON = { system: Monitor, light: Sun, dark: Moon } as const;
 const MODE_LABEL: Record<ThemeMode, string> = { system: "System", light: "Light", dark: "Dark" };
@@ -121,18 +122,8 @@ export function AppearancePicker({ compact, modesOnly }: { compact?: boolean; mo
 export function ThemeMenu() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: MouseEvent | KeyboardEvent) => {
-      if (e instanceof KeyboardEvent ? e.key === "Escape" : !ref.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", close);
-    document.addEventListener("keydown", close);
-    return () => {
-      document.removeEventListener("mousedown", close);
-      document.removeEventListener("keydown", close);
-    };
-  }, [open]);
+  const close = useCallback(() => setOpen(false), []);
+  useDismiss(open, ref, close);
   return (
     <div ref={ref} className="sm:relative">
       <button
@@ -141,7 +132,7 @@ export function ThemeMenu() {
         aria-expanded={open}
         data-testid="theme-menu"
         onClick={() => setOpen((v) => !v)}
-        className="grid h-8 w-8 place-items-center rounded-[12px] text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+        className="grid h-10 w-10 place-items-center rounded-[14px] text-ink-2 sm:h-8 sm:w-8 sm:rounded-[12px] transition-colors hover:bg-surface-2 hover:text-ink"
       >
         <Sun className="h-[18px] w-[18px] dark:hidden" strokeWidth={1.5} /><Moon className="hidden h-[18px] w-[18px] dark:block" strokeWidth={1.5} />
       </button>

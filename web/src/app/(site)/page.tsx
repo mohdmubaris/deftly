@@ -1,6 +1,7 @@
 import { Bell, Cloud, Fingerprint, Globe, HardDrive, Languages, LayoutGrid, Lock, MonitorSmartphone, ShieldCheck, Vibrate } from "lucide-react";
 import { SectionTitle } from "@/components/ui/card";
 import { HeroCopy, HomeFaq } from "@/components/site/home-content";
+import { HomeShortcuts } from "@/components/site/home-phone";
 import { HeroPreview } from "@/components/site/hero-preview";
 import { FreeVsAi } from "@/components/site/free-vs-ai";
 import { Plans } from "@/components/site/plans";
@@ -62,13 +63,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Phones show the tools first, then the banners. */}
-      <div className="flex flex-col [&>*]:min-w-0">
-      {/* Promo banners (managed in the dashboard) */}
-      <PromoBanners className="mt-10 max-sm:order-last sm:mt-16" />
-
-      {/* Tools */}
-      <section className="wrap sm:py-24" id="tools">
+      {/* Tools come right after the format strip, before the banners */}
+      <section className="wrap sm:py-20" id="tools">
         <SectionTitle className="reveal max-sm:sr-only" eyebrow="Tools" title="Every file job, one place" subtitle="Open a tool, drop a file, save the result. No ads, no watermark, no account needed." />
         <div className="reveal-children grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-4">
           {TOOLS.map((t) => (
@@ -76,20 +72,24 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-      </div>
+
+      <HomeShortcuts />
+
+      {/* Promo banners (managed in the dashboard) */}
+      <PromoBanners className="mb-14 mt-10 sm:mb-20 sm:mt-0" />
 
       <FreeVsAi />
 
       {/* Privacy */}
       <section className="lazy-section border-y border-line bg-surface">
-        <div className="wrap grid gap-12 py-20 sm:py-24 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="wrap grid gap-8 py-14 sm:gap-12 sm:py-24 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <SectionTitle className="reveal" eyebrow="Privacy" title="Your files stay with you" subtitle="Snapdeft never keeps a copy of your files. You choose where they live, and only you can see them." />
             <p className="readout mt-8 inline-flex items-center gap-2 rounded-[12px] border border-line bg-paper px-3 py-2">
               <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden /> Files stored on Snapdeft servers: 0
             </p>
           </div>
-          <ul className="reveal-children grid gap-x-8 gap-y-8 sm:grid-cols-2">
+          <ul aria-label="Where your files stay" className="phone-rail reveal-children grid gap-x-8 gap-y-8 sm:grid-cols-2">
             {PRIVACY.map((p) => (
               <li key={p.title}>
                 <FeatureIcon icon={p.icon} />
@@ -97,7 +97,7 @@ export default function HomePage() {
                 <p className="mt-1 text-sm leading-6 text-ink-2">{p.text}</p>
               </li>
             ))}
-            <li className="sm:col-span-2">
+            <li className="max-sm:!w-auto max-sm:!border-0 max-sm:!bg-transparent max-sm:self-center sm:col-span-2">
               <a href="/privacy" className="text-sm text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink">
                 Read the privacy policy
               </a>
@@ -107,7 +107,7 @@ export default function HomePage() {
       </section>
 
       {/* Apps */}
-      <section className="wrap py-20 sm:py-24">
+      <section className="wrap py-14 sm:py-24">
         <SectionTitle className="reveal" eyebrow="Apps" title="Built for iPhone and Android" subtitle="Widgets, Live Activities, haptics and reminders — the parts of a phone that make small jobs quicker." />
         <div className="mt-10 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
           <div className="card p-6">
@@ -128,7 +128,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        <ul className="reveal-children mt-12 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        <ul aria-label="App features" className="phone-rail reveal-children mt-8 grid sm:mt-12 grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {APP_FEATURES.map((f) => (
             <li key={f.title}>
               <FeatureIcon icon={f.icon} />
@@ -141,7 +141,7 @@ export default function HomePage() {
 
       {/* Plans */}
       <section className="lazy-section border-t border-line" id="pricing">
-        <div className="wrap py-20 sm:py-24">
+        <div className="wrap py-14 sm:py-24">
           <SectionTitle className="reveal" eyebrow="Pricing" title="Free tools, fairly priced AI" subtitle="Everything that runs on your device is free and unlimited. AI features use credits: 3 free every day, or more from $1.99 a month." />
           <div className="mt-10">
             <Plans compact />
@@ -164,7 +164,7 @@ export default function HomePage() {
       <PopularTasks />
 
       {/* FAQ */}
-      <section className="wrap py-20 sm:py-24 [&>*]:mx-auto [&>*]:max-w-3xl">
+      <section className="wrap py-14 sm:py-24 [&>*]:mx-auto [&>*]:max-w-3xl">
         <SectionTitle title="Questions" />
         <HomeFaq />
       </section>

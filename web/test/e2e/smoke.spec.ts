@@ -58,3 +58,25 @@ test("converter pages open the tool with the format already chosen", async ({ pa
   await page.getByRole("link", { name: "Convert WebP to PNG" }).click();
   await expect(page).toHaveURL(/image-converter\?from=webp&to=png/);
 });
+
+test("phones get the app bar; larger screens don't", async ({ page }) => {
+  await page.goto("/");
+  const bar = page.getByTestId("bottom-nav");
+  if ((page.viewportSize()?.width ?? 1280) >= 768) return expect(bar).toBeHidden();
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  await page.getByTestId("tab-new").click();
+  await page.getByRole("dialog").getByRole("link", { name: "Scan a document" }).click();
+  await expect(page).toHaveURL(/\/tools\/pdf-scanner$/);
+  await expect(page.getByRole("dialog")).toBeHidden();
+  for (const [tab, url] of [["tab-files", /\/library$/], ["tab-profile", /\/account$/], ["tab-tools", /\/tools$/], ["tab-home", /\/$/]] as const) {
+    await page.getByTestId(tab).click();
+    await expect(page).toHaveURL(url);
+    await expect(page.getByTestId(tab)).toHaveAttribute("aria-current", "page");
+  }
+});
+
+test("the tools come before the banners", async ({ page }) => {
+  await page.goto("/");
+  const top = (sel: string) => page.locator(sel).first().evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+  expect(await top("#tools")).toBeLessThan(await top('[data-testid="promo-banners"]'));
+});

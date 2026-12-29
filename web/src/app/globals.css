@@ -397,3 +397,17 @@ html[data-splash] body { overflow: hidden; }
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
 }
+
+/* Phones: a list becomes a swipeable row of cards that runs to both screen edges. */
+@media (max-width: 639px) {
+  .phone-rail {
+    display: flex; gap: 12px; margin-inline: -20px; padding-inline: 20px; padding-bottom: 4px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none;
+  }
+  .phone-rail::-webkit-scrollbar { display: none; }
+  .phone-rail > * { width: 76%; max-width: 300px; flex-shrink: 0; scroll-snap-align: start; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); padding: 20px; animation: none !important; }
+  .bg-surface .phone-rail > * { background: var(--paper); }
+}
+
+/* A tool with its own docked controls takes the bottom of the screen; the tab bar steps aside. */
+@media (max-width: 767px) { body:has([data-dock]) .tabbar { display: none; } }
