@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { api, ApiClientError } from "@/lib/client/api";
 import { useAuth } from "@/lib/client/auth";
@@ -19,8 +19,50 @@ export function useAdminApi() {
   return useCallback(<T,>(path: string, opts: { method?: string; body?: unknown } = {}) => api<T>(path, { ...opts, token: getToken }), [getToken]);
 }
 
-/** Loads a resource once (and on `reload()`), surfacing errors as toasts. */
-export function useAdminResource<T>(path: string) {
+/** Stop refreshing when nobody has touched the page for this long, so a forgotten tab costs nothing. */
+const IDLE_MS = 10 * 60_000;
+
+/**
+ * Runs `fn` now and every `ms` while the tab is visible and in use. Pauses when hidden or idle and catches up on return.
+ * `ms` of 0 turns it off; `skipFirst` leaves the first run to the caller.
+ */
+export function useVisiblePolling(fn: () => void, ms: number, resetKey = "", skipFirst = false) {
+  const saved = useRef(fn);
+  useEffect(() => {
+    saved.current = fn;
+  });
+  useEffect(() => {
+    if (!ms) return;
+    let id: ReturnType<typeof setInterval> | null = null;
+    let lastActive = Date.now();
+    const stop = () => {
+      if (id) clearInterval(id);
+      id = null;
+    };
+    const start = (run = true) => {
+      if (id || document.visibilityState === "hidden") return;
+      if (run) saved.current();
+      id = setInterval(() => (Date.now() - lastActive > IDLE_MS ? stop() : saved.current()), ms);
+    };
+    const onActive = () => {
+      lastActive = Date.now();
+      start();
+    };
+    const onVis = () => (document.visibilityState === "hidden" ? stop() : onActive());
+    start(!skipFirst);
+    document.addEventListener("visibilitychange", onVis);
+    const events = ["pointermove", "pointerdown", "keydown", "scroll"] as const;
+    events.forEach((e) => window.addEventListener(e, onActive, { passive: true }));
+    return () => {
+      stop();
+      document.removeEventListener("visibilitychange", onVis);
+      events.forEach((e) => window.removeEventListener(e, onActive));
+    };
+  }, [ms, resetKey, skipFirst]);
+}
+
+/** Loads a resource (and again on `reload()`). With `every`, it also refreshes quietly while the page is open. */
+export function useAdminResource<T>(path: string, every = 0) {
   const call = useAdminApi();
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -34,6 +76,17 @@ export function useAdminResource<T>(path: string) {
       alive = false;
     };
   }, [call, path, n]);
+  useVisiblePolling(
+    () => {
+      // A missed refresh keeps the last good data on screen; the next one catches up.
+      call<T>(path)
+        .then((d) => (setData(d), setError(null)))
+        .catch(() => undefined);
+    },
+    every,
+    path,
+    true,
+  );
   return { data, error, reload: () => setN((v) => v + 1), setData };
 }
 

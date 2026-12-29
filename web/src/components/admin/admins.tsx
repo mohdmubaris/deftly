@@ -17,7 +17,7 @@ interface AdminRow {
 
 export function AdminsSection({ role }: { role: Role }) {
   const call = useAdminApi();
-  const { data, error, reload } = useAdminResource<{ admins: AdminRow[] }>("/api/admin/admins");
+  const { data, error, reload } = useAdminResource<{ admins: AdminRow[] }>("/api/admin/admins", 15_000);
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const owner = role === "owner";

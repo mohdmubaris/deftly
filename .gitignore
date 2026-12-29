@@ -36,3 +36,4 @@ ios/build/
 
 # Local dev sign-in accounts (hashed)
 .dev-data/
+firebase-debug*.log

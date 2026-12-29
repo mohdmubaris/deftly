@@ -13,7 +13,7 @@ interface Data {
 
 export function SubscribersSection() {
   const call = useAdminApi();
-  const { data, error, reload } = useAdminResource<Data>("/api/admin/subscribers");
+  const { data, error, reload } = useAdminResource<Data>("/api/admin/subscribers", 15_000);
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
   const list = data?.subscribers.filter((s) => s.email.includes(q.trim().toLowerCase())) ?? [];

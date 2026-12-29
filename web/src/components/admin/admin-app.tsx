@@ -37,6 +37,8 @@ const SECTIONS = [
   { id: "site", label: "Site & apps", icon: Settings2 },
   { id: "audit", label: "Activity log", icon: History },
 ] as const;
+/** Pages that keep themselves up to date. Pages with forms don't, so typing is never overwritten. */
+const LIVE = new Set<string>(["overview", "analytics", "users", "admins", "newsletter", "notifications", "audit"]);
 type SectionId = (typeof SECTIONS)[number]["id"];
 const isSection = (v: string): v is SectionId => SECTIONS.some((s) => s.id === v);
 
@@ -179,7 +181,14 @@ export function AdminApp() {
       <div className="min-w-0">
         <header className="glass sticky top-0 z-30 flex items-center gap-3 border-b border-line px-5 py-3">
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-lg font-medium text-ink">{current.label}</h1>
+            <h1 className="flex items-center gap-3 text-lg font-medium text-ink">
+              <span className="truncate">{current.label}</span>
+              {LIVE.has(current.id) && (
+                <span className="flex shrink-0 items-center gap-1.5 text-xs font-normal text-ink-2" title="Updates by itself while this page is open" data-testid="admin-live">
+                  <span className="h-2 w-2 rounded-full bg-success" aria-hidden /> Live
+                </span>
+              )}
+            </h1>
           </div>
           <span className="hidden text-sm text-ink-2 sm:inline" data-testid="admin-email">
             {me.email}

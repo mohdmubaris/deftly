@@ -1,11 +1,11 @@
 "use client";
 import { Ban, CircleCheck, Search, Trash } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/field";
-import { ErrorNote, notifyError, Panel, useAdminApi, when } from "./shared";
+import { ErrorNote, notifyError, Panel, useAdminApi, useVisiblePolling, when } from "./shared";
 
 interface DirUser {
   uid: string;
@@ -26,6 +26,8 @@ export function UsersSection({ myEmail }: { myEmail: string }) {
   const [next, setNext] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /** What the list on screen shows: the search used, and whether more pages were added. */
+  const shown = useRef({ query: "", more: false });
 
   const load = async (append = false, query = q) => {
     setBusy(true);
@@ -36,6 +38,7 @@ export function UsersSection({ myEmail }: { myEmail: string }) {
       const r = await call<{ users: DirUser[]; nextPageToken: string | null }>(`/api/admin/users?${params}`);
       setUsers((prev) => (append && prev ? [...prev, ...r.users] : r.users));
       setNext(r.nextPageToken);
+      shown.current = { query, more: append };
       setError(null);
     } catch (e) {
       setError((e as Error).message);
@@ -48,6 +51,25 @@ export function UsersSection({ myEmail }: { myEmail: string }) {
     void load(false, "");
     // eslint-disable-next-line react-hooks/exhaustive-deps -- initial load only
   }, []);
+
+  // Quiet refresh of the first page. Skipped once "more" is loaded, so the list never shrinks while you read it.
+  useVisiblePolling(
+    () => {
+      const { query, more } = shown.current;
+      if (more || busy) return;
+      call<{ users: DirUser[]; nextPageToken: string | null }>(`/api/admin/users${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ""}`)
+        .then((r) => {
+          if (shown.current.query !== query || shown.current.more) return;
+          setUsers(r.users);
+          setNext(r.nextPageToken);
+          setError(null);
+        })
+        .catch(() => undefined);
+    },
+    15_000,
+    "",
+    true,
+  );
 
   const setDisabled = async (u: DirUser, disabled: boolean) => {
     try {

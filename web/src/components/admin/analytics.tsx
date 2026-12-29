@@ -1,6 +1,6 @@
 "use client";
 import { Download, FileSpreadsheet, Radio, RefreshCw } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
@@ -8,7 +8,7 @@ import { LensLoader } from "@/components/ui/lens-loader";
 import { Segmented } from "@/components/ui/segmented";
 import { downloadBlob } from "@/lib/client/files";
 import { TOOLS } from "@/lib/tools";
-import { ErrorNote, notifyError, Panel, useAdminApi } from "./shared";
+import { ErrorNote, notifyError, Panel, useAdminApi, useVisiblePolling } from "./shared";
 
 interface Row {
   key: string;
@@ -70,33 +70,6 @@ const money = (cents: number, currency: string) => {
 const toolName = (id: string) => TOOLS.find((t) => t.id === id)?.name ?? id;
 const today = () => new Date().toISOString().slice(0, 10);
 const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10);
-
-/** Runs `fn` every `ms` while the tab is visible; pauses when hidden and catches up on return. */
-function useVisiblePolling(fn: () => void, ms: number, resetKey = "") {
-  const saved = useRef(fn);
-  useEffect(() => {
-    saved.current = fn;
-  });
-  useEffect(() => {
-    let id: ReturnType<typeof setInterval> | null = null;
-    const start = () => {
-      if (id || document.visibilityState === "hidden") return;
-      saved.current();
-      id = setInterval(() => saved.current(), ms);
-    };
-    const stop = () => {
-      if (id) clearInterval(id);
-      id = null;
-    };
-    const onVis = () => (document.visibilityState === "hidden" ? stop() : start());
-    start();
-    document.addEventListener("visibilitychange", onVis);
-    return () => {
-      stop();
-      document.removeEventListener("visibilitychange", onVis);
-    };
-  }, [ms, resetKey]);
-}
 
 function LivePanel() {
   const call = useAdminApi();
@@ -325,8 +298,8 @@ export function AnalyticsSection() {
       .catch((e: Error) => setError(e.message))
       .finally(() => setLoading(false));
   }, [call, query]);
-  // Initial load + refresh: every 60 s for the last hour, every 5 min otherwise (paused while hidden).
-  useVisiblePolling(load, range === "60m" ? 60_000 : 300_000, query);
+  // Initial load + refresh: every 15 s for the last hour, every minute otherwise (paused while hidden).
+  useVisiblePolling(load, range === "60m" ? 15_000 : 60_000, query);
 
   const exportAs = async (format: "csv" | "xlsx") => {
     setExporting(format);

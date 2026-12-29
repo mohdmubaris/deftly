@@ -87,3 +87,13 @@ test("owner sees subscribers and payment settings; secrets come back masked", as
   await page.getByTestId("secret-stripe-secret-test").getByRole("button", { name: "Remove" }).click();
   await expect(page.getByTestId("secret-stripe-secret-test")).toContainText("Not set");
 });
+
+test("the dashboard shows new data without a refresh", async ({ page, request }) => {
+  await devSignIn(page, OWNER, "/manage");
+  await page.getByTestId("admin-nav-newsletter").click();
+  await expect(page.getByTestId("admin-live")).toBeVisible();
+  const email = `live-${Date.now()}@example.test`;
+  await page.waitForTimeout(1500);
+  expect((await request.post("/api/v1/newsletter", { data: { email } })).status()).toBe(200);
+  await expect(page.getByText(email)).toBeVisible({ timeout: 25_000 });
+});

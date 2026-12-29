@@ -23,7 +23,7 @@ interface NotificationRecord {
 
 export function NotificationsSection() {
   const call = useAdminApi();
-  const { data, error, reload } = useAdminResource<{ notifications: NotificationRecord[]; delivery: "fcm" | "simulated" }>("/api/admin/notifications");
+  const { data, error, reload } = useAdminResource<{ notifications: NotificationRecord[]; delivery: "fcm" | "simulated" }>("/api/admin/notifications", 15_000);
   const [form, setForm] = useState({ title: "", body: "", audience: "all" as NotificationRecord["audience"], deeplink: "" });
   const [busy, setBusy] = useState(false);
 

@@ -25,7 +25,7 @@ function Stat({ icon, label, value, sub }: { icon: ReactNode; label: string; val
 }
 
 export function Overview({ me, go }: { me: AdminMe; go: (s: string) => void }) {
-  const { data, error } = useAdminResource<Stats>("/api/admin/stats");
+  const { data, error } = useAdminResource<Stats>("/api/admin/stats", 10_000);
   const warnings: { text: string; to?: string }[] = [];
   if (me.backend === "memory") warnings.push({ text: "Running on the in-memory development store — data resets on restart. Add Firebase Admin credentials for production." });
   if (me.encryption !== "configured") warnings.push({ text: "The server's encryption key isn't set — API keys are encrypted with a development key. Set it before going live." });

@@ -14,7 +14,7 @@ interface AuditEntry {
 }
 
 export function AuditSection() {
-  const { data, error } = useAdminResource<{ entries: AuditEntry[] }>("/api/admin/audit");
+  const { data, error } = useAdminResource<{ entries: AuditEntry[] }>("/api/admin/audit", 15_000);
   const [q, setQ] = useState("");
   const rows = useMemo(() => (data?.entries ?? []).filter((e) => JSON.stringify(e).toLowerCase().includes(q.toLowerCase())), [data, q]);
   return (
