@@ -9,12 +9,14 @@ export function HeroCopy() {
   const c = useConfig().config.content;
   return (
     <>
-      {c.heroEyebrow && <p className="text-sm text-ink-2">{c.heroEyebrow}</p>}
-      <h1 className="mt-4 text-balance text-[40px] font-medium leading-[1.06] tracking-[-0.03em] text-ink sm:text-[60px] sm:leading-[1.04]">
+      {c.heroEyebrow && <p className="hidden text-sm text-ink-2 sm:block">{c.heroEyebrow}</p>}
+      <h1 className="text-balance text-[32px] sm:mt-4 font-medium leading-[1.06] tracking-[-0.03em] text-ink sm:text-[60px] sm:leading-[1.04]">
         {c.heroTitle} {c.heroHighlight && <span className="text-accent">{c.heroHighlight}</span>}
       </h1>
-      <p className="mt-6 max-w-[36rem] text-pretty text-lg leading-7 text-ink-2 sm:text-[19px] sm:leading-[30px]">{c.heroSubtitle}</p>
-      <div className="mt-8 flex flex-wrap items-center gap-3">
+      <p className="mt-3 text-pretty text-base leading-6 text-ink-2 sm:hidden">{c.heroSubtitleShort || c.heroSubtitle}</p>
+      <p className="mt-6 hidden max-w-[36rem] text-pretty text-[19px] leading-[30px] text-ink-2 sm:block">{c.heroSubtitle}</p>
+      {/* On phones the tools follow right away, so the buttons would only push them down. */}
+      <div className="mt-8 hidden flex-wrap items-center gap-3 sm:flex">
         <ButtonLink href="/tools" size="lg" data-testid="hero-cta">
           {c.ctaPrimary} <ArrowRight className="h-4 w-4 rtl:-scale-x-100" strokeWidth={1.75} />
         </ButtonLink>

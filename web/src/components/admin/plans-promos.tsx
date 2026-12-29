@@ -171,6 +171,7 @@ export function ContentPanel({ draft, set }: { draft: Settings; set: SetFn }) {
           <textarea id="ct-sub" rows={3} maxLength={280} className="w-full rounded-[14px] border border-line bg-surface p-3 text-sm text-ink" value={c.heroSubtitle} onChange={(e) => set((s) => void (s.content.heroSubtitle = e.target.value))} />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
+          {text("heroSubtitleShort", "Intro text on phones", 90, "Keep it to one short line. Empty uses the full text.")}
           {text("ctaPrimary", "Main button", 30)}
           {text("ctaSecondary", "Second button (empty hides it)", 30)}
         </div>

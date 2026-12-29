@@ -11,6 +11,10 @@ const config = {
 };
 
 export const firebaseConfigured = Boolean(config.apiKey && config.authDomain && config.projectId && config.appId);
+/** Social sign-in switched on in Firebase, e.g. "google,apple". Buttons for anything not listed stay hidden. */
+const social = (process.env.NEXT_PUBLIC_SOCIAL_SIGN_IN ?? "").split(",").map((s) => s.trim());
+export const googleSignIn = social.includes("google");
+export const appleSignIn = social.includes("apple");
 /** Local testing only — see SNAPDEFT_DEV_AUTH in .env.example. */
 export const devAuthEnabled = process.env.NEXT_PUBLIC_SNAPDEFT_DEV_AUTH === "1";
 

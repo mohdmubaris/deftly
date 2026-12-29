@@ -73,7 +73,7 @@ export function AccountView() {
   };
 
   return (
-    <div className="wrap grid gap-4 py-10 [&>*]:max-w-4xl">
+    <div className="wrap grid grid-cols-1 gap-4 py-10 [&>*]:max-w-4xl">
       <div className="animate-rise">
         <h1 className="text-[28px] font-medium tracking-[-0.02em] text-ink sm:text-4xl">Account & settings</h1>
         <p className="mt-1 text-ink-2">Manage your profile, appearance and the data kept in this browser.</p>
@@ -141,7 +141,7 @@ export function AccountView() {
         <section className="card relative overflow-hidden p-6">
           <p className="text-lg font-semibold text-ink">You&apos;re not signed in</p>
           <p className="mt-1 text-ink-2">You don&apos;t need an account for on-device tools. Sign in to use AI features like Chat with PDF and transcription.</p>
-          <div className="mt-4 flex gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
             <ButtonLink href="/sign-in?next=/account" size="sm">
               Sign in
             </ButtonLink>
@@ -187,7 +187,7 @@ export function AccountView() {
         />
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
           <p className="text-sm text-ink-2">{usage ? `Using ${formatBytes(usage.usage)} of this browser's storage` : "Storage use unavailable"}</p>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <ButtonLink href="/library" variant="secondary" size="sm">
               Open My files
             </ButtonLink>

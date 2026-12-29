@@ -6,11 +6,33 @@ test("home page shows the hero, tools and the PC launching-soon badge", async ({
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Scan, convert and shrink files");
   await expect(page.getByTestId("badge-pc").first()).toContainText("Launching soon");
-  await expect(page.getByTestId("badge-appstore").first()).toBeVisible();
   await expect(page.locator('[data-testid^="tool-card-"]')).toHaveCount(8);
-  await page.getByTestId("hero-cta").click();
-  await expect(page).toHaveURL(/\/tools$/);
+  const phone = (page.viewportSize()?.width ?? 1280) < 640;
+  await expect(page.getByTestId("badge-appstore").locator("visible=true").first()).toBeVisible();
+  if (phone) {
+    // Phones: the first four tools are on the first screen, and tapping one opens it.
+    for (const id of ["scanner", "qr", "background", "compressor"]) await expect(page.getByTestId(`tool-card-${id}`)).toBeInViewport();
+    await page.getByTestId("tool-card-compressor").click();
+    await expect(page).toHaveURL(/\/tools\/compressor$/);
+  } else {
+    await page.getByTestId("hero-cta").click();
+    await expect(page).toHaveURL(/\/tools$/);
+  }
   expect(errors).toEqual([]);
+});
+
+test("nothing runs off the side of a small phone", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const path of ["/", "/tools", "/pricing", "/download", "/blog", "/sign-in", "/sign-up", "/account", "/privacy", "/terms", "/refunds", "/cookies", "/payments", "/acceptable-use", "/about", "/tools/pdf-scanner", "/tools/qr-barcode", "/tools/compressor", "/tools/background-remover", "/tools/image-converter"]) {
+    await page.goto(path);
+    if (path === "/") {
+      await page.getByTestId("theme-menu").click();
+      await expect(page.getByTestId("theme-dark")).toBeInViewport({ ratio: 1 });
+      await expect(page.getByTestId("theme-system")).toBeInViewport({ ratio: 1 });
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(320);
+  }
 });
 
 test("every public page loads", async ({ page }) => {

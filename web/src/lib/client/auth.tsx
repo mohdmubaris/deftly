@@ -100,8 +100,11 @@ export function authErrorMessage(e: unknown): string {
     "auth/account-exists-with-different-credential": "You already have an account with this email using another sign-in method.",
     "auth/network-request-failed": "Network error. Check your connection.",
     "auth/user-disabled": "This account has been disabled.",
-    "auth/operation-not-allowed": "This sign-in method isn't enabled yet.",
+    "auth/operation-not-allowed": "This sign-in method isn't available yet. Use your email and password.",
+    "auth/unauthorized-domain": "This sign-in method isn't available here. Use your email and password.",
   };
+  // Never show Firebase's own technical wording to customers.
+  if (code.startsWith("auth/") && !map[code]) return "Sign-in didn't work. Please try again.";
   return map[code] ?? (e instanceof Error ? e.message : "Something went wrong. Please try again.");
 }
 

@@ -1,4 +1,5 @@
 "use client";
+import { appleSignIn, googleSignIn } from "@/lib/client/firebase";
 import { ArrowRight, Fingerprint, Mail } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -96,6 +97,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
   };
 
   const t = TITLES[mode];
+  const social = auth.configured && (googleSignIn || appleSignIn);
   return (
     <div className="mx-auto w-full max-w-md animate-rise">
       <div>
@@ -118,21 +120,25 @@ export function AuthForm({ mode }: { mode: Mode }) {
                 }} data-testid="auth-passkey">
                 {busy === "passkey" ? <LensLoader size={22} /> : <Fingerprint className="h-[18px] w-[18px]" strokeWidth={1.75} />} Sign in with a passkey
               </Button>
-              {!auth.configured && (
+              {!social && (
                 <div className="mt-4 flex items-center gap-3 text-xs text-ink-3">
                   <span className="h-px flex-1 bg-line" /> or with email <span className="h-px flex-1 bg-line" />
                 </div>
               )}
             </div>
           )}
-          {auth.configured && mode !== "forgot" && (
+          {social && mode !== "forgot" && (
             <div className={mode === "sign-in" && pkOk ? "mt-2.5 grid gap-2.5" : "mt-6 grid gap-2.5"}>
+              {appleSignIn && (
               <Button variant="dark" size="lg" disabled={!!busy} onClick={() => run("apple", auth.signInWithApple, done)} data-testid="auth-apple">
                 {busy === "apple" ? <LensLoader size={22} /> : <AppleGlyph />} Continue with Apple
               </Button>
+              )}
+              {googleSignIn && (
               <Button variant="secondary" size="lg" disabled={!!busy} onClick={() => run("google", auth.signInWithGoogle, done)} data-testid="auth-google">
                 {busy === "google" ? <LensLoader size={22} /> : <GoogleGlyph />} Continue with Google
               </Button>
+              )}
               <div className="my-2 flex items-center gap-3 text-xs text-ink-3">
                 <span className="h-px flex-1 bg-line" /> or with email <span className="h-px flex-1 bg-line" />
               </div>

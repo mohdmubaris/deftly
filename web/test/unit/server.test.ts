@@ -162,6 +162,10 @@ describe("local sign-in", () => {
 describe("client address", () => {
   it("ignores addresses the caller made up", () => {
     const r = (xf: string) => new Request("http://localhost/", { headers: { "x-forwarded-for": xf } });
+    // Through Firebase Hosting: skip the one Google proxy, but never further, so a made-up address can't win.
+    expect(clientIp(r("6.6.6.6, 203.0.113.9, 66.249.93.225"))).toBe("203.0.113.9");
+    expect(clientIp(r("6.6.6.6, 66.249.93.1, 66.249.93.225"))).toBe("66.249.93.1");
+    expect(clientIp(r("66.249.93.225"))).toBe("66.249.93.225");
     expect(clientIp(r("1.1.1.1, 203.0.113.9"))).toBe("203.0.113.9");
     expect(clientIp(r("203.0.113.9"))).toBe("203.0.113.9");
   });

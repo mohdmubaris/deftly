@@ -15,7 +15,7 @@ export function LegalPage({ title, intro, toc, children }: { title: string; intr
           ))}
         </div>
       </nav>
-      <article className="legal max-w-3xl">
+      <article className="legal min-w-0 max-w-3xl">
         <p className="text-sm font-medium text-accent">Legal</p>
         <h1 className="mt-2 text-4xl font-medium tracking-[-0.02em] text-ink">{title}</h1>
         <p className="mt-2 text-sm text-ink-3">Last updated: {legal.updated}</p>

@@ -230,6 +230,9 @@ body {
   .legal p, .legal li { color: var(--ink-2); line-height: 1.7; }
   .legal ul { list-style: disc; padding-inline-start: 1.25rem; margin: 0.5rem 0 1rem; }
   .legal li { margin: 0.25rem 0; }
+  /* Long links wrap and wide tables scroll sideways, so pages never run off a phone. */
+  .legal { overflow-wrap: anywhere; }
+  @media (max-width: 639px) { .legal table { display: block; max-width: 100%; overflow-x: auto; } }
   .legal a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   .article { color: var(--ink-2); font-size: 17px; line-height: 1.7; }
   .article > * + * { margin-top: 1.15em; }
@@ -252,6 +255,8 @@ body {
   .article tr + tr td, .article tbody tr td { border-top: 1px solid var(--line); }
   .legal table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
   .legal th, .legal td { border: 1px solid var(--line); padding: 0.55rem 0.7rem; text-align: start; vertical-align: top; color: var(--ink-2); }
+  .legal th, .legal td { overflow-wrap: normal; }
+  @media (max-width: 639px) { .legal th:not(:first-child), .legal td:not(:first-child) { min-width: 9.5rem; } }
   .legal th { color: var(--ink); background: var(--surface-2); font-weight: 600; }
 }
 

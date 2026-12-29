@@ -49,6 +49,8 @@ const content = z.object({
   heroTitle: z.string().min(1).max(60),
   heroHighlight: z.string().max(40),
   heroSubtitle: z.string().max(280),
+  /** Phones show this instead, so the tools stay near the top. Empty uses the full text. */
+  heroSubtitleShort: z.string().max(90).default(""),
   ctaPrimary: z.string().min(1).max(30),
   ctaSecondary: z.string().max(30),
   /** Greeting in the apps, e.g. "Hello, {name} 👋". */
@@ -161,6 +163,7 @@ export const DEFAULT_SETTINGS: Settings = {
     heroTitle: "Scan, convert and shrink files",
     heroHighlight: "without uploading them",
     heroSubtitle: "PDF scanner, image converter, video compressor, background remover, QR codes and voice notes. Every tool runs on your device, free and unlimited. Optional AI help uses credits, with 3 free every day.",
+    heroSubtitleShort: "Free tools that run on your phone. No account needed.",
     ctaPrimary: "Open the tools",
     ctaSecondary: "Get the app",
     appGreeting: "Hello, {name}",

@@ -23,7 +23,7 @@ export function ToolCard({ tool }: { tool: ToolMeta; index?: number }) {
     <Link
       href={`/tools/${tool.slug}`}
       data-testid={`tool-card-${tool.id}`}
-      className="fi-host group flex flex-col rounded-[24px] border border-line bg-surface p-4 transition-colors duration-150 hover:border-accent sm:p-5"
+      className="fi-host group flex flex-col rounded-[24px] border border-line bg-surface p-3.5 transition-colors duration-150 hover:border-accent sm:p-5"
     >
       <div className="flex items-start justify-between gap-3">
         <ToolIcon id={tool.id} size="lg" />
@@ -33,9 +33,9 @@ export function ToolCard({ tool }: { tool: ToolMeta; index?: number }) {
           </span>
         )}
       </div>
-      <h3 className="mt-4 text-[15px] font-medium text-ink sm:text-base">{tool.name}</h3>
+      <h3 className="mt-3 text-[15px] font-medium text-ink sm:mt-4 sm:text-base">{tool.name}</h3>
       <p className="mt-1 line-clamp-2 text-[13px] leading-5 text-ink-2 sm:text-sm">{tool.short}</p>
-      <div className="mt-auto flex items-center justify-between gap-2 pt-4">
+      <div className="mt-auto hidden sm:flex items-center justify-between gap-2 pt-4">
         {readout ? (
           <span className="readout hidden truncate sm:inline">
             {readout[0]} <span className="text-ink-2">→</span> {readout[1]}

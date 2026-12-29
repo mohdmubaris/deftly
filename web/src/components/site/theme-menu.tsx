@@ -33,7 +33,7 @@ export function AppearancePicker({ compact, modesOnly }: { compact?: boolean; mo
                   haptic("tick");
                   setMode(m);
                 }}
-                className={cn("flex h-10 items-center justify-center gap-1.5 rounded-[14px] text-sm font-semibold transition", mode === m ? "bg-surface text-ink shadow-sm" : "text-ink-2 hover:text-ink")}
+                className={cn("flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-[14px] text-sm font-semibold transition", mode === m ? "bg-surface text-ink shadow-sm" : "text-ink-2 hover:text-ink")}
               >
                 <Icon className="h-4 w-4" />
                 {MODE_LABEL[m]}
@@ -134,7 +134,7 @@ export function ThemeMenu() {
     };
   }, [open]);
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="sm:relative">
       <button
         type="button"
         aria-label="Light or dark mode"
@@ -152,7 +152,7 @@ export function ThemeMenu() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 420, damping: 32 }}
-            className="glass absolute end-0 top-12 z-50 w-[320px] rounded-[24px] p-4"
+            className="glass absolute inset-x-0 top-full z-50 mt-2 rounded-[24px] p-4 sm:inset-x-auto sm:end-0 sm:w-[320px]"
           >
             <AppearancePicker compact modesOnly />
           </motion.div>

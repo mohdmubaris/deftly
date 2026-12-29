@@ -36,15 +36,17 @@ export default function HomePage() {
   return (
     <>
       {/* Hero: copy on the left, one real screen of the product on the right */}
-      <section data-bleed className="border-b border-line">
-        <div className="wrap grid items-center gap-12 pb-16 pt-[120px] lg:min-h-[640px] lg:grid-cols-[1fr_1fr] lg:gap-16 lg:pb-20 lg:pt-[136px]">
+      <section data-bleed className="border-line sm:border-b">
+        <div className="wrap grid items-center gap-12 pb-5 pt-[96px] sm:pb-16 sm:pt-[120px] lg:min-h-[640px] lg:grid-cols-[1fr_1fr] lg:gap-16 lg:pb-20 lg:pt-[136px]">
           <div className="animate-rise">
             <HeroCopy />
-            <StoreBadges className="mt-10" />
+            <StoreBadges className="mt-10 max-sm:hidden" />
           </div>
-          <HeroPreview />
+          <div className="min-w-0 max-sm:hidden">
+            <HeroPreview />
+          </div>
         </div>
-        <div className="border-t border-line">
+        <div className="border-t border-line max-sm:hidden">
           <div className="wrap flex items-center gap-6 py-4">
             <span className="shrink-0 text-[13px] text-ink-3">Works with</span>
             <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]" aria-label={`Supported formats: ${FORMATS.join(", ")}`}>
@@ -60,18 +62,21 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Phones show the tools first, then the banners. */}
+      <div className="flex flex-col [&>*]:min-w-0">
       {/* Promo banners (managed in the dashboard) */}
-      <PromoBanners className="mt-12 sm:mt-16" />
+      <PromoBanners className="mt-10 max-sm:order-last sm:mt-16" />
 
       {/* Tools */}
-      <section className="wrap py-20 sm:py-24" id="tools">
-        <SectionTitle className="reveal" eyebrow="Tools" title="Every file job, one place" subtitle="Open a tool, drop a file, save the result. No ads, no watermark, no account needed." />
-        <div className="reveal-children mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <section className="wrap sm:py-24" id="tools">
+        <SectionTitle className="reveal max-sm:sr-only" eyebrow="Tools" title="Every file job, one place" subtitle="Open a tool, drop a file, save the result. No ads, no watermark, no account needed." />
+        <div className="reveal-children grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-4">
           {TOOLS.map((t) => (
             <ToolCard key={t.id} tool={t} />
           ))}
         </div>
       </section>
+      </div>
 
       <FreeVsAi />
 
