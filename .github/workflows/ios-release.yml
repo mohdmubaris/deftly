@@ -11,8 +11,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   testflight:
-    runs-on: macos-latest
-    timeout-minutes: 60
+    runs-on: macos-26-intel
+    timeout-minutes: 120
     defaults:
       run:
         working-directory: ios

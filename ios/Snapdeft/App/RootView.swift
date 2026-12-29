@@ -62,6 +62,14 @@ struct RootView: View {
             await RemoteConfigService.shared.refreshIfNeeded()
             LibraryStore.shared.updateWidgetSnapshot()
         }
+        #if DEBUG
+        // Store pictures (ios/scripts/shots.sh): `-shot tools/scanner` opens that screen.
+        .task {
+            if let place = UserDefaults.standard.string(forKey: "shot"), let url = URL(string: "snapdeft://\(place)") {
+                appState.open(url: url)
+            }
+        }
+        #endif
     }
 
     private var tabs: some View {

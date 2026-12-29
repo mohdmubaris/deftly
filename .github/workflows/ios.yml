@@ -32,15 +32,17 @@ jobs:
           xcodebuild -version
       - run: brew install xcodegen
       - run: bash scripts/ci-build.sh
-      - name: Build unsigned IPA (for Sideloadly / AltStore re-signing)
-        run: |
-          xcodegen generate
-          xcodebuild -project Snapdeft.xcodeproj -scheme Snapdeft -configuration Release \
-            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
-          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
-          mkdir -p Payload && cp -R "$APP" Payload/
-          zip -qry Snapdeft-unsigned.ipa Payload
+      - name: Take pictures of the app
+        continue-on-error: true
+        timeout-minutes: 15
+        run: bash scripts/shots.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: shots-${{ matrix.os }}
+          path: ios/shots
+          if-no-files-found: ignore
+      - name: Package like the TestFlight upload, without uploading
+        run: bash scripts/release.sh --check
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: Snapdeft-unsigned-ipa-${{ matrix.os }}
