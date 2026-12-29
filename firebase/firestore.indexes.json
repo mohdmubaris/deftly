@@ -1,0 +1,13 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "usage",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "day", "order": "ASCENDING" },
+        { "fieldPath": "count", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

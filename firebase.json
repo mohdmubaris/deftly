@@ -2,7 +2,8 @@
   "firestore": {
     "database": "(default)",
     "location": "me-central1",
-    "rules": "firebase/firestore.rules"
+    "rules": "firebase/firestore.rules",
+    "indexes": "firebase/firestore.indexes.json"
   },
   "auth": {
     "providers": {
