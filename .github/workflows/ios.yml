@@ -13,7 +13,12 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: macos-latest
+    # Apple silicon Macs are sometimes full for a long time; the Intel ones build the same app.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-26-intel]
+    runs-on: ${{ matrix.os }}
     defaults:
       run:
         working-directory: ios
@@ -38,6 +43,6 @@ jobs:
           zip -qry Snapdeft-unsigned.ipa Payload
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: Snapdeft-unsigned-ipa
+          name: Snapdeft-unsigned-ipa-${{ matrix.os }}
           path: ios/Snapdeft-unsigned.ipa
           if-no-files-found: error
