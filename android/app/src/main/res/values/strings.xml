@@ -179,8 +179,8 @@
     <string name="auth_password_short">Use at least 6 characters</string>
     <string name="auth_show_password">Show password</string>
     <string name="auth_hide_password">Hide password</string>
-    <string name="auth_not_configured">Sign-in isn\'t configured yet</string>
-    <string name="auth_not_configured_body">This build doesn\'t have Firebase set up, so accounts and AI features are off. Every on-device tool still works.</string>
+    <string name="auth_not_configured">Sign-in isn\'t available right now</string>
+    <string name="auth_not_configured_body">Accounts and AI features are off for now. Every on-device tool still works.</string>
     <string name="auth_error_cancelled">Sign-in was cancelled</string>
     <string name="auth_error_no_google">No Google account found on this device</string>
     <string name="auth_error_invalid">Email or password is incorrect</string>

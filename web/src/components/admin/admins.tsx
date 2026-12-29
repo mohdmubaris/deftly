@@ -27,7 +27,7 @@ export function AdminsSection({ role }: { role: Role }) {
       title="Dashboard access"
       description={
         <>
-          Owners are set on the server (<code className="rounded bg-surface-2 px-1">SUPER_ADMIN_EMAILS</code>) and can&apos;t be removed here. Owners can give or take away
+          Owners are set on the server and can&apos;t be removed here. Owners can give or take away
           dashboard access for anyone else. People must sign in with a verified email.
         </>
       }

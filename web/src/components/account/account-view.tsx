@@ -33,7 +33,7 @@ function Section({ icon, title, children, id }: { icon: ReactNode; title: string
   );
 }
 
-const PROVIDER_LABEL: Record<string, string> = { "google.com": "Google", "apple.com": "Apple", password: "Email & password", dev: "Email & password (local test account)" };
+const PROVIDER_LABEL: Record<string, string> = { "google.com": "Google", "apple.com": "Apple", password: "Email & password", dev: "Email & password" };
 
 export function AccountView() {
   const auth = useAuth();

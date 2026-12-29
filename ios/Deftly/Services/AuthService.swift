@@ -33,7 +33,7 @@ nonisolated enum AuthFailure: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .notConfigured: String(localized: "Sign-in isn't configured yet. On-device tools still work.")
+        case .notConfigured: String(localized: "Sign-in isn't available right now. On-device tools still work.")
         case .appleTokenMissing: String(localized: "Apple didn't return a sign-in token. Please try again.")
         case .googleTokenMissing: String(localized: "Google didn't return a sign-in token. Please try again.")
         case .noPresenter: String(localized: "Couldn't show the sign-in screen.")

@@ -1,3 +1,4 @@
+import type { ReceiptRecord } from "@/lib/receipt";
 import type { Sealed } from "../crypto";
 
 export interface AdminRecord {
@@ -143,7 +144,7 @@ export interface Store {
   addNotification(n: NotificationRecord): Promise<void>;
   listNotifications(limit: number): Promise<NotificationRecord[]>;
 
-  /** Removes everything keyed to a user (usage counters, devices). */
+  /** Removes everything keyed to a user (usage counters, devices), except payment receipts, which accounting law requires. */
   deleteUserData(uid: string): Promise<void>;
 
   // ───────── Analytics (aggregated counters only, never raw events) ─────────
@@ -173,6 +174,10 @@ export interface Store {
   /** Maps a gateway/store id (e.g. "stripe:cus_…", "appstore:<originalTransactionId>") to a uid. */
   getBillingLink(key: string): Promise<string | null>;
   putBillingLink(key: string, uid: string): Promise<void>;
+  /** Payment receipts. Adding one that already exists changes nothing. */
+  addReceipt(rec: ReceiptRecord): Promise<void>;
+  /** Newest first. */
+  listReceipts(uid: string): Promise<ReceiptRecord[]>;
   /** Purchased credit packs: spent only after plan/free credits run out. Never expire. */
   getBonusCredits(uid: string): Promise<number>;
   addBonusCredits(uid: string, amount: number): Promise<number>;

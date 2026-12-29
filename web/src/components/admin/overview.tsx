@@ -28,7 +28,7 @@ export function Overview({ me, go }: { me: AdminMe; go: (s: string) => void }) {
   const { data, error } = useAdminResource<Stats>("/api/admin/stats");
   const warnings: { text: string; to?: string }[] = [];
   if (me.backend === "memory") warnings.push({ text: "Running on the in-memory development store — data resets on restart. Add Firebase Admin credentials for production." });
-  if (me.encryption !== "configured") warnings.push({ text: "DEFTLY_ENCRYPTION_KEY isn't set — API keys are encrypted with a development key. Set it before going live." });
+  if (me.encryption !== "configured") warnings.push({ text: "The server's encryption key isn't set — API keys are encrypted with a development key. Set it before going live." });
   if (me.pushDelivery === "simulated") warnings.push({ text: "Push notifications are simulated (no Firebase credentials)." });
   if (data?.maintenance) warnings.push({ text: "Maintenance mode is ON — AI features are paused for users.", to: "site" });
   if (data && data.integrations.configured.length === 0) warnings.push({ text: "No AI providers are connected yet, so AI features are hidden from users.", to: "integrations" });

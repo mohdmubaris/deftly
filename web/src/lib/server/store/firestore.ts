@@ -1,5 +1,6 @@
 import "server-only";
 import { FieldValue, type Firestore } from "firebase-admin/firestore";
+import type { ReceiptRecord } from "@/lib/receipt";
 import type { AdminRecord, AuditEntry, DeviceRecord, IntegrationRecord, NotificationRecord, Store, PlanRecord, SubscriberRecord, PasskeyRecord } from "./types";
 import { Timestamp } from "firebase-admin/firestore";
 import type { AnalyticsCounters, AnalyticsDelta, AnalyticsGrain } from "./types";
@@ -183,7 +184,7 @@ export class FirestoreStore implements Store {
     return all.size;
   }
 
-  // ───────── Billing: config/{id}, billingEvents/{key}, billingLinks/{key}, credits/{uid} ─────────
+  // ───────── Billing: config/{id}, billingEvents/{key}, billingLinks/{key}, credits/{uid}, receipts/{id} ─────────
   async getConfigDoc(id: string) {
     const d = await this.db.doc(`config/${id}`).get();
     return d.exists ? (d.data() ?? null) : null;
@@ -226,6 +227,16 @@ export class FirestoreStore implements Store {
   }
   async putBillingLink(key: string, uid: string) {
     await this.db.doc(`billingLinks/${encodeURIComponent(key)}`).set({ uid, updatedAt: new Date().toISOString() });
+  }
+  async addReceipt(rec: ReceiptRecord) {
+    await this.db.doc(`receipts/${rec.id}`).create(JSON.parse(JSON.stringify(rec))).catch((e: { code?: number }) => {
+      if (e.code !== 6) throw e; // 6 = ALREADY_EXISTS: keep the first one
+    });
+  }
+  async listReceipts(uid: string) {
+    // Sorted here rather than in the query, which would need a composite index.
+    const q = await this.db.collection("receipts").where("uid", "==", uid).get();
+    return q.docs.map((d) => d.data() as ReceiptRecord).sort((a, b) => b.paidAt.localeCompare(a.paidAt));
   }
   async getBonusCredits(uid: string) {
     const d = await this.db.doc(`credits/${uid}`).get();

@@ -422,6 +422,12 @@ fun AboutScreen(onBack: () -> Unit) {
             Text(stringResource(R.string.about_oss_credit), style = MaterialTheme.typography.bodySmall, color = Deftly.colors.ink2)
         }
         Text(
+            stringResource(R.string.legal_operator),
+            style = MaterialTheme.typography.bodySmall,
+            color = Deftly.colors.ink2,
+            modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+        )
+        Text(
             stringResource(R.string.about_made_with),
             style = MaterialTheme.typography.bodySmall,
             color = Deftly.colors.ink2,

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal/legal-page";
+import { legal, legalAddress, licenseFull } from "@/lib/legal";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How Deftly handles your data. Your files stay on your device, in your iCloud Drive or in your browser — never on our servers.",
+  alternates: { canonical: "/privacy" },
 };
 
 const TOC = [
@@ -41,9 +43,10 @@ export default function PrivacyPage() {
       }
     >
       <p>
-        This policy explains what information {site.legalEntity} (&ldquo;Deftly&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) handles when you use the Deftly website at{" "}
+        This policy explains what information {legal.businessName} (&ldquo;Deftly&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) handles when you use the Deftly website at{" "}
         {site.url.replace(/^https?:\/\//, "")}, the Deftly iPhone app and the Deftly Android app (together, the &ldquo;Service&rdquo;), and the choices you have. We are the
-        controller of the personal data described here. Our address is {site.legalAddress}.
+        controller of the personal data described here. {legal.businessName} is a {legal.legalForm.toLowerCase()} owned by {legal.owner}, operating under {licenseFull} in
+        {" "}{legalAddress}. It provides and bills for Deftly.
       </p>
 
       <h2 id="summary">1. The short version</h2>
@@ -113,8 +116,9 @@ export default function PrivacyPage() {
       </p>
       <h3>Purchases</h3>
       <p>
-        If you buy a plan, the payment is handled by Apple, Google, Paddle or Stripe. We receive your plan, its renewal date, the country and currency, and a reference number, which we need to
-        turn the plan on. We never receive your card number.
+        If you buy a plan, the payment is handled by Stripe on this website, or by Apple or Google in the apps. We receive your plan, its renewal date, the country and currency, the amount and a reference number, which we need to
+        turn the plan on and to show you a receipt. We never receive your card number. Stripe also uses payment and device information to detect fraud, as described in the{" "}
+        <a href="https://stripe.com/privacy">Stripe Privacy Policy</a>.
       </p>
       <h3>Newsletter</h3>
       <p>If you sign up for our emails, we keep your address, the date and which form you used. Every email has an unsubscribe link, which deletes your address from the list.</p>
@@ -204,8 +208,8 @@ export default function PrivacyPage() {
             <td>Barcode number only</td>
           </tr>
           <tr>
-            <td>Paddle or Stripe (one, as configured)</td>
-            <td>Payments, tax and invoices for plans bought on the website</td>
+            <td>Stripe</td>
+            <td>Payments, tax, invoices and fraud prevention for plans bought on the website</td>
             <td>What you enter at checkout, your email and plan</td>
           </tr>
           <tr>
@@ -251,7 +255,7 @@ export default function PrivacyPage() {
         <li>Push tokens: until you sign out, turn off notifications, uninstall the app, or delete your account.</li>
         <li>AI request content: not stored by us. Providers may retain it briefly under their terms.</li>
         <li>Newsletter address: until you unsubscribe or delete your account.</li>
-        <li>Purchase records: as long as tax and accounting law requires.</li>
+        <li>Purchase records and receipts: as long as tax and accounting law requires.</li>
         <li>Technical logs: kept by our hosting provider for a limited period (normally up to 30 days) for security and debugging.</li>
         <li>Admin audit logs: kept for as long as needed for security and accountability.</li>
       </ul>
@@ -268,7 +272,8 @@ export default function PrivacyPage() {
       <h2 id="delete">11. Deleting your account</h2>
       <p>
         You can delete your account at any time: in the app under <strong>More → Account → Delete account</strong>, or on the website at{" "}
-        <Link href="/account/delete">Delete your account</Link>. Deletion is immediate and permanent and removes your account information, usage counters and push tokens. Files
+        <Link href="/account/delete">Delete your account</Link>. Deletion is immediate and permanent and removes your account information, usage counters and push tokens. Payment records are kept
+        for as long as tax and accounting law requires. Files
         on your devices, in your iCloud Drive or in your browser are not affected — delete those yourself if you wish (for the website, use &ldquo;Delete all browser data&rdquo; or
         clear your browser data).
       </p>
@@ -296,7 +301,7 @@ export default function PrivacyPage() {
 
       <h2 id="contact">16. Contact</h2>
       <p>
-        {site.legalEntity}, {site.legalAddress}. Privacy questions: <a href={`mailto:${site.privacyEmail}`}>{site.privacyEmail}</a>. General support:{" "}
+        {legal.businessName} ({legal.legalForm}), {licenseFull}, {legalAddress}. This policy is governed by {legal.governingLaw}, without limiting the privacy rights you have where you live. Privacy questions: <a href={`mailto:${site.privacyEmail}`}>{site.privacyEmail}</a>. General support:{" "}
         <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.
       </p>
     </LegalPage>

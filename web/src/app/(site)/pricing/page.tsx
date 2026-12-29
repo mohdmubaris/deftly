@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FaqList } from "@/components/seo/parts";
+import { legal, licenseFull } from "@/lib/legal";
 import { Plans } from "@/components/site/plans";
 
 export const metadata: Metadata = {
@@ -14,6 +15,8 @@ const FAQ = [
   { q: "Do unused credits roll over?", a: "Free credits reset every day at midnight UTC. Plus and Pro credits refill on the 1st of each month (UTC) and don't roll over." },
   { q: "How do I cancel?", a: "Any time, from wherever you subscribed: Account on this website, your Apple subscriptions, or Google Play. You keep the plan until the end of the period you paid for." },
   { q: "Is tax included?", a: "In the App Store and Google Play the price you see is handled by Apple or Google, including tax where it applies. On the website, any sales tax or VAT is shown at checkout before you pay." },
+  { q: "When do I get my plan or credits?", a: "Immediately. Plans and AI credits are digital services, added to your account online as soon as your payment is confirmed." },
+  { q: "Who sells Deftly plans?", a: `${legal.businessName} (${legal.legalForm}), ${legal.location}, owned by ${legal.owner} under ${licenseFull}. Every payment made here has a receipt in your account.` },
 ];
 
 export default function PricingPage() {

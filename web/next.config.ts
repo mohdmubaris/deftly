@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  devIndicators: false,
   // Loaded from node_modules at run time: its unzip dependency mentions an optional AWS package.
   serverExternalPackages: ["exceljs"],
   turbopack: {
@@ -47,7 +48,11 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Never listed in search, and other websites can't read or embed the responses.
+      { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cross-Origin-Resource-Policy", value: "same-origin" }] },
+    ];
   },
 };
 

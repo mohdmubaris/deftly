@@ -137,7 +137,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const requireAuth = () => {
     const auth = firebaseAuth();
-    if (!auth) throw new Error("Sign-in isn't configured yet.");
+    if (!auth) throw new Error("Sign-in isn't available right now. Please try again later.");
     return auth;
   };
 
@@ -178,7 +178,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (u) await sendEmailVerification(u);
       },
       devAuth: async (action, email, password, name) => {
-        if (!devAuthEnabled) throw new Error("Development sign-in is disabled.");
+        if (!devAuthEnabled) throw new Error("Sign-in isn't available right now. Please try again later.");
         const j = await devCall({ action, email: email.trim().toLowerCase(), password, ...(action === "sign-up" ? { name: name?.trim() ?? "" } : {}) });
         const d: DevSession = { token: j.token!, email: j.email!, name: j.name ?? j.email!.split("@")[0] };
         localStorage.setItem(DEV_KEY, JSON.stringify(d));

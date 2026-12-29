@@ -22,7 +22,10 @@ function mapError(e: unknown): never {
   if (e instanceof Anthropic.RateLimitError) throw new ApiError("provider_error", "The AI service is busy. Please try again in a minute.");
   if (e instanceof Anthropic.AuthenticationError) throw new ApiError("provider_not_configured", "The AI key was rejected. An admin needs to update it.");
   if (e instanceof Anthropic.BadRequestError) throw new ApiError("invalid_request", "The AI service couldn't process this request.");
-  if (e instanceof Anthropic.APIError) throw new ApiError("provider_error", `The AI service returned an error (${e.status ?? "network"}).`);
+  if (e instanceof Anthropic.APIError) {
+    console.error("[deftly] AI request failed", e.status ?? "network");
+    throw new ApiError("provider_error", "The AI service had a problem. Please try again.");
+  }
   throw new ApiError("provider_error", "The AI service is unreachable right now.");
 }
 

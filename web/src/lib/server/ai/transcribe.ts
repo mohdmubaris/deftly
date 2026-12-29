@@ -25,7 +25,7 @@ async function failIfBad(res: Response, provider: string) {
   if (res.status === 413) throw new ApiError("payload_too_large", "This recording is too large to transcribe.");
   const body = await res.text().catch(() => "");
   console.error(`[deftly] ${provider} transcription failed`, res.status, body.slice(0, 500));
-  throw new ApiError("provider_error", `Transcription failed (${provider} HTTP ${res.status}).`);
+  throw new ApiError("provider_error", "Transcription failed. Please try again.");
 }
 
 async function deepgram(key: string, audio: Blob, model: string, language: string, diarize: boolean): Promise<Transcript> {

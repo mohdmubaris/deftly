@@ -337,3 +337,48 @@ html[data-splash] body { overflow: hidden; }
     .reveal-children > *:nth-child(3n + 3) { animation-range: entry 12% entry 57%; }
   }
 }
+
+/* Receipts print as a plain document: no site header or footer, dark text on white. */
+@media print {
+  :root:has([data-receipt]), .dark:has([data-receipt]) { --paper: #fff; --surface: #fff; --ink: #1c1a17; --ink-2: #57524b; --ink-3: #57524b; --line: rgb(28 26 23 / 0.2); }
+  body:has([data-receipt]) :is(header, footer, [data-testid="quick-note"], .print\:hidden) { display: none !important; }
+  [data-receipt].card { border: 0; padding: 0; }
+}
+
+/* ───── Flat icons (components/site/flat-icons.tsx) ─────
+   One moving part per icon. The movement fills the first ~12% of a 12 s cycle and then rests; in a grid
+   each icon starts later than the one before, so only one or two move at a time. */
+@keyframes fi-scan { 0%, 12%, 100% { transform: none; } 4% { transform: translateY(-7px); } 8.5% { transform: translateY(7px); } }
+@keyframes fi-pop { 0%, 9%, 100% { transform: none; opacity: 1; } 2.5% { transform: scale(0.6); opacity: 0.2; } 6.5% { transform: scale(1.1); opacity: 1; } }
+@keyframes fi-lift { 0%, 12%, 100% { transform: none; } 5% { transform: translate(1px, -2.5px); } }
+@keyframes fi-press { 0%, 12%, 100% { transform: none; } 3% { transform: translateY(var(--fi-out)); } 6% { transform: translateY(var(--fi-in)); } }
+@keyframes fi-write { 0%, 12%, 100% { transform: none; } 3% { transform: translate(-3px, 1px); } 6% { transform: translate(-1px, -1px); } 9% { transform: translate(1px, 1px); } }
+@keyframes fi-bar { 0%, 12%, 100% { transform: none; } 3% { transform: scaleY(0.45); } 6% { transform: scaleY(1.1); } 9% { transform: scaleY(0.65); } }
+@keyframes fi-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes rule-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@layer components {
+  .fi-scan, .fi-pop, .fi-lift, .fi-down, .fi-up, .fi-write, .fi-bars > * { transform-box: fill-box; transform-origin: center; }
+  .fi-host .fi-scan { animation: fi-scan 12s ease-in-out var(--fi-delay, 0s) infinite; }
+  .fi-host .fi-pop { animation: fi-pop 12s ease-in-out var(--fi-delay, 0s) infinite; }
+  .fi-host .fi-lift { animation: fi-lift 12s ease-in-out var(--fi-delay, 0s) infinite; }
+  .fi-host .fi-write { animation: fi-write 12s ease-in-out var(--fi-delay, 0s) infinite; }
+  .fi-host .fi-down { --fi-out: -1.5px; --fi-in: 1.5px; animation: fi-press 12s ease-in-out var(--fi-delay, 0s) infinite; }
+  .fi-host .fi-up { --fi-out: 1.5px; --fi-in: -1.5px; animation: fi-press 12s ease-in-out var(--fi-delay, 0s) infinite; }
+  .fi-host .fi-bars > * { animation: fi-bar 12s ease-in-out var(--fi-delay, 0s) infinite; }
+  .fi-host .fi-bars > :nth-child(even) { animation-delay: calc(var(--fi-delay, 0s) + 0.15s); }
+  .fi-host:nth-child(2) { --fi-delay: 1.5s; }
+  .fi-host:nth-child(3) { --fi-delay: 3s; }
+  .fi-host:nth-child(4) { --fi-delay: 4.5s; }
+  .fi-host:nth-child(5) { --fi-delay: 6s; }
+  .fi-host:nth-child(6) { --fi-delay: 7.5s; }
+  .fi-host:nth-child(7) { --fi-delay: 9s; }
+  .fi-host:nth-child(8) { --fi-delay: 10.5s; }
+  .fi-float { animation: fi-float 5s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+  .anim-rule { transform-origin: left; animation: rule-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  [dir="rtl"] .anim-rule { transform-origin: right; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .anim-rule { animation-timing-function: linear; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+  }
+}

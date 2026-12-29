@@ -34,7 +34,7 @@ export function FreeVsAi() {
           <ul className="mt-8 grid gap-x-6 gap-y-3 sm:grid-cols-2">
             {FREE.map((f) => (
               <li key={f} className="flex items-start gap-2.5 text-sm text-ink">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-ink-3" strokeWidth={1.75} />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={2.25} />
                 {f}
               </li>
             ))}

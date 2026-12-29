@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/client/auth";
 import { billingStatus, startCheckout } from "@/lib/client/checkout";
 import { useConfig } from "@/lib/client/config";
 import { cn } from "@/lib/utils/cn";
+import { SellerNote } from "@/components/legal/seller-details";
 import { Sparkle } from "./ai-badge";
 
 const money = (n: number, currency: string) => new Intl.NumberFormat("en", { style: "currency", currency, minimumFractionDigits: n % 1 ? 2 : 0 }).format(n);
@@ -151,6 +152,7 @@ export function Plans({ compact }: { compact?: boolean }) {
       <p className="mt-6 max-w-3xl text-[13px] leading-5 text-ink-3">
         1 AI credit = one AI action (a PDF chat message, an AI text scan, a summary, an HD cutout or an AI background). Transcription uses 1 credit per 10 minutes. Everything else is free and unlimited.
       </p>
+      <SellerNote className="mt-3 max-w-3xl" />
     </div>
   );
 }

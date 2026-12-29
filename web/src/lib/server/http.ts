@@ -45,8 +45,16 @@ export class ApiError extends Error {
   }
 }
 
-export function errorResponse(err: unknown): Response {
+/** Setup problems are for the team: the details go to the server log and the dashboard, never to customers. */
+const SETUP: ReadonlySet<ErrorCode> = new Set<ErrorCode>(["provider_not_configured", "backend_not_configured"]);
+export const UNAVAILABLE = "This isn't available right now. Please try again later.";
+
+export function errorResponse(err: unknown, admin = false): Response {
   if (err instanceof ApiError) {
+    if (SETUP.has(err.code) && !admin) {
+      console.error("[deftly] not set up:", err.message);
+      return Response.json({ error: { code: err.code, message: UNAVAILABLE } }, { status: err.status, headers: err.headers });
+    }
     return Response.json({ error: { code: err.code, message: err.message } }, { status: err.status, headers: err.headers });
   }
   unstable_rethrow(err); // Next.js control-flow signals (prerender bail-outs) are not errors
@@ -64,7 +72,7 @@ export function route<C = unknown>(fn: Handler<C>): Handler<C> {
       if (!res.headers.has("Cache-Control")) res.headers.set("Cache-Control", "no-store");
       return res;
     } catch (err) {
-      return errorResponse(err);
+      return errorResponse(err, new URL(req.url).pathname.startsWith("/api/admin/"));
     }
   };
 }

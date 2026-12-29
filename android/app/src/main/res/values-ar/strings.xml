@@ -170,8 +170,8 @@
     <string name="auth_password_short">استخدم 6 أحرف على الأقل</string>
     <string name="auth_show_password">إظهار كلمة المرور</string>
     <string name="auth_hide_password">إخفاء كلمة المرور</string>
-    <string name="auth_not_configured">تسجيل الدخول غير مُعدّ بعد</string>
-    <string name="auth_not_configured_body">لم يُعدّ Firebase في هذا الإصدار، لذا الحسابات وميزات الذكاء الاصطناعي متوقفة. كل الأدوات على الجهاز ما زالت تعمل.</string>
+    <string name="auth_not_configured">تسجيل الدخول غير متاح حاليًا</string>
+    <string name="auth_not_configured_body">الحسابات وميزات الذكاء الاصطناعي متوقفة حاليًا. كل الأدوات على الجهاز ما زالت تعمل.</string>
     <string name="auth_error_cancelled">أُلغي تسجيل الدخول</string>
     <string name="auth_error_no_google">لا يوجد حساب Google على هذا الجهاز</string>
     <string name="auth_error_invalid">البريد أو كلمة المرور غير صحيحة</string>

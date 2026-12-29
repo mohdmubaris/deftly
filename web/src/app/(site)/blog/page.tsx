@@ -5,6 +5,7 @@ import { PostCover } from "@/components/blog/post-cover";
 import { JsonLd } from "@/components/seo/json-ld";
 import { POSTS, readingMinutes } from "@/content/blog";
 import { BLOG_CATEGORIES, type BlogCategory } from "@/content/blog/types";
+import { copyrightLd } from "@/lib/legal";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ export default function BlogPage() {
   const categories = (Object.keys(BLOG_CATEGORIES) as BlogCategory[]).map((id) => ({ id, label: BLOG_CATEGORIES[id].label, posts: rest.filter((p) => p.category === id) })).filter((c) => c.posts.length);
   return (
     <div className="wrap pt-12 sm:pt-16">
-      <JsonLd data={{ "@type": "Blog", name: `${site.name} blog`, url: `${site.url}/blog`, blogPost: POSTS.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${site.url}/blog/${p.slug}`, datePublished: p.published })) }} />
+      <JsonLd data={{ "@type": "Blog", name: `${site.name} blog`, url: `${site.url}/blog`, ...copyrightLd, blogPost: POSTS.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${site.url}/blog/${p.slug}`, datePublished: p.published })) }} />
       <h1 className="max-w-3xl text-balance text-4xl font-medium leading-[1.1] tracking-[-0.025em] text-ink sm:text-[52px]">Get any file into the shape you need</h1>
       <nav aria-label="Topics" className="no-scrollbar -mx-5 mt-7 flex gap-1.5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
         {categories.map((c) => (

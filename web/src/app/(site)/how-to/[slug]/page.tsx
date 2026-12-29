@@ -4,6 +4,7 @@ import { Article, InlineText } from "@/components/blog/article";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs, FaqList, LinkList, ToolCta } from "@/components/seo/parts";
 import { parseArticle } from "@/lib/markdown";
+import { copyrightLd } from "@/lib/legal";
 import { CONVERT_PAIRS } from "@/lib/seo/convert-pairs";
 import { HOW_TO_GUIDES } from "@/lib/seo/how-to";
 
@@ -33,6 +34,7 @@ export default async function HowToPage({ params }: Props) {
           "@type": "HowTo",
           name: g.h1,
           description: g.description,
+          ...copyrightLd,
           totalTime: g.totalTime,
           supply: g.needs.map((n) => ({ "@type": "HowToSupply", name: n })),
           step: g.steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text })),

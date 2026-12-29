@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { InlineText } from "@/components/blog/article";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs, FaqList, LinkList, ToolCta } from "@/components/seo/parts";
+import { copyrightLd } from "@/lib/legal";
 import { CONVERT_PAIRS } from "@/lib/seo/convert-pairs";
 import { HOW_TO_GUIDES } from "@/lib/seo/how-to";
 
@@ -30,7 +31,7 @@ export default async function ConvertPage({ params }: Props) {
   const query = p.toolQuery ?? "";
   return (
     <div className="wrap pt-10">
-      <JsonLd data={{ "@type": "HowTo", name: p.h1, description: p.description, step: p.steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, text: s })) }} />
+      <JsonLd data={{ "@type": "HowTo", name: p.h1, description: p.description, ...copyrightLd, step: p.steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, text: s })) }} />
       <Breadcrumbs items={[{ href: "/convert", label: "Converters" }]} current={`${p.from} to ${p.to}`} />
       <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div>

@@ -74,6 +74,7 @@ Anonymous, cookieless usage counters. `204`. See `src/lib/server/analytics/aggre
 |---|---|---|
 | `GET /billing/status` | anyone; 🔒 for `subscription` | What's on sale, plus the caller's plan, renewal date and where to manage it |
 | `POST /billing/checkout` | 🔒 | `{ plan, interval }` or `{ product: "credits" }` → a Stripe address or a Paddle transaction |
+| `GET /billing/receipts` | 🔒 | The caller's payment receipts, newest first; `?id=` returns one |
 | `POST /billing/portal` | 🔒 | Address of the page to change or cancel |
 | `POST /billing/apple/verify`, `/google/verify` | 🔒 | The apps send the store's proof of purchase; the server confirms it with the store |
 | `POST /billing/{stripe,paddle}/webhook`, `/apple/notifications`, `/google/rtdn` | the provider | Signature-checked, handled once |

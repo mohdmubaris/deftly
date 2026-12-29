@@ -1,10 +1,12 @@
 import "server-only";
 import Stripe from "stripe";
+import { DIGITAL_DELIVERY, legal, licenseFull, sellerText } from "@/lib/legal";
 import { ApiError } from "../http";
 import { getSecret } from "../integrations";
 import { getStore } from "../store";
 import { activePrices, getBillingConfig, PRODUCT_IDS, SECRET_IDS, slotForPrice, slotToPlan, type BillingConfig } from "./config";
 import { applySubscription, grantCreditPack, once, type SubscriptionState } from "./entitlements";
+import { paymentFromStripeInvoice, paymentFromStripeSession, saveReceipt } from "./receipts";
 import { recordRevenue } from "./revenue";
 
 export async function stripeClient(mode: "test" | "live"): Promise<Stripe> {
@@ -50,27 +52,58 @@ async function uidForSubscription(sub: Stripe.Subscription): Promise<string | nu
   return (await store.getBillingLink(`stripe:sub:${sub.id}`)) ?? (customer ? await store.getBillingLink(`stripe:${customer}`) : null);
 }
 
+/** Seller details printed on every Stripe invoice and invoice PDF. */
+export const STRIPE_INVOICE_SETTINGS = {
+  custom_fields: [
+    { name: "Seller", value: `${legal.businessName} (${legal.legalForm})` },
+    { name: "Registered owner", value: legal.owner },
+    { name: "License", value: licenseFull },
+  ],
+  footer: sellerText,
+};
+
+/** Invoices take their seller details from the customer, so the customer has to exist before checkout. */
+async function stripeCustomer(stripe: Stripe, opts: { uid: string; email: string | null; cfg: BillingConfig }, known?: string): Promise<string> {
+  const store = getStore();
+  const key = `stripecus:${opts.cfg.mode}:${opts.uid}`;
+  const id = known ?? (await store.getBillingLink(key));
+  if (id) {
+    try {
+      const c = await stripe.customers.update(id, { invoice_settings: STRIPE_INVOICE_SETTINGS });
+      return c.id;
+    } catch (e) {
+      // Deleted in Stripe, or made in the other mode: start a new one.
+      if (!(e instanceof Stripe.errors.StripeInvalidRequestError && e.code === "resource_missing")) throw e;
+    }
+  }
+  const c = await stripe.customers.create({ ...(opts.email ? { email: opts.email } : {}), metadata: { uid: opts.uid }, invoice_settings: STRIPE_INVOICE_SETTINGS });
+  await store.putBillingLink(key, c.id);
+  return c.id;
+}
+
 export async function createStripeCheckout(opts: { uid: string; email: string | null; slot: keyof typeof PRODUCT_IDS; origin: string; cfg: BillingConfig }) {
   const price = activePrices(opts.cfg)[opts.slot];
   if (!price) throw new ApiError("provider_not_configured", "This plan isn't on sale on the website yet.");
   const stripe = await stripeClient(opts.cfg.mode);
   const existing = await getStore().getPlan(opts.uid);
-  const customer = existing?.source === "stripe" ? existing.customerId : undefined;
+  const customer = await stripeCustomer(stripe, opts, existing?.source === "stripe" ? existing.customerId : undefined);
   const subscription = opts.slot !== "credits";
   const session = await stripe.checkout.sessions.create({
     mode: subscription ? "subscription" : "payment",
     line_items: [{ price, quantity: 1 }],
     automatic_tax: { enabled: true },
     client_reference_id: opts.uid,
-    ...(customer ? { customer, customer_update: { address: "auto", name: "auto" } } : opts.email ? { customer_email: opts.email } : {}),
-    ...(subscription ? { subscription_data: { metadata: { uid: opts.uid } } } : { customer_creation: customer ? undefined : "always", payment_intent_data: { metadata: { uid: opts.uid } } }),
+    customer,
+    customer_update: { address: "auto", name: "auto" },
+    custom_text: { submit: { message: sellerText } },
+    ...(subscription ? { subscription_data: { metadata: { uid: opts.uid } } } : { payment_intent_data: { metadata: { uid: opts.uid }, description: `Deftly AI credits (${opts.cfg.creditPack.credits}). ${DIGITAL_DELIVERY} Sold by ${legal.businessName}, ${licenseFull}` } }),
     metadata: { uid: opts.uid, slot: opts.slot },
     billing_address_collection: "auto",
     allow_promotion_codes: true,
     success_url: `${opts.origin}/account?checkout=success#subscription`,
     cancel_url: `${opts.origin}/pricing?checkout=cancelled`,
   });
-  if (!session.url) throw new ApiError("provider_error", "Stripe didn't return a checkout page.");
+  if (!session.url) throw new ApiError("provider_error", "Checkout couldn't be opened. Please try again.");
   return { url: session.url };
 }
 
@@ -108,7 +141,7 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"processed
       const state = stateFromStripeSubscription(sub, cfg);
       const uid = uidHint ?? (await uidForSubscription(sub));
       if (state && uid) await applySubscription(uid, state, cfg.graceDays);
-      return state;
+      return { state, uid };
     };
     switch (event.type) {
       case "checkout.session.completed": {
@@ -121,6 +154,7 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"processed
         if (s.mode === "payment" && s.payment_status === "paid" && s.metadata?.slot === "credits") {
           await grantCreditPack(uid, cfg.creditPack.credits, `stripe:${s.id}`, "stripe");
           await recordRevenue("stripe", PRODUCT_IDS.credits, s.id);
+          await saveReceipt(uid, PRODUCT_IDS.credits, paymentFromStripeSession(s), cfg.creditPack.credits);
         }
         return;
       }
@@ -135,8 +169,11 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"processed
         const inv = event.data.object;
         const sub = inv.parent?.subscription_details?.subscription ?? (inv as unknown as { subscription?: string | { id: string } }).subscription;
         if (!sub) return;
-        const state = await syncSubscription(typeof sub === "string" ? sub : sub.id);
-        if (state && inv.amount_paid > 0 && inv.id) await recordRevenue("stripe", state.productId, inv.id);
+        const { state, uid } = await syncSubscription(typeof sub === "string" ? sub : sub.id);
+        if (state && inv.amount_paid > 0 && inv.id) {
+          await recordRevenue("stripe", state.productId, inv.id);
+          if (uid) await saveReceipt(uid, state.productId, paymentFromStripeInvoice(inv), 0);
+        }
         return;
       }
     }

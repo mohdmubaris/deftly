@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { site } from "@/lib/site";
+import Link from "next/link";
+import { LEGAL_PAGES, legal, operatorLine } from "@/lib/legal";
 
 export function LegalPage({ title, intro, toc, children }: { title: string; intro: ReactNode; toc: { id: string; label: string }[]; children: ReactNode }) {
   return (
@@ -17,9 +18,20 @@ export function LegalPage({ title, intro, toc, children }: { title: string; intr
       <article className="legal max-w-3xl">
         <p className="text-sm font-medium text-accent">Legal</p>
         <h1 className="mt-2 text-4xl font-medium tracking-[-0.02em] text-ink">{title}</h1>
-        <p className="mt-2 text-sm text-ink-3">Last updated: {site.legalUpdated}</p>
+        <p className="mt-2 text-sm text-ink-3">Last updated: {legal.updated}</p>
         <div className="mt-6 rounded-[24px] border border-line bg-surface p-5">{intro}</div>
         {children}
+        <nav aria-label="Other policies" className="mt-14 border-t border-line pt-6 text-sm">
+          <p className="!text-ink">Other policies</p>
+          <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+            {LEGAL_PAGES.filter((p) => p.label !== title).map((p) => (
+              <Link key={p.href} href={p.href}>
+                {p.label}
+              </Link>
+            ))}
+          </div>
+          <p className="mt-6 text-xs">{operatorLine}</p>
+        </nav>
       </article>
     </div>
   );

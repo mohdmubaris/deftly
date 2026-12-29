@@ -7,7 +7,8 @@ import { Plans } from "@/components/site/plans";
 import { PromoBanners } from "@/components/site/promo-banners";
 import { PopularTasks } from "@/components/site/popular-tasks";
 import { IslandDemo } from "@/components/site/island-demo";
-import { PcSoonBadge, StoreBadges } from "@/components/site/store-badges";
+import { FlatScene } from "@/components/site/flat-icons";
+import { StoreBadges } from "@/components/site/store-badges";
 import { ToolCard } from "@/components/site/tool-card";
 import { FeatureIcon } from "@/components/site/tool-icon";
 import { ACCENTS } from "@/lib/accent";
@@ -145,15 +146,13 @@ export default function HomePage() {
 
       {/* Platforms */}
       <section className="wrap ">
-        <div className="flex flex-col items-start justify-between gap-8 rounded-[28px] border border-line bg-surface px-6 py-12 text-ink sm:px-12 lg:flex-row lg:items-center">
-          <div>
+        <div className="flex flex-col items-start justify-between gap-8 overflow-hidden rounded-[28px] bg-accent px-6 pt-10 text-accent-ink sm:px-12 lg:flex-row lg:items-center lg:pt-0">
+          <div className="lg:py-14">
             <h2 className="text-[28px] font-medium leading-tight tracking-[-0.02em] sm:text-4xl">Take Deftly with you</h2>
-            <p className="mt-3 max-w-lg text-[17px] leading-7 text-ink-2">Free on iPhone, Android and the web. A desktop app for Windows and Mac is coming.</p>
+            <p className="mt-3 max-w-lg text-[17px] leading-7">Free on iPhone, Android and the web. A desktop app for Windows and Mac is coming.</p>
+            <StoreBadges showPc={false} className="mt-8 [&>*]:!bg-white [&>*]:!text-[#1c1a17]" />
           </div>
-          <div className="flex flex-wrap gap-3">
-            <StoreBadges showPc={false} />
-            <PcSoonBadge />
-          </div>
+          <FlatScene className="w-full max-w-[420px] self-center lg:-mb-2 lg:self-end" />
         </div>
       </section>
 

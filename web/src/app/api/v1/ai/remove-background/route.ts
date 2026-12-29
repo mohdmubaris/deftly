@@ -30,7 +30,7 @@ export const POST = route(async (req) => {
   const batch = Math.max(1, Math.min(100, Number.parseInt(String(form.get("batch") ?? "1"), 10) || 1));
   const extras = shadow !== "none" || relight;
   if (extras && !providerCapabilities(settings.ai.backgroundProvider).shadows) {
-    throw new ApiError("invalid_request", "AI shadows and relighting need the Photoroom provider. Use the free on-device shadow instead.");
+    throw new ApiError("invalid_request", "AI shadows and relighting aren't available right now. Use the free on-device shadow instead.");
   }
 
   await assertBulkAllowed(user, settings, batch);

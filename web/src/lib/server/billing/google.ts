@@ -6,6 +6,7 @@ import { getStore } from "../store";
 import { appAccountTokenFor } from "./apple";
 import { getBillingConfig, PRODUCT_IDS, planForProduct, SECRET_IDS } from "./config";
 import { applySubscription, grantCreditPack, once, type SubscriptionState } from "./entitlements";
+import { trySaveReceipt, type Payment } from "./receipts";
 import { recordRevenue } from "./revenue";
 
 /** Google Play Developer API with a service-account JWT (RS256 via node:crypto — no SDK). */
@@ -54,7 +55,7 @@ async function accessToken(): Promise<string> {
     signal: AbortSignal.timeout(15_000),
   });
   const j = (await res.json().catch(() => ({}))) as { access_token?: string; expires_in?: number };
-  if (!res.ok || !j.access_token) throw new ApiError("provider_error", "Couldn't sign in to Google Play. Check the service account.");
+  if (!res.ok || !j.access_token) throw new ApiError("provider_error", "Google Play couldn't confirm the purchase. Please try again.");
   g.__deftlyGoogleToken = { email: sa.client_email, token: j.access_token, exp: Date.now() + (j.expires_in ?? 3600) * 1000 };
   return j.access_token;
 }
@@ -99,6 +100,19 @@ export function stateFromPlaySubscription(sub: PlaySubscriptionV2, purchaseToken
   };
 }
 
+/** Google doesn't include the charged amount here, so the receipt points to Google's own. */
+const paymentFromPlay = (transactionId: string, test: boolean, periodEnd: Date | null = null): Payment => ({
+  source: "play",
+  transactionId,
+  periodStart: null,
+  periodEnd: periodEnd?.toISOString() ?? null,
+  amount: null,
+  tax: null,
+  currency: null,
+  paidAt: new Date().toISOString(),
+  test,
+});
+
 async function packageName() {
   const cfg = await getBillingConfig();
   if (!cfg.google.packageName) throw new ApiError("provider_not_configured", "Google Play purchases aren't set up yet.");
@@ -121,7 +135,10 @@ async function syncPlaySubscription(uid: string | null, purchaseToken: string, a
   if (!state) throw new ApiError("invalid_request", "Unknown product.");
   const result = await applySubscription(target, state, cfg.graceDays);
   const order = sub.lineItems?.[0]?.latestSuccessfulOrderId;
-  if (state.active && order) await recordRevenue("play", state.productId, order);
+  if (state.active && order) {
+    await recordRevenue("play", state.productId, order);
+    await trySaveReceipt(target, state.productId, paymentFromPlay(order, Boolean(sub.testPurchase), state.periodEnd), 0);
+  }
   // Unacknowledged purchases are refunded by Google after 3 days.
   const productId = ackProductId ?? sub.lineItems?.[0]?.productId;
   if (sub.acknowledgementState === "ACKNOWLEDGEMENT_STATE_PENDING" && productId && state.active) {
@@ -132,7 +149,7 @@ async function syncPlaySubscription(uid: string | null, purchaseToken: string, a
 
 async function grantPlayCredits(uid: string, productId: string, purchaseToken: string) {
   const { cfg, pkg } = await packageName();
-  const p = await play<{ purchaseState?: number; consumptionState?: number; orderId?: string; obfuscatedExternalAccountId?: string }>(
+  const p = await play<{ purchaseState?: number; consumptionState?: number; orderId?: string; purchaseType?: number; obfuscatedExternalAccountId?: string }>(
     `${pkg}/purchases/products/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(purchaseToken)}`,
   );
   if (p.obfuscatedExternalAccountId && p.obfuscatedExternalAccountId !== appAccountTokenFor(uid)) throw new ApiError("forbidden", "This purchase belongs to a different Deftly account.");
@@ -140,6 +157,7 @@ async function grantPlayCredits(uid: string, productId: string, purchaseToken: s
   await getStore().putBillingLink(`play:${purchaseToken}`, uid);
   const granted = await grantCreditPack(uid, cfg.creditPack.credits, `play:${p.orderId ?? purchaseToken}`, "play");
   await recordRevenue("play", productId, p.orderId ?? purchaseToken);
+  if (p.orderId) await trySaveReceipt(uid, productId, paymentFromPlay(p.orderId, p.purchaseType === 0), cfg.creditPack.credits);
   // Consume so the pack can be bought again (no-op if the app already consumed it).
   if (p.consumptionState === 0) await play(`${pkg}/purchases/products/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(purchaseToken)}:consume`, "POST").catch(() => undefined);
   return granted;

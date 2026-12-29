@@ -5,6 +5,7 @@ import { getSecret } from "../integrations";
 import { getStore } from "../store";
 import { activePrices, getBillingConfig, PRODUCT_IDS, SECRET_IDS, slotForPrice, slotToPlan, type BillingConfig, type PriceSlot } from "./config";
 import { applySubscription, grantCreditPack, once, type SubscriptionState } from "./entitlements";
+import { paymentFromPaddle, saveReceipt, type PaddleTransaction } from "./receipts";
 import { recordRevenue } from "./revenue";
 
 const apiBase = (mode: "test" | "live") => (mode === "live" ? "https://api.paddle.com" : "https://sandbox-api.paddle.com");
@@ -137,12 +138,15 @@ export async function handlePaddleEvent(ev: PaddleEvent & { mode: "test" | "live
       if (state && uid) await applySubscription(uid, state, cfg.graceDays);
       return;
     }
-    const txn = ev.data as { id: string; customer_id?: string; custom_data?: Record<string, unknown> | null; items?: { price?: { id: string } }[] };
+    const txn = ev.data as unknown as PaddleTransaction;
     const uid = txn.custom_data?.uid as string | undefined;
     if (!uid) return;
     if (txn.customer_id) await store.putBillingLink(`paddle:${txn.customer_id}`, uid);
     const slot = slotForPrice(cfg, txn.items?.[0]?.price?.id);
     if (slot === "credits") await grantCreditPack(uid, cfg.creditPack.credits, `paddle:${txn.id}`, "paddle");
-    if (slot) await recordRevenue("paddle", PRODUCT_IDS[slot], txn.id);
+    if (slot) {
+      await recordRevenue("paddle", PRODUCT_IDS[slot], txn.id);
+      await saveReceipt(uid, PRODUCT_IDS[slot], paymentFromPaddle(txn, ev.occurred_at, ev.mode), cfg.creditPack.credits);
+    }
   });
 }

@@ -1,4 +1,5 @@
 import "server-only";
+import type { ReceiptRecord } from "@/lib/receipt";
 import type { AdminRecord, AuditEntry, DeviceRecord, IntegrationRecord, NotificationRecord, PasskeyRecord, PlanRecord, SubscriberRecord, Store } from "./types";
 import type { AnalyticsBucket, AnalyticsCounters, AnalyticsDelta, AnalyticsGrain } from "./types";
 
@@ -208,6 +209,13 @@ class MemoryStore implements Store {
   }
   async putBillingLink(key: string, uid: string) {
     this.billingLinks.set(key, uid);
+  }
+  receipts = new Map<string, ReceiptRecord>();
+  async addReceipt(rec: ReceiptRecord) {
+    if (!this.receipts.has(rec.id)) this.receipts.set(rec.id, structuredClone(rec));
+  }
+  async listReceipts(uid: string) {
+    return [...this.receipts.values()].filter((r) => r.uid === uid).sort((a, b) => b.paidAt.localeCompare(a.paidAt)).map((r) => structuredClone(r));
   }
   async getBonusCredits(uid: string) {
     return this.bonusCredits.get(uid) ?? 0;

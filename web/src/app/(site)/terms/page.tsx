@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal/legal-page";
+import { legal, legalAddress, licenseFull } from "@/lib/legal";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
   description: "The terms for using the Deftly website and apps.",
+  alternates: { canonical: "/terms" },
 };
 
 const TOC = [
@@ -19,6 +21,7 @@ const TOC = [
   { id: "fair", label: "Fair use & limits" },
   { id: "third", label: "Third-party services" },
   { id: "stores", label: "App Store & Google Play" },
+  { id: "billing", label: "Paid plans & AI credits" },
   { id: "ip", label: "Our intellectual property" },
   { id: "changes", label: "Changes & availability" },
   { id: "termination", label: "Termination" },
@@ -43,17 +46,21 @@ export default function TermsPage() {
     >
       <h2 id="agreement">1. Agreement</h2>
       <p>
-        These Terms are an agreement between you and {site.legalEntity} (&ldquo;Deftly&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) for the Deftly website, iPhone app and Android
+        These Terms are an agreement between you and {legal.businessName} (&ldquo;Deftly&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) for the Deftly website, iPhone app and Android
         app (the &ldquo;Service&rdquo;). By using the Service you agree to these Terms and to our <Link href="/privacy">Privacy Policy</Link>. If you don&apos;t agree, please
         don&apos;t use the Service. You must be at least 13 years old (or the minimum age in your country) to create an account; if you are under 18, you confirm a parent or
         guardian has agreed to these Terms.
+      </p>
+      <p>
+        Deftly is a product name. The legal operator, service provider and billing entity is {legal.businessName}, a {legal.legalForm.toLowerCase()} owned by {legal.owner},
+        operating under {licenseFull} in {legalAddress}.
       </p>
 
       <h2 id="service">2. The Service</h2>
       <p>
         Deftly provides everyday utilities: document scanning and PDF tools, QR and barcode tools, background removal, file and video compression, voice recording with
-        transcription, and image conversion. Many tools run entirely on your device. Some optional features use AI services and require an account. The Service is currently
-        offered free of charge. A desktop app for Windows and Mac is planned; features and dates may change.
+        transcription, and image conversion. Many tools run entirely on your device. Some optional features use AI services and require an account. Tools that run
+        on your device are free; paid plans add AI features and credits. A desktop app for Windows and Mac is planned; features and dates may change.
       </p>
 
       <h2 id="accounts">3. Accounts</h2>
@@ -131,8 +138,12 @@ export default function TermsPage() {
         transferred. Deleting your account ends your credits, but doesn&apos;t cancel a subscription bought through Apple or Google, so cancel that first.
       </p>
       <p>
-        Purchases on the website are handled by our payment provider, which may be the seller of record. Purchases in the apps are handled by Apple or Google, and refunds for them
-        follow their policies. For website purchases, contact us about a refund. Nothing here limits the refund or withdrawal rights the law gives you.
+        <strong>Delivery.</strong> Paid plans and AI credits are digital services. They are delivered online, to your Deftly account, immediately after your payment is confirmed.
+      </p>
+      <p>
+        <strong>Who bills you.</strong> Plans and credits are sold by {legal.businessName}. Payments on the website are processed by Stripe; your card details go to Stripe and are never stored by us. Payments in the apps are collected by Apple or Google, and refunds for them follow their policies. Every payment
+        has a receipt in your account. Our <Link href="/payments">Payments, Billing and Delivery</Link> page and our <Link href="/refunds">Refund and Cancellation Policy</Link> are part of these Terms, as is the <Link href="/acceptable-use">Acceptable Use Policy</Link>. Nothing here limits the refund or
+        withdrawal rights the law gives you.
       </p>
 
       <h2 id="ip">12. Our intellectual property</h2>
@@ -177,13 +188,13 @@ export default function TermsPage() {
 
       <h2 id="law">18. Governing law and disputes</h2>
       <p>
-        These Terms are governed by {site.governingLaw}. Before starting any formal dispute, please contact us so we can try to resolve it informally. Subject to any mandatory
-        rights you have as a consumer where you live, the courts of Dubai, United Arab Emirates, have jurisdiction.
+        These Terms are governed by {legal.governingLaw}. Before starting any formal dispute, please contact us so we can try to resolve it informally. Subject to any mandatory
+        rights you have as a consumer where you live, {legal.courts}, have jurisdiction.
       </p>
 
       <h2 id="contact">19. Contact</h2>
       <p>
-        {site.legalEntity}, {site.legalAddress}. Email: <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.
+        {legal.businessName} ({legal.legalForm}), owned by {legal.owner}, {licenseFull}, {legalAddress}. Email: <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.
       </p>
     </LegalPage>
   );

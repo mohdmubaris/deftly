@@ -4,6 +4,7 @@ import { ApiError } from "../http";
 import { getStore } from "../store";
 import { getBillingConfig, PRODUCT_IDS, planForProduct, type BillingConfig } from "./config";
 import { applySubscription, grantCreditPack, once, type SubscriptionState } from "./entitlements";
+import { trySaveReceipt, type Payment } from "./receipts";
 import { recordRevenue } from "./revenue";
 
 /**
@@ -78,6 +79,9 @@ export interface AppleTransaction {
   type?: string;
   appAccountToken?: string;
   environment?: "Sandbox" | "Production" | "Xcode" | "LocalTesting";
+  /** Thousandths of the currency unit. */
+  price?: number;
+  currency?: string;
   signedDate?: number;
 }
 export interface AppleRenewalInfo {
@@ -129,6 +133,18 @@ export function stateFromAppleTransaction(tx: AppleTransaction, renewal: AppleRe
   };
 }
 
+export const paymentFromApple = (tx: AppleTransaction): Payment => ({
+  source: "appstore",
+  transactionId: tx.transactionId,
+  periodStart: tx.purchaseDate && tx.expiresDate ? new Date(tx.purchaseDate).toISOString() : null,
+  periodEnd: tx.expiresDate ? new Date(tx.expiresDate).toISOString() : null,
+  amount: typeof tx.price === "number" ? tx.price / 1000 : null,
+  tax: null,
+  currency: tx.currency ?? null,
+  paidAt: new Date(tx.purchaseDate ?? tx.signedDate ?? Date.now()).toISOString(),
+  test: (tx.environment ?? "Production") !== "Production",
+});
+
 const decode = <T extends { signedDate?: number }>(jws: string) => {
   try {
     return verifyAppleJws<T>(jws);
@@ -152,12 +168,16 @@ export async function verifyApplePurchase(uid: string, signedTransaction: string
     if (tx.revocationDate) return { kind: "credits" as const, granted: false };
     const granted = await grantCreditPack(uid, cfg.creditPack.credits, `appstore:${tx.transactionId}`, "appstore");
     await recordRevenue("appstore", tx.productId, tx.transactionId);
+    await trySaveReceipt(uid, tx.productId, paymentFromApple(tx), cfg.creditPack.credits);
     return { kind: "credits" as const, granted };
   }
   const renewal = signedRenewalInfo ? decode<AppleRenewalInfo>(signedRenewalInfo) : null;
   const state = stateFromAppleTransaction(tx, renewal)!;
   const result = await applySubscription(uid, state, cfg.graceDays);
-  if (state.active) await recordRevenue("appstore", tx.productId, tx.transactionId);
+  if (state.active) {
+    await recordRevenue("appstore", tx.productId, tx.transactionId);
+    await trySaveReceipt(uid, tx.productId, paymentFromApple(tx), 0);
+  }
   return { kind: "subscription" as const, result, plan: state.plan, active: state.active, expiresAt: state.periodEnd?.toISOString() ?? null };
 }
 
@@ -181,6 +201,7 @@ export async function handleAppleNotification(signedPayload: string): Promise<"p
       if (n.notificationType === "ONE_TIME_CHARGE" && !tx.revocationDate) {
         await grantCreditPack(uid, cfg.creditPack.credits, `appstore:${tx.transactionId}`, "appstore");
         await recordRevenue("appstore", tx.productId, tx.transactionId);
+        await trySaveReceipt(uid, tx.productId, paymentFromApple(tx), cfg.creditPack.credits);
       }
       return;
     }
@@ -189,6 +210,9 @@ export async function handleAppleNotification(signedPayload: string): Promise<"p
     if (ENDS.has(n.notificationType)) state.active = false;
     if (n.notificationType === "DID_CHANGE_RENEWAL_STATUS") state.autoRenew = n.subtype !== "AUTO_RENEW_DISABLED";
     await applySubscription(uid, state, cfg.graceDays);
-    if (n.notificationType === "SUBSCRIBED" || n.notificationType === "DID_RENEW") await recordRevenue("appstore", tx.productId, tx.transactionId);
+    if (n.notificationType === "SUBSCRIBED" || n.notificationType === "DID_RENEW") {
+      await recordRevenue("appstore", tx.productId, tx.transactionId);
+      await trySaveReceipt(uid, tx.productId, paymentFromApple(tx), 0);
+    }
   });
 }

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { Providers } from "@/components/site/providers";
 import { themeInitScript } from "@/lib/accent";
+import { legal } from "@/lib/legal";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -14,8 +15,13 @@ export const metadata: Metadata = {
   title: { default: `${site.name} — ${site.tagline}`, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: site.name,
-  openGraph: { type: "website", siteName: site.name, title: `${site.name} — ${site.tagline}`, description: site.description, images: ["/og-image.png"] },
-  twitter: { card: "summary_large_image", title: site.name, description: site.description, images: ["/og-image.png"] },
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: legal.businessName,
+  alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: `${site.name} blog` }] } },
+  other: { copyright: `© ${legal.copyrightYear} ${legal.businessName}` },
+  openGraph: { type: "website", siteName: site.name, images: ["/og-image.png"] },
+  twitter: { card: "summary_large_image", images: ["/og-image.png"] },
   icons: { icon: [{ url: "/favicon-32.png", sizes: "32x32" }, { url: "/icon-192.png", sizes: "192x192" }], apple: "/apple-touch-icon.png" },
 };
 

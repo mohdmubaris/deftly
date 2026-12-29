@@ -1,4 +1,5 @@
 "use client";
+import type { PublicReceipt } from "@/lib/receipt";
 import { api } from "./api";
 
 type TokenGetter = (force?: boolean) => Promise<string | null>;
@@ -67,3 +68,6 @@ export async function openBillingPortal(token: TokenGetter) {
   const { url } = await api<{ url: string }>("/api/v1/billing/portal", { method: "POST", token });
   window.location.assign(url);
 }
+
+export const listReceipts = (token: TokenGetter) => api<{ receipts: PublicReceipt[] }>("/api/v1/billing/receipts", { token }).then((r) => r.receipts);
+export const getReceipt = (id: string, token: TokenGetter) => api<{ receipt: PublicReceipt }>(`/api/v1/billing/receipts?id=${encodeURIComponent(id)}`, { token }).then((r) => r.receipt);

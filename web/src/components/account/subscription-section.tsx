@@ -2,10 +2,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { SellerNote } from "@/components/legal/seller-details";
 import { Progress } from "@/components/ui/progress";
 import { useAuth } from "@/lib/client/auth";
 import { billingStatus, openBillingPortal, startCheckout, type BillingStatus } from "@/lib/client/checkout";
 import { useConfig } from "@/lib/client/config";
+import { ReceiptList } from "./receipts";
 
 const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
 const SOURCE = { admin: "Given by the Deftly team", appstore: "Paid through the App Store", play: "Paid through Google Play", stripe: "Paid on the website", paddle: "Paid on the website" } as const;
@@ -111,6 +113,8 @@ export function SubscriptionSection({ credits }: { credits: Credits | null }) {
           Add {pack.credits} credits for {new Intl.NumberFormat("en", { style: "currency", currency: config.plans.currency }).format(pack.price)}
         </Button>
       )}
+      <ReceiptList />
+      {(paid || status.billing.webCheckout) && <SellerNote className="mt-5 border-t border-line pt-5" />}
     </div>
   );
 }

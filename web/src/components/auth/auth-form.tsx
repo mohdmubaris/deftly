@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 import { LensLoader } from "@/components/ui/lens-loader";
 import { LogoMark } from "@/components/site/logo";
+import { site } from "@/lib/site";
 import { track } from "@/lib/client/analytics";
 import { authErrorMessage, useAuth } from "@/lib/client/auth";
 import { haptic } from "@/lib/client/haptics";
@@ -78,7 +79,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
     e.preventDefault();
     if (!email.trim() || (mode !== "forgot" && !password)) return setError("Enter your email and password.");
     if (auth.devMode) {
-      if (mode === "forgot") return setError("Password reset by email needs Firebase. Locally, create a new account instead.");
+      if (mode === "forgot") return setError(`We can't send reset emails right now. Please write to ${site.supportEmail} and we'll help you.`);
       if (mode === "sign-up" && password.length < 8) return setError("Use at least 8 characters for your password.");
       return run("email", () => auth.devAuth(mode, email, password, name), done);
     }
@@ -105,12 +106,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
           {!auth.configured && !auth.devMode && (
             <p className="mt-6 rounded-[18px] bg-warning/12 p-4 text-sm text-warning" data-testid="auth-not-configured">
-              Sign-in isn&apos;t set up on this site yet. All on-device tools still work without an account.
-            </p>
-          )}
-          {auth.devMode && (
-            <p className="mt-6 rounded-[14px] border border-line bg-surface-2 p-4 text-sm text-ink-2" data-testid="dev-auth-note">
-              <strong className="font-medium text-ink">Local test accounts.</strong> Firebase isn&apos;t connected yet, so accounts are kept on this computer only. A password is still required.
+              Sign-in isn&apos;t available right now. You can use every free tool without an account.
             </p>
           )}
 
@@ -213,6 +209,10 @@ export function AuthForm({ mode }: { mode: Mode }) {
           By creating an account you agree to the{" "}
           <Link href="/terms" className="underline">
             Terms
+          </Link>
+          ,{" "}
+          <Link href="/acceptable-use" className="underline">
+            Acceptable Use Policy
           </Link>{" "}
           and{" "}
           <Link href="/privacy" className="underline">

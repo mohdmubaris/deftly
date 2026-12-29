@@ -23,13 +23,13 @@ export function ToolCard({ tool }: { tool: ToolMeta; index?: number }) {
     <Link
       href={`/tools/${tool.slug}`}
       data-testid={`tool-card-${tool.id}`}
-      className="group flex flex-col rounded-[24px] border border-line bg-surface p-4 transition-colors duration-150 hover:border-line-strong sm:p-5"
+      className="fi-host group flex flex-col rounded-[24px] border border-line bg-surface p-4 transition-colors duration-150 hover:border-accent sm:p-5"
     >
       <div className="flex items-start justify-between gap-3">
-        <ToolIcon id={tool.id} />
+        <ToolIcon id={tool.id} size="lg" />
         {tool.ai.length > 0 && (
           <span className="inline-flex items-center gap-1 text-xs text-ink-3" title="Free on your device, with optional AI extras">
-            <Sparkle className="h-3 w-3 text-accent" /> AI extras
+            <Sparkle className="h-3 w-3 text-accent" /> AI<span className="hidden sm:inline"> extras</span>
           </span>
         )}
       </div>
@@ -43,7 +43,7 @@ export function ToolCard({ tool }: { tool: ToolMeta; index?: number }) {
         ) : (
           <span />
         )}
-        <ArrowRight className="h-4 w-4 shrink-0 text-ink-3 transition-transform duration-150 group-hover:translate-x-0.5 rtl:-scale-x-100" strokeWidth={1.5} />
+        <ArrowRight className="h-4 w-4 shrink-0 text-ink-3 transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:text-accent rtl:-scale-x-100" strokeWidth={1.5} />
       </div>
     </Link>
   );

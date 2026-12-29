@@ -9,6 +9,7 @@ import { NewsletterForm } from "@/components/site/newsletter-form";
 import { POSTS, postBySlug, readingMinutes, relatedPosts } from "@/content/blog";
 import { BLOG_CATEGORIES } from "@/content/blog/types";
 import { parseArticle } from "@/lib/markdown";
+import { brandLd, copyrightLd } from "@/lib/legal";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -36,7 +37,6 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
   const blocks = parseArticle(post.body);
   const toc = blocks.flatMap((b) => (b.t === "h" && b.level === 2 ? [b] : []));
-  const org = { "@type": "Organization", name: site.name, url: site.url, logo: `${site.url}/icon-512.png` };
   return (
     <article className="wrap pt-10">
       <JsonLd
@@ -49,8 +49,8 @@ export default async function PostPage({ params }: Props) {
           mainEntityOfPage: `${site.url}/blog/${post.slug}`,
           image: `${site.url}/og-image.png`,
           keywords: post.tags.join(", "),
-          author: org,
-          publisher: org,
+          author: brandLd,
+          ...copyrightLd,
         }}
       />
       <Breadcrumbs items={[{ href: "/blog", label: "Blog" }, { href: `/blog#${post.category}`, label: BLOG_CATEGORIES[post.category].label }]} current={post.title} />

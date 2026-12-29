@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { NotesGlobal, openQuickNote } from "@/components/tools/notes/notes-global";
+import { LEGAL_PAGES } from "@/lib/legal";
 import { TOOLS } from "@/lib/tools";
 import { ToolIcon } from "./tool-icon";
 
@@ -13,8 +14,7 @@ const PAGES = [
   { label: "My files in this browser", href: "/library", keywords: "library history saved local" },
   { label: "Account & appearance", href: "/account", keywords: "theme dark light colour profile settings" },
   { label: "Get the iPhone & Android app", href: "/download", keywords: "ios android app store play pc" },
-  { label: "Privacy Policy", href: "/privacy", keywords: "data privacy" },
-  { label: "Terms of Service", href: "/terms", keywords: "terms legal" },
+  ...LEGAL_PAGES.map((p) => ({ label: p.label, href: p.href as string, keywords: "legal policy terms privacy refund cancel payment billing contact license" })),
 ];
 
 /** Extra words people type when looking for a tool. */

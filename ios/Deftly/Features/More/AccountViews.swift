@@ -29,7 +29,7 @@ struct SignInSheet: View {
 
                     if !auth.isConfigured {
                         Callout(symbol: "exclamationmark.triangle.fill",
-                                text: "Sign-in isn't configured yet. All on-device tools keep working.",
+                                text: "Sign-in isn't available right now. All on-device tools keep working.",
                                 tint: Palette.warning)
                     }
 
@@ -336,6 +336,8 @@ struct PlansView: View {
                     Link("Privacy Policy", destination: APIClient.shared.webURL("privacy"))
                 }
                 .font(.footnote)
+                Text(verbatim: LegalInfo.operatorLine)
+                    .font(.caption2).foregroundStyle(Palette.ink2).multilineTextAlignment(.center)
             }
             .padding(20)
         }

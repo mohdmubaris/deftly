@@ -91,3 +91,15 @@ describe("security regressions", () => {
     expect(allow("fill:50099", 1, 60_000)).toBe(false);
   });
 });
+
+describe("setup problems", () => {
+  it("are never explained to customers, only to the dashboard", async () => {
+    const { ApiError, route, UNAVAILABLE } = await import("@/lib/server/http");
+    const failing = route(async () => {
+      throw new ApiError("provider_not_configured", "The Anthropic key was rejected.");
+    });
+    const message = async (path: string) => ((await (await failing(new Request(`https://x.test${path}`), {})).json()) as { error: { message: string } }).error.message;
+    expect(await message("/api/v1/ai/ocr")).toBe(UNAVAILABLE);
+    expect(await message("/api/admin/billing")).toContain("Anthropic");
+  });
+});

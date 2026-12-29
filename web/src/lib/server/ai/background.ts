@@ -45,9 +45,12 @@ const SHADOW_PRESET: Record<Exclude<AiShadow, "none">, { mode: string; overrides
 
 function providerFailure(res: Response, what: string): ApiError {
   if (res.status === 401 || res.status === 403) return new ApiError("provider_not_configured", `The ${what} key was rejected.`);
-  if (res.status === 402) return new ApiError("provider_error", `The ${what} account is out of credits.`);
-  if (res.status === 429) return new ApiError("provider_error", `The ${what} service is busy. Please try again in a minute.`);
-  return new ApiError("provider_error", `Background removal failed (HTTP ${res.status}).`);
+  if (res.status === 402) {
+    console.error(`[deftly] ${what} account is out of credits`);
+    return new ApiError("provider_error", "Background removal isn't available right now. Use the free on-device option instead.");
+  }
+  if (res.status === 429) return new ApiError("provider_error", "Background removal is busy. Please try again in a minute.");
+  return new ApiError("provider_error", "Background removal failed. Please try again.");
 }
 
 /** Returns a streaming Response with the cut-out (transparent PNG). */
@@ -55,7 +58,7 @@ export async function removeBackgroundAi(settings: Settings, image: File, opts: 
   const provider = settings.ai.backgroundProvider;
   const extras = opts.shadow !== "none" || opts.relight;
   if (extras && !providerCapabilities(provider).shadows) {
-    throw new ApiError("invalid_request", "AI shadows and relighting need the Photoroom provider. Use the free on-device shadow instead.");
+    throw new ApiError("invalid_request", "AI shadows and relighting aren't available right now. Use the free on-device shadow instead.");
   }
   const key = await getSecret(provider);
   if (!key) throw new ApiError("provider_not_configured", "Background removal isn't set up yet. An admin needs to add a provider key.");

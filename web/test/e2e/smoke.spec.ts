@@ -14,7 +14,7 @@ test("home page shows the hero, tools and the PC launching-soon badge", async ({
 });
 
 test("every public page loads", async ({ page }) => {
-  for (const path of ["/tools", "/pricing", "/blog", "/blog/svg-vs-png", "/convert", "/convert/heic-to-jpg", "/how-to", "/how-to/sign-a-pdf-online", "/tools/notes", "/tools/pdf-editor", "/download", "/library", "/privacy", "/terms", "/account", "/account/delete", "/sign-in", "/sign-up", "/forgot-password"]) {
+  for (const path of ["/tools", "/pricing", "/blog", "/blog/svg-vs-png", "/convert", "/convert/heic-to-jpg", "/how-to", "/how-to/sign-a-pdf-online", "/tools/notes", "/tools/pdf-editor", "/download", "/library", "/privacy", "/terms", "/refunds", "/payments", "/cookies", "/acceptable-use", "/for", "/for/students", "/about", "/account", "/account/delete", "/sign-in", "/sign-up", "/forgot-password"]) {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(200);
     await expect(page.locator("h1").first(), path).toBeVisible();

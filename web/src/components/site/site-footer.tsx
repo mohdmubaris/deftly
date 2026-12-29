@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LEGAL_PAGES, operatorLine } from "@/lib/legal";
 import { site } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";
 import { Logo } from "./logo";
@@ -6,7 +7,7 @@ import { NewsletterForm } from "./newsletter-form";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-line bg-surface sm:mt-24">
+    <footer className="mt-20 border-t-[3px] border-accent bg-surface sm:mt-24">
       <div className="wrap grid items-center gap-6 border-b border-line py-10 lg:grid-cols-[1fr_auto]">
         <div>
           <h2 className="text-lg font-medium text-ink">New tools and file tips by email</h2>
@@ -26,6 +27,7 @@ export function SiteFooter() {
             { href: "/blog", label: "Blog" },
             { href: "/how-to", label: "How-to guides" },
             { href: "/convert", label: "File converters" },
+            { href: "/for", label: "Who it's for" },
             { href: "/convert/heic-to-jpg", label: "HEIC to JPG" },
             { href: "/convert/jpg-to-pdf", label: "JPG to PDF" },
             { href: "/how-to/sign-a-pdf-online", label: "Sign a PDF" },
@@ -45,16 +47,18 @@ export function SiteFooter() {
         <FooterCol
           title="Legal"
           links={[
-            { href: "/privacy", label: "Privacy Policy" },
-            { href: "/terms", label: "Terms of Service" },
+            ...LEGAL_PAGES,
             { href: "/account/delete", label: "Delete your account" },
             { href: `mailto:${site.supportEmail}`, label: "Contact support" },
           ]}
         />
       </div>
       <div className="border-t border-line">
-        <p className="wrap py-6 text-xs text-ink-3">
-          © {2026} {site.legalEntity}. Apple and the Apple logo are trademarks of Apple Inc. Google Play is a trademark of Google LLC.
+        <p className="wrap pt-6 text-xs leading-5 text-ink-2" data-testid="operator-line">
+          {operatorLine}
+        </p>
+        <p className="wrap pb-6 pt-1 text-xs leading-5 text-ink-3">
+          Apple and the Apple logo are trademarks of Apple Inc. Google Play is a trademark of Google LLC.
         </p>
       </div>
     </footer>
@@ -64,7 +68,7 @@ export function SiteFooter() {
 function FooterCol({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
     <div>
-      <p className="mb-3 text-[13px] text-ink-3">{title}</p>
+      <p className="mb-3 text-[13px] font-medium text-accent">{title}</p>
       <ul className="space-y-2">
         {links.map((l) => (
           <li key={l.href}>

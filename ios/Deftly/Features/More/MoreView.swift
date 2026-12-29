@@ -169,7 +169,7 @@ struct MoreView: View {
                 }
                 .padding(.vertical, 6)
                 if !auth.isConfigured {
-                    Text("Sign-in isn't configured yet.").font(.footnote).foregroundStyle(Palette.warning)
+                    Text("Sign-in isn't available right now.").font(.footnote).foregroundStyle(Palette.warning)
                 }
             }
         } header: {
@@ -371,6 +371,9 @@ struct AboutView: View {
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
+            }
+            Section("Operator") {
+                Text(verbatim: LegalInfo.operatorLine).font(.footnote).foregroundStyle(Palette.ink2)
             }
             Section("Licences") {
                 licence("Firebase iOS SDK", "© Google — Apache License 2.0", "https://github.com/firebase/firebase-ios-sdk")

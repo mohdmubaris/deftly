@@ -56,7 +56,8 @@ export const billingConfigSchema = z.object({
 export type BillingConfig = z.infer<typeof billingConfigSchema>;
 
 export const DEFAULT_BILLING: BillingConfig = {
-  gateway: "none",
+  // Stays off until the Stripe keys and prices are saved in the dashboard (webCheckoutReady).
+  gateway: "stripe",
   mode: "test",
   stripe: { test: { ...emptyPrices }, live: { ...emptyPrices } },
   paddle: { test: { ...emptyPrices }, live: { ...emptyPrices }, clientTokenTest: "", clientTokenLive: "" },
