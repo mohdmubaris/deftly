@@ -1,0 +1,4 @@
+# The Firebase web key: public by design, sent to every visitor's browser and limited by Firebase rules.
+0b52e57f08c898e5223b5718d84c478a37e9b2ec:web/.env.production:gcp-api-key:4
+# A made-up Stripe key used by a dashboard test.
+92a1b9294702e1f166077ede8bc8d38095702911:web/test/e2e/admin.spec.ts:stripe-access-token:80
