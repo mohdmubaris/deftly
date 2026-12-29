@@ -27,6 +27,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
-    env: { SNAPDEFT_DIST_DIR: ".next/e2e", SNAPDEFT_DEV_AUTH: "1", NEXT_PUBLIC_SNAPDEFT_DEV_AUTH: "1", SUPER_ADMIN_EMAILS: "owner@example.test", SNAPDEFT_DEV_DATA_DIR: ".dev-data/e2e" },
+    // Blank Firebase settings: tests use local accounts and never touch the real project.
+    env: { NEXT_PUBLIC_FIREBASE_API_KEY: "", FIREBASE_SERVICE_ACCOUNT_BASE64: "", FIREBASE_PROJECT_ID: "", SNAPDEFT_DIST_DIR: ".next/e2e", SNAPDEFT_DEV_AUTH: "1", NEXT_PUBLIC_SNAPDEFT_DEV_AUTH: "1", SUPER_ADMIN_EMAILS: "owner@example.test", SNAPDEFT_DEV_DATA_DIR: ".dev-data/e2e" },
   },
 });
