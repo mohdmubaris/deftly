@@ -95,6 +95,12 @@ export class FirestoreStore implements Store {
     const q = await this.db.collection("notifications").orderBy("at", "desc").limit(limit).get();
     return q.docs.map((d) => ({ id: d.id, ...(d.data() as NotificationRecord) }));
   }
+  async updateNotification(id: string, patch: Partial<NotificationRecord>) {
+    const ref = this.db.doc(`notifications/${id}`);
+    if (!(await ref.get()).exists) return false;
+    await ref.update(JSON.parse(JSON.stringify(patch)));
+    return true;
+  }
   async listPasskeys(uid: string) {
     const q = await this.db.collection("passkeys").where("uid", "==", uid).get();
     return q.docs.map((d) => d.data() as PasskeyRecord);

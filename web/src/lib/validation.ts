@@ -74,6 +74,15 @@ export const saveIntegrationSchema = z.object({
 
 export const userActionSchema = z.object({ uid: z.string().min(1).max(128), disabled: z.boolean() });
 
+/** Editing or taking back a message that was already sent. */
+export const notificationPatchSchema = z.object({
+  id: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/),
+  title: z.string().trim().min(1).max(80).optional(),
+  body: z.string().trim().min(1).max(240).optional(),
+  deeplink: z.lazy(() => notificationSchema.shape.deeplink),
+  revoked: z.boolean().optional(),
+});
+
 export const notificationSchema = z.object({
   title: z.string().trim().min(1).max(80),
   body: z.string().trim().min(1).max(240),

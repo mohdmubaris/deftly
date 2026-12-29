@@ -164,7 +164,12 @@ export function AccountView() {
       ) : user ? (
         <section className="card p-5 sm:p-6">
           <div className="flex flex-wrap items-center gap-4">
-            <span className="grid h-14 w-14 place-items-center rounded-full bg-surface-2 text-xl font-medium text-ink">{(user.displayName || user.email || "?").slice(0, 1).toUpperCase()}</span>
+            {user.photoURL ? (
+              // eslint-disable-next-line @next/next/no-img-element -- provider avatar URLs are arbitrary hosts
+              <img src={user.photoURL} alt="" className="h-14 w-14 rounded-full object-cover" referrerPolicy="no-referrer" />
+            ) : (
+              <span className="grid h-14 w-14 place-items-center rounded-full bg-surface-2 text-xl font-medium text-ink">{(user.displayName || user.email || "?").slice(0, 1).toUpperCase()}</span>
+            )}
             <div className="min-w-0 flex-1">
               {editing ? (
                 <form

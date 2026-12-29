@@ -28,7 +28,7 @@ export const POST = route(async (req) => {
   const challenge = await store.takeChallenge(`auth:${body.challengeId}`);
   if (!challenge) throw new ApiError("unauthorized", "That took too long — please try again.");
   const rec = await store.getPasskey(body.response.id);
-  if (!rec) throw new ApiError("unauthorized", FAIL);
+  if (!rec) throw new ApiError("not_found", "That passkey isn't linked to a Snapdeft account any more. Pick another one or use another way to sign in.");
   const { rpID, origins } = rpConfig(req);
   let result;
   try {
@@ -51,7 +51,7 @@ export const POST = route(async (req) => {
     const auth = getAuth(app);
     const u = await auth.getUser(rec.uid).catch(() => null);
     if (!u || u.disabled) throw new ApiError("unauthorized", "This account is unavailable.");
-    return Response.json({ customToken: await auth.createCustomToken(rec.uid, { amr: "passkey" }) });
+    return Response.json({ customToken: await auth.createCustomToken(rec.uid, { signInMethod: "passkey" }) });
   }
   if (env.devAuth && rec.email) {
     const u = devDirectory().users.get(rec.uid);

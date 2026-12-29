@@ -9,6 +9,7 @@ import { Logo } from "./logo";
 import { ThemeMenu } from "./theme-menu";
 import { ToolsMegaMenu } from "./tools-mega-menu";
 import { TOOLS } from "@/lib/tools";
+import { NotificationBell } from "./notification-bell";
 import { useDismiss } from "./use-dismiss";
 
 const NAV = [
@@ -148,7 +149,11 @@ export function SiteHeader() {
           <button type="button" onClick={openCommandPalette} aria-label="Search" className="grid h-10 w-10 place-items-center rounded-[14px] text-ink-2 sm:hidden">
             <Search className="h-[18px] w-[18px]" strokeWidth={1.6} />
           </button>
-          <ThemeMenu />
+          <NotificationBell />
+          {/* Phones: light and dark are under Profile, which keeps this bar short. */}
+          <div className="max-sm:hidden">
+            <ThemeMenu />
+          </div>
           <AccountButton />
         </div>
       </div>

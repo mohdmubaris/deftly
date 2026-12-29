@@ -50,6 +50,9 @@ export interface NotificationRecord {
   messageId?: string | null;
   status: "sent" | "failed" | "simulated";
   error?: string;
+  editedAt?: string | null;
+  /** Set when an admin takes the message back: it disappears from the website bell. */
+  revokedAt?: string | null;
 }
 
 export interface PlanRecord {
@@ -143,6 +146,8 @@ export interface Store {
 
   addNotification(n: NotificationRecord): Promise<void>;
   listNotifications(limit: number): Promise<NotificationRecord[]>;
+  /** Returns false when there is no such message. */
+  updateNotification(id: string, patch: Partial<NotificationRecord>): Promise<boolean>;
 
   /** Removes everything keyed to a user (usage counters, devices), except payment receipts, which accounting law requires. */
   deleteUserData(uid: string): Promise<void>;

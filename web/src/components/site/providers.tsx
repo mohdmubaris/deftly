@@ -1,14 +1,35 @@
 "use client";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { Toaster } from "sonner";
 import { DEFAULT_ACCENT } from "@/lib/accent";
 import { AuthProvider, useAuth } from "@/lib/client/auth";
 import { ConfigProvider } from "@/lib/client/config";
 import { ThemeProvider, useTheme } from "@/lib/client/theme";
 
+const PHONE = "(max-width: 767px)";
+const isPhone = () => window.matchMedia(PHONE).matches;
+const watchPhone = (cb: () => void) => {
+  const m = window.matchMedia(PHONE);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+};
+
 function ThemedToaster() {
   const { resolved } = useTheme();
-  return <Toaster position="top-center" theme={resolved} richColors closeButton />;
+  const phone = useSyncExternalStore(watchPhone, isPhone, () => false);
+  // Phones: messages sit just above the bottom bar, near the thumb. Larger screens keep them at the top.
+  const above = { bottom: "calc(env(safe-area-inset-bottom) + 100px)" };
+  return (
+    <Toaster
+      position={phone ? "bottom-center" : "top-center"}
+      offset={phone ? above : undefined}
+      mobileOffset={phone ? above : undefined}
+      style={{ "--border-radius": "20px" } as React.CSSProperties}
+      theme={resolved}
+      richColors
+      closeButton
+    />
+  );
 }
 
 /** Colour themes are a signed-in perk: signed-out visitors always see the default red. */

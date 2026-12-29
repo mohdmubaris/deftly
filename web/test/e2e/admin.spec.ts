@@ -97,3 +97,40 @@ test("the dashboard shows new data without a refresh", async ({ page, request })
   expect((await request.post("/api/v1/newsletter", { data: { email } })).status()).toBe(200);
   await expect(page.getByText(email)).toBeVisible({ timeout: 25_000 });
 });
+
+test("a message to everyone shows up in the website's bell", async ({ page }) => {
+  await devSignIn(page, OWNER, "/manage");
+  await page.getByTestId("admin-nav-notifications").click();
+  const title = `Bell ${Date.now()}`;
+  await page.getByTestId("push-title").fill(title);
+  await page.locator("#n-body").fill("New Wi-Fi cards");
+  await page.locator("#n-link").fill("snapdeft://tool/qr");
+  page.once("dialog", (d) => d.accept());
+  await page.getByTestId("push-send").click();
+  const item = page.getByTestId("push-item").filter({ hasText: title });
+  await expect(item).toBeVisible();
+  // What visitors get never says who sent it
+  const raw = await (await page.request.get("/api/v1/notifications")).text();
+  expect(raw).toContain(title);
+  expect(raw).not.toContain(OWNER);
+  await page.goto("/");
+  await expect(page.getByTestId("notification-count")).toBeVisible();
+  await page.getByTestId("notification-bell").click();
+  await page.getByTestId("notification-panel").getByText(title).click();
+  await expect(page).toHaveURL(/\/tools\/qr-barcode$/);
+  await expect(page.getByTestId("notification-count")).toHaveCount(0);
+
+  // Correct it, then take it back
+  await page.goto("/manage#notifications");
+  await item.getByRole("button", { name: "Edit" }).click();
+  await page.locator("#n-body").fill("Corrected text");
+  await page.getByTestId("push-send").click();
+  await expect(item).toContainText("Corrected text");
+  await expect(item).toContainText("edited");
+  const feed = async () => (await page.request.get("/api/v1/notifications")).text();
+  expect(await feed()).toContain("Corrected text");
+  page.once("dialog", (d) => d.accept());
+  await item.getByRole("button", { name: "Revoke" }).click();
+  await expect(item).toContainText("revoked");
+  expect(await feed()).not.toContain(title);
+});

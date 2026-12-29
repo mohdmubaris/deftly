@@ -1,5 +1,5 @@
 "use client";
-import { Send } from "lucide-react";
+import { Check, Pencil, RotateCcw, Send, Undo2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -19,6 +19,8 @@ interface NotificationRecord {
   deeplink?: string | null;
   status: "sent" | "failed" | "simulated";
   error?: string;
+  editedAt?: string | null;
+  revokedAt?: string | null;
 }
 
 export function NotificationsSection() {
@@ -26,14 +28,51 @@ export function NotificationsSection() {
   const { data, error, reload } = useAdminResource<{ notifications: NotificationRecord[]; delivery: "fcm" | "simulated" }>("/api/admin/notifications", 15_000);
   const [form, setForm] = useState({ title: "", body: "", audience: "all" as NotificationRecord["audience"], deeplink: "" });
   const [busy, setBusy] = useState(false);
+  const [editing, setEditing] = useState<string | null>(null);
+  const empty = { title: "", body: "", audience: "all" as NotificationRecord["audience"], deeplink: "" };
+
+  const edit = (n: NotificationRecord) => {
+    setEditing(n.id ?? null);
+    setForm({ title: n.title, body: n.body, audience: n.audience, deeplink: n.deeplink ?? "" });
+    document.getElementById("n-title")?.focus();
+  };
+  const stopEditing = () => {
+    setEditing(null);
+    setForm(empty);
+  };
+  const revoke = async (n: NotificationRecord, revoked: boolean) => {
+    if (revoked && !window.confirm(`Revoke “${n.title}”? It disappears from the website bell within a few minutes. Phones that already showed it can't be reached.`)) return;
+    try {
+      await call("/api/admin/notifications", { method: "PATCH", body: { id: n.id, revoked } });
+      if (editing === n.id) stopEditing();
+      toast.success(revoked ? "Message revoked" : "Message is showing again");
+      reload();
+    } catch (e) {
+      notifyError(e);
+    }
+  };
 
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
-      <Panel title="Send a push notification" description={data?.delivery === "simulated" ? "Firebase isn't connected, so sends are simulated and only recorded below." : "Sent through Firebase Cloud Messaging to everyone who allowed notifications."}>
+      <Panel title={editing ? "Edit message" : "Send a push notification"} description={editing ? "Changes show in the website bell within a few minutes. Phones that already showed this message keep the old text." : data?.delivery === "simulated" ? "Firebase isn't connected, so sends are simulated and only recorded below." : "Sent through Firebase Cloud Messaging to everyone who allowed notifications."}>
         <form
           className="grid gap-4"
           onSubmit={async (e) => {
             e.preventDefault();
+            if (editing) {
+              setBusy(true);
+              try {
+                await call("/api/admin/notifications", { method: "PATCH", body: { id: editing, title: form.title, body: form.body, deeplink: form.deeplink.trim() || null } });
+                toast.success("Changes saved");
+                stopEditing();
+                reload();
+              } catch (err) {
+                notifyError(err);
+              } finally {
+                setBusy(false);
+              }
+              return;
+            }
             if (!window.confirm(`Send “${form.title}” to ${form.audience === "all" ? "all users" : `${form.audience} users`}?`)) return;
             setBusy(true);
             try {
@@ -56,8 +95,8 @@ export function NotificationsSection() {
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Who gets it" htmlFor="n-aud">
-              <Select id="n-aud" value={form.audience} onChange={(e) => setForm({ ...form, audience: e.target.value as NotificationRecord["audience"] })}>
-                <option value="all">Everyone</option>
+              <Select id="n-aud" disabled={!!editing} value={form.audience} onChange={(e) => setForm({ ...form, audience: e.target.value as NotificationRecord["audience"] })}>
+                <option value="all">Everyone (apps and the website bell)</option>
                 <option value="ios">iPhone only</option>
                 <option value="android">Android only</option>
               </Select>
@@ -66,9 +105,16 @@ export function NotificationsSection() {
               <Input id="n-link" value={form.deeplink} onChange={(e) => setForm({ ...form, deeplink: e.target.value })} placeholder="snapdeft://tool/qr" />
             </Field>
           </div>
-          <Button type="submit" disabled={busy || !form.title || !form.body} className="justify-self-start" data-testid="push-send">
-            {busy ? <LensLoader size={18} /> : <Send className="h-4 w-4" />} Send notification
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit" disabled={busy || !form.title || !form.body} data-testid="push-send">
+              {busy ? <LensLoader size={18} /> : editing ? <Check className="h-4 w-4" /> : <Send className="h-4 w-4" />} {editing ? "Save changes" : "Send notification"}
+            </Button>
+            {editing && (
+              <Button variant="secondary" onClick={stopEditing}>
+                Cancel
+              </Button>
+            )}
+          </div>
         </form>
       </Panel>
       <div className="grid content-start gap-4">
@@ -89,15 +135,28 @@ export function NotificationsSection() {
           <ErrorNote error={error} />
           <ul className="grid gap-3" data-testid="push-history">
             {(data?.notifications ?? []).map((n, i) => (
-              <li key={n.id ?? i} className="rounded-[18px] bg-surface-2 p-3">
+              <li key={n.id ?? i} className="rounded-[18px] bg-surface-2 p-3" data-testid="push-item">
                 <p className="flex items-center justify-between gap-2 text-sm font-semibold text-ink">
                   <span className="truncate">{n.title}</span>
-                  <Badge tone={n.status === "sent" ? "success" : n.status === "failed" ? "danger" : "neutral"}>{n.status}</Badge>
+                  <Badge tone={n.revokedAt ? "neutral" : n.status === "sent" ? "success" : n.status === "failed" ? "danger" : "neutral"}>{n.revokedAt ? "revoked" : n.status}</Badge>
                 </p>
                 <p className="text-sm text-ink-2">{n.body}</p>
                 <p className="mt-1 text-xs text-ink-3">
                   {n.audience} · {when(n.at)} · {n.by}
+                  {n.editedAt && " · edited"}
                 </p>
+                {n.id && n.status !== "failed" && (
+                  <div className="mt-2 flex gap-1">
+                    {!n.revokedAt && (
+                      <Button size="sm" variant="ghost" onClick={() => edit(n)}>
+                        <Pencil className="h-3.5 w-3.5" /> Edit
+                      </Button>
+                    )}
+                    <Button size="sm" variant="ghost" onClick={() => void revoke(n, !n.revokedAt)}>
+                      {n.revokedAt ? <RotateCcw className="h-3.5 w-3.5" /> : <Undo2 className="h-3.5 w-3.5" />} {n.revokedAt ? "Show again" : "Revoke"}
+                    </Button>
+                  </div>
+                )}
               </li>
             ))}
             {data && data.notifications.length === 0 && <li className="text-sm text-ink-3">Nothing sent yet.</li>}

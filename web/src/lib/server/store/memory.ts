@@ -125,6 +125,12 @@ class MemoryStore implements Store {
   async listNotifications(limit: number) {
     return this.notifications.slice(0, limit);
   }
+  async updateNotification(id: string, patch: Partial<NotificationRecord>) {
+    const n = this.notifications.find((x) => x.id === id);
+    if (!n) return false;
+    Object.assign(n, patch);
+    return true;
+  }
   async deleteUserData(uid: string) {
     this.plans.delete(uid);
     for (const k of [...this.usage.keys()]) if (k.startsWith(`${uid}_`)) this.usage.delete(k);
